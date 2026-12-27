@@ -8,3 +8,5 @@ RESULT.md
 *.log
 *.out
 adapters/openibr/sil/build/
+verify/phys/*.ckpt
+verify/phys/*.log
