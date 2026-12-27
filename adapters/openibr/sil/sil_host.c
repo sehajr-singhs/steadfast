@@ -16,6 +16,10 @@
  * Env: SIL_MODE = fixed | tuner | guarded, SIL_SEED, SIL_DELAY (samples of 50 us), SIL_ADC_BITS, SIL_NOISE_V,
  * SIL_NOISE_I (pu of rated peak), SIL_TREQ [s], SIL_TCOMMIT [s], SIL_QDITHER (pu), SIL_FDITHER [Hz],
  * SIL_TRACE (path, 1 kHz CSV), SIL_CTRL_IDEAL, plus OpenIBR's HARNESS_* variables.
+ * SIL_EST = rls (default, sil_est.c, unchanged) | sm (set-membership estimator, sil_est_sm.c). With sm the dither is
+ * two tones, SIL_QDITHER (default 0.02 pu each) at SIL_FDITHER and SIL_FDITHER2 (default 4 and 7 Hz), and
+ * SIL_SM_T (window, 2 s), SIL_SM_DZ (model error, 0.02), SIL_SM_EMAX (1.2 pu), SIL_SM_P (1e-9 per equation).
+ * SIL_FSV / SIL_FSI: ADC full scale (default 1.5 / 2.5 pu peak, unchanged).
  */
 #define _USE_MATH_DEFINES
 #include <windows.h>
@@ -35,6 +39,7 @@
 #include "holdfast_envelope_autogen.h"
 #include "sil_tuner_table.h"
 #include "sil_est.h"
+#include "sil_est_sm.h"
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -81,7 +86,7 @@ static void th_print(FILE *f, const char *name, const thist *h, double tick_ns)
             name, h->n, h->n ? (double)h->sum / (double)h->n * tick_ns : 0.0, th_pct(h, 0.5) * tick_ns, th_pct(h, 0.99) * tick_ns,
             th_pct(h, 0.999) * tick_ns, th_pct(h, 0.99999) * tick_ns, (double)h->max * tick_ns, h->over);
 }
-static thist T_call, T_sup, T_loop, T_qpc, T_call_cyc, T_tsc;
+static thist T_call, T_sup, T_loop, T_qpc, T_call_cyc, T_tsc, T_sm_cyc;
 static inline unsigned long long tsc(void) { _mm_lfence(); { unsigned long long x = __rdtsc(); _mm_lfence(); return x; } }
 static LARGE_INTEGER qf;
 static inline unsigned long long qpc(void) { LARGE_INTEGER x; QueryPerformanceCounter(&x); return (unsigned long long)x.QuadPart; }
@@ -153,14 +158,23 @@ int main(void)
     float treq = (float)env_d("SIL_TREQ", 0.3);
     int delay = (int)env_d("SIL_DELAY", 2), bits = (int)env_d("SIL_ADC_BITS", 12);
     double sv = env_d("SIL_NOISE_V", 0.005), si = env_d("SIL_NOISE_I", 0.005);
-    double qd = env_d("SIL_QDITHER", 0.1), fd = env_d("SIL_FDITHER", 3.0);
+    const char *est_kind = getenv("SIL_EST") ? getenv("SIL_EST") : "rls";
+    int use_sm = !strcmp(est_kind, "sm");
+    double qd = env_d("SIL_QDITHER", use_sm ? 0.02 : 0.1), fd = env_d("SIL_FDITHER", use_sm ? 4.0 : 3.0);
+    double fd2 = use_sm ? env_d("SIL_FDITHER2", 7.0) : 0.0;
+    static sil_est_sm sm; sm_diag dg; int sm_cfg = 0;
+    double zr_true = 0.0, zx_true = 0.0;
+    long smcov_n = 0, smcov_scr = 0, smcov_rx = 0, smpost_n = 0, smpost_scr = 0, smpost_rx = 0, sm_nout_pre = -1;
+    double sm_lo_c = 0, sm_hi_c = 0, sm_hat_c = 0, sm_rlo_c = 0, sm_rhi_c = 0, sm_xlo_c = 0, sm_xhi_c = 0; long sm_neq_c = 0, sm_nwin_c = 0;
+    double sm_t_ready = -1.0;
     int ctrl_ideal = (int)env_d("SIL_CTRL_IDEAL", 0);
     int est_iv = (int)env_d("SIL_EST_IV", 0);
     double H_def = 2.5, D_def = 2.0, kdroop = 1.0;
     const char *trace_path = getenv("SIL_TRACE");
     FILE *tr = trace_path ? fopen(trace_path, "w") : NULL;
     double VB = VLL_NOM * sqrt(2.0 / 3.0), IB = I_RATED * sqrt(2.0);
-    double FSV = 1.5, FSI = 2.5;
+    double FSV = env_d("SIL_FSV", 1.5), FSI = env_d("SIL_FSI", 2.5);   /* ADC full scale [pu peak] */
+    double vmax_pre = 0.0, imax_pre = 0.0;
     double i_ac[3] = {0, 0, 0}, v_ac[3] = {0, 0, 0}, v_bridge[3] = {0, 0, 0}, v_dc = 0.0;
     bool pwm = false;
     double ring_v[MAXDELAY + 1][3], ring_i[MAXDELAY + 1][3]; int rpos = 0;
@@ -192,6 +206,7 @@ int main(void)
         gre = R / den; gim = -X / den;              /* 1/Zg */
         yre = gre + 1.0 / Rsh; yim = gim + wt / Rsh; /* + (1 + j w tau)/Rsh */
         zth_true = 1.0 / sqrt(yre * yre + yim * yim);
+        zr_true = yre / (yre * yre + yim * yim); zx_true = -yim / (yre * yre + yim * yim);   /* complex Zth = 1 / Y */
     }
 
     /* keep the plant's scenario in step with this host's defaults */
@@ -207,6 +222,13 @@ int main(void)
     app_task_init(H_def, D_def, kdroop);
     { extern double env_tau_f, env_lambda; env_tau_f = env_d("SIL_TAU_F", 0.05); env_lambda = env_d("SIL_LAMBDA", 0.999); }
     sil_est_init(&est, 60.0);
+    if (use_sm) {
+        sm_cfg = sm_init(&sm, DT_SUP, env_d("SIL_SM_T", 2.0), fd, fd2, sv, si, bits, FSV, FSI, env_d("SIL_SM_EMAX", 1.2),
+                         env_d("SIL_SM_DZ", 0.02), env_d("SIL_SM_P", 1e-9));
+        if (sm_cfg != 0) { fprintf(stderr, "sm_init: no leakage bound for this window and tone\n"); return 2; }
+        memset(&dg, 0, sizeof(dg));
+        dg.have_truth = 1; dg.R = zr_true; dg.X = zx_true;
+    }
     est.frame_nominal = (int)env_d("SIL_FRAME_NOMINAL", 0);
     time_calls = (int)env_d("SIL_TIME_CALLS", 1);
     if (env_d("SIL_RT", 0) > 0.5) {   /* timing runs: high priority, one core */
@@ -236,6 +258,10 @@ int main(void)
                 ring_v[rpos][k] = adc(v_ac[k] / VB, FSV, bits, sv);
                 ring_i[rpos][k] = adc(i_ac[k] / IB, FSI, bits, si);
                 if (fabs(i_ac[k] / IB) > imax_pu && t >= T0) imax_pu = fabs(i_ac[k] / IB);
+                if (t >= t_est0 && t < T0) {
+                    if (fabs(v_ac[k] / VB) > vmax_pre) vmax_pre = fabs(v_ac[k] / VB);
+                    if (fabs(i_ac[k] / IB) > imax_pre) imax_pre = fabs(i_ac[k] / IB);
+                }
             }
             rd = (rpos - delay + (MAXDELAY + 1)) % (MAXDELAY + 1);
             for (k = 0; k < 3; k++) { vmeas[k] = ring_v[rd][k]; imeas[k] = ring_i[rd][k]; }
@@ -243,16 +269,38 @@ int main(void)
 
             /* ---- supervisory step (timed) ---- */
             ts0 = qpc();
+            if (use_sm) {
+                unsigned long long c0 = 0, c1 = 0;
+                if (time_calls) c0 = tsc();
+                sm_update(&sm, vmeas, imeas, pwm && t >= t_est0, &dg);
+                if (time_calls) { c1 = tsc(); th_add(&T_sm_cyc, c1 - c0); }
+                est.vmag = sm.vmag;
+                est.scr_hat = sm.scr_hat; est.scr_lo = sm.scr_lo; est.scr_hi = sm.scr_hi; est.bound_ready = sm.ready;
+                est.z_mag = 0.5 * (sm.z_lo + sm.z_hi); est.dz = 0.5 * (sm.z_hi - sm.z_lo); est.dz_stat = est.dz;
+                if (sm.ready && sm_t_ready < 0.0) sm_t_ready = t;
+                if (t >= T0 && sm_nout_pre < 0) sm_nout_pre = dg.n_out;
+                if (sm.ready) {   /* coverage from the first completed window to the fault (and, separately, after it) */
+                    int a, inside = 1, sg = 0, pre = t < T0;
+                    if (pre) smcov_n++; else smpost_n++;
+                    if (sm.scr_lo <= 1.0 / zth_true && 1.0 / zth_true <= sm.scr_hi) { if (pre) smcov_scr++; else smpost_scr++; }
+                    for (a = 0; a < sm.nv; a++) {
+                        int b = (a + 1) % sm.nv;
+                        double cr = (sm.px[b] - sm.px[a]) * (zx_true - sm.py[a]) - (sm.py[b] - sm.py[a]) * (zr_true - sm.px[a]);
+                        if (cr > 0) { if (sg < 0) inside = 0; sg = 1; } else if (cr < 0) { if (sg > 0) inside = 0; sg = -1; }
+                    }
+                    if (inside) { if (pre) smcov_rx++; else smpost_rx++; }
+                }
+            }
             {
-                double vm = sil_est_frontend(&est, vmeas, imeas, DT_SUP);
+                double vm = use_sm ? sm.vmag : sil_est_frontend(&est, vmeas, imeas, DT_SUP);
                 int ok_v = (vm > 0.9 && vm < 1.1);
                 if (!ok_v) { hold_until_ok = 1; hold_t = t; }
                 if (hold_until_ok && ok_v && t - hold_t > 0.5) hold_until_ok = 0;
                 if (++sup_count >= RLS_EVERY) {
                     sup_count = 0;
-                    if (t >= t_est0 && !hold_until_ok && pwm) sil_est_rls(&est, t, est_iv ? 2.0 * M_PI * fd : 0.0);
+                    if (!use_sm && t >= t_est0 && !hold_until_ok && pwm) sil_est_rls(&est, t, est_iv ? 2.0 * M_PI * fd : 0.0);
                 }
-                sil_est_bound_chunk(&est);
+                if (!use_sm) sil_est_bound_chunk(&est);
                 /* tuner + guard every step */
                 {
                     int kt = tuner(est.scr_hat, treq), kk; float H, D; hf_decision d;
@@ -282,6 +330,8 @@ int main(void)
             if (!committed && t >= t_commit) {
                 float H, D;
                 committed = 1;
+                if (use_sm) { sm_lo_c = sm.scr_lo; sm_hi_c = sm.scr_hi; sm_hat_c = sm.scr_hat; sm_rlo_c = sm.r_lo; sm_rhi_c = sm.r_hi;
+                              sm_xlo_c = sm.x_lo; sm_xhi_c = sm.x_hi; sm_neq_c = sm.n_eq; sm_nwin_c = sm.n_win; }
                 scr_hat_c = est.scr_hat; lo_c = est.scr_lo; hi_c = est.scr_hi; dz_c = est.dz; dzs_c = est.dz_stat; ebar_c = est.ebar; zmag_c = est.z_mag;
                 k_prop = last_k_tuner;
                 cand(k_prop, &H, &D);
@@ -312,7 +362,7 @@ int main(void)
         if (n % DLL_SUB == 0) {
             InverterRequests req = inverter_requests(t);
             double vin[3], iin[3]; int k;
-            double q = (t > 2.2) ? qd * S_RATED * sin(2.0 * M_PI * fd * t) : 0.0;
+            double q = (t > 2.2) ? qd * S_RATED * (sin(2.0 * M_PI * fd * t) + (use_sm ? sin(2.0 * M_PI * fd2 * t) : 0.0)) : 0.0;
             for (k = 0; k < 3; k++) {
                 vin[k] = ctrl_ideal ? v_ac[k] : vmeas[k] * VB;
                 iin[k] = ctrl_ideal ? i_ac[k] : imeas[k] * IB;
@@ -372,6 +422,24 @@ int main(void)
         printf("\"emt\": {\"slipped\": %d, \"settled\": %d, \"tripped\": %d, \"t_trip\": %g, \"pwm_end\": %d, \"max_swing_deg\": %.3f, \"f_min\": %.4f, \"f_max\": %.4f, \"f_end\": %.5f, \"vmin_fault_pu\": %.4f, \"imax_pu\": %.4f, \"ride_through\": %d}, ",
                slipped, settled, tripped, t_trip, pwm ? 1 : 0, swing * 180.0 / M_PI, fmin, fmax, fend, vmin_fault, imax_pu,
                (!slipped && settled && !tripped) ? 1 : 0);
+        if (use_sm) {
+            printf("\"sm\": {\"state_bytes\": %u, \"diag_bytes\": %u, \"T\": %g, \"f1\": %g, \"f2\": %g, \"delta_z\": %g, \"e_max\": %g, \"p_eq\": %g, ",
+                   (unsigned)sizeof(sil_est_sm), (unsigned)sizeof(sm_diag), sm.T, fd, fd2, sm.delta_z, sm.e_max, sm.p_eq);
+            printf("\"fs_v\": %g, \"fs_i\": %g, \"vmax_pre_pu\": %.4f, \"imax_pre_pu\": %.4f, ", FSV, FSI, vmax_pre, imax_pre);
+            printf("\"zr_true\": %.6f, \"zx_true\": %.6f, \"t_ready\": %g, \"leak\": [%.4e, %.4e], \"beta_v\": %.4e, \"beta_i\": %.4e, \"kg\": %.4f, \"kq\": %.4f, ",
+                   zr_true, zx_true, sm_t_ready, sm.leak[0], sm.leak[1], sm.beta_v, sm.beta_i, sm.kg, sm.kq);
+            printf("\"at_commit\": {\"scr_lo\": %.5f, \"scr_hi\": %.5f, \"scr_hat\": %.5f, \"r_lo\": %.6f, \"r_hi\": %.6f, \"x_lo\": %.6f, \"x_hi\": %.6f, \"n_eq\": %ld, \"n_win\": %ld}, ",
+                   sm_lo_c, sm_hi_c > 1e6 ? -1.0 : sm_hi_c, sm_hat_c, sm_rlo_c, sm_rhi_c, sm_xlo_c, sm_xhi_c, sm_neq_c, sm_nwin_c);
+            printf("\"end\": {\"scr_lo\": %.5f, \"scr_hi\": %.5f, \"n_eq\": %ld, \"n_win\": %ld, \"n_skip\": %ld, \"n_reset\": %ld, \"n_abort\": %ld, \"n_clip\": %ld, \"nv\": %d}, ",
+                   sm.scr_lo, sm.scr_hi > 1e6 ? -1.0 : sm.scr_hi, sm.n_eq, sm.n_win, sm.n_skip, sm.n_reset, sm.n_abort, sm.n_clip, sm.nv);
+            printf("\"coverage\": {\"n\": %ld, \"scr_in\": %ld, \"rx_in\": %ld}, ", smcov_n, smcov_scr, smcov_rx);
+            printf("\"coverage_post\": {\"n\": %ld, \"scr_in\": %ld, \"rx_in\": %ld}, \"n_out_pre_fault\": %ld, \"n_step\": %ld, ",
+                   smpost_n, smpost_scr, smpost_rx, sm_nout_pre < 0 ? dg.n_out : sm_nout_pre, sm.n_step);
+            printf("\"diag\": {\"max_ratio\": %.5f, \"max_model\": %.6f, \"n_out\": %ld, \"eps_last\": %.4e, \"a_last\": %.4e, \"parts_last\": [%.4e, %.4e, %.4e, %.4e, %.4e]}, ",
+                   dg.max_ratio, dg.max_model, dg.n_out, dg.eps_last, dg.a_last, dg.parts_last[0], dg.parts_last[1], dg.parts_last[2], dg.parts_last[3], dg.parts_last[4]);
+            printf("\"update_tsc\": {\"n\": %llu, \"p50\": %llu, \"p99\": %llu, \"p999\": %llu, \"max\": %llu}}, ",
+                   T_sm_cyc.n, th_pct(&T_sm_cyc, 0.5), th_pct(&T_sm_cyc, 0.99), th_pct(&T_sm_cyc, 0.999), T_sm_cyc.max);
+        }
         printf("\"est_state_bytes\": %u, ", (unsigned)sizeof(sil_est));
         printf("\"timing\": {\"per_call_timers\": %d, \"rt_priority\": %d, \"qpc_hz\": %lld, \"tick_ns\": %.3f, \"budget_us\": %.1f, \"guard_calls\": %ld, ", time_calls, (int)env_d("SIL_RT", 0), (long long)qf.QuadPart, tick_ns, DT_SUP * 1e6, n_guard_calls);
         th_print(stdout, "guard_call", &T_call, tick_ns); printf(", ");
