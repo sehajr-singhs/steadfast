@@ -277,7 +277,231 @@ def load():
     s = "verify/freq_event.json"; fe = _j(s)
     b.table("freq", ["event", "rides through / total"], [[ev["name"], f"{ev['passed']} / {ev['total']}"] for ev in fe["events"]], s)
     p("freqT", f0(fe["T"]), s)
+    _guard_now(b); _sm(b); _joint(b); _vloop(b); _fleet(b)
     return b
+
+
+def _guard_now(b):
+    """The current guard source (3-D cell and joint tables), sizes from the compilers (sil_sm_footprint.json)."""
+    p = b.put
+    s = "adapters/openibr/sil/sil_sm_footprint.json"; f = _j(s)["objects"]
+    arm, x86 = f["arm"], f["x86"]
+    p("gNowMSevenCode", comma(arm["cortex-m7 guard -Os"]["code_bytes"]), s)
+    p("gNowMSevenTables", comma(arm["cortex-m7 guard -Os"]["rodata_bytes"]), s)
+    p("gNowMSevenTablesKb", f"{arm['cortex-m7 guard -Os']['rodata_bytes'] / 1024:.1f}", s)
+    p("gNowMFourCode", comma(arm["cortex-m4f guard -Os"]["code_bytes"]), s)
+    p("gNowXCode", comma(x86["holdfast_guard_openibr.o"]["code_bytes"]), s)
+    p("gNowXCodeOs", comma(x86["holdfast_guard_openibr_Os.o"]["code_bytes"]), s)
+    p("gNowXTables", comma(x86["holdfast_guard_openibr.o"]["rdata_bytes"]), s)
+    p("gNowRam", x86["holdfast_guard_openibr.o"]["rw_bytes"], s)
+    p("smMSevenCode", comma(arm["cortex-m7 est_sm -Os"]["code_bytes"]), s)
+    p("smMSevenRo", comma(arm["cortex-m7 est_sm -Os"]["rodata_bytes"]), s)
+    p("smXCode", comma(x86["sil_est_sm.o"]["code_bytes"]), s)
+    p("smStateArm", comma(arm["sizeof sm_state_probe"]) if not isinstance(arm["sizeof sm_state_probe"], dict) else comma(x86["sizeof_state"]), s)
+    s = "guard/test_guard.json"; g = _j(s)
+    p("nsJoint", f0(g["ns_joint_pm20pct"]), s)
+    b.table("guardsize", ["object", "target, flags", "code bytes", "tables bytes", "RAM bytes"], [
+        ["guard, loop build (2-D OpenIBR tables)", "x86-64, -O2", _j("adapters/openibr/sil/sil_summary.json")["footprint"]["holdfast_guard_openibr.o"]["code"],
+         _j("adapters/openibr/sil/sil_summary.json")["footprint"]["holdfast_guard_openibr.o"]["rdata"], _j("adapters/openibr/sil/sil_summary.json")["footprint"]["holdfast_guard_openibr.o"]["ram"]],
+        ["guard, current source", "x86-64, -O2", x86["holdfast_guard_openibr.o"]["code_bytes"], x86["holdfast_guard_openibr.o"]["rdata_bytes"], x86["holdfast_guard_openibr.o"]["rw_bytes"]],
+        ["guard, current source", "x86-64, -Os", x86["holdfast_guard_openibr_Os.o"]["code_bytes"], x86["holdfast_guard_openibr_Os.o"]["rdata_bytes"], x86["holdfast_guard_openibr_Os.o"]["rw_bytes"]],
+        ["guard, current source", "Cortex-M7, -Os", arm["cortex-m7 guard -Os"]["code_bytes"], arm["cortex-m7 guard -Os"]["rodata_bytes"], arm["cortex-m7 guard -Os"]["rw_bytes"]],
+        ["guard, current source", "Cortex-M4F, -Os", arm["cortex-m4f guard -Os"]["code_bytes"], arm["cortex-m4f guard -Os"]["rodata_bytes"], arm["cortex-m4f guard -Os"]["rw_bytes"]],
+        ["set-membership estimator", "x86-64, -O2", x86["sil_est_sm.o"]["code_bytes"], x86["sil_est_sm.o"]["rdata_bytes"], x86["sil_est_sm.o"]["rw_bytes"]],
+        ["set-membership estimator", "Cortex-M7, -Os", arm["cortex-m7 est_sm -Os"]["code_bytes"], arm["cortex-m7 est_sm -Os"]["rodata_bytes"], arm["cortex-m7 est_sm -Os"]["rw_bytes"]],
+    ], "adapters/openibr/sil/sil_sm_footprint.json")
+
+
+def _sm(b):
+    """Set-membership SCR estimator (RESULT_EST.md): sil_sm_summary.json, sil_sm_accuracy.json, sil_sm_bench.json."""
+    p = b.put
+    s = "adapters/openibr/sil/sil_sm_summary.json"; S = _j(s)
+    a = _j("adapters/openibr/sil/sil_sm_accuracy.json"); sm = a["runs"][0]["sm"]; sa = "adapters/openibr/sil/sil_sm_accuracy.json"
+    p("smStateBytes", comma(sm["state_bytes"]), sa)
+    p("smDither", f"{a['q_dither_pu']:g}", sa); p("smToneA", f"{sm['f1']:g}", sa); p("smToneB", f"{sm['f2']:g}", sa)
+    p("smWindow", f"{sm['T']:g}", sa); p("smDz", f"{sm['delta_z']:g}", sa); p("smEmax", f"{sm['e_max']:g}", sa)
+    p("smPeq", f"{sm['p_eq']:.0e}".replace("e-0", "e-"), sa); p("smFsv", f"{sm['fs_v']:g}", sa)
+    p("smKg", f"{sm['kg']:.3f}", sa)
+    src = (ROOT / "adapters/openibr/sil/sil_host.c").read_text(encoding="utf-8")
+    fs0 = float(re.search(r'env_d\("SIL_FSV", ([0-9.]+)\)', src).group(1)); p("silFsvDefault", f"{fs0:g}", "adapters/openibr/sil/sil_host.c")
+    p("smDitherMin", f"{S['dither_smallest_tight']:g}", s)
+    p("smModelCheck", f"{S['modelcheck_worst']:.4f}", s)
+    p("smModelMargin", f1(sm["delta_z"] / S["modelcheck_worst"]), s)
+    acc = S["accuracy"]
+    p("smAccRuns", len(a["runs"]), sa)
+    p("smAccCovIn", comma(sum(x["cov_in"] for x in acc)), s); p("smAccCovN", comma(sum(x["cov_n"] for x in acc)), s)
+    a3 = [x for x in acc if x["scr"] == 3][0]
+    p("smThreeLo", f2(a3["lo"]), s); p("smThreeHi", f2(a3["hi"]), s)
+    p("smWidthLo", f2(min(x["width_mean"] for x in acc)), s); p("smWidthHi", f2(max(x["width_mean"] for x in acc)), s)
+    bi = S["bias"]
+    p("rlsBiasWorst", f1(100 * max(-x["rls15"] for x in bi)), s)
+    p("rlsFsBiasMax", f1(100 * max(abs(x["rls35"]) for x in bi)), s)
+    p("smBiasMax", f1(100 * max(abs(x["sm"]) for x in bi)), s)
+    m = S["sm_main"]
+    p("smClosedRuns", sum(m[k]["runs"] for k in ("fixed", "tuner", "guarded", "guarded_oracle")), s)
+    p("smClosedRide", sum(m[k]["ride"] for k in ("fixed", "tuner", "guarded", "guarded_oracle")), s)
+    p("smN", m["guarded"]["runs"], s)
+    p("smFound", m["guarded"]["runs"] - m["guarded"]["no_cert"], s)
+    p("smOracleFound", m["guarded_oracle"]["runs"] - m["guarded_oracle"]["no_cert"], s)
+    p("smAdmSlip", m["guarded"]["admitted_slipped"] + m["guarded_oracle"]["admitted_slipped"], s)
+    p("smCovIn", comma(m["sm_coverage_steps"]["scr_in"]), s); p("smCovN", comma(m["sm_coverage_steps"]["n"]), s)
+    p("smNeq", comma(m["n_eq_total"]), s); p("smUnion", f"{m['n_eq_total'] * sm['p_eq']:.1e}".replace("e-0", "e-"), s)
+    p("smMaxRatio", f2(m["max_ratio"]), s); p("smOut", m["n_out"], s); p("smReset", m["n_reset"], s)
+    q = S["sm_q01"]; p("smQFound", q["guarded"]["runs"] - q["guarded"]["no_cert"], s)
+    fs = S["sm_fs15"]; p("smFsFound", fs["guarded"]["runs"] - fs["guarded"]["no_cert"], s)
+    p("smFsWithInterval", fs["sm_commit"]["runs_with_interval"], s); p("smFsRuns", fs["sm_commit"]["runs"], s)
+    r = S["rls_fs15"]; p("rlsFound", r["guarded"]["runs"] - r["guarded"]["no_cert"], s)
+    r = S["rls_fs35"]; p("rlsFsFound", r["guarded"]["runs"] - r["guarded"]["no_cert"], s)
+    v0 = S["v0_nostep"]; p("smNoStepRuns", v0["runs_with_out"], s)
+    rows = []
+    for x, y in zip(acc, bi):
+        assert x["scr"] == y["scr"]
+        rows.append([num(x["scr"]), f"{f2(x['lo'])} to {f2(x['hi'])}", f2(x["width_mean"]), f"{x['cov_in']} of {x['cov_n']}",
+                     f"{100 * y['rls15']:+.1f}%", f"{100 * y['rls35']:+.1f}%", f"{100 * y['sm']:+.1f}%"])
+    b.table("smAcc", ["SCR", "SM [lo, hi] at commit (worst over seeds)", "SM hi/lo (mean)", "SM coverage, steps",
+                      f"RLS error, V FS {fs0:g} pu", f"RLS error, V FS {sm['fs_v']:g} pu", "SM centre error"], rows, s)
+    lab = [("sm_main", f"SM, {a['q_dither_pu']:g} pu x 2 tones, V FS {sm['fs_v']:g} pu (main)"),
+           ("sm_q01", f"SM, {S['dither_smallest_tight']:g} pu x 2 tones, V FS {sm['fs_v']:g} pu"),
+           ("sm_fs15", f"SM, {a['q_dither_pu']:g} pu x 2 tones, V FS {fs0:g} pu (default ADC)"),
+           ("rls_fs35", f"RLS (earlier), V FS {sm['fs_v']:g} pu"), ("rls_fs15", f"RLS (earlier), V FS {fs0:g} pu, as published")]
+    rows = []
+    for k, l in lab:
+        x = S[k]; g, o = x["guarded"], x["guarded_oracle"]
+        tot = sum(x[m_]["runs"] for m_ in ("fixed", "tuner", "guarded", "guarded_oracle"))
+        rid = sum(x[m_]["ride"] for m_ in ("fixed", "tuner", "guarded", "guarded_oracle"))
+        rows.append([l, f"{g['runs'] - g['no_cert']} of {g['runs']}", f"{o['runs'] - o['no_cert']} of {o['runs']}", f"{rid} of {tot}",
+                     g["admitted_slipped"] + o["admitted_slipped"]])
+    b.table("smClosed", ["configuration", "guarded: certified setting found", "oracle: found", "rides through", "admitted then slipped"], rows, s)
+    s = "adapters/openibr/sil/sil_sm_bench.json"; bn = _j(s)["runs"]
+    o2 = [r for r in bn if r["opt"] == "-O2"]
+    p("smTickPfifty", max(r["normal"]["p50"] for r in o2), s)
+    p("smTickClose", comma(max(max(r["close_sorted"]) for r in o2)), s)
+    p("smTscGhz", f2(np.mean([r["tsc_hz"] for r in o2]) / 1e9), s)
+
+
+def _joint(b):
+    """Joint sag + phase jump + frequency ramp certificate (RESULT_P2.md section 1)."""
+    p = b.put
+    s = "verify/joint.json"; J = _j(s)
+    cell = np.array(J["env_cell"], float); pe = J["p_edges"]; lv = {x["name"]: i for i, x in enumerate(J["levels"])}
+    p("jBoxes", comma(J["boxes"]), s); p("jSec", f0(J["seconds"]), s); p("jSlice", f2(J["jump_slice_deg"]), s)
+    p("jPLo", num(pe[0]), s); p("jPLoHi", num(pe[1]), s); p("jPHi", num(pe[-1]), s); p("jNsub", J["nsub"], s)
+    p("jDtMs", ms(J["dt"]), s); p("jCapMs", ms0(J["tmax"]), s)
+    top = max(J["levels"], key=lambda x: (x["theta_deg"] > 0) + (x["rocof_hz_s"] > 0) + x["rocof_hz_s"] / 100)
+    p("jTheta", f0(top["theta_deg"]), s); p("jRocof", f"{top['rocof_hz_s']:g}", s); p("jDf", f"{top['df_max_hz']:g}", s)
+    p("jRocofLow", f"{min(x['rocof_hz_s'] for x in J['levels'] if x['rocof_hz_s'] > 0):g}", s)
+    lt = lv[top["name"]]; e = cell[lt]
+    p("jTopLowN", int((e[0] > 0).sum()), s); p("jCellN", e[0].size, s)
+    p("jTopRatedN", int((e[-1] > 0).sum()), s)
+    p("jTopLowMed", ms(np.median(e[0][e[0] > 0])), s)
+    jj = [x for x in J["levels"] if x["theta_deg"] == top["theta_deg"] and x["rocof_hz_s"] == 0][0]; lj = lv[jj["name"]]
+    p("jJumpRatedN", int((cell[lj][-1] > 0).sum()), s)
+    so = [x for x in J["levels"] if x["theta_deg"] == 0 and x["rocof_hz_s"] == 0][0]; ls = lv[so["name"]]
+    p("jSagRatedN", int((cell[ls][-1] > 0).sum()), s)
+    p("jSagRatedMed", ms(np.median(cell[ls][-1][cell[ls][-1] > 0])), s)
+    p("jJumpRatedMed", ms(np.median(cell[lj][-1][cell[lj][-1] > 0])), s)
+    rows = []
+    for l, x in enumerate(J["levels"]):
+        cols = []
+        for q in range(len(pe) - 1):
+            v = cell[l, q].ravel(); nz = v[v > 0]
+            cols.append(f"{len(nz)}/{v.size}" + (f", {ms(np.median(nz))}" if len(nz) else ""))
+        rows.append([x["name"]] + cols)
+    b.table("joint", ["disturbance class"] + [f"P0 {num(pe[q])} to {num(pe[q + 1])}" for q in range(len(pe) - 1)], rows, s)
+    s = "verify/joint_sound.json"; JS = _j(s)
+    p("jSoundFaults", comma(JS["total_simulated"]), s); p("jSoundSlips", JS["total_slips"], s)
+    b.table("jointSound", ["disturbance class", "cells simulated", "corners", "faults simulated", "slips"],
+            [[o["level"], o["cells_with_proof"], o["corners"], o["simulated"], o["slips"]] for o in JS["runs"]]
+            + [["total", "", "", JS["total_simulated"], JS["total_slips"]]], s)
+    s = "verify/jointkern_check.json"; k = _j(s); p("jKernSame", k["identical"], s); p("jKernN", k["boxes"], s)
+    s = "verify/joint_v1_independent_jumps.json"; J1 = _j(s)
+    c1 = np.array(J1["env_cell"], float); l1 = {x["name"]: i for i, x in enumerate(J1["levels"])}
+    k25 = [n for n, x in zip(l1, J1["levels"]) if x["theta_deg"] == top["theta_deg"]][0]
+    p("jIndepJumpCells", int((c1[l1[k25]] > 0).sum()), s)
+    big = [i for i, x in enumerate(J1["levels"]) if x["df_max_hz"] > top["df_max_hz"]]
+    p("jBigDf", f"{min(J1['levels'][i]['df_max_hz'] for i in big):g}", s); p("jBigDfCells", int(sum((c1[i] > 0).sum() for i in big)), s)
+
+
+def _vloop(b):
+    """Voltage-loop (3-state) family against the 2-state certificate (RESULT_P2.md section 2)."""
+    p = b.put
+    s = "verify/vloop.json"; VL = _j(s)
+    flat = [r for a in VL["cells"] for bb in a for c in bb for r in c]
+    n = len(flat); p("vlN", n, s)
+    p("vlFast", sum(r["tau_star"] > 0 for r in flat), s)
+    p("vlSlow", sum(r["tau_min"] is not None for r in flat), s)
+    p("vlAw", sum(bool(r["aw_proved"]) for r in flat), s)
+    tm = [r["tau_min"] for r in flat if r["tau_min"] is not None]
+    p("vlTauLo", f"{min(tm):g}", s); p("vlTauHi", f"{max(tm):g}", s)
+    rr = [r["T3_fast"] / r["T2"] for r in flat]
+    p("vlFastMed", f2(np.median(rr)), s); p("vlFastLo", f2(min(rr)), s); p("vlFastHi", f2(max(rr)), s)
+    p("vlQ", f"{VL['Q']:g}", s); p("vlEmax", f"{VL['E_MAX']:g}", s)
+    s = "verify/vloop_sound.json"; VS = _j(s)
+    p("vlStudyLo", f"{VS['study_tau_min']:.3f}", s); p("vlStudyHi", f"{VS['study_tau_max']:.3f}", s)
+    p("vlSoundFaults", comma(sum(c["simulated"] for c in VS["cases"].values())), s)
+    p("vlSoundSlips", sum(c["slips"] for c in VS["cases"].values()), s)
+    lab = {"slow_at_tau_min": "slow loop at tau_min", "slow_below": "slow loop at 0.99 tau_min", "aw_tau_1ms": "anti-windup, tau_v 1 ms",
+           "aw_tau_50ms": "anti-windup, tau_v 50 ms", "vt_loop_50ms_not_covered": "terminal-voltage loop, 50 ms"}
+    cov = {"slow_at_tau_min": "yes", "slow_below": "no", "aw_tau_1ms": "yes", "aw_tau_50ms": "yes", "vt_loop_50ms_not_covered": "no"}
+    b.table("vloopSound", ["case", "covered by a proof", "faults", "slips"],
+            [[lab.get(k, k), cov.get(k, "?"), c["simulated"], c["slips"]] for k, c in VS["cases"].items()], s)
+
+
+def _fleet(b):
+    """Fleet study (RESULT_FLEET.md): verify/fleet/*.json."""
+    p = b.put
+    s = "verify/fleet/certify_fleet.json"; ce = _j(s)
+    pr = [r for r in ce["box_sweep"] if r["ok"]]
+    p("flBoxes", len(ce["box_sweep"]), s); p("flProved", len(pr), s)
+    p("flProvedSat", sum(1 for r in pr if any(r["saturated_subboxes"])), s)
+    p("flLimBoxes", sum(1 for r in ce["box_sweep"] if any(r["saturated_subboxes"])), s)
+    p("flCertLo", f2(1000 * min(f["certified_cct_s"] for f in ce["faults"])), s)
+    p("flCertHi", f2(1000 * max(f["certified_cct_s"] for f in ce["faults"])), s)
+    p("flSimLo", f0(1000 * min(f["simulated_cct_s"] for f in ce["faults"])), s)
+    p("flSimHi", f0(1000 * max(f["simulated_cct_s"] for f in ce["faults"])), s)
+    p("flStates", 4 * len(ce["base"]["H"]), s)
+    for key, fn in (("Base", "screen.json"), ("Weak", "screen_weak.json")):
+        s = "verify/fleet/" + fn; S = _j(s); sm = S["summary"]
+        p(f"fl{key}N", comma(sm["n_combos"]), s); p(f"fl{key}Fail", comma(sm["combos_fleet_fail_any_sag"]), s)
+        p(f"fl{key}Inter", comma(sm["combos_interaction_any"]), s)
+        p(f"fl{key}Scr", ", ".join(f2(x) for x in S["local_SCR"]), s)
+        p(f"fl{key}Tie", f"{S['grid_tie_X']:g}", s); p(f"fl{key}Treq", ms0(S["t_req"]), s)
+        p(f"fl{key}Unstable", sm["small_signal_unstable"], s)
+        smp = [c for c in S["combos"] if c["fleet_sim_cct"]]
+        solo = {(o["inverter"] - 1, o["H"], o["D"]): o["solo_sim_cct"] for o in S["solo"]}
+        rs = [c["fleet_sim_cct"][f] / max(min(solo[(i, c["H"][i], c["D"][i])][f] for i in range(len(c["H"]))), 1e-9) for c in smp for f in S["faults"]]
+        p(f"fl{key}SoloMed", f2(np.median(rs)), s); p(f"fl{key}SoloMin", f2(min(rs)), s)
+        p(f"fl{key}Sampled", len(smp), s)
+        rows = [[f, S["summary"]["fleet_fail_t_req"][f], S["summary"]["fleet_fail_promise"].get(f, "-"),
+                 S["summary"]["solo_fail_t_req_any_inverter"][f], S["summary"]["interaction_fail"][f]] for f in S["faults"]]
+        b.table(f"fleet{key}", ["fault", "fleet fails at t_req", "fleet fails at the joint promise", "some member fails alone", "interaction failures"], rows, s)
+        uni = [c for c in smp if len(set(zip(c["H"], c["D"]))) == 1]
+        rows = []
+        for c in uni:
+            al = {f: min(solo[(i, c["H"][i], c["D"][i])][f] for i in range(len(c["H"]))) for f in S["faults"][:3]}
+            rows.append([f"{c['H'][0]:g}", f"{c['D'][0]:g}", ms0(c["t_promise"])] + [f"{ms0(al[f])} / {ms0(c['fleet_sim_cct'][f])}" for f in S["faults"][:3]]
+                        + ["yes" if c["fleet_ok"] else "no"])
+        p(f"fl{key}UniN", len(uni), s)
+        p(f"fl{key}UniBelow", sum(1 for c in uni if min(c["fleet_sim_cct"][f] for f in S["faults"][:3]) < c["t_promise"]), s)
+        b.table(f"fleetUni{key}", ["H", "D", "guards' joint promise [ms]"] + [f"{f}: alone / fleet [ms]" for f in S["faults"][:3]] + ["fleet rides t_req"], rows, s)
+        if key == "Weak":
+            hs_ = sorted({sum(c["H"]) for c in S["combos"]})
+            b.table("fleetH", ["sum of H_i [s]", "combos", "fleet fails at t_req"],
+                    [[f"{h:g}", sum(1 for c in S["combos"] if sum(c["H"]) == h), sum(1 for c in S["combos"] if sum(c["H"]) == h and not c["fleet_ok"])] for h in hs_], s)
+    s = "verify/fleet/certify_fleet.json"
+    b.table("fleetLure", ["dd [rad]", "dv [pu]", "sub-boxes with limiter active", "worst vertex real part [1/s]", "solver", "proved"],
+            [[f"{r['dd']:g}", f"{r['dv']:g}", ", ".join(str(x) for x in r["saturated_subboxes"]), f2(r["vertex_max_real"]), r["solver"], "yes" if r["ok"] else "no"]
+             for r in ce["box_sweep"]], s)
+    b.table("fleetCct", ["fault", "certified CCT [ms]", "simulated CCT [ms]"],
+            [[f["fault"], f"{1000 * f['certified_cct_s']:.3f}", f0(1000 * f["simulated_cct_s"])] for f in ce["faults"]], s)
+    s = "verify/fleet/local_condition.json"; LC = _j(s)
+    p("flLocalHolds", LC["n_local_condition_holds"], s); p("flLocalN", comma(LC["n_combos"]), s)
+    s = "verify/fleet/remedy_scr.json"; R = _j(s)
+    p("flRemBaseScr", ", ".join(f2(x) for x in R["base"]["scr_eff"]), s); p("flRemWeakScr", ", ".join(f2(x) for x in R["weak"]["scr_eff"]), s)
+    p("flRemBaseAdm", R["base"]["admitted_combos"], s); p("flRemWeakAdm", R["weak"]["admitted_combos"], s)
+    p("flRemBaseOk", comma(R["base"]["screen_combos_fleet_ok"]), s); p("flRemWeakOk", comma(R["weak"]["screen_combos_fleet_ok"]), s)
+    s = "verify/fleet/single_check.json"; sc = _j(s)
+    p("flModelMed", f2(sc["fleet_over_repo_median"]), s); p("flModelDiff", f0(1000 * sc["max_abs_diff_s"]), s)
 
 
 # ---------- pending parts: render only if their result files exist

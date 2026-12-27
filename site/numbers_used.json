@@ -135,6 +135,22 @@
   "value": "2,880",
   "source": "verify/cellkern_check.json"
  },
+ "nsJoint": {
+  "value": "158",
+  "source": "guard/test_guard.json"
+ },
+ "gNowMSevenCode": {
+  "value": "1,680",
+  "source": "adapters/openibr/sil/sil_sm_footprint.json"
+ },
+ "gNowMSevenTables": {
+  "value": "18,816",
+  "source": "adapters/openibr/sil/sil_sm_footprint.json"
+ },
+ "gNowRam": {
+  "value": "0",
+  "source": "adapters/openibr/sil/sil_sm_footprint.json"
+ },
  "guardChecks": {
   "value": "10185",
   "source": "guard/test_guard.json"
@@ -175,6 +191,86 @@
   "value": "25",
   "source": "learn/policy.json"
  },
+ "smDither": {
+  "value": "0.02",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smToneA": {
+  "value": "4",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smToneB": {
+  "value": "7",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smWindow": {
+  "value": "2",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smPeq": {
+  "value": "1e-9",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smStateBytes": {
+  "value": "1,688",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "estStateBytes": {
+  "value": "427,344",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "smFound": {
+  "value": "45",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smN": {
+  "value": "75",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smOracleFound": {
+  "value": "45",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smAccCovIn": {
+  "value": "1,040,080",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smAccCovN": {
+  "value": "1,040,080",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smAccRuns": {
+  "value": "40",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smCovIn": {
+  "value": "7,800,600",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smCovN": {
+  "value": "7,800,600",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smThreeLo": {
+  "value": "2.50",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smThreeHi": {
+  "value": "3.67",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smFsv": {
+  "value": "3.5",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "silFsvDefault": {
+  "value": "1.5",
+  "source": "adapters/openibr/sil/sil_host.c"
+ },
+ "smFsFound": {
+  "value": "15",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
  "silDither": {
   "value": "0.1",
   "source": "adapters/openibr/sil/sil_closed.json"
@@ -183,30 +279,6 @@
   "value": "3",
   "source": "adapters/openibr/sil/sil_closed.json"
  },
- "estCovered": {
-  "value": "40",
-  "source": "adapters/openibr/sil/sil_estimator.json"
- },
- "estRuns": {
-  "value": "40",
-  "source": "adapters/openibr/sil/sil_estimator.json"
- },
- "estBiasLo": {
-  "value": "12",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
- "estBiasHi": {
-  "value": "20",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
- "estTopErr": {
-  "value": "+0.3",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
- "estTopScr": {
-  "value": "10",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
  "estThreeLo": {
   "value": "1.47",
   "source": "adapters/openibr/sil/sil_summary.json"
@@ -214,6 +286,14 @@
  "estThreeHi": {
   "value": "5.88",
   "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "rlsBiasWorst": {
+  "value": "20.2",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "rlsFsBiasMax": {
+  "value": "2.1",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
  },
  "silPlantKhz": {
   "value": "80",
@@ -350,6 +430,66 @@
  "pjSlips": {
   "value": "0",
   "source": "verify/phasejump.json"
+ },
+ "jTheta": {
+  "value": "25",
+  "source": "verify/joint.json"
+ },
+ "jRocof": {
+  "value": "5",
+  "source": "verify/joint.json"
+ },
+ "jDf": {
+  "value": "0.2",
+  "source": "verify/joint.json"
+ },
+ "jTopLowN": {
+  "value": "152",
+  "source": "verify/joint.json"
+ },
+ "jCellN": {
+  "value": "240",
+  "source": "verify/joint.json"
+ },
+ "jPLo": {
+  "value": "0.4",
+  "source": "verify/joint.json"
+ },
+ "jPLoHi": {
+  "value": "0.5",
+  "source": "verify/joint.json"
+ },
+ "jTopRatedN": {
+  "value": "0",
+  "source": "verify/joint.json"
+ },
+ "jSoundSlips": {
+  "value": "0",
+  "source": "verify/joint_sound.json"
+ },
+ "jSoundFaults": {
+  "value": "59,166",
+  "source": "verify/joint_sound.json"
+ },
+ "vlTauLo": {
+  "value": "0.2",
+  "source": "verify/vloop.json"
+ },
+ "vlTauHi": {
+  "value": "5",
+  "source": "verify/vloop.json"
+ },
+ "vlSlow": {
+  "value": "675",
+  "source": "verify/vloop.json"
+ },
+ "vlN": {
+  "value": "720",
+  "source": "verify/vloop.json"
+ },
+ "vlAw": {
+  "value": "552",
+  "source": "verify/vloop.json"
  },
  "benchTreqMs": {
   "value": "40",
