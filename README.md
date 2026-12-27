@@ -159,3 +159,23 @@ cd verify/fleet && python check_single.py && python certify_fleet.py && python s
 FLEET_NET=weak python screen.py && python local_condition.py && python remedy_scr.py && python make_result_fleet.py
 ```
 The screens took 53 min (weak) and 90 min (base) on 2 Modal CPU cores; the certificate and local-condition runs about 6 min each.
+
+## Fleet part 2: a local rule that removes the weak-tie failures (`verify/fleet2/`)
+
+See `RESULT_FLEET2.md` for every table and the limits.
+
+- Diagnosis: the 992 weak-tie failures are not a mismatch between inverters (no D/H, natural-frequency or damping-ratio spread separates failing from passing combos). The inverters nearest the substation run at 1.16 pu against the 1.2 pu current limit, stay current-limited for seconds after a deep sag, and with a constant power reference the current-limited mode has an unstable real mode (frozen-time eigenvalue +0.9 to +3.2 1/s). They slip against the grid 0.95 to 3.36 s after the fault starts (24 sampled failures).
+- Coherent damping band D/H in [a_min, a_max]: does not work. The only band with zero failures on a training half keeps 9 of 2,916 combos and lets a held-out failure through.
+- Current-limit active-power foldback, local to each inverter (P_ref = P0 max(0, 1 - kp (|z| - IMAX) / IMAX) while the current reference exceeds the limit, inactive in steady state): 0 fleet failures on both ties (weak 0 of 2,916, base 0 of 8,100) for kp = 0.25, 0.5 and 1, every fault at t_req and every sag at the guards' joint promise, every combo kept. Simulated fleet CCT is 8.7 to 14.6 times the promise on the weak tie (was 0.66 to 1.34). On a sampled 8-inverter feeder: weak tie 5 of 609 failures without foldback, 0 with it.
+- Proof: a two-mode Lur'e certificate (limiter modes kept apart, foldback term added, interval-proved) passes the vertex test on limiter boxes that failed it in part 1, but no common quadratic certificate was found there. Proved boxes stay limiter-free and certified CCTs stay below 0.1 ms. Not a ride-through proof.
+- C guard: `hf_guard_admit_fleet(p, t_req, cfg)` keeps the local decision and adds the fleet rule (foldback with kp in the screened range, otherwise a screened cell table). `test_guard`: 1,512 checks, 0 failed.
+
+```
+cd verify/fleet2 && python check_fastsim.py && python diagnose.py && python frozen_modes.py
+python rules.py weak ip0.5 4 0 0 0 0 0.5 && python rules.py base ip0.5 4 0 0 0 0 0.5   # also kp 0.25 and 1
+python band_rules.py && python cct_sample.py weak none && python cct_sample.py weak ip0.5 4 0 0 0 0 0.5
+python certify_pw.py base 0.5 3 15 0.005,0.01,0.02 0.008,0.016 && python certify_pw.py weak 0.5 3 15 0.001,0.002,0.005 0.0005,0.001,0.002
+python scale8.py weak 600 none && python scale8.py weak 600 ip0.5 4 0 0 0 0 0.5
+python export_fleet_guard.py && python make_result_fleet2.py
+```
+All part-2 runs were local (at most 3 processes on a shared laptop).
