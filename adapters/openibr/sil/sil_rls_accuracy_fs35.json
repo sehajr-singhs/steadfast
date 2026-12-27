@@ -1,0 +1,6646 @@
+{
+ "what": "old RLS estimator (SIL_EST unset, 0.1 pu at 3 Hz) at V full scale 3.5 pu, no fault",
+ "seconds": 18.2,
+ "runs": [
+  {
+   "mode": "fixed",
+   "SCR": 1.5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 1,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.668594,
+   "scr_true_exact": 1.49568,
+   "est_at_commit": {
+    "scr_hat": 1.4902,
+    "scr_lo": 1.30423,
+    "scr_hi": 1.73803,
+    "zmag": 0.671051,
+    "dz": 0.095687,
+    "dz_stat": 0.003032,
+    "ebar": 0.001557
+   },
+   "est_end": {
+    "scr_hat": 1.47817,
+    "scr_lo": 1.06633,
+    "scr_hi": 2.40832,
+    "dz": 0.261285,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 20038
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0,
+    "guard_pick_H": -1,
+    "guard_pick_D": -1,
+    "no_certified_setting": 1
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.361,
+    "f_min": 59.98,
+    "f_max": 60.0186,
+    "f_end": 59.99918,
+    "vmin_fault_pu": 1.0364,
+    "imax_pu": 0.9552,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 1861338,
+    "guard_call": {
+     "n": 1861338,
+     "mean_ns": 226.66,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 7372200.0,
+     "max_ns": 7372200.0,
+     "over_hist": 55
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 6455.34,
+     "p50_ns": 2100.0,
+     "p99_ns": 4700.0,
+     "p999_ns": 96800.0,
+     "p99999_ns": 12317900.0,
+     "max_ns": 12317900.0,
+     "over_hist": 137
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 7441.89,
+     "p50_ns": 2200.0,
+     "p99_ns": 6400.0,
+     "p999_ns": 12320700.0,
+     "p99999_ns": 12320700.0,
+     "max_ns": 12320700.0,
+     "over_hist": 212
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 21.56,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 6000.0,
+     "max_ns": 7600.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996811259,
+    "guard_call_tsc": {
+     "n": 1861338,
+     "mean_ns": 95.24,
+     "p50_ns": 35.1,
+     "p99_ns": 64.1,
+     "p999_ns": 87.1,
+     "p99999_ns": 5611409.7,
+     "max_ns": 5611409.7,
+     "over_hist": 82
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 24.86,
+     "p50_ns": 23.0,
+     "p99_ns": 28.0,
+     "p999_ns": 30.0,
+     "p99999_ns": 44228.5,
+     "max_ns": 44228.5,
+     "over_hist": 6
+    },
+    "guard_call_cycles": {
+     "p50": 70,
+     "p99": 128,
+     "p999": 174,
+     "max": 11204926
+    },
+    "tsc_pair_cycles_p50": 46,
+    "supervisory_overruns": 171,
+    "full_step_overruns": 281,
+    "wall_s": 1.529
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 1.5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 2,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.668594,
+   "scr_true_exact": 1.49568,
+   "est_at_commit": {
+    "scr_hat": 1.48609,
+    "scr_lo": 1.32787,
+    "scr_hi": 1.68711,
+    "zmag": 0.672907,
+    "dz": 0.080178,
+    "dz_stat": 0.002688,
+    "ebar": 0.001341
+   },
+   "est_end": {
+    "scr_hat": 1.482,
+    "scr_lo": 1.28091,
+    "scr_hi": 1.75797,
+    "dz": 0.105928,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 16837
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0,
+    "guard_pick_H": -1,
+    "guard_pick_D": -1,
+    "no_certified_setting": 1
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.393,
+    "f_min": 59.9795,
+    "f_max": 60.0188,
+    "f_end": 60.00016,
+    "vmin_fault_pu": 1.0363,
+    "imax_pu": 0.9588,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 1510104,
+    "guard_call": {
+     "n": 1510104,
+     "mean_ns": 264.38,
+     "p50_ns": 100.0,
+     "p99_ns": 100.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 7037900.0,
+     "max_ns": 7037900.0,
+     "over_hist": 60
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 5377.46,
+     "p50_ns": 1500.0,
+     "p99_ns": 4500.0,
+     "p999_ns": 66600.0,
+     "p99999_ns": 7102200.0,
+     "max_ns": 7102200.0,
+     "over_hist": 118
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 6796.15,
+     "p50_ns": 2100.0,
+     "p99_ns": 5700.0,
+     "p999_ns": 300500.0,
+     "p99999_ns": 7106900.0,
+     "max_ns": 7106900.0,
+     "over_hist": 197
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 21.35,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 6400.0,
+     "max_ns": 8600.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996810744,
+    "guard_call_tsc": {
+     "n": 1510104,
+     "mean_ns": 136.31,
+     "p50_ns": 31.0,
+     "p99_ns": 48.1,
+     "p999_ns": 64.1,
+     "p99999_ns": 7036077.9,
+     "max_ns": 7036077.9,
+     "over_hist": 92
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 24.19,
+     "p50_ns": 23.0,
+     "p99_ns": 27.0,
+     "p999_ns": 33.1,
+     "p99999_ns": 59000.1,
+     "max_ns": 59000.1,
+     "over_hist": 7
+    },
+    "guard_call_cycles": {
+     "p50": 62,
+     "p99": 96,
+     "p999": 128,
+     "max": 14049716
+    },
+    "tsc_pair_cycles_p50": 46,
+    "supervisory_overruns": 164,
+    "full_step_overruns": 273,
+    "wall_s": 1.384
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 1.5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 3,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.668594,
+   "scr_true_exact": 1.49568,
+   "est_at_commit": {
+    "scr_hat": 1.4823,
+    "scr_lo": 1.32138,
+    "scr_hi": 1.68784,
+    "zmag": 0.674629,
+    "dz": 0.082156,
+    "dz_stat": 0.002791,
+    "ebar": 0.001365
+   },
+   "est_end": {
+    "scr_hat": 1.48454,
+    "scr_lo": 1.28702,
+    "scr_hi": 1.75369,
+    "dz": 0.103381,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 22140
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0,
+    "guard_pick_H": -1,
+    "guard_pick_D": -1,
+    "no_certified_setting": 1
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.391,
+    "f_min": 59.9807,
+    "f_max": 60.0185,
+    "f_end": 59.99941,
+    "vmin_fault_pu": 1.0361,
+    "imax_pu": 0.9519,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 1511904,
+    "guard_call": {
+     "n": 1511904,
+     "mean_ns": 286.14,
+     "p50_ns": 100.0,
+     "p99_ns": 100.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 7422600.0,
+     "max_ns": 7422600.0,
+     "over_hist": 69
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 5454.6,
+     "p50_ns": 1500.0,
+     "p99_ns": 4500.0,
+     "p999_ns": 56900.0,
+     "p99999_ns": 7425800.0,
+     "max_ns": 7425800.0,
+     "over_hist": 122
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 6577.74,
+     "p50_ns": 2000.0,
+     "p99_ns": 5700.0,
+     "p999_ns": 243300.0,
+     "p99999_ns": 7664600.0,
+     "max_ns": 7664600.0,
+     "over_hist": 195
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 127.74,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 6334700.0,
+     "max_ns": 6334700.0,
+     "over_hist": 2
+    },
+    "tsc_hz": 1996812046,
+    "guard_call_tsc": {
+     "n": 1511904,
+     "mean_ns": 118.43,
+     "p50_ns": 31.0,
+     "p99_ns": 48.1,
+     "p999_ns": 64.1,
+     "p99999_ns": 7421630.9,
+     "max_ns": 7421630.9,
+     "over_hist": 90
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 22.52,
+     "p50_ns": 23.0,
+     "p99_ns": 28.0,
+     "p999_ns": 34.1,
+     "p99999_ns": 322.5,
+     "max_ns": 8369.3,
+     "over_hist": 1
+    },
+    "guard_call_cycles": {
+     "p50": 62,
+     "p99": 96,
+     "p999": 128,
+     "max": 14819602
+    },
+    "tsc_pair_cycles_p50": 46,
+    "supervisory_overruns": 155,
+    "full_step_overruns": 250,
+    "wall_s": 1.357
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 1.5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 4,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.668594,
+   "scr_true_exact": 1.49568,
+   "est_at_commit": {
+    "scr_hat": 1.48675,
+    "scr_lo": 1.3039,
+    "scr_hi": 1.72925,
+    "zmag": 0.672608,
+    "dz": 0.094323,
+    "dz_stat": 0.002805,
+    "ebar": 0.001523
+   },
+   "est_end": {
+    "scr_hat": 1.48383,
+    "scr_lo": 1.28479,
+    "scr_hi": 1.75583,
+    "dz": 0.104401,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 22440
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0,
+    "guard_pick_H": -1,
+    "guard_pick_D": -1,
+    "no_certified_setting": 1
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.399,
+    "f_min": 59.9807,
+    "f_max": 60.0187,
+    "f_end": 59.99922,
+    "vmin_fault_pu": 1.0363,
+    "imax_pu": 0.9631,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 1517304,
+    "guard_call": {
+     "n": 1517304,
+     "mean_ns": 237.33,
+     "p50_ns": 100.0,
+     "p99_ns": 100.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 6968600.0,
+     "max_ns": 6968600.0,
+     "over_hist": 49
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 5329.1,
+     "p50_ns": 1500.0,
+     "p99_ns": 4500.0,
+     "p999_ns": 40400.0,
+     "p99999_ns": 7556400.0,
+     "max_ns": 7556400.0,
+     "over_hist": 111
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 6642.27,
+     "p50_ns": 2100.0,
+     "p99_ns": 5800.0,
+     "p999_ns": 144100.0,
+     "p99999_ns": 7559000.0,
+     "max_ns": 7559000.0,
+     "over_hist": 191
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 21.07,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 200.0,
+     "max_ns": 200.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996810802,
+    "guard_call_tsc": {
+     "n": 1517304,
+     "mean_ns": 102.24,
+     "p50_ns": 31.0,
+     "p99_ns": 48.1,
+     "p999_ns": 65.1,
+     "p99999_ns": 6967793.8,
+     "max_ns": 6967793.8,
+     "over_hist": 74
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 125.48,
+     "p50_ns": 23.0,
+     "p99_ns": 28.0,
+     "p999_ns": 33.1,
+     "p99999_ns": 6127060.2,
+     "max_ns": 6127060.2,
+     "over_hist": 13
+    },
+    "guard_call_cycles": {
+     "p50": 62,
+     "p99": 96,
+     "p999": 130,
+     "max": 13913366
+    },
+    "tsc_pair_cycles_p50": 46,
+    "supervisory_overruns": 141,
+    "full_step_overruns": 240,
+    "wall_s": 1.378
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 1.5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 5,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.668594,
+   "scr_true_exact": 1.49568,
+   "est_at_commit": {
+    "scr_hat": 1.48682,
+    "scr_lo": 1.32555,
+    "scr_hi": 1.69276,
+    "zmag": 0.672576,
+    "dz": 0.081826,
+    "dz_stat": 0.002848,
+    "ebar": 0.001412
+   },
+   "est_end": {
+    "scr_hat": 1.4844,
+    "scr_lo": 1.12939,
+    "scr_hi": 2.16491,
+    "dz": 0.21176,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 15237
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0,
+    "guard_pick_H": -1,
+    "guard_pick_D": -1,
+    "no_certified_setting": 1
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.393,
+    "f_min": 59.9808,
+    "f_max": 60.0189,
+    "f_end": 59.99941,
+    "vmin_fault_pu": 1.0366,
+    "imax_pu": 0.9651,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 1626321,
+    "guard_call": {
+     "n": 1626321,
+     "mean_ns": 340.95,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 10004400.0,
+     "max_ns": 10004400.0,
+     "over_hist": 71
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 7781.61,
+     "p50_ns": 1500.0,
+     "p99_ns": 5600.0,
+     "p999_ns": 188000.0,
+     "p99999_ns": 10008100.0,
+     "max_ns": 10008100.0,
+     "over_hist": 148
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 9038.62,
+     "p50_ns": 2300.0,
+     "p99_ns": 7000.0,
+     "p999_ns": 10418700.0,
+     "p99999_ns": 10418700.0,
+     "max_ns": 10418700.0,
+     "over_hist": 235
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 123.57,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 5039000.0,
+     "max_ns": 5039000.0,
+     "over_hist": 2
+    },
+    "tsc_hz": 1996810927,
+    "guard_call_tsc": {
+     "n": 1626321,
+     "mean_ns": 113.68,
+     "p50_ns": 36.1,
+     "p99_ns": 62.1,
+     "p999_ns": 84.1,
+     "p99999_ns": 8182306.5,
+     "max_ns": 8182306.5,
+     "over_hist": 83
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 145.35,
+     "p50_ns": 29.0,
+     "p99_ns": 35.1,
+     "p999_ns": 39.1,
+     "p99999_ns": 5961614.0,
+     "max_ns": 5961614.0,
+     "over_hist": 3
+    },
+    "guard_call_cycles": {
+     "p50": 72,
+     "p99": 124,
+     "p999": 168,
+     "max": 16338519
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 181,
+    "full_step_overruns": 299,
+    "wall_s": 1.846
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 2,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 1,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.501255,
+   "scr_true_exact": 1.99499,
+   "est_at_commit": {
+    "scr_hat": 1.97474,
+    "scr_lo": 1.46296,
+    "scr_hi": 3.03723,
+    "zmag": 0.506396,
+    "dz": 0.177148,
+    "dz_stat": 0.005655,
+    "ebar": 0.002959
+   },
+   "est_end": {
+    "scr_hat": 1.93682,
+    "scr_lo": 0.61549,
+    "scr_hi": -1.0,
+    "dz": 1.108423,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 13036
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0,
+    "guard_pick_H": -1,
+    "guard_pick_D": -1,
+    "no_certified_setting": 1
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.364,
+    "f_min": 59.9819,
+    "f_max": 60.0169,
+    "f_end": 59.99939,
+    "vmin_fault_pu": 1.0368,
+    "imax_pu": 0.9043,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 4592518,
+    "guard_call": {
+     "n": 4592518,
+     "mean_ns": 349.99,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 13130400.0,
+     "max_ns": 13130400.0,
+     "over_hist": 213
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 16568.51,
+     "p50_ns": 5500.0,
+     "p99_ns": 7900.0,
+     "p999_ns": 13141500.0,
+     "p99999_ns": 13141500.0,
+     "max_ns": 13141500.0,
+     "over_hist": 325
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 15653.26,
+     "p50_ns": 5600.0,
+     "p99_ns": 9700.0,
+     "p999_ns": 13143100.0,
+     "p99999_ns": 13143100.0,
+     "max_ns": 13143100.0,
+     "over_hist": 415
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 136.43,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 6369600.0,
+     "max_ns": 6369600.0,
+     "over_hist": 2
+    },
+    "tsc_hz": 1996809382,
+    "guard_call_tsc": {
+     "n": 4592518,
+     "mean_ns": 158.53,
+     "p50_ns": 53.1,
+     "p99_ns": 76.1,
+     "p999_ns": 97.2,
+     "p99999_ns": 9552829.7,
+     "max_ns": 9552829.7,
+     "over_hist": 289
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 71.96,
+     "p50_ns": 29.0,
+     "p99_ns": 34.1,
+     "p999_ns": 36.1,
+     "p99999_ns": 4248826.2,
+     "max_ns": 4248826.2,
+     "over_hist": 4
+    },
+    "guard_call_cycles": {
+     "p50": 106,
+     "p99": 152,
+     "p999": 194,
+     "max": 19075180
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 416,
+    "full_step_overruns": 542,
+    "wall_s": 3.182
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 2,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 2,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.501255,
+   "scr_true_exact": 1.99499,
+   "est_at_commit": {
+    "scr_hat": 1.97422,
+    "scr_lo": 1.70842,
+    "scr_hi": 2.33798,
+    "zmag": 0.506528,
+    "dz": 0.078808,
+    "dz_stat": 0.002375,
+    "ebar": 0.001435
+   },
+   "est_end": {
+    "scr_hat": 1.97097,
+    "scr_lo": 1.35156,
+    "scr_hi": 3.63849,
+    "dz": 0.232524,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 10433
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0,
+    "guard_pick_H": -1,
+    "guard_pick_D": -1,
+    "no_certified_setting": 1
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.357,
+    "f_min": 59.9814,
+    "f_max": 60.0161,
+    "f_end": 59.99932,
+    "vmin_fault_pu": 1.0367,
+    "imax_pu": 0.8847,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3034688,
+    "guard_call": {
+     "n": 3034688,
+     "mean_ns": 325.42,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 13913100.0,
+     "max_ns": 13913100.0,
+     "over_hist": 132
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 11832.05,
+     "p50_ns": 3000.0,
+     "p99_ns": 6000.0,
+     "p999_ns": 13921400.0,
+     "p99999_ns": 13921400.0,
+     "max_ns": 13921400.0,
+     "over_hist": 236
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 12171.17,
+     "p50_ns": 3700.0,
+     "p99_ns": 7800.0,
+     "p999_ns": 13924300.0,
+     "p99999_ns": 13924300.0,
+     "max_ns": 13924300.0,
+     "over_hist": 328
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 61.13,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 19700.0,
+     "max_ns": 3397700.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996809577,
+    "guard_call_tsc": {
+     "n": 3034688,
+     "mean_ns": 137.15,
+     "p50_ns": 49.1,
+     "p99_ns": 73.1,
+     "p999_ns": 95.2,
+     "p99999_ns": 13912038.6,
+     "max_ns": 13912038.6,
+     "over_hist": 200
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 109.93,
+     "p50_ns": 29.0,
+     "p99_ns": 35.1,
+     "p999_ns": 41.1,
+     "p99999_ns": 4265428.8,
+     "max_ns": 4265428.8,
+     "over_hist": 4
+    },
+    "guard_call_cycles": {
+     "p50": 98,
+     "p99": 146,
+     "p999": 190,
+     "max": 27779692
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 313,
+    "full_step_overruns": 445,
+    "wall_s": 2.504
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 2,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 3,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.501255,
+   "scr_true_exact": 1.99499,
+   "est_at_commit": {
+    "scr_hat": 1.96538,
+    "scr_lo": 1.54698,
+    "scr_hi": 2.694,
+    "zmag": 0.508807,
+    "dz": 0.137613,
+    "dz_stat": 0.004201,
+    "ebar": 0.002309
+   },
+   "est_end": {
+    "scr_hat": 1.96251,
+    "scr_lo": 0.78904,
+    "scr_hi": -1.0,
+    "dz": 0.757811,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 7532
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0,
+    "guard_pick_H": -1,
+    "guard_pick_D": -1,
+    "no_certified_setting": 1
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.322,
+    "f_min": 59.9817,
+    "f_max": 60.0166,
+    "f_end": 59.99929,
+    "vmin_fault_pu": 1.0366,
+    "imax_pu": 0.8923,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 4315190,
+    "guard_call": {
+     "n": 4315190,
+     "mean_ns": 331.17,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 11584300.0,
+     "max_ns": 11584300.0,
+     "over_hist": 187
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 15852.17,
+     "p50_ns": 5000.0,
+     "p99_ns": 7800.0,
+     "p999_ns": 11592100.0,
+     "p99999_ns": 11592100.0,
+     "max_ns": 11592100.0,
+     "over_hist": 317
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 15284.3,
+     "p50_ns": 5000.0,
+     "p99_ns": 9600.0,
+     "p999_ns": 14341000.0,
+     "p99999_ns": 14341000.0,
+     "max_ns": 14341000.0,
+     "over_hist": 411
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 78.17,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 14200.0,
+     "max_ns": 5057000.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996809070,
+    "guard_call_tsc": {
+     "n": 4315190,
+     "mean_ns": 163.14,
+     "p50_ns": 52.1,
+     "p99_ns": 75.1,
+     "p999_ns": 96.2,
+     "p99999_ns": 11582563.6,
+     "max_ns": 11582563.6,
+     "over_hist": 293
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 29.7,
+     "p50_ns": 29.0,
+     "p99_ns": 34.1,
+     "p999_ns": 36.1,
+     "p99999_ns": 15902.4,
+     "max_ns": 15902.4,
+     "over_hist": 3
+    },
+    "guard_call_cycles": {
+     "p50": 104,
+     "p99": 150,
+     "p999": 192,
+     "max": 23128168
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 425,
+    "full_step_overruns": 561,
+    "wall_s": 3.106
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 2,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 4,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.501255,
+   "scr_true_exact": 1.99499,
+   "est_at_commit": {
+    "scr_hat": 1.98165,
+    "scr_lo": 1.716,
+    "scr_hi": 2.34462,
+    "zmag": 0.50463,
+    "dz": 0.078121,
+    "dz_stat": 0.00253,
+    "ebar": 0.001372
+   },
+   "est_end": {
+    "scr_hat": 1.96739,
+    "scr_lo": 1.21695,
+    "scr_hi": 5.13212,
+    "dz": 0.313436,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 12734
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0,
+    "guard_pick_H": -1,
+    "guard_pick_D": -1,
+    "no_certified_setting": 1
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.365,
+    "f_min": 59.9821,
+    "f_max": 60.0164,
+    "f_end": 59.99953,
+    "vmin_fault_pu": 1.0366,
+    "imax_pu": 0.8956,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3225641,
+    "guard_call": {
+     "n": 3225641,
+     "mean_ns": 289.66,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 11168100.0,
+     "max_ns": 11168100.0,
+     "over_hist": 138
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 10716.3,
+     "p50_ns": 3900.0,
+     "p99_ns": 6800.0,
+     "p999_ns": 13915700.0,
+     "p99999_ns": 13915700.0,
+     "max_ns": 13915700.0,
+     "over_hist": 240
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 10918.64,
+     "p50_ns": 3800.0,
+     "p99_ns": 8000.0,
+     "p999_ns": 13922400.0,
+     "p99999_ns": 13922400.0,
+     "max_ns": 13922400.0,
+     "over_hist": 327
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 26.03,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 300.0,
+     "max_ns": 8400.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996809739,
+    "guard_call_tsc": {
+     "n": 3225641,
+     "mean_ns": 128.7,
+     "p50_ns": 50.1,
+     "p99_ns": 73.1,
+     "p999_ns": 90.1,
+     "p99999_ns": 5863904.7,
+     "max_ns": 5863904.7,
+     "over_hist": 170
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 169.8,
+     "p50_ns": 29.0,
+     "p99_ns": 35.1,
+     "p999_ns": 42.1,
+     "p99999_ns": 8307453.0,
+     "max_ns": 8307453.0,
+     "over_hist": 15
+    },
+    "guard_call_cycles": {
+     "p50": 100,
+     "p99": 146,
+     "p999": 180,
+     "max": 11709102
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 298,
+    "full_step_overruns": 404,
+    "wall_s": 2.218
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 2,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 5,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.501255,
+   "scr_true_exact": 1.99499,
+   "est_at_commit": {
+    "scr_hat": 1.95819,
+    "scr_lo": 1.16454,
+    "scr_hi": 6.14866,
+    "zmag": 0.510674,
+    "dz": 0.348037,
+    "dz_stat": 0.010286,
+    "ebar": 0.005799
+   },
+   "est_end": {
+    "scr_hat": 1.88589,
+    "scr_lo": 0.3845,
+    "scr_hi": -1.0,
+    "dz": 2.070528,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 11635
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0,
+    "guard_pick_H": -1,
+    "guard_pick_D": -1,
+    "no_certified_setting": 1
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.326,
+    "f_min": 59.982,
+    "f_max": 60.0168,
+    "f_end": 59.99938,
+    "vmin_fault_pu": 1.0371,
+    "imax_pu": 0.8924,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 5039163,
+    "guard_call": {
+     "n": 5039163,
+     "mean_ns": 267.8,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 9018600.0,
+     "max_ns": 9018600.0,
+     "over_hist": 211
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 14421.72,
+     "p50_ns": 5500.0,
+     "p99_ns": 7800.0,
+     "p999_ns": 14402600.0,
+     "p99999_ns": 14402600.0,
+     "max_ns": 14402600.0,
+     "over_hist": 343
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 13106.6,
+     "p50_ns": 6100.0,
+     "p99_ns": 9600.0,
+     "p999_ns": 14405400.0,
+     "p99999_ns": 14405400.0,
+     "max_ns": 14405400.0,
+     "over_hist": 411
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 123.35,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 4897000.0,
+     "max_ns": 4897000.0,
+     "over_hist": 2
+    },
+    "tsc_hz": 1996809566,
+    "guard_call_tsc": {
+     "n": 5039163,
+     "mean_ns": 120.04,
+     "p50_ns": 52.1,
+     "p99_ns": 74.1,
+     "p999_ns": 96.2,
+     "p99999_ns": 5562608.1,
+     "max_ns": 5562608.1,
+     "over_hist": 294
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 211.98,
+     "p50_ns": 28.0,
+     "p99_ns": 33.1,
+     "p999_ns": 38.1,
+     "p99999_ns": 11635857.7,
+     "max_ns": 11635857.7,
+     "over_hist": 8
+    },
+    "guard_call_cycles": {
+     "p50": 104,
+     "p99": 148,
+     "p999": 192,
+     "max": 11107469
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 419,
+    "full_step_overruns": 499,
+    "wall_s": 2.663
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 2.5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 1,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.401002,
+   "scr_true_exact": 2.49375,
+   "est_at_commit": {
+    "scr_hat": 2.48534,
+    "scr_lo": 2.18167,
+    "scr_hi": 2.88723,
+    "zmag": 0.402359,
+    "dz": 0.056006,
+    "dz_stat": 0.001854,
+    "ebar": 0.00125
+   },
+   "est_end": {
+    "scr_hat": 2.46625,
+    "scr_lo": 1.87413,
+    "scr_hi": 3.60532,
+    "dz": 0.128107,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 19937
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.12,
+    "guard_pick_H": 1,
+    "guard_pick_D": 4,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.369,
+    "f_min": 59.9828,
+    "f_max": 60.0156,
+    "f_end": 59.99877,
+    "vmin_fault_pu": 1.0366,
+    "imax_pu": 0.8506,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 1422003,
+    "guard_call": {
+     "n": 1422003,
+     "mean_ns": 158.13,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 3082900.0,
+     "max_ns": 3082900.0,
+     "over_hist": 48
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 3144.52,
+     "p50_ns": 1200.0,
+     "p99_ns": 6000.0,
+     "p999_ns": 32600.0,
+     "p99999_ns": 3628800.0,
+     "max_ns": 3628800.0,
+     "over_hist": 101
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 4285.7,
+     "p50_ns": 1800.0,
+     "p99_ns": 7500.0,
+     "p999_ns": 279600.0,
+     "p99999_ns": 5902900.0,
+     "max_ns": 5902900.0,
+     "over_hist": 190
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 98.72,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 4430900.0,
+     "max_ns": 4430900.0,
+     "over_hist": 2
+    },
+    "tsc_hz": 1996812910,
+    "guard_call_tsc": {
+     "n": 1422003,
+     "mean_ns": 77.0,
+     "p50_ns": 52.1,
+     "p99_ns": 70.1,
+     "p999_ns": 106.2,
+     "p99999_ns": 3081664.3,
+     "max_ns": 3081664.3,
+     "over_hist": 78
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 85.91,
+     "p50_ns": 25.0,
+     "p99_ns": 35.1,
+     "p999_ns": 38.1,
+     "p99999_ns": 3542889.8,
+     "max_ns": 3542889.8,
+     "over_hist": 5
+    },
+    "guard_call_cycles": {
+     "p50": 104,
+     "p99": 140,
+     "p999": 212,
+     "max": 6153507
+    },
+    "tsc_pair_cycles_p50": 50,
+    "supervisory_overruns": 138,
+    "full_step_overruns": 263,
+    "wall_s": 0.875
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 2.5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 2,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.401002,
+   "scr_true_exact": 2.49375,
+   "est_at_commit": {
+    "scr_hat": 2.466,
+    "scr_lo": 2.17669,
+    "scr_hi": 2.844,
+    "zmag": 0.405515,
+    "dz": 0.053897,
+    "dz_stat": 0.00179,
+    "ebar": 0.001174
+   },
+   "est_end": {
+    "scr_hat": 2.46753,
+    "scr_lo": 1.81432,
+    "scr_hi": 3.85571,
+    "dz": 0.145908,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 10533
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.12,
+    "guard_pick_H": 1,
+    "guard_pick_D": 4,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.311,
+    "f_min": 59.9838,
+    "f_max": 60.0158,
+    "f_end": 59.99903,
+    "vmin_fault_pu": 1.0365,
+    "imax_pu": 0.8604,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 1728741,
+    "guard_call": {
+     "n": 1728741,
+     "mean_ns": 169.81,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 3045700.0,
+     "max_ns": 3045700.0,
+     "over_hist": 71
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 3668.06,
+     "p50_ns": 1800.0,
+     "p99_ns": 6200.0,
+     "p999_ns": 115100.0,
+     "p99999_ns": 5812400.0,
+     "max_ns": 5812400.0,
+     "over_hist": 129
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 4624.96,
+     "p50_ns": 1900.0,
+     "p99_ns": 7700.0,
+     "p999_ns": 5814400.0,
+     "p99999_ns": 5814400.0,
+     "max_ns": 5814400.0,
+     "over_hist": 211
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 48.7,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 10100.0,
+     "max_ns": 2525900.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996812833,
+    "guard_call_tsc": {
+     "n": 1728741,
+     "mean_ns": 82.08,
+     "p50_ns": 52.1,
+     "p99_ns": 70.1,
+     "p999_ns": 106.2,
+     "p99999_ns": 3044213.2,
+     "max_ns": 3044213.2,
+     "over_hist": 113
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 50.66,
+     "p50_ns": 26.0,
+     "p99_ns": 32.1,
+     "p999_ns": 35.1,
+     "p99999_ns": 2537396.6,
+     "max_ns": 2537396.6,
+     "over_hist": 3
+    },
+    "guard_call_cycles": {
+     "p50": 104,
+     "p99": 140,
+     "p999": 212,
+     "max": 6078724
+    },
+    "tsc_pair_cycles_p50": 52,
+    "supervisory_overruns": 187,
+    "full_step_overruns": 307,
+    "wall_s": 0.945
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 2.5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 3,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.401002,
+   "scr_true_exact": 2.49375,
+   "est_at_commit": {
+    "scr_hat": 2.4695,
+    "scr_lo": 2.19833,
+    "scr_hi": 2.81697,
+    "zmag": 0.404941,
+    "dz": 0.049949,
+    "dz_stat": 0.001805,
+    "ebar": 0.001124
+   },
+   "est_end": {
+    "scr_hat": 2.46982,
+    "scr_lo": 1.98106,
+    "scr_hi": 3.27874,
+    "dz": 0.099893,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 9334
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.12,
+    "guard_pick_H": 1,
+    "guard_pick_D": 4,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.337,
+    "f_min": 59.9832,
+    "f_max": 60.0154,
+    "f_end": 59.99971,
+    "vmin_fault_pu": 1.0371,
+    "imax_pu": 0.8536,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 857091,
+    "guard_call": {
+     "n": 857091,
+     "mean_ns": 183.64,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 300.0,
+     "p99999_ns": 3579300.0,
+     "max_ns": 3579300.0,
+     "over_hist": 37
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 2483.03,
+     "p50_ns": 1000.0,
+     "p99_ns": 5600.0,
+     "p999_ns": 23600.0,
+     "p99999_ns": 5231600.0,
+     "max_ns": 5231600.0,
+     "over_hist": 85
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 3639.96,
+     "p50_ns": 1800.0,
+     "p99_ns": 6900.0,
+     "p999_ns": 77800.0,
+     "p99999_ns": 5233700.0,
+     "max_ns": 5233700.0,
+     "over_hist": 157
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 32.97,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 9900.0,
+     "max_ns": 34300.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996813577,
+    "guard_call_tsc": {
+     "n": 857091,
+     "mean_ns": 97.96,
+     "p50_ns": 53.1,
+     "p99_ns": 73.1,
+     "p999_ns": 118.2,
+     "p99999_ns": 3577891.8,
+     "max_ns": 3577891.8,
+     "over_hist": 57
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 40.27,
+     "p50_ns": 39.1,
+     "p99_ns": 40.1,
+     "p999_ns": 41.1,
+     "p99999_ns": 89030.8,
+     "max_ns": 89030.8,
+     "over_hist": 4
+    },
+    "guard_call_cycles": {
+     "p50": 106,
+     "p99": 146,
+     "p999": 236,
+     "max": 7144383
+    },
+    "tsc_pair_cycles_p50": 78,
+    "supervisory_overruns": 135,
+    "full_step_overruns": 228,
+    "wall_s": 0.744
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 2.5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 4,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.401002,
+   "scr_true_exact": 2.49375,
+   "est_at_commit": {
+    "scr_hat": 2.47679,
+    "scr_lo": 2.17444,
+    "scr_hi": 2.87679,
+    "zmag": 0.403749,
+    "dz": 0.056139,
+    "dz_stat": 0.001783,
+    "ebar": 0.001234
+   },
+   "est_end": {
+    "scr_hat": 2.4694,
+    "scr_lo": 2.00244,
+    "scr_hi": 3.22039,
+    "dz": 0.094435,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 12235
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.12,
+    "guard_pick_H": 1,
+    "guard_pick_D": 4,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.316,
+    "f_min": 59.9837,
+    "f_max": 60.0158,
+    "f_end": 59.99981,
+    "vmin_fault_pu": 1.0365,
+    "imax_pu": 0.8557,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 1031340,
+    "guard_call": {
+     "n": 1031340,
+     "mean_ns": 174.97,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 300.0,
+     "p99999_ns": 3908400.0,
+     "max_ns": 3908400.0,
+     "over_hist": 43
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 2670.48,
+     "p50_ns": 1100.0,
+     "p99_ns": 5600.0,
+     "p999_ns": 28800.0,
+     "p99999_ns": 4060600.0,
+     "max_ns": 4060600.0,
+     "over_hist": 89
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 3772.7,
+     "p50_ns": 1800.0,
+     "p99_ns": 7100.0,
+     "p999_ns": 119300.0,
+     "p99999_ns": 5441100.0,
+     "max_ns": 5441100.0,
+     "over_hist": 166
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 27.35,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 21900.0,
+     "max_ns": 27600.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996813202,
+    "guard_call_tsc": {
+     "n": 1031340,
+     "mean_ns": 79.42,
+     "p50_ns": 52.1,
+     "p99_ns": 72.1,
+     "p999_ns": 115.2,
+     "p99999_ns": 2533821.4,
+     "max_ns": 2533821.4,
+     "over_hist": 75
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 55.15,
+     "p50_ns": 27.0,
+     "p99_ns": 34.1,
+     "p999_ns": 38.1,
+     "p99999_ns": 2737963.7,
+     "max_ns": 2737963.7,
+     "over_hist": 3
+    },
+    "guard_call_cycles": {
+     "p50": 104,
+     "p99": 144,
+     "p999": 230,
+     "max": 5059568
+    },
+    "tsc_pair_cycles_p50": 54,
+    "supervisory_overruns": 130,
+    "full_step_overruns": 243,
+    "wall_s": 0.769
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 2.5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 5,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.401002,
+   "scr_true_exact": 2.49375,
+   "est_at_commit": {
+    "scr_hat": 2.47862,
+    "scr_lo": 2.10268,
+    "scr_hi": 3.01825,
+    "zmag": 0.403451,
+    "dz": 0.072133,
+    "dz_stat": 0.002408,
+    "ebar": 0.00152
+   },
+   "est_end": {
+    "scr_hat": 2.46078,
+    "scr_lo": 1.33706,
+    "scr_hi": 15.42319,
+    "dz": 0.341537,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 13234
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.12,
+    "guard_pick_H": 1,
+    "guard_pick_D": 4,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.339,
+    "f_min": 59.9837,
+    "f_max": 60.0152,
+    "f_end": 59.99955,
+    "vmin_fault_pu": 1.0369,
+    "imax_pu": 0.8586,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 2885861,
+    "guard_call": {
+     "n": 2885861,
+     "mean_ns": 153.51,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 2373400.0,
+     "max_ns": 2373400.0,
+     "over_hist": 83
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 4946.21,
+     "p50_ns": 4100.0,
+     "p99_ns": 8700.0,
+     "p999_ns": 338100.0,
+     "p99999_ns": 2380300.0,
+     "max_ns": 2380300.0,
+     "over_hist": 141
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 5183.92,
+     "p50_ns": 2500.0,
+     "p99_ns": 10400.0,
+     "p999_ns": 3600300.0,
+     "p99999_ns": 3600300.0,
+     "max_ns": 3600300.0,
+     "over_hist": 211
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 41.26,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 27400.0,
+     "max_ns": 1471000.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996811474,
+    "guard_call_tsc": {
+     "n": 2885861,
+     "mean_ns": 66.41,
+     "p50_ns": 53.1,
+     "p99_ns": 71.1,
+     "p999_ns": 102.2,
+     "p99999_ns": 2020285.4,
+     "max_ns": 2020285.4,
+     "over_hist": 217
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 28.05,
+     "p50_ns": 28.0,
+     "p99_ns": 35.1,
+     "p999_ns": 42.1,
+     "p99999_ns": 24928.7,
+     "max_ns": 24928.7,
+     "over_hist": 2
+    },
+    "guard_call_cycles": {
+     "p50": 106,
+     "p99": 142,
+     "p999": 204,
+     "max": 4034129
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 322,
+    "full_step_overruns": 442,
+    "wall_s": 1.057
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 3,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 1,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.334249,
+   "scr_true_exact": 2.99178,
+   "est_at_commit": {
+    "scr_hat": 2.99205,
+    "scr_lo": 1.9692,
+    "scr_hi": 6.22595,
+    "zmag": 0.334219,
+    "dz": 0.173601,
+    "dz_stat": 0.005682,
+    "ebar": 0.0036
+   },
+   "est_end": {
+    "scr_hat": 2.84588,
+    "scr_lo": 0.68224,
+    "scr_hi": -1.0,
+    "dz": 1.114376,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 20239
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.12,
+    "guard_pick_H": 1,
+    "guard_pick_D": 4,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.253,
+    "f_min": 59.9869,
+    "f_max": 60.0124,
+    "f_end": 59.99936,
+    "vmin_fault_pu": 1.0353,
+    "imax_pu": 0.8382,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 4296849,
+    "guard_call": {
+     "n": 4296849,
+     "mean_ns": 147.78,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 2541900.0,
+     "max_ns": 2541900.0,
+     "over_hist": 70
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 6689.32,
+     "p50_ns": 6500.0,
+     "p99_ns": 9100.0,
+     "p999_ns": 269400.0,
+     "p99999_ns": 3026900.0,
+     "max_ns": 3026900.0,
+     "over_hist": 126
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 6386.35,
+     "p50_ns": 6300.0,
+     "p99_ns": 11100.0,
+     "p999_ns": 285000.0,
+     "p99999_ns": 3029400.0,
+     "max_ns": 3029400.0,
+     "over_hist": 172
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 70.67,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 2136900.0,
+     "max_ns": 2136900.0,
+     "over_hist": 3
+    },
+    "tsc_hz": 1996811148,
+    "guard_call_tsc": {
+     "n": 4296849,
+     "mean_ns": 66.69,
+     "p50_ns": 60.1,
+     "p99_ns": 75.1,
+     "p999_ns": 111.2,
+     "p99999_ns": 1762398.0,
+     "max_ns": 1762398.0,
+     "over_hist": 375
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 30.56,
+     "p50_ns": 29.0,
+     "p99_ns": 37.1,
+     "p999_ns": 41.1,
+     "p99999_ns": 64448.8,
+     "max_ns": 64448.8,
+     "over_hist": 6
+    },
+    "guard_call_cycles": {
+     "p50": 120,
+     "p99": 150,
+     "p999": 222,
+     "max": 3519176
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 397,
+    "full_step_overruns": 523,
+    "wall_s": 1.297
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 3,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 2,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.334249,
+   "scr_true_exact": 2.99178,
+   "est_at_commit": {
+    "scr_hat": 2.96691,
+    "scr_lo": 2.56485,
+    "scr_hi": 3.51846,
+    "zmag": 0.337051,
+    "dz": 0.052835,
+    "dz_stat": 0.00155,
+    "ebar": 0.001176
+   },
+   "est_end": {
+    "scr_hat": 2.9607,
+    "scr_lo": 2.16785,
+    "scr_hi": 4.66789,
+    "dz": 0.123528,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 14836
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.12,
+    "guard_pick_H": 1,
+    "guard_pick_D": 4,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.242,
+    "f_min": 59.987,
+    "f_max": 60.0124,
+    "f_end": 59.99948,
+    "vmin_fault_pu": 1.0352,
+    "imax_pu": 0.8398,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 1075457,
+    "guard_call": {
+     "n": 1075457,
+     "mean_ns": 149.66,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 1976900.0,
+     "max_ns": 1976900.0,
+     "over_hist": 32
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 2311.48,
+     "p50_ns": 1100.0,
+     "p99_ns": 5700.0,
+     "p999_ns": 36600.0,
+     "p99999_ns": 2478600.0,
+     "max_ns": 2478600.0,
+     "over_hist": 71
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 3114.61,
+     "p50_ns": 1900.0,
+     "p99_ns": 7100.0,
+     "p999_ns": 130100.0,
+     "p99999_ns": 2480200.0,
+     "max_ns": 2480200.0,
+     "over_hist": 135
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 35.97,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 61500.0,
+     "max_ns": 792100.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996815008,
+    "guard_call_tsc": {
+     "n": 1075457,
+     "mean_ns": 68.93,
+     "p50_ns": 52.1,
+     "p99_ns": 75.1,
+     "p999_ns": 100.2,
+     "p99999_ns": 1787892.2,
+     "max_ns": 1787892.2,
+     "over_hist": 93
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 37.13,
+     "p50_ns": 28.0,
+     "p99_ns": 34.1,
+     "p999_ns": 38.1,
+     "p99999_ns": 779146.8,
+     "max_ns": 779146.8,
+     "over_hist": 3
+    },
+    "guard_call_cycles": {
+     "p50": 104,
+     "p99": 150,
+     "p999": 200,
+     "max": 3570090
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 137,
+    "full_step_overruns": 256,
+    "wall_s": 0.636
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 3,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 3,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.334249,
+   "scr_true_exact": 2.99178,
+   "est_at_commit": {
+    "scr_hat": 2.97076,
+    "scr_lo": 2.34601,
+    "scr_hi": 4.04904,
+    "zmag": 0.336614,
+    "dz": 0.089642,
+    "dz_stat": 0.002947,
+    "ebar": 0.001918
+   },
+   "est_end": {
+    "scr_hat": 2.92709,
+    "scr_lo": 1.18829,
+    "scr_hi": -1.0,
+    "dz": 0.499907,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 18838
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.12,
+    "guard_pick_H": 1,
+    "guard_pick_D": 4,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.252,
+    "f_min": 59.9872,
+    "f_max": 60.012,
+    "f_end": 59.99968,
+    "vmin_fault_pu": 1.0351,
+    "imax_pu": 0.8432,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3084863,
+    "guard_call": {
+     "n": 3084863,
+     "mean_ns": 132.18,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 2981500.0,
+     "max_ns": 2981500.0,
+     "over_hist": 51
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 4602.39,
+     "p50_ns": 2800.0,
+     "p99_ns": 8500.0,
+     "p999_ns": 117100.0,
+     "p99999_ns": 3189600.0,
+     "max_ns": 3189600.0,
+     "over_hist": 84
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 4741.88,
+     "p50_ns": 2700.0,
+     "p99_ns": 10000.0,
+     "p999_ns": 136800.0,
+     "p99999_ns": 3191400.0,
+     "max_ns": 3191400.0,
+     "over_hist": 130
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 32.28,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 13200.0,
+     "max_ns": 512400.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996812588,
+    "guard_call_tsc": {
+     "n": 3084863,
+     "mean_ns": 62.93,
+     "p50_ns": 52.1,
+     "p99_ns": 74.1,
+     "p999_ns": 95.2,
+     "p99999_ns": 2979881.6,
+     "max_ns": 2979881.6,
+     "over_hist": 227
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 30.29,
+     "p50_ns": 29.0,
+     "p99_ns": 35.1,
+     "p999_ns": 38.1,
+     "p99999_ns": 109912.2,
+     "max_ns": 109912.2,
+     "over_hist": 3
+    },
+    "guard_call_cycles": {
+     "p50": 104,
+     "p99": 148,
+     "p999": 190,
+     "max": 5950265
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 260,
+    "full_step_overruns": 357,
+    "wall_s": 0.965
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 3,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 4,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.334249,
+   "scr_true_exact": 2.99178,
+   "est_at_commit": {
+    "scr_hat": 2.98062,
+    "scr_lo": 1.94201,
+    "scr_hi": 6.4073,
+    "zmag": 0.335501,
+    "dz": 0.179429,
+    "dz_stat": 0.005651,
+    "ebar": 0.003749
+   },
+   "est_end": {
+    "scr_hat": 2.85273,
+    "scr_lo": 0.68429,
+    "scr_hi": -1.0,
+    "dz": 1.110838,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 20539
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.12,
+    "guard_pick_H": 1,
+    "guard_pick_D": 4,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.239,
+    "f_min": 59.9873,
+    "f_max": 60.0125,
+    "f_end": 59.99936,
+    "vmin_fault_pu": 1.0351,
+    "imax_pu": 0.8435,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 4319706,
+    "guard_call": {
+     "n": 4319706,
+     "mean_ns": 158.61,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 5113700.0,
+     "max_ns": 5113700.0,
+     "over_hist": 92
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 7024.71,
+     "p50_ns": 6100.0,
+     "p99_ns": 9100.0,
+     "p999_ns": 310800.0,
+     "p99999_ns": 5120000.0,
+     "max_ns": 5120000.0,
+     "over_hist": 130
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 6813.46,
+     "p50_ns": 6200.0,
+     "p99_ns": 11100.0,
+     "p999_ns": 331900.0,
+     "p99999_ns": 5122300.0,
+     "max_ns": 5122300.0,
+     "over_hist": 184
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 39.45,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 497100.0,
+     "max_ns": 497100.0,
+     "over_hist": 2
+    },
+    "tsc_hz": 1996811226,
+    "guard_call_tsc": {
+     "n": 4319706,
+     "mean_ns": 71.66,
+     "p50_ns": 54.1,
+     "p99_ns": 73.1,
+     "p999_ns": 107.2,
+     "p99999_ns": 3817786.5,
+     "max_ns": 3817786.5,
+     "over_hist": 415
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 33.18,
+     "p50_ns": 28.0,
+     "p99_ns": 34.1,
+     "p999_ns": 38.1,
+     "p99999_ns": 412245.3,
+     "max_ns": 412245.3,
+     "over_hist": 4
+    },
+    "guard_call_cycles": {
+     "p50": 108,
+     "p99": 146,
+     "p999": 214,
+     "max": 7623399
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 406,
+    "full_step_overruns": 556,
+    "wall_s": 1.386
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 3,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 5,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.334249,
+   "scr_true_exact": 2.99178,
+   "est_at_commit": {
+    "scr_hat": 2.98243,
+    "scr_lo": 1.85056,
+    "scr_hi": 7.67939,
+    "zmag": 0.335298,
+    "dz": 0.205079,
+    "dz_stat": 0.006406,
+    "ebar": 0.004307
+   },
+   "est_end": {
+    "scr_hat": 2.82873,
+    "scr_lo": 0.61816,
+    "scr_hi": -1.0,
+    "dz": 1.264201,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 19339
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.12,
+    "guard_pick_H": 1,
+    "guard_pick_D": 4,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.241,
+    "f_min": 59.9869,
+    "f_max": 60.0121,
+    "f_end": 59.99955,
+    "vmin_fault_pu": 1.0355,
+    "imax_pu": 0.8443,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 4787322,
+    "guard_call": {
+     "n": 4787322,
+     "mean_ns": 155.94,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 6608300.0,
+     "max_ns": 6608300.0,
+     "over_hist": 67
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 7469.27,
+     "p50_ns": 6500.0,
+     "p99_ns": 9100.0,
+     "p999_ns": 188700.0,
+     "p99999_ns": 6618600.0,
+     "max_ns": 6618600.0,
+     "over_hist": 104
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 7164.98,
+     "p50_ns": 7300.0,
+     "p99_ns": 11000.0,
+     "p999_ns": 221000.0,
+     "p99999_ns": 6620300.0,
+     "max_ns": 6620300.0,
+     "over_hist": 157
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 32.2,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 116200.0,
+     "max_ns": 279400.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996811735,
+    "guard_call_tsc": {
+     "n": 4787322,
+     "mean_ns": 71.03,
+     "p50_ns": 61.1,
+     "p99_ns": 70.1,
+     "p999_ns": 101.2,
+     "p99999_ns": 3743888.3,
+     "max_ns": 3743888.3,
+     "over_hist": 416
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 58.18,
+     "p50_ns": 28.0,
+     "p99_ns": 35.1,
+     "p999_ns": 43.1,
+     "p99999_ns": 3046250.6,
+     "max_ns": 3046250.6,
+     "over_hist": 2
+    },
+    "guard_call_cycles": {
+     "p50": 122,
+     "p99": 140,
+     "p999": 202,
+     "max": 7475840
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 367,
+    "full_step_overruns": 492,
+    "wall_s": 1.455
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 4,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 1,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.250938,
+   "scr_true_exact": 3.98505,
+   "est_at_commit": {
+    "scr_hat": 4.00377,
+    "scr_lo": 2.80553,
+    "scr_hi": 6.9886,
+    "zmag": 0.249765,
+    "dz": 0.106675,
+    "dz_stat": 0.0036,
+    "ebar": 0.002541
+   },
+   "est_end": {
+    "scr_hat": 3.84099,
+    "scr_lo": 1.0746,
+    "scr_hi": -1.0,
+    "dz": 0.670228,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 25041
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.24,
+    "guard_pick_H": 1,
+    "guard_pick_D": 2,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.225,
+    "f_min": 59.9887,
+    "f_max": 60.0104,
+    "f_end": 59.99971,
+    "vmin_fault_pu": 1.0322,
+    "imax_pu": 0.8721,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3138386,
+    "guard_call": {
+     "n": 3138386,
+     "mean_ns": 131.18,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 298000.0,
+     "max_ns": 4073400.0,
+     "over_hist": 24
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 4493.47,
+     "p50_ns": 3100.0,
+     "p99_ns": 8600.0,
+     "p999_ns": 86600.0,
+     "p99999_ns": 4076900.0,
+     "max_ns": 4076900.0,
+     "over_hist": 32
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 4783.65,
+     "p50_ns": 3500.0,
+     "p99_ns": 10100.0,
+     "p999_ns": 87600.0,
+     "p99999_ns": 5335900.0,
+     "max_ns": 5335900.0,
+     "over_hist": 59
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 47.13,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 122500.0,
+     "max_ns": 1942300.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996812346,
+    "guard_call_tsc": {
+     "n": 3138386,
+     "mean_ns": 59.26,
+     "p50_ns": 55.1,
+     "p99_ns": 72.1,
+     "p999_ns": 102.2,
+     "p99999_ns": 1280083.7,
+     "max_ns": 1280083.7,
+     "over_hist": 276
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 102.19,
+     "p50_ns": 27.0,
+     "p99_ns": 33.1,
+     "p999_ns": 41.1,
+     "p99999_ns": 4756812.5,
+     "max_ns": 4756812.5,
+     "over_hist": 3
+    },
+    "guard_call_cycles": {
+     "p50": 110,
+     "p99": 144,
+     "p999": 204,
+     "max": 2556087
+    },
+    "tsc_pair_cycles_p50": 54,
+    "supervisory_overruns": 262,
+    "full_step_overruns": 345,
+    "wall_s": 0.974
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 4,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 2,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.250938,
+   "scr_true_exact": 3.98505,
+   "est_at_commit": {
+    "scr_hat": 4.00063,
+    "scr_lo": 1.70495,
+    "scr_hi": -1.0,
+    "zmag": 0.249961,
+    "dz": 0.336566,
+    "dz_stat": 0.010543,
+    "ebar": 0.008082
+   },
+   "est_end": {
+    "scr_hat": 3.15516,
+    "scr_lo": 0.42312,
+    "scr_hi": -1.0,
+    "dz": 2.046455,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 21341
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.24,
+    "guard_pick_H": 1,
+    "guard_pick_D": 2,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.228,
+    "f_min": 59.9895,
+    "f_max": 60.011,
+    "f_end": 59.99983,
+    "vmin_fault_pu": 1.032,
+    "imax_pu": 0.8689,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 4634849,
+    "guard_call": {
+     "n": 4634849,
+     "mean_ns": 132.18,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 4049600.0,
+     "max_ns": 4049600.0,
+     "over_hist": 53
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 6403.91,
+     "p50_ns": 5500.0,
+     "p99_ns": 8600.0,
+     "p999_ns": 97200.0,
+     "p99999_ns": 4735200.0,
+     "max_ns": 4735200.0,
+     "over_hist": 81
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 6244.0,
+     "p50_ns": 6100.0,
+     "p99_ns": 10100.0,
+     "p999_ns": 119400.0,
+     "p99999_ns": 4736800.0,
+     "max_ns": 4736800.0,
+     "over_hist": 123
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 67.98,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 382100.0,
+     "max_ns": 3164500.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996811704,
+    "guard_call_tsc": {
+     "n": 4634849,
+     "mean_ns": 59.64,
+     "p50_ns": 52.1,
+     "p99_ns": 74.1,
+     "p999_ns": 105.2,
+     "p99999_ns": 4048988.7,
+     "max_ns": 4048988.7,
+     "over_hist": 379
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 49.26,
+     "p50_ns": 28.0,
+     "p99_ns": 34.1,
+     "p999_ns": 43.1,
+     "p99999_ns": 1600197.5,
+     "max_ns": 1600197.5,
+     "over_hist": 5
+    },
+    "guard_call_cycles": {
+     "p50": 104,
+     "p99": 148,
+     "p999": 210,
+     "max": 8085068
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 243,
+    "full_step_overruns": 354,
+    "wall_s": 1.272
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 4,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 3,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.250938,
+   "scr_true_exact": 3.98505,
+   "est_at_commit": {
+    "scr_hat": 3.97786,
+    "scr_lo": 3.06308,
+    "scr_hi": 5.6717,
+    "zmag": 0.251392,
+    "dz": 0.075078,
+    "dz_stat": 0.00251,
+    "ebar": 0.001791
+   },
+   "est_end": {
+    "scr_hat": 3.90499,
+    "scr_lo": 1.47057,
+    "scr_hi": -1.0,
+    "dz": 0.423926,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 25042
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.24,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.24,
+    "guard_pick_H": 1,
+    "guard_pick_D": 2,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 1,
+    "cct_lb": 0.38
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.38,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.199,
+    "f_min": 59.9896,
+    "f_max": 60.0103,
+    "f_end": 59.99984,
+    "vmin_fault_pu": 1.0322,
+    "imax_pu": 0.8708,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 2346686,
+    "guard_call": {
+     "n": 2346686,
+     "mean_ns": 287.39,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 11078000.0,
+     "max_ns": 11078000.0,
+     "over_hist": 103
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 7664.98,
+     "p50_ns": 1700.0,
+     "p99_ns": 7700.0,
+     "p999_ns": 11085900.0,
+     "p99999_ns": 11085900.0,
+     "max_ns": 11085900.0,
+     "over_hist": 171
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 7898.17,
+     "p50_ns": 2300.0,
+     "p99_ns": 9300.0,
+     "p999_ns": 11087400.0,
+     "p99999_ns": 11087400.0,
+     "max_ns": 11087400.0,
+     "over_hist": 241
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 26.96,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 25700.0,
+     "max_ns": 77400.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996811098,
+    "guard_call_tsc": {
+     "n": 2346686,
+     "mean_ns": 132.27,
+     "p50_ns": 52.1,
+     "p99_ns": 74.1,
+     "p999_ns": 90.1,
+     "p99999_ns": 11076354.7,
+     "max_ns": 11076354.7,
+     "over_hist": 156
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 31.33,
+     "p50_ns": 27.0,
+     "p99_ns": 35.1,
+     "p999_ns": 42.1,
+     "p99999_ns": 347281.7,
+     "max_ns": 347281.7,
+     "over_hist": 5
+    },
+    "guard_call_cycles": {
+     "p50": 104,
+     "p99": 148,
+     "p999": 180,
+     "max": 22117388
+    },
+    "tsc_pair_cycles_p50": 54,
+    "supervisory_overruns": 220,
+    "full_step_overruns": 328,
+    "wall_s": 1.606
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 4,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 4,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.250938,
+   "scr_true_exact": 3.98505,
+   "est_at_commit": {
+    "scr_hat": 4.00737,
+    "scr_lo": 2.40158,
+    "scr_hi": 12.09372,
+    "zmag": 0.24954,
+    "dz": 0.166853,
+    "dz_stat": 0.005287,
+    "ebar": 0.004039
+   },
+   "est_end": {
+    "scr_hat": 3.73046,
+    "scr_lo": 0.77445,
+    "scr_hi": -1.0,
+    "dz": 1.023169,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 24441
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.24,
+    "guard_pick_H": 1,
+    "guard_pick_D": 2,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.201,
+    "f_min": 59.9898,
+    "f_max": 60.0101,
+    "f_end": 59.99969,
+    "vmin_fault_pu": 1.0322,
+    "imax_pu": 0.8679,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3627234,
+    "guard_call": {
+     "n": 3627234,
+     "mean_ns": 266.2,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 12742200.0,
+     "max_ns": 12742200.0,
+     "over_hist": 150
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 10647.22,
+     "p50_ns": 5300.0,
+     "p99_ns": 7800.0,
+     "p999_ns": 12750400.0,
+     "p99999_ns": 12750400.0,
+     "max_ns": 12750400.0,
+     "over_hist": 259
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 9969.04,
+     "p50_ns": 3300.0,
+     "p99_ns": 9400.0,
+     "p999_ns": 12753100.0,
+     "p99999_ns": 12753100.0,
+     "max_ns": 12753100.0,
+     "over_hist": 320
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 26.66,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 13200.0,
+     "max_ns": 40200.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996810865,
+    "guard_call_tsc": {
+     "n": 3627234,
+     "mean_ns": 115.29,
+     "p50_ns": 52.1,
+     "p99_ns": 74.1,
+     "p999_ns": 90.1,
+     "p99999_ns": 12740416.5,
+     "max_ns": 12740416.5,
+     "over_hist": 241
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 30.24,
+     "p50_ns": 28.0,
+     "p99_ns": 34.1,
+     "p999_ns": 42.1,
+     "p99999_ns": 33007.1,
+     "max_ns": 33007.1,
+     "over_hist": 22
+    },
+    "guard_call_cycles": {
+     "p50": 104,
+     "p99": 148,
+     "p999": 180,
+     "max": 25440202
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 354,
+    "full_step_overruns": 447,
+    "wall_s": 2.024
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 4,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 5,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.250938,
+   "scr_true_exact": 3.98505,
+   "est_at_commit": {
+    "scr_hat": 4.01208,
+    "scr_lo": 2.2639,
+    "scr_hi": 17.61203,
+    "zmag": 0.249247,
+    "dz": 0.192468,
+    "dz_stat": 0.006119,
+    "ebar": 0.00468
+   },
+   "est_end": {
+    "scr_hat": 3.6715,
+    "scr_lo": 0.67823,
+    "scr_hi": -1.0,
+    "dz": 1.202067,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 24140
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.24,
+    "guard_pick_H": 1,
+    "guard_pick_D": 2,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.192,
+    "f_min": 59.9897,
+    "f_max": 60.0111,
+    "f_end": 59.99958,
+    "vmin_fault_pu": 1.0324,
+    "imax_pu": 0.8705,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3762315,
+    "guard_call": {
+     "n": 3762315,
+     "mean_ns": 273.8,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 12374100.0,
+     "max_ns": 12374100.0,
+     "over_hist": 165
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 11668.78,
+     "p50_ns": 5400.0,
+     "p99_ns": 7800.0,
+     "p999_ns": 12382100.0,
+     "p99999_ns": 12382100.0,
+     "max_ns": 12382100.0,
+     "over_hist": 284
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 11410.59,
+     "p50_ns": 3400.0,
+     "p99_ns": 9500.0,
+     "p999_ns": 12383600.0,
+     "p99999_ns": 12383600.0,
+     "max_ns": 12383600.0,
+     "over_hist": 372
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 26.07,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 10000.0,
+     "max_ns": 16200.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996809694,
+    "guard_call_tsc": {
+     "n": 3762315,
+     "mean_ns": 129.05,
+     "p50_ns": 53.1,
+     "p99_ns": 75.1,
+     "p999_ns": 92.1,
+     "p99999_ns": 12372813.0,
+     "max_ns": 12372813.0,
+     "over_hist": 208
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 131.44,
+     "p50_ns": 28.0,
+     "p99_ns": 32.1,
+     "p999_ns": 39.1,
+     "p99999_ns": 4040139.1,
+     "max_ns": 4040139.1,
+     "over_hist": 7
+    },
+    "guard_call_cycles": {
+     "p50": 106,
+     "p99": 150,
+     "p999": 184,
+     "max": 24706153
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 366,
+    "full_step_overruns": 488,
+    "wall_s": 2.322
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 1,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.201061,
+   "scr_true_exact": 4.97362,
+   "est_at_commit": {
+    "scr_hat": 5.01473,
+    "scr_lo": 3.23581,
+    "scr_hi": 11.13795,
+    "zmag": 0.199413,
+    "dz": 0.109629,
+    "dz_stat": 0.003774,
+    "ebar": 0.002853
+   },
+   "est_end": {
+    "scr_hat": 4.7186,
+    "scr_lo": 1.08304,
+    "scr_hi": -1.0,
+    "dz": 0.711401,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 25641
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.24,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.24,
+    "guard_pick_H": 1,
+    "guard_pick_D": 2,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 1,
+    "cct_lb": 0.38
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.38,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.189,
+    "f_min": 59.99,
+    "f_max": 60.0101,
+    "f_end": 59.9996,
+    "vmin_fault_pu": 1.0323,
+    "imax_pu": 0.9055,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 2717478,
+    "guard_call": {
+     "n": 2717478,
+     "mean_ns": 273.12,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 9794700.0,
+     "max_ns": 9794700.0,
+     "over_hist": 125
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 8968.26,
+     "p50_ns": 2400.0,
+     "p99_ns": 7800.0,
+     "p999_ns": 10547600.0,
+     "p99999_ns": 10547600.0,
+     "max_ns": 10547600.0,
+     "over_hist": 225
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 9382.15,
+     "p50_ns": 2400.0,
+     "p99_ns": 9500.0,
+     "p999_ns": 10549800.0,
+     "p99999_ns": 10549800.0,
+     "max_ns": 10549800.0,
+     "over_hist": 306
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 69.77,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 7300.0,
+     "max_ns": 4263700.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996810080,
+    "guard_call_tsc": {
+     "n": 2717478,
+     "mean_ns": 134.26,
+     "p50_ns": 53.1,
+     "p99_ns": 74.1,
+     "p999_ns": 90.1,
+     "p99999_ns": 8267515.4,
+     "max_ns": 8267515.4,
+     "over_hist": 188
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 78.45,
+     "p50_ns": 29.0,
+     "p99_ns": 35.1,
+     "p999_ns": 40.1,
+     "p99999_ns": 4947748.0,
+     "max_ns": 4947748.0,
+     "over_hist": 2
+    },
+    "guard_call_cycles": {
+     "p50": 106,
+     "p99": 148,
+     "p999": 180,
+     "max": 16508658
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 286,
+    "full_step_overruns": 389,
+    "wall_s": 1.919
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 2,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.201061,
+   "scr_true_exact": 4.97362,
+   "est_at_commit": {
+    "scr_hat": 5.01419,
+    "scr_lo": 2.50596,
+    "scr_hi": -1.0,
+    "zmag": 0.199434,
+    "dz": 0.199615,
+    "dz_stat": 0.006393,
+    "ebar": 0.005212
+   },
+   "est_end": {
+    "scr_hat": 4.37642,
+    "scr_lo": 0.67723,
+    "scr_hi": -1.0,
+    "dz": 1.248112,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 23641
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.24,
+    "guard_pick_H": 1,
+    "guard_pick_D": 2,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.195,
+    "f_min": 59.9903,
+    "f_max": 60.0101,
+    "f_end": 59.99967,
+    "vmin_fault_pu": 1.0321,
+    "imax_pu": 0.9072,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3536101,
+    "guard_call": {
+     "n": 3536101,
+     "mean_ns": 295.87,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 12926900.0,
+     "max_ns": 12926900.0,
+     "over_hist": 178
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 11011.29,
+     "p50_ns": 5400.0,
+     "p99_ns": 7900.0,
+     "p999_ns": 12936000.0,
+     "p99999_ns": 12936000.0,
+     "max_ns": 12936000.0,
+     "over_hist": 272
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 10737.31,
+     "p50_ns": 3300.0,
+     "p99_ns": 9600.0,
+     "p999_ns": 12938100.0,
+     "p99999_ns": 12938100.0,
+     "max_ns": 12938100.0,
+     "over_hist": 357
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 69.25,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 7600.0,
+     "max_ns": 4321300.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996809954,
+    "guard_call_tsc": {
+     "n": 3536101,
+     "mean_ns": 137.75,
+     "p50_ns": 53.1,
+     "p99_ns": 75.1,
+     "p999_ns": 97.2,
+     "p99999_ns": 12925604.6,
+     "max_ns": 12925604.6,
+     "over_hist": 252
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 99.6,
+     "p50_ns": 28.0,
+     "p99_ns": 32.1,
+     "p999_ns": 35.1,
+     "p99999_ns": 4622228.1,
+     "max_ns": 4622228.1,
+     "over_hist": 5
+    },
+    "guard_call_cycles": {
+     "p50": 106,
+     "p99": 150,
+     "p999": 194,
+     "max": 25809976
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 337,
+    "full_step_overruns": 458,
+    "wall_s": 2.18
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 3,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.201061,
+   "scr_true_exact": 4.97362,
+   "est_at_commit": {
+    "scr_hat": 5.02141,
+    "scr_lo": 2.86705,
+    "scr_hi": 20.20056,
+    "zmag": 0.199147,
+    "dz": 0.149644,
+    "dz_stat": 0.005067,
+    "ebar": 0.003883
+   },
+   "est_end": {
+    "scr_hat": 4.58266,
+    "scr_lo": 0.83791,
+    "scr_hi": -1.0,
+    "dz": 0.975228,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 24241
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.24,
+    "guard_pick_H": 1,
+    "guard_pick_D": 2,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.169,
+    "f_min": 59.9902,
+    "f_max": 60.0098,
+    "f_end": 59.99971,
+    "vmin_fault_pu": 1.0323,
+    "imax_pu": 0.9076,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3135209,
+    "guard_call": {
+     "n": 3135209,
+     "mean_ns": 292.6,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 12387900.0,
+     "max_ns": 12387900.0,
+     "over_hist": 143
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 10323.98,
+     "p50_ns": 3400.0,
+     "p99_ns": 7800.0,
+     "p999_ns": 12395900.0,
+     "p99999_ns": 12395900.0,
+     "max_ns": 12395900.0,
+     "over_hist": 246
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 10228.31,
+     "p50_ns": 2600.0,
+     "p99_ns": 9600.0,
+     "p999_ns": 12397900.0,
+     "p99999_ns": 12397900.0,
+     "max_ns": 12397900.0,
+     "over_hist": 324
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 27.13,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 13700.0,
+     "max_ns": 16000.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996809852,
+    "guard_call_tsc": {
+     "n": 3135209,
+     "mean_ns": 138.63,
+     "p50_ns": 54.1,
+     "p99_ns": 76.1,
+     "p999_ns": 98.2,
+     "p99999_ns": 12386055.7,
+     "max_ns": 12386055.7,
+     "over_hist": 179
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 79.31,
+     "p50_ns": 28.0,
+     "p99_ns": 33.1,
+     "p999_ns": 38.1,
+     "p99999_ns": 4646012.7,
+     "max_ns": 4646012.7,
+     "over_hist": 16
+    },
+    "guard_call_cycles": {
+     "p50": 108,
+     "p99": 152,
+     "p999": 196,
+     "max": 24732598
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 310,
+    "full_step_overruns": 426,
+    "wall_s": 2.094
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 4,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.201061,
+   "scr_true_exact": 4.97362,
+   "est_at_commit": {
+    "scr_hat": 5.01601,
+    "scr_lo": 2.66361,
+    "scr_hi": 42.93108,
+    "zmag": 0.199362,
+    "dz": 0.176068,
+    "dz_stat": 0.005622,
+    "ebar": 0.004681
+   },
+   "est_end": {
+    "scr_hat": 4.49026,
+    "scr_lo": 0.75796,
+    "scr_hi": -1.0,
+    "dz": 1.096624,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 25341
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.24,
+    "guard_pick_H": 1,
+    "guard_pick_D": 2,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.203,
+    "f_min": 59.9895,
+    "f_max": 60.0097,
+    "f_end": 59.99976,
+    "vmin_fault_pu": 1.0319,
+    "imax_pu": 0.9091,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3356110,
+    "guard_call": {
+     "n": 3356110,
+     "mean_ns": 295.0,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 11793200.0,
+     "max_ns": 11793200.0,
+     "over_hist": 151
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 10934.04,
+     "p50_ns": 5400.0,
+     "p99_ns": 8000.0,
+     "p999_ns": 11806800.0,
+     "p99999_ns": 11806800.0,
+     "max_ns": 11806800.0,
+     "over_hist": 252
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 11027.0,
+     "p50_ns": 3000.0,
+     "p99_ns": 9700.0,
+     "p999_ns": 11809100.0,
+     "p99999_ns": 11809100.0,
+     "max_ns": 11809100.0,
+     "over_hist": 346
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 84.56,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 200.0,
+     "max_ns": 5788800.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996811359,
+    "guard_call_tsc": {
+     "n": 3356110,
+     "mean_ns": 141.83,
+     "p50_ns": 54.1,
+     "p99_ns": 77.1,
+     "p999_ns": 98.2,
+     "p99999_ns": 6446811.3,
+     "max_ns": 6446811.3,
+     "over_hist": 217
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 114.26,
+     "p50_ns": 28.0,
+     "p99_ns": 35.1,
+     "p999_ns": 40.1,
+     "p99999_ns": 4892821.2,
+     "max_ns": 4892821.2,
+     "over_hist": 5
+    },
+    "guard_call_cycles": {
+     "p50": 108,
+     "p99": 154,
+     "p999": 196,
+     "max": 12873066
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 335,
+    "full_step_overruns": 466,
+    "wall_s": 2.251
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 5,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 5,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.201061,
+   "scr_true_exact": 4.97362,
+   "est_at_commit": {
+    "scr_hat": 5.03597,
+    "scr_lo": 2.58372,
+    "scr_hi": 98.97316,
+    "zmag": 0.198572,
+    "dz": 0.188468,
+    "dz_stat": 0.006006,
+    "ebar": 0.005009
+   },
+   "est_end": {
+    "scr_hat": 4.45475,
+    "scr_lo": 0.71595,
+    "scr_hi": -1.0,
+    "dz": 1.172262,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 25541
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 0,
+    "proposal_cct_lb": 0.24,
+    "guard_pick_H": 1,
+    "guard_pick_D": 2,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.183,
+    "f_min": 59.9901,
+    "f_max": 60.0097,
+    "f_end": 59.99962,
+    "vmin_fault_pu": 1.0325,
+    "imax_pu": 0.9045,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3411815,
+    "guard_call": {
+     "n": 3411815,
+     "mean_ns": 299.04,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 6324700.0,
+     "max_ns": 6324700.0,
+     "over_hist": 153
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 11547.94,
+     "p50_ns": 5400.0,
+     "p99_ns": 8200.0,
+     "p999_ns": 8792700.0,
+     "p99999_ns": 8792700.0,
+     "max_ns": 8792700.0,
+     "over_hist": 261
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 11639.45,
+     "p50_ns": 3100.0,
+     "p99_ns": 9800.0,
+     "p999_ns": 8795700.0,
+     "p99999_ns": 8795700.0,
+     "max_ns": 8795700.0,
+     "over_hist": 355
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 107.93,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 4369500.0,
+     "max_ns": 4369500.0,
+     "over_hist": 2
+    },
+    "tsc_hz": 1996809654,
+    "guard_call_tsc": {
+     "n": 3411815,
+     "mean_ns": 142.99,
+     "p50_ns": 54.1,
+     "p99_ns": 77.1,
+     "p999_ns": 100.2,
+     "p99999_ns": 5996287.6,
+     "max_ns": 5996287.6,
+     "over_hist": 222
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 110.77,
+     "p50_ns": 29.0,
+     "p99_ns": 34.1,
+     "p999_ns": 38.1,
+     "p99999_ns": 4294781.9,
+     "max_ns": 4294781.9,
+     "over_hist": 4
+    },
+    "guard_call_cycles": {
+     "p50": 108,
+     "p99": 154,
+     "p999": 200,
+     "max": 11973445
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 351,
+    "full_step_overruns": 471,
+    "wall_s": 2.366
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 7,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 1,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.144256,
+   "scr_true_exact": 6.93212,
+   "est_at_commit": {
+    "scr_hat": 7.14429,
+    "scr_lo": 2.60005,
+    "scr_hi": -1.0,
+    "zmag": 0.139972,
+    "dz": 0.244635,
+    "dz_stat": 0.007925,
+    "ebar": 0.007456
+   },
+   "est_end": {
+    "scr_hat": 5.15608,
+    "scr_lo": 0.59005,
+    "scr_hi": -1.0,
+    "dz": 1.500825,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 25241
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 1,
+    "proposal_cct_lb": 0.3,
+    "guard_pick_H": 1,
+    "guard_pick_D": 1,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.131,
+    "f_min": 59.9934,
+    "f_max": 60.0063,
+    "f_end": 59.99994,
+    "vmin_fault_pu": 1.0277,
+    "imax_pu": 0.968,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3473163,
+    "guard_call": {
+     "n": 3473163,
+     "mean_ns": 322.09,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 14481100.0,
+     "max_ns": 14481100.0,
+     "over_hist": 160
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 12559.24,
+     "p50_ns": 5500.0,
+     "p99_ns": 8000.0,
+     "p999_ns": 14507800.0,
+     "p99999_ns": 14507800.0,
+     "max_ns": 14507800.0,
+     "over_hist": 275
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 12194.45,
+     "p50_ns": 3100.0,
+     "p99_ns": 9700.0,
+     "p999_ns": 14509800.0,
+     "p99999_ns": 14509800.0,
+     "max_ns": 14509800.0,
+     "over_hist": 367
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 79.3,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 60400.0,
+     "max_ns": 5133300.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996810080,
+    "guard_call_tsc": {
+     "n": 3473163,
+     "mean_ns": 147.06,
+     "p50_ns": 54.1,
+     "p99_ns": 77.1,
+     "p999_ns": 98.2,
+     "p99999_ns": 7024654.5,
+     "max_ns": 7024654.5,
+     "over_hist": 221
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 78.97,
+     "p50_ns": 29.0,
+     "p99_ns": 37.1,
+     "p999_ns": 44.1,
+     "p99999_ns": 5058063.4,
+     "max_ns": 5058063.4,
+     "over_hist": 2
+    },
+    "guard_call_cycles": {
+     "p50": 108,
+     "p99": 154,
+     "p999": 196,
+     "max": 14026901
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 367,
+    "full_step_overruns": 495,
+    "wall_s": 2.492
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 7,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 2,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.144256,
+   "scr_true_exact": 6.93212,
+   "est_at_commit": {
+    "scr_hat": 6.96192,
+    "scr_lo": 4.43835,
+    "scr_hi": 16.13729,
+    "zmag": 0.143639,
+    "dz": 0.08167,
+    "dz_stat": 0.002768,
+    "ebar": 0.002455
+   },
+   "est_end": {
+    "scr_hat": 6.60424,
+    "scr_lo": 1.52572,
+    "scr_hi": -1.0,
+    "dz": 0.504012,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 28941
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.24,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 1,
+    "proposal_cct_lb": 0.3,
+    "guard_pick_H": 1,
+    "guard_pick_D": 1,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 1,
+    "cct_lb": 0.38
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.38,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.127,
+    "f_min": 59.9934,
+    "f_max": 60.0063,
+    "f_end": 59.99991,
+    "vmin_fault_pu": 1.0275,
+    "imax_pu": 0.9646,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 1692865,
+    "guard_call": {
+     "n": 1692865,
+     "mean_ns": 358.76,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 13785000.0,
+     "max_ns": 13785000.0,
+     "over_hist": 87
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 7597.66,
+     "p50_ns": 1600.0,
+     "p99_ns": 7600.0,
+     "p999_ns": 13794500.0,
+     "p99999_ns": 13794500.0,
+     "max_ns": 13794500.0,
+     "over_hist": 159
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 8780.94,
+     "p50_ns": 2300.0,
+     "p99_ns": 9200.0,
+     "p999_ns": 13796200.0,
+     "p99999_ns": 13796200.0,
+     "max_ns": 13796200.0,
+     "over_hist": 250
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 70.06,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 10300.0,
+     "max_ns": 4319400.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996810273,
+    "guard_call_tsc": {
+     "n": 1692865,
+     "mean_ns": 160.39,
+     "p50_ns": 54.1,
+     "p99_ns": 77.1,
+     "p999_ns": 97.2,
+     "p99999_ns": 8588688.3,
+     "max_ns": 8588688.3,
+     "over_hist": 123
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 29.43,
+     "p50_ns": 29.0,
+     "p99_ns": 34.1,
+     "p999_ns": 37.1,
+     "p99999_ns": 18916.2,
+     "max_ns": 18916.2,
+     "over_hist": 4
+    },
+    "guard_call_cycles": {
+     "p50": 108,
+     "p99": 154,
+     "p999": 194,
+     "max": 17149981
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 221,
+    "full_step_overruns": 339,
+    "wall_s": 1.781
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 7,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 3,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.144256,
+   "scr_true_exact": 6.93212,
+   "est_at_commit": {
+    "scr_hat": 7.04023,
+    "scr_lo": 4.12723,
+    "scr_hi": 23.93013,
+    "zmag": 0.142041,
+    "dz": 0.100252,
+    "dz_stat": 0.003402,
+    "ebar": 0.002986
+   },
+   "est_end": {
+    "scr_hat": 6.50913,
+    "scr_lo": 1.29182,
+    "scr_hi": -1.0,
+    "dz": 0.62047,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 27640
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.24,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 1,
+    "proposal_cct_lb": 0.3,
+    "guard_pick_H": 1,
+    "guard_pick_D": 1,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 1,
+    "cct_lb": 0.38
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.38,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 24313,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.126,
+    "f_min": 59.9932,
+    "f_max": 60.0062,
+    "f_end": 60.0,
+    "vmin_fault_pu": 1.0276,
+    "imax_pu": 0.965,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 1986513,
+    "guard_call": {
+     "n": 1986513,
+     "mean_ns": 318.39,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 6787700.0,
+     "max_ns": 6787700.0,
+     "over_hist": 96
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 7885.2,
+     "p50_ns": 1600.0,
+     "p99_ns": 7700.0,
+     "p999_ns": 12912700.0,
+     "p99999_ns": 12912700.0,
+     "max_ns": 12912700.0,
+     "over_hist": 174
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 9173.35,
+     "p50_ns": 2200.0,
+     "p99_ns": 9300.0,
+     "p999_ns": 12914500.0,
+     "p99999_ns": 12914500.0,
+     "max_ns": 12914500.0,
+     "over_hist": 269
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 132.66,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 5658800.0,
+     "max_ns": 5658800.0,
+     "over_hist": 2
+    },
+    "tsc_hz": 1996810221,
+    "guard_call_tsc": {
+     "n": 1986513,
+     "mean_ns": 152.73,
+     "p50_ns": 54.1,
+     "p99_ns": 76.1,
+     "p999_ns": 100.2,
+     "p99999_ns": 6144111.2,
+     "max_ns": 6144111.2,
+     "over_hist": 127
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 83.26,
+     "p50_ns": 29.0,
+     "p99_ns": 34.1,
+     "p999_ns": 37.1,
+     "p99999_ns": 5421154.1,
+     "max_ns": 5421154.1,
+     "over_hist": 2
+    },
+    "guard_call_cycles": {
+     "p50": 108,
+     "p99": 152,
+     "p999": 200,
+     "max": 12268624
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 240,
+    "full_step_overruns": 360,
+    "wall_s": 1.884
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 7,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 4,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.144256,
+   "scr_true_exact": 6.93212,
+   "est_at_commit": {
+    "scr_hat": 7.10448,
+    "scr_lo": 2.75962,
+    "scr_hi": -1.0,
+    "zmag": 0.140756,
+    "dz": 0.221612,
+    "dz_stat": 0.007079,
+    "ebar": 0.006772
+   },
+   "est_end": {
+    "scr_hat": 5.46727,
+    "scr_lo": 0.65873,
+    "scr_hi": -1.0,
+    "dz": 1.335175,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 26141
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 1,
+    "proposal_cct_lb": 0.3,
+    "guard_pick_H": 1,
+    "guard_pick_D": 1,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.11,
+    "f_min": 59.9936,
+    "f_max": 60.0063,
+    "f_end": 59.99989,
+    "vmin_fault_pu": 1.0275,
+    "imax_pu": 0.972,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3274357,
+    "guard_call": {
+     "n": 3274357,
+     "mean_ns": 276.87,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 6748200.0,
+     "max_ns": 6748200.0,
+     "over_hist": 136
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 10691.79,
+     "p50_ns": 5300.0,
+     "p99_ns": 8100.0,
+     "p999_ns": 7228800.0,
+     "p99999_ns": 7228800.0,
+     "max_ns": 7228800.0,
+     "over_hist": 249
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 11231.13,
+     "p50_ns": 2700.0,
+     "p99_ns": 9700.0,
+     "p999_ns": 13542200.0,
+     "p99999_ns": 13542200.0,
+     "max_ns": 13542200.0,
+     "over_hist": 344
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 85.7,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 7900.0,
+     "max_ns": 5826300.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996810066,
+    "guard_call_tsc": {
+     "n": 3274357,
+     "mean_ns": 128.2,
+     "p50_ns": 53.1,
+     "p99_ns": 76.1,
+     "p999_ns": 103.2,
+     "p99999_ns": 6727656.4,
+     "max_ns": 6727656.4,
+     "over_hist": 250
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 91.12,
+     "p50_ns": 29.0,
+     "p99_ns": 34.1,
+     "p999_ns": 36.1,
+     "p99999_ns": 6178928.7,
+     "max_ns": 6178928.7,
+     "over_hist": 3
+    },
+    "guard_call_cycles": {
+     "p50": 106,
+     "p99": 152,
+     "p999": 206,
+     "max": 13433852
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 371,
+    "full_step_overruns": 510,
+    "wall_s": 2.286
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 7,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 5,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.144256,
+   "scr_true_exact": 6.93212,
+   "est_at_commit": {
+    "scr_hat": 7.14163,
+    "scr_lo": 2.93421,
+    "scr_hi": -1.0,
+    "zmag": 0.140024,
+    "dz": 0.200784,
+    "dz_stat": 0.006456,
+    "ebar": 0.006115
+   },
+   "est_end": {
+    "scr_hat": 5.69584,
+    "scr_lo": 0.70483,
+    "scr_hi": -1.0,
+    "dz": 1.243209,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 26342
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.12,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 1,
+    "proposal_cct_lb": 0.3,
+    "guard_pick_H": 1,
+    "guard_pick_D": 1,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 0,
+    "cct_lb": 0.22
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 0,
+    "guard_cct_lb": 0.22,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 0,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.111,
+    "f_min": 59.9937,
+    "f_max": 60.0064,
+    "f_end": 59.9999,
+    "vmin_fault_pu": 1.0278,
+    "imax_pu": 0.9685,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 3156715,
+    "guard_call": {
+     "n": 3156715,
+     "mean_ns": 238.67,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 5849500.0,
+     "max_ns": 5849500.0,
+     "over_hist": 102
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 8153.2,
+     "p50_ns": 4800.0,
+     "p99_ns": 8700.0,
+     "p999_ns": 7241500.0,
+     "p99999_ns": 7241500.0,
+     "max_ns": 7241500.0,
+     "over_hist": 161
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 8668.48,
+     "p50_ns": 2600.0,
+     "p99_ns": 10500.0,
+     "p999_ns": 7242900.0,
+     "p99999_ns": 7242900.0,
+     "max_ns": 7242900.0,
+     "over_hist": 245
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 113.04,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 4649600.0,
+     "max_ns": 4649600.0,
+     "over_hist": 2
+    },
+    "tsc_hz": 1996810743,
+    "guard_call_tsc": {
+     "n": 3156715,
+     "mean_ns": 104.9,
+     "p50_ns": 55.1,
+     "p99_ns": 76.1,
+     "p999_ns": 110.2,
+     "p99999_ns": 5848529.7,
+     "max_ns": 5848529.7,
+     "over_hist": 248
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 80.64,
+     "p50_ns": 30.0,
+     "p99_ns": 36.1,
+     "p999_ns": 38.1,
+     "p99999_ns": 5032935.7,
+     "max_ns": 5032935.7,
+     "over_hist": 2
+    },
+    "guard_call_cycles": {
+     "p50": 110,
+     "p99": 152,
+     "p999": 220,
+     "max": 11678407
+    },
+    "tsc_pair_cycles_p50": 60,
+    "supervisory_overruns": 332,
+    "full_step_overruns": 474,
+    "wall_s": 1.762
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 10,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 1,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.101963,
+   "scr_true_exact": 9.80747,
+   "est_at_commit": {
+    "scr_hat": 9.86923,
+    "scr_lo": 8.33674,
+    "scr_hi": 12.09203,
+    "zmag": 0.101325,
+    "dz": 0.018626,
+    "dz_stat": 0.000573,
+    "ebar": 0.000755
+   },
+   "est_end": {
+    "scr_hat": 9.80569,
+    "scr_lo": 6.79474,
+    "scr_hi": 17.60857,
+    "dz": 0.045191,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 41096
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.3,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 1,
+    "proposal_cct_lb": 0.3,
+    "guard_pick_H": 1,
+    "guard_pick_D": 1,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 1,
+    "cct_lb": 0.46
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.46,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 145179,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.062,
+    "f_min": 59.9968,
+    "f_max": 60.0037,
+    "f_end": 59.99993,
+    "vmin_fault_pu": 1.0165,
+    "imax_pu": 1.0527,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 234623,
+    "guard_call": {
+     "n": 234623,
+     "mean_ns": 341.27,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 5783200.0,
+     "max_ns": 5783200.0,
+     "over_hist": 13
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 2441.58,
+     "p50_ns": 400.0,
+     "p99_ns": 5500.0,
+     "p999_ns": 10900.0,
+     "p99999_ns": 6286300.0,
+     "max_ns": 6286300.0,
+     "over_hist": 58
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 4529.45,
+     "p50_ns": 1200.0,
+     "p99_ns": 6300.0,
+     "p999_ns": 30900.0,
+     "p99999_ns": 6833600.0,
+     "max_ns": 6833600.0,
+     "over_hist": 140
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 75.48,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 1900.0,
+     "max_ns": 4914300.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996812876,
+    "guard_call_tsc": {
+     "n": 234623,
+     "mean_ns": 149.21,
+     "p50_ns": 54.1,
+     "p99_ns": 79.1,
+     "p999_ns": 145.2,
+     "p99999_ns": 4941302.8,
+     "max_ns": 4941302.8,
+     "over_hist": 20
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 78.82,
+     "p50_ns": 29.0,
+     "p99_ns": 34.1,
+     "p999_ns": 39.1,
+     "p99999_ns": 4960022.6,
+     "max_ns": 4960022.6,
+     "over_hist": 5
+    },
+    "guard_call_cycles": {
+     "p50": 108,
+     "p99": 158,
+     "p999": 290,
+     "max": 9866857
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 80,
+    "full_step_overruns": 184,
+    "wall_s": 0.94
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 10,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 2,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.101963,
+   "scr_true_exact": 9.80747,
+   "est_at_commit": {
+    "scr_hat": 9.77432,
+    "scr_lo": 8.31791,
+    "scr_hi": 11.84902,
+    "zmag": 0.102309,
+    "dz": 0.017914,
+    "dz_stat": 0.00055,
+    "ebar": 0.000736
+   },
+   "est_end": {
+    "scr_hat": 9.75836,
+    "scr_lo": 6.55934,
+    "scr_hi": 19.0483,
+    "dz": 0.049978,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 42850
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.3,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 1,
+    "proposal_cct_lb": 0.3,
+    "guard_pick_H": 1,
+    "guard_pick_D": 1,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 1,
+    "cct_lb": 0.46
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.46,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 145179,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.089,
+    "f_min": 59.9965,
+    "f_max": 60.0035,
+    "f_end": 60.00013,
+    "vmin_fault_pu": 1.0163,
+    "imax_pu": 1.0565,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 237323,
+    "guard_call": {
+     "n": 237323,
+     "mean_ns": 371.15,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 6417200.0,
+     "max_ns": 6417200.0,
+     "over_hist": 16
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 2258.95,
+     "p50_ns": 400.0,
+     "p99_ns": 5400.0,
+     "p999_ns": 12000.0,
+     "p99999_ns": 6418200.0,
+     "max_ns": 6418200.0,
+     "over_hist": 59
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 4237.28,
+     "p50_ns": 1200.0,
+     "p99_ns": 6200.0,
+     "p999_ns": 78100.0,
+     "p99999_ns": 6421000.0,
+     "max_ns": 6421000.0,
+     "over_hist": 148
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 72.17,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 117600.0,
+     "max_ns": 4398600.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996813700,
+    "guard_call_tsc": {
+     "n": 237323,
+     "mean_ns": 106.66,
+     "p50_ns": 53.1,
+     "p99_ns": 77.1,
+     "p999_ns": 140.2,
+     "p99999_ns": 4754571.2,
+     "max_ns": 4754571.2,
+     "over_hist": 24
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 69.68,
+     "p50_ns": 29.0,
+     "p99_ns": 34.1,
+     "p999_ns": 38.1,
+     "p99999_ns": 4040998.9,
+     "max_ns": 4040998.9,
+     "over_hist": 6
+    },
+    "guard_call_cycles": {
+     "p50": 106,
+     "p99": 154,
+     "p999": 280,
+     "max": 9493993
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 93,
+    "full_step_overruns": 236,
+    "wall_s": 0.871
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 10,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 3,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.101963,
+   "scr_true_exact": 9.80747,
+   "est_at_commit": {
+    "scr_hat": 9.82885,
+    "scr_lo": 8.27459,
+    "scr_hi": 12.10203,
+    "zmag": 0.101741,
+    "dz": 0.019111,
+    "dz_stat": 0.000623,
+    "ebar": 0.000767
+   },
+   "est_end": {
+    "scr_hat": 9.77928,
+    "scr_lo": 6.32341,
+    "scr_hi": 21.56497,
+    "dz": 0.055886,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 43198
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.3,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 1,
+    "proposal_cct_lb": 0.3,
+    "guard_pick_H": 1,
+    "guard_pick_D": 1,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 1,
+    "cct_lb": 0.46
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.46,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 145079,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.067,
+    "f_min": 59.9962,
+    "f_max": 60.0034,
+    "f_end": 60.00026,
+    "vmin_fault_pu": 1.0163,
+    "imax_pu": 1.0567,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 238123,
+    "guard_call": {
+     "n": 238123,
+     "mean_ns": 194.72,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 2518500.0,
+     "max_ns": 2518500.0,
+     "over_hist": 9
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 1349.13,
+     "p50_ns": 400.0,
+     "p99_ns": 5300.0,
+     "p999_ns": 14100.0,
+     "p99999_ns": 2525100.0,
+     "max_ns": 2525100.0,
+     "over_hist": 38
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 2683.99,
+     "p50_ns": 1200.0,
+     "p99_ns": 6000.0,
+     "p999_ns": 80200.0,
+     "p99999_ns": 4532700.0,
+     "max_ns": 4532700.0,
+     "over_hist": 103
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 28.38,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 35300.0,
+     "max_ns": 38800.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996817500,
+    "guard_call_tsc": {
+     "n": 238123,
+     "mean_ns": 92.03,
+     "p50_ns": 53.1,
+     "p99_ns": 77.1,
+     "p999_ns": 148.2,
+     "p99999_ns": 2329423.7,
+     "max_ns": 2329423.7,
+     "over_hist": 18
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 28.34,
+     "p50_ns": 28.0,
+     "p99_ns": 34.1,
+     "p999_ns": 38.1,
+     "p99999_ns": 19314.7,
+     "max_ns": 19314.7,
+     "over_hist": 3
+    },
+    "guard_call_cycles": {
+     "p50": 106,
+     "p99": 154,
+     "p999": 296,
+     "max": 4651434
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 90,
+    "full_step_overruns": 243,
+    "wall_s": 0.555
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 10,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 4,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.101963,
+   "scr_true_exact": 9.80747,
+   "est_at_commit": {
+    "scr_hat": 9.83766,
+    "scr_lo": 8.38804,
+    "scr_hi": 11.89302,
+    "zmag": 0.10165,
+    "dz": 0.017567,
+    "dz_stat": 0.000534,
+    "ebar": 0.000702
+   },
+   "est_end": {
+    "scr_hat": 9.79693,
+    "scr_lo": 6.89255,
+    "scr_hi": 16.93153,
+    "dz": 0.043011,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 44299
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.3,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 1,
+    "proposal_cct_lb": 0.3,
+    "guard_pick_H": 1,
+    "guard_pick_D": 1,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 1,
+    "cct_lb": 0.46
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.46,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 145179,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.073,
+    "f_min": 59.9967,
+    "f_max": 60.0036,
+    "f_end": 60.00005,
+    "vmin_fault_pu": 1.0164,
+    "imax_pu": 1.0548,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 237823,
+    "guard_call": {
+     "n": 237823,
+     "mean_ns": 120.9,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 200.0,
+     "p99999_ns": 354400.0,
+     "max_ns": 600300.0,
+     "over_hist": 2
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 972.32,
+     "p50_ns": 400.0,
+     "p99_ns": 5400.0,
+     "p999_ns": 11900.0,
+     "p99999_ns": 1068300.0,
+     "max_ns": 1068300.0,
+     "over_hist": 7
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 1817.87,
+     "p50_ns": 1200.0,
+     "p99_ns": 6100.0,
+     "p999_ns": 23100.0,
+     "p99999_ns": 1206500.0,
+     "max_ns": 1206500.0,
+     "over_hist": 15
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 30.71,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 108600.0,
+     "max_ns": 133600.0,
+     "over_hist": 0
+    },
+    "tsc_hz": 1996821577,
+    "guard_call_tsc": {
+     "n": 237823,
+     "mean_ns": 60.43,
+     "p50_ns": 51.1,
+     "p99_ns": 76.1,
+     "p999_ns": 146.2,
+     "p99999_ns": 599635.9,
+     "max_ns": 599635.9,
+     "over_hist": 28
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 53.61,
+     "p50_ns": 28.0,
+     "p99_ns": 39.1,
+     "p999_ns": 40.1,
+     "p99999_ns": 2049467.0,
+     "max_ns": 2049467.0,
+     "over_hist": 8
+    },
+    "guard_call_cycles": {
+     "p50": 102,
+     "p99": 152,
+     "p999": 292,
+     "max": 1197366
+    },
+    "tsc_pair_cycles_p50": 56,
+    "supervisory_overruns": 34,
+    "full_step_overruns": 95,
+    "wall_s": 0.374
+   }
+  },
+  {
+   "mode": "fixed",
+   "SCR": 10,
+   "VF": 1,
+   "T0": 6,
+   "TF": 0.1,
+   "T": 10.1,
+   "t_req": 0.3,
+   "t_commit": 5.5,
+   "P_kW": 1000,
+   "seed": 5,
+   "delay_samples": 2,
+   "adc_bits": 12,
+   "noise_v_pu": 0.005,
+   "noise_i_pu": 0.005,
+   "q_dither_pu": 0.1,
+   "f_dither_hz": 3,
+   "ctrl_ideal": 0,
+   "tau_f": 0.05,
+   "lambda": 0.999,
+   "zth_true_pu": 0.101963,
+   "scr_true_exact": 9.80747,
+   "est_at_commit": {
+    "scr_hat": 9.85214,
+    "scr_lo": 8.2011,
+    "scr_hi": 12.33553,
+    "zmag": 0.101501,
+    "dz": 0.020434,
+    "dz_stat": 0.000633,
+    "ebar": 0.000838
+   },
+   "est_end": {
+    "scr_hat": 9.84242,
+    "scr_lo": 5.91712,
+    "scr_hi": 29.23897,
+    "dz": 0.0674,
+    "n_upd": 7500
+   },
+   "coverage": {
+    "n": 48000,
+    "in_bound": 48000,
+    "in_stat3sigma": 46399
+   },
+   "proposal": {
+    "H": 1,
+    "D": 1,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.3,
+    "guard_proved": 0
+   },
+   "oracle": {
+    "proposal_admitted": 1,
+    "proposal_cct_lb": 0.3,
+    "guard_pick_H": 1,
+    "guard_pick_D": 1,
+    "no_certified_setting": 0
+   },
+   "fixed_default_guard": {
+    "admitted": 1,
+    "cct_lb": 0.46
+   },
+   "used": {
+    "H": 2.5,
+    "D": 2,
+    "guard_admitted": 1,
+    "guard_cct_lb": 0.46,
+    "guard_proved": 0,
+    "no_certified_setting": 0
+   },
+   "steps_tuner_proposal_admitted": 145079,
+   "steps_evaluated": 149981,
+   "emt": {
+    "slipped": 0,
+    "settled": 1,
+    "tripped": 0,
+    "t_trip": -1,
+    "pwm_end": 1,
+    "max_swing_deg": 0.066,
+    "f_min": 59.9969,
+    "f_max": 60.0038,
+    "f_end": 59.9999,
+    "vmin_fault_pu": 1.0165,
+    "imax_pu": 1.0526,
+    "ride_through": 1
+   },
+   "est_state_bytes": 427344,
+   "timing": {
+    "per_call_timers": 1,
+    "rt_priority": 0,
+    "qpc_hz": 10000000,
+    "tick_ns": 100.0,
+    "budget_us": 50.0,
+    "guard_calls": 237623,
+    "guard_call": {
+     "n": 237623,
+     "mean_ns": 150.85,
+     "p50_ns": 100.0,
+     "p99_ns": 200.0,
+     "p999_ns": 300.0,
+     "p99999_ns": 264800.0,
+     "max_ns": 883300.0,
+     "over_hist": 1
+    },
+    "supervisory_step": {
+     "n": 150000,
+     "mean_ns": 1121.66,
+     "p50_ns": 500.0,
+     "p99_ns": 6800.0,
+     "p999_ns": 15300.0,
+     "p99999_ns": 1865100.0,
+     "max_ns": 1865100.0,
+     "over_hist": 4
+    },
+    "full_sil_step": {
+     "n": 201999,
+     "mean_ns": 2159.65,
+     "p50_ns": 1400.0,
+     "p99_ns": 7700.0,
+     "p999_ns": 43900.0,
+     "p99999_ns": 1867600.0,
+     "max_ns": 1867600.0,
+     "over_hist": 16
+    },
+    "qpc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 39.35,
+     "p50_ns": 0.0,
+     "p99_ns": 100.0,
+     "p999_ns": 100.0,
+     "p99999_ns": 12600.0,
+     "max_ns": 1226000.0,
+     "over_hist": 1
+    },
+    "tsc_hz": 1996818976,
+    "guard_call_tsc": {
+     "n": 237623,
+     "mean_ns": 68.42,
+     "p50_ns": 63.1,
+     "p99_ns": 71.1,
+     "p999_ns": 186.3,
+     "p99999_ns": 881979.3,
+     "max_ns": 881979.3,
+     "over_hist": 11
+    },
+    "tsc_pair_overhead": {
+     "n": 100000,
+     "mean_ns": 40.81,
+     "p50_ns": 29.0,
+     "p99_ns": 34.1,
+     "p999_ns": 37.1,
+     "p99999_ns": 1122807.8,
+     "max_ns": 1122807.8,
+     "over_hist": 4
+    },
+    "guard_call_cycles": {
+     "p50": 126,
+     "p99": 142,
+     "p999": 372,
+     "max": 1761153
+    },
+    "tsc_pair_cycles_p50": 58,
+    "supervisory_overruns": 75,
+    "full_step_overruns": 187,
+    "wall_s": 0.444
+   }
+  }
+ ]
+}
