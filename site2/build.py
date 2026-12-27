@@ -349,7 +349,7 @@ def main():
     files = [("index.html", None)] + [(f, f) for f, _, _ in PAGES]
     for f, cur in files:
         out, src = render(f, N, T, blocks, used, cur)
-        assert "\u2014" not in out and "&mdash;" not in out, f"em dash in {f}"
+        assert "\u2014" not in out and "&" + "mdash;" not in out, f"em dash in {f}"
         (HERE / f).write_text(out, encoding="utf-8")
         hits = lint_digits(f, src)
         if hits: flagged[f] = hits
