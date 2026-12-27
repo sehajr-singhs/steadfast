@@ -1,0 +1,35 @@
+<!-- title: Holdfast / Virtual HIL -->
+<div class="def">
+    <div class="eyebrow">PART. VIRTUAL HIL</div>
+    <div class="def-body">The same compiled guard, inside the EMT loop of Heron Power's open-source OpenIBR firmware. OpenIBR's own controller still does the current and voltage control; Holdfast only changes its inertia and damping settings, through OpenIBR's own setter calls.</div>
+</div>
+
+@@ SETUP.
+<p>The proofs are on a phasor model. Real inverters switch, sample and lag. So <code>sil_host.c</code> links OpenIBR's test-harness plant ({{silPlantKhz}} kHz network and converter) and its controller ({{silCtrlKhz}} kHz) from a local checkout, unchanged, and runs the supervisory loop every {{silStepUs}} us behind a {{silAdcBits}}-bit ADC model with sensor noise and a {{silDelay}}-sample transport delay ({{silDelayUs}} us) that OpenIBR's controller also sees.</p>
+<p>The guard source is compiled byte for byte. Its tables come from the certificate of OpenIBR's own machine model: {{oibPoints}} points over H in {{{oibH}}} s, D in {{{oibD}}} and SCR in {{{oibScr}}}, certified times {{oibCctLo}} to {{oibCctHi}} s ({{oibCapped}} of them at the top of the scan).</p>
+{{B:dLoop}}
+
+@@ NUMBERS.
+<div class="facts">
+    <div class="fact"><b>{{rpRide}} of {{rpN}}</b><span>certified points ride through in OpenIBR's EMT harness at the certified time; {{rpMarginRide}} of {{rpMarginN}} at the certified time plus {{rpMarginS}} s</span></div>
+    <div class="fact"><b>{{silRide}} of {{silRuns}}</b><span>closed-loop EMT runs ride through, under every policy. The guard rejected the tuner in {{silRej}} of {{silRejN}}</span></div>
+    <div class="fact"><b>{{cvRideFail}} false calls</b><span>the phasor certificate never predicted a ride-through that EMT missed ({{cvRideRide}} agreed, {{cvNotRide}} conservative)</span></div>
+    <div class="fact"><b>{{longSlips}} of {{longRuns}}</b><span>long-sag runs slip, all on the longest sags ({{longSlipTf}} s), far past every certified time</span></div>
+</div>
+<p>Timing on an x86 laptop, not a DSP: {{tmNetLo}} to {{tmNetHi}} TSC ticks per guard call at p50 ({{tmGhz}} GHz TSC), and a supervisory step p50 of {{tmStepLo}} to {{tmStepHi}} us over {{tmRuns}} runs.</p>
+<h3>Closed loop inside OpenIBR's EMT loop</h3>
+{{T:silTotals}}
+<h3>Footprint of the loop build</h3>
+{{T:footprint}}
+{{P:emt3}}
+
+@@ LIMITS.
+<p class="note">These are the limits of the published SIL runs, which used the earlier RLS estimator; the set-membership estimator's are on the <a href="estimator.html">estimator page</a>.</p>
+{{L:RESULT_SIL.md:Limits}}
+{{L:RESULTS_learned.md:Limits and unfinished items:untracked}}
+
+@@ PAPER.
+<p><a href="../site/papers/p2_open_firmware/p2_open_firmware.pdf">The guard inside open firmware: virtual HIL in OpenIBR's EMT loop and a set-membership grid-strength estimator</a> (PDF). Full tables: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_SIL.md"><code>RESULT_SIL.md</code></a>.</p>
+
+@@ OTHER PARTS.
+{{B:parts}}

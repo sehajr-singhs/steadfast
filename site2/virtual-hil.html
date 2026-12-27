@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holdfast / Virtual HIL</title>
+    <link rel="icon" href="data:,">
+    <meta name="description" content="Holdfast: an open-source certified supervisory layer for grid-forming inverter control.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background-color: #FAFAF8;
+            color: #000000;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+            min-height: 100vh;
+        }
+        ::selection { background: #111111; color: #FAFAF8; }
+
+        #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .grain-overlay {
+            position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        main {
+            position: relative; z-index: 10; min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 6rem 3rem;
+        }
+        .content-wrapper { max-width: 56rem; width: 100%; }
+
+        .header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        .company-name { font-size: 0.875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+        .company-name a { color: #000; text-decoration: none; }
+        .location { text-align: right; font-size: 0.6875rem; font-weight: 300; line-height: 1.6; letter-spacing: 0.02em; }
+        .back { display: inline-block; font-size: 0.6875rem; letter-spacing: 0.08em; color: #000; text-decoration: none; margin-bottom: 1.5rem; }
+        .back:hover { text-decoration: underline; }
+
+        .def { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(0, 0, 0, 0.15); }
+        .eyebrow { font-size: 0.6875rem; font-weight: 300; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(0, 0, 0, 0.5); margin-bottom: 0.75rem; }
+        .def-body { font-size: 0.6875rem; line-height: 1.8; font-weight: 400; }
+        .def-body a, .section-content a { color: #000000; }
+
+        .section { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 3rem; margin-bottom: 3.5rem; align-items: start; }
+        .section-label { font-size: 0.6875rem; font-weight: 300; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(0, 0, 0, 0.5); padding-top: 0.25rem; }
+        .section-content { font-size: 0.75rem; line-height: 1.8; font-weight: 400; min-width: 0; }
+        .section-content p { margin-bottom: 1.5rem; }
+        .section-content p:last-child { margin-bottom: 0; }
+        .section-content strong, .section-content b { font-weight: 600; }
+        .section-content h3 { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin: 2rem 0 0.75rem; }
+        .section-content h4, .section-content h5 { font-size: 0.75rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+        .section-content ul { list-style: none; margin-bottom: 1.5rem; }
+        .section-content ul li { padding-left: 1.25rem; position: relative; margin-bottom: 0.6rem; }
+        .section-content ul li::before { content: "\2192"; position: absolute; left: 0; color: rgba(0, 0, 0, 0.5); }
+        .section-content ol { margin: 0 0 1.5rem 1.25rem; }
+        code { font-family: 'IBM Plex Mono', monospace; font-size: 0.95em; background: rgba(0, 0, 0, 0.045); padding: 0 0.2em; overflow-wrap: anywhere; }
+        .note, .src { font-size: 0.625rem; color: rgba(0, 0, 0, 0.55); line-height: 1.6; }
+        .src { margin: 0.4rem 0 1.5rem; }
+        .src code { background: none; padding: 0; }
+        .section-content p.note { margin-bottom: 1rem; }
+
+        .definition-box { background: rgba(0, 0, 0, 0.04); border-left: 2px solid rgba(0, 0, 0, 0.2); padding: 1.5rem; margin: 0 0 1.5rem; font-size: 0.875rem; line-height: 1.7; }
+
+        /* key numbers */
+        .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; margin: 0 0 1.75rem; }
+        .fact { border-top: 2px solid #000; padding-top: 0.5rem; min-width: 0; }
+        .fact b { display: block; font-size: 1.05rem; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; }
+        .fact span { display: block; font-size: 0.6875rem; line-height: 1.6; color: rgba(0, 0, 0, 0.6); margin-top: 0.25rem; }
+
+        /* box row, after the certified-interconnection site's method diagram */
+        .pipe { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border: 1.5px solid #000; margin: 0.5rem 0 0.5rem; background: rgba(250, 250, 248, 0.85); }
+        .pipe div { padding: 0.75rem 0.7rem; font-size: 0.6875rem; line-height: 1.5; border-left: 1.5px solid #000; min-width: 0; }
+        .pipe div:first-child { border-left: none; }
+        .pipe div.d { background: rgba(0, 0, 0, 0.06); }
+        .pipe b { display: block; margin-bottom: 0.3rem; font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+        .pipe b a { color: #000; }
+        .lane { font-size: 0.625rem; letter-spacing: 0.15em; color: rgba(0, 0, 0, 0.5); margin-top: 1.5rem; }
+
+        /* collapsible ASCII diagrams (template markup) */
+        .diag { margin-bottom: 0.75rem; }
+        .diag-head { cursor: pointer; font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.05em; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .diag-head .arrow { display: inline-block; transition: transform 0.3s ease; transform: rotate(0deg); }
+        .diag-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .diag-inner { background: rgba(0, 0, 0, 0.03); padding: 1.5rem; overflow-x: auto; }
+        .diag-inner pre, .section-content pre { margin: 0; font-family: 'IBM Plex Mono', Menlo, Consolas, 'Courier New', monospace; font-variant-ligatures: none; font-size: 0.6875rem; line-height: 1.4; }
+        .section-content > pre, .md pre { background: rgba(0, 0, 0, 0.03); padding: 1rem; overflow-x: auto; margin-bottom: 1.5rem; }
+        .dnote { font-size: 0.625rem; color: rgba(0, 0, 0, 0.55); margin-top: 1rem !important; }
+
+        /* tables */
+        .tw { overflow-x: auto; margin: 0 0 0.4rem; -webkit-overflow-scrolling: touch; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.6875rem; line-height: 1.5; background: rgba(250, 250, 248, 0.8); }
+        th { text-align: left; font-weight: 400; color: rgba(0, 0, 0, 0.55); font-size: 0.625rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 0.8rem 0.5rem 0; border-bottom: 1px solid #000; vertical-align: bottom; }
+        td { padding: 0.45rem 0.8rem 0.45rem 0; border-bottom: 1px solid rgba(0, 0, 0, 0.12); vertical-align: top; }
+        td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        table.verdict th[scope=row] { text-transform: none; letter-spacing: 0; font-size: 0.6875rem; color: #000; border-bottom: 1px solid rgba(0, 0, 0, 0.12); padding: 0.5rem 0.8rem 0.5rem 0; vertical-align: middle; white-space: nowrap; }
+        table.verdict td { vertical-align: middle; }
+        table.verdict tr.g th[scope=row], table.verdict tr.g td.n { font-weight: 600; }
+        .v { display: inline-block; font-size: 0.625rem; padding: 0.1rem 0.45rem; white-space: nowrap; }
+        .v.ok { background: rgba(0, 0, 0, 0.06); color: rgba(0, 0, 0, 0.65); }
+        .v.bad { background: #000; color: #FAFAF8; }
+        .v.none { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45); color: #000; background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(0, 0, 0, 0.07) 4px 5px); }
+        .v .sh { display: none; }
+        .legend { font-size: 0.625rem; color: rgba(0, 0, 0, 0.55); margin: 0.2rem 0 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+        details { margin: 0 0 1rem; border-top: 1px solid rgba(0, 0, 0, 0.12); }
+        details summary { cursor: pointer; padding: 0.6rem 0; font-size: 0.6875rem; letter-spacing: 0.05em; list-style: none; display: flex; gap: 0.5rem; }
+        details summary::-webkit-details-marker { display: none; }
+        details summary::before { content: "\2192"; display: inline-block; transition: transform 0.3s ease; }
+        details[open] summary::before { transform: rotate(90deg); }
+        .md p { margin-bottom: 1rem !important; }
+        .pend { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(0, 0, 0, 0.15); }
+
+        figure { margin: 0 0 1.5rem; }
+        figure img { width: 100%; display: block; border: 1px solid rgba(0, 0, 0, 0.12); background: #fff; }
+        figcaption { font-size: 0.625rem; color: rgba(0, 0, 0, 0.55); margin-top: 0.4rem; line-height: 1.6; }
+
+        ul.up li, ul.parts li, ul.papers li { padding: 0.55rem 0 0.55rem 0 !important; border-bottom: 1px solid rgba(0, 0, 0, 0.12); margin: 0 !important; display: grid; gap: 1rem; align-items: baseline; }
+        ul.up li::before, ul.parts li::before, ul.papers li::before { display: none; }
+        ul.up li { grid-template-columns: 15rem minmax(0, 1fr) auto; }
+        ul.parts li { grid-template-columns: 11rem minmax(0, 1fr); }
+        ul.parts li .state { display: none; }
+        ul.papers li { grid-template-columns: minmax(0, 1fr) auto; }
+        ul.up .tag, ul.parts li > span, ul.papers li > span { font-size: 0.625rem; color: rgba(0, 0, 0, 0.55); }
+        ul.up .state, .state { font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; }
+        ul.parts a { font-weight: 500; letter-spacing: 0.05em; }
+        ul.limits li { margin-bottom: 0.9rem; }
+
+        .pending-box { border: 1.5px dashed rgba(0, 0, 0, 0.45); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; font-size: 0.75rem; }
+        .pending-box b { letter-spacing: 0.15em; }
+
+        .contact-button {
+            display: inline-block; background: #000000; color: #FAFAF8; padding: 0.875rem 2rem;
+            font-size: 0.8125rem; font-weight: 400; text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.2s ease; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.01em;
+        }
+        .contact-button:hover { background: #2a2a2a; transform: translateY(-1px); }
+
+        @media (max-width: 768px) {
+            main { padding: 4rem 1.5rem; }
+            .section { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-bottom: 3.5rem; }
+            .section-content { font-size: 0.875rem; }
+            .def-body { font-size: 0.8125rem; }
+            .facts { grid-template-columns: minmax(0, 1fr); }
+            .pipe { grid-template-columns: minmax(0, 1fr); }
+            .pipe div { border-left: none; border-top: 1.5px solid #000; }
+            .pipe div:first-child { border-top: none; }
+            .pipe div, .pipe b { font-size: 0.75rem; }
+            ul.up li, ul.parts li, ul.papers li { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+            .diag-inner { padding: 1rem; }
+            .diag-inner pre { font-size: 0.5625rem; }
+            .v .lg, table.verdict .fc { display: none; }
+            .v .sh { display: inline; }
+            table.verdict th[scope=row] { white-space: normal; min-width: 6.5rem; }
+            table.verdict th, table.verdict td { padding-right: 0.4rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .diag-head .arrow, .diag-body, details summary::before { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <div class="grain-overlay"></div>
+
+    <main>
+        <div class="content-wrapper">
+            <header class="header">
+                <h1 class="company-name"><a href="index.html">&gt;_HOLDFAST</a></h1>
+                <div class="location">
+                    <div><strong>NEW YORK, NY</strong></div>
+                    <div><strong>EST. 2026</strong></div>
+                </div>
+            </header>
+            <a class="back" href="index.html">&larr; HOLDFAST</a>
+<div class="def">
+    <div class="eyebrow">PART. VIRTUAL HIL</div>
+    <div class="def-body">The same compiled guard, inside the EMT loop of Heron Power's open-source OpenIBR firmware. OpenIBR's own controller still does the current and voltage control; Holdfast only changes its inertia and damping settings, through OpenIBR's own setter calls.</div>
+</div>
+
+<section class="section"><div class="section-label">SETUP.</div><div class="section-content"><p>The proofs are on a phasor model. Real inverters switch, sample and lag. So <code>sil_host.c</code> links OpenIBR's test-harness plant (80 kHz network and converter) and its controller (5 kHz) from a local checkout, unchanged, and runs the supervisory loop every 50 us behind a 12-bit ADC model with sensor noise and a 2-sample transport delay (100 us) that OpenIBR's controller also sees.</p>
+<p>The guard source is compiled byte for byte. Its tables come from the certificate of OpenIBR's own machine model: 162 points over H in {1, 2.5, 5} s, D in {1, 2, 4} and SCR in {2, 3, 5}, certified times 0.12 to 0.60 s (109 of them at the top of the scan).</p>
+<div class="diag"><div class="diag-head" role="button" tabindex="0" onclick="hfToggle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hfToggle(this);}"><span class="arrow">&rarr;</span><span>RUNTIME LOOP: ONE SUPERVISORY STEP</span></div><div class="diag-body"><div class="diag-inner"><pre>
+   PCC v, i --&gt; ADC MODEL --&gt; ESTIMATOR --&gt; SCR interval [lo, hi]
+                bits, noise,                    |
+                delay                           v
+                              TUNER --&gt; proposal (H, D)
+                                                |
+                                                v
+                     +------------- GUARD --------------+
+                     | proved time &gt;= t_req for every   |
+                     | SCR in [lo, hi] ?                |
+                     +----+---------------------+-------+
+                      yes |                     | no
+                          v                     v
+                 apply (H, D) through    next setting in the table;
+                 OpenIBR&#x27;s own setters   if none: hf_guard_derate,
+                                         largest proved P0 + (H, D)
+</pre><p class="dnote">One step every 50 us in the virtual HIL. OpenIBR's controller runs at 5 kHz, the EMT plant at 80 kHz.</p></div></div></div>
+
+</div></section><section class="section"><div class="section-label">NUMBERS.</div><div class="section-content"><div class="facts">
+    <div class="fact"><b>50 of 50</b><span>certified points ride through in OpenIBR's EMT harness at the certified time; 50 of 50 at the certified time plus 0.1 s</span></div>
+    <div class="fact"><b>300 of 300</b><span>closed-loop EMT runs ride through, under every policy. The guard rejected the tuner in 60 of 75</span></div>
+    <div class="fact"><b>0 false calls</b><span>the phasor certificate never predicted a ride-through that EMT missed (144 agreed, 36 conservative)</span></div>
+    <div class="fact"><b>14 of 60</b><span>long-sag runs slip, all on the longest sags (3 s), far past every certified time</span></div>
+</div>
+<p>Timing on an x86 laptop, not a DSP: 28 to 38 TSC ticks per guard call at p50 (2.00 GHz TSC), and a supervisory step p50 of 0.5 to 0.6 us over 9 runs.</p>
+<h3>Closed loop inside OpenIBR's EMT loop</h3>
+<div class="tw"><table><thead><tr><th>policy</th><th>runs</th><th>ride through</th><th>slip</th><th>PWM trip</th><th>not settled</th><th>no certified setting</th><th>settings used</th></tr></thead><tbody><tr><td>fixed (OpenIBR default)</td><td class="n">75</td><td class="n">75</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>(2.5, 2)</td></tr><tr><td>test-list tuner, unchecked</td><td class="n">75</td><td class="n">75</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>(1, 1)</td></tr><tr><td>tuner + guard, estimated SCR interval</td><td class="n">75</td><td class="n">75</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">45</td><td>(1, 1), (1, 4), (2.5, 2)</td></tr><tr><td>tuner + guard, true SCR</td><td class="n">75</td><td class="n">75</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">30</td><td>(1, 1), (1, 2), (1, 4), (2.5, 2)</td></tr></tbody></table></div><div class="src">source: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/adapters/openibr/sil/sil_summary.json"><code>adapters/openibr/sil/sil_summary.json</code></a></div>
+<h3>Footprint of the loop build</h3>
+<div class="tw"><table><thead><tr><th>object</th><th>code (.text) bytes</th><th>tables (.rdata) bytes</th><th>RAM bytes</th></tr></thead><tbody><tr><td>holdfast_guard_openibr</td><td class="n">928</td><td class="n">256</td><td class="n">0</td></tr><tr><td>holdfast_guard_openibr_Os</td><td class="n">576</td><td class="n">256</td><td class="n">0</td></tr><tr><td>holdfast_guard_repo</td><td class="n">784</td><td class="n">768</td><td class="n">0</td></tr><tr><td>holdfast_guard_repo_Os</td><td class="n">560</td><td class="n">768</td><td class="n">0</td></tr><tr><td>sil_est</td><td class="n">4944</td><td class="n">208</td><td class="n">16</td></tr></tbody></table></div><div class="src">source: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/adapters/openibr/sil/sil_summary.json"><code>adapters/openibr/sil/sil_summary.json</code></a></div>
+<!-- pending: emt3 (no result file yet: RESULT_EMT3.md, adapters/openibr/RESULT_EMT3.md) -->
+
+</div></section><section class="section"><div class="section-label">LIMITS.</div><div class="section-content"><p class="note">These are the limits of the published SIL runs, which used the earlier RLS estimator; the set-membership estimator's are on the <a href="estimator.html">estimator page</a>.</p>
+<ul class="limits"><li>Software in the loop on a PC, not hardware in the loop: no real ADC, PWM or DSP. The fixed step is simulated time; the loop is not paced to a wall clock. Overruns above count compute time against the 50 us budget.</li><li>One inverter, OpenIBR's own test network (a Thevenin source behind R + jX with a solver filter), balanced EMF sags only. No unbalanced faults, phase jumps, or frequency events in this loop.</li><li>The guard tables come from the phasor certificate of the OpenIBR model at P = 1.0 pu, on a 3 x 3 x 3 grid with no cell proofs, so only 27 settings can ever be admitted, and SCR between grid values is snapped down (decision marked not proved). SCR above 5 uses the SCR 5 row.</li><li>The estimator interval is worst case only under its own assumption (equation errors at most 1.5 times the largest fit residual). It held in these runs; it is not a proof. The point estimate is biased low at SCR 1.5 to 7 with the transport delay on.</li><li>The estimator needs a 0.1 pu reactive dither. That is a real cost and is larger than a "small" natural variation.</li><li>The tuner is a simple test-list rule for this model, not the learned policy in <code>learn/</code> (that policy outputs the generic model's settings, D 5 to 40, which OpenIBR does not use).</li><li>The design grid for the estimator was chosen on SCR 1.5, 3 and 10, seed 1; these are part of the evaluation set.</li><li>Peak instantaneous phase current after fault onset, as sampled by the ADC model, ranged 1.61 to 3.85 pu of rated peak across the main sweep, above OpenIBR's 1.6 pu current limit setting (field <code>imax_pu</code>). I did not analyse it.</li><li>One seed in the fault sweep. Timing is x86 under Windows; a C2000 or similar target still has to be measured.</li></ul><p class="src">From <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_SIL.md"><code>RESULT_SIL.md</code></a>, section "Limits", at build time.</p>
+<ul class="limits"><li>The certificate is phasor (RMS), not EMT. Balanced sags only, single inverter, harness network not a real plant.</li><li>The EMT replay covers an even 50 of 162 points, not all of them, because of the run cap and run time.</li><li>Many certified CCTs hit the top of the scan (0.60 s); those values are lower bounds limited by the scan range, so the true certificate may extend further.</li></ul><p class="src">From <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULTS_learned.md"><code>RESULTS_learned.md</code></a>, section "Limits and unfinished items", at build time.</p>
+
+</div></section><section class="section"><div class="section-label">PAPER.</div><div class="section-content"><p><a href="../site/papers/p2_open_firmware/p2_open_firmware.pdf">The guard inside open firmware: virtual HIL in OpenIBR's EMT loop and a set-membership grid-strength estimator</a> (PDF). Full tables: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_SIL.md"><code>RESULT_SIL.md</code></a>.</p>
+
+</div></section><section class="section"><div class="section-label">OTHER PARTS.</div><div class="section-content"><ul class="parts"><li><a href="proof.html">PROOF</a><span>Energy certificate checked over whole boxes of settings, grid strengths and power.</span></li><li><a href="guard.html">GUARD</a><span>The proofs compiled into C99 tables; admits, tries the next setting, or derates.</span></li><li><a href="estimator.html">ESTIMATOR</a><span>Set-membership grid-strength estimator that hands the guard an SCR interval.</span></li><li><a href="ai-guard.html">AI + GUARD</a><span>A rule or a learned policy proposes; the guard decides. Benchmark per site.</span></li><li><a href="grid-codes.html">GRID CODES</a><span>Sags, phase jumps and frequency ramps in one certificate; IEEE 2800 phase jumps.</span></li><li><a href="fleet.html">FLEET</a><span>Four inverters on one feeder: settings safe alone are not always safe together.</span></li><li><a href="thermal-unbalanced.html">THERMAL + UNBALANCED</a> <span class="state">PENDING</span><span>Device heating and unbalanced faults.</span></li></ul>
+</div></section>
+        </div>
+    </main>
+
+    <script>
+        function hfToggle(head) {
+            var content = head.nextElementSibling, arrow = head.querySelector('.arrow');
+            var isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+            content.style.maxHeight = isOpen ? '0px' : content.scrollHeight + 'px';
+            arrow.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+            head.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+    (function () {
+        if (typeof THREE === 'undefined') return;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        camera.position.z = 2;
+
+        const geometry = new THREE.PlaneGeometry(30, 30, 200, 200);
+
+        const vertexShader = `
+            varying vec2 vUv;
+            varying float vElevation;
+            uniform float uTime;
+
+            vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }
+            vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+            float snoise(vec3 v) {
+              const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+              const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+              vec3 i = floor(v + dot(v, C.yyy));
+              vec3 x0 = v - i + dot(i, C.xxx);
+              vec3 g = step(x0.yzx, x0.xyz);
+              vec3 l = 1.0 - g;
+              vec3 i1 = min(g.xyz, l.zxy);
+              vec3 i2 = max(g.xyz, l.zxy);
+              vec3 x1 = x0 - i1 + C.xxx;
+              vec3 x2 = x0 - i2 + C.yyy;
+              vec3 x3 = x0 - D.yyy;
+              i = mod289(i);
+              vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+              float n_ = 0.142857142857;
+              vec3 ns = n_ * D.wyz - D.xzx;
+              vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+              vec4 x_ = floor(j * ns.z);
+              vec4 y_ = floor(j - 7.0 * x_);
+              vec4 x = x_ * ns.x + ns.yyyy;
+              vec4 y = y_ * ns.x + ns.yyyy;
+              vec4 h = 1.0 - abs(x) - abs(y);
+              vec4 b0 = vec4(x.xy, y.xy);
+              vec4 b1 = vec4(x.zw, y.zw);
+              vec4 s0 = floor(b0) * 2.0 + 1.0;
+              vec4 s1 = floor(b1) * 2.0 + 1.0;
+              vec4 sh = -step(h, vec4(0.0));
+              vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+              vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+              vec3 p0 = vec3(a0.xy, h.x);
+              vec3 p1 = vec3(a0.zw, h.y);
+              vec3 p2 = vec3(a1.xy, h.z);
+              vec3 p3 = vec3(a1.zw, h.w);
+              vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
+              p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+              vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+              m = m * m;
+              return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+            }
+
+            void main() {
+              vUv = uv;
+              float noise = snoise(vec3(position.x * 0.8, position.y * 0.8, uTime * 0.1));
+              float smallNoise = snoise(vec3(position.x * 2.5, position.y * 2.5, uTime * 0.15)) * 0.15;
+              vElevation = noise + smallNoise;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `;
+
+        /* same Bayer dither as the template; light grays on a near-white page */
+        const fragmentShader = `
+            uniform vec3 uColor;
+            varying float vElevation;
+
+            float dither(vec2 pos, float brightness) {
+                float bayer[16];
+                bayer[0] = 0.0/16.0;  bayer[1] = 8.0/16.0;  bayer[2] = 2.0/16.0;  bayer[3] = 10.0/16.0;
+                bayer[4] = 12.0/16.0; bayer[5] = 4.0/16.0;  bayer[6] = 14.0/16.0; bayer[7] = 6.0/16.0;
+                bayer[8] = 3.0/16.0;  bayer[9] = 11.0/16.0; bayer[10] = 1.0/16.0; bayer[11] = 9.0/16.0;
+                bayer[12] = 15.0/16.0; bayer[13] = 7.0/16.0; bayer[14] = 13.0/16.0; bayer[15] = 5.0/16.0;
+
+                int x = int(mod(pos.x, 4.0));
+                int y = int(mod(pos.y, 4.0));
+                int index = x + y * 4;
+
+                float limit = 0.0;
+                if(index == 0) limit = bayer[0];
+                if(index == 1) limit = bayer[1];
+                if(index == 2) limit = bayer[2];
+                if(index == 3) limit = bayer[3];
+                if(index == 4) limit = bayer[4];
+                if(index == 5) limit = bayer[5];
+                if(index == 6) limit = bayer[6];
+                if(index == 7) limit = bayer[7];
+                if(index == 8) limit = bayer[8];
+                if(index == 9) limit = bayer[9];
+                if(index == 10) limit = bayer[10];
+                if(index == 11) limit = bayer[11];
+                if(index == 12) limit = bayer[12];
+                if(index == 13) limit = bayer[13];
+                if(index == 14) limit = bayer[14];
+                if(index == 15) limit = bayer[15];
+
+                return step(limit, brightness);
+            }
+
+            void main() {
+                float brightness = smoothstep(-1.0, 1.0, vElevation);
+                brightness = 0.6 + brightness * 0.5;
+
+                float d = dither(gl_FragCoord.xy, brightness);
+
+                vec3 color = uColor;
+                float alpha = (1.0 - d) * 0.6;
+
+                gl_FragColor = vec4(color, alpha);
+            }
+        `;
+
+        const material = new THREE.ShaderMaterial({
+            uniforms: {
+                uTime: { value: 0 },
+                uColor: { value: new THREE.Color(0xBEBEB8) }
+            },
+            vertexShader: vertexShader,
+            fragmentShader: fragmentShader,
+            transparent: true
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.rotation.x = 0;
+        scene.add(mesh);
+
+        const clock = new THREE.Clock();
+
+        function animate() {
+            material.uniforms.uTime.value = clock.getElapsedTime();
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    })();
+    </script>
+</body>
+</html>

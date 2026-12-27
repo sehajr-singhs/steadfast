@@ -1,0 +1,40 @@
+<!-- title: Holdfast / Guard -->
+<div class="def">
+    <div class="eyebrow">PART. GUARD</div>
+    <div class="def-body">The proof, compiled. <code>holdfast_guard.c</code> reads the proved tables and decides, per proposal, whether a setting may be used. It does not run the inverter; the inner current and voltage loops are unchanged.</div>
+</div>
+
+@@ WHAT IT DOES.
+<p>A proof that lives in a Python notebook does not protect anything. So the verifier exports its proofs as C tables, and the guard reads them. It is C99, no heap, no recursion. It takes a proposed (H, D), an SCR interval and a required ride-through time, and admits the proposal only if the proved time covers the requirement for every SCR in the interval.</p>
+<ul>
+    <li><code>hf_guard_admit</code> / <code>hf_guard_admit_range</code>: admit or reject one proposal against an SCR value with an error, or an SCR interval directly.</li>
+    <li><code>hf_guard_derate</code>: when nothing is admitted at the requested power, return the largest proved pre-fault power and a setting, with <code>proved = 1</code>, so the inverter can derate instead of trip.</li>
+    <li><code>hf_guard_admit_joint</code>: also takes a phase jump and a frequency ramp and checks them against the <a href="grid-codes.html">joint certificate</a> ({{nsJoint}} ns per call on the laptop).</li>
+    <li><code>hf_guard_admit_snap</code>: the old grid-point behaviour, kept so published results reproduce.</li>
+</ul>
+
+@@ TWO BUILDS.
+<p>The build that runs in OpenIBR's loop has only the grid-point tables: {{fpCode}} bytes of code ({{fpCodeOs}} bytes size-optimized) and {{fpTables}} bytes of tables. The current source carries the continuous SCR cells, the power ceiling and the joint certificate: {{gNowMSevenCode}} bytes of code and {{gNowMSevenTables}} bytes of tables on a Cortex-M7 at <code>-Os</code>. {{gNowRam}} bytes of RAM either way.</p>
+<h3>Code and table size</h3>
+{{T:guardsize}}
+
+@@ NUMBERS.
+<div class="facts">
+    <div class="fact"><b>{{guardChecks}} checks</b><span>{{guardFailed}} failed in the unit tests (<code>guard/test_guard.c</code>)</span></div>
+    <div class="fact"><b>{{nsRangePoint}} to {{nsDerateAny}} ns</b><span>per decision on a laptop, depending on the call. Not an embedded timing claim</span></div>
+    <div class="fact"><b>{{tmNetLo}} to {{tmNetHi}} ticks</b><span>per guard call at p50 inside the virtual HIL ({{tmGhz}} GHz TSC, x86)</span></div>
+    <div class="fact"><b>{{reproSame}} of {{reproN}}</b><span>published benchmarks byte-identical after the guard was extended</span></div>
+</div>
+<h3>Time per decision</h3>
+{{T:guardtime}}
+
+@@ LIMITS.
+<p class="note">From the README at build time.</p>
+{{B:limGuard}}
+<p>The guard trusts the SCR interval it is given. If the interval does not contain the true SCR, the proof does not apply. That is the <a href="estimator.html">estimator</a>'s job.</p>
+
+@@ PAPER.
+<p><a href="../site/papers/p1_continuous_scr/p1_continuous_scr.pdf">Proofs over continuous grid strength: interval certificates and a compact C guard</a> (PDF). Source: <a href="https://github.com/sehajr-singhs/holdfast/tree/main/guard"><code>guard/</code></a>.</p>
+
+@@ OTHER PARTS.
+{{B:parts}}

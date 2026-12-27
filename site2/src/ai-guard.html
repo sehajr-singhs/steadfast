@@ -1,0 +1,33 @@
+<!-- title: Holdfast / AI + Guard -->
+<div class="def">
+    <div class="eyebrow">PART. AI + GUARD</div>
+    <div class="def-body">The learned tuner proposes. The proved guard decides. The tuner can be wrong as often as it likes; what reaches the inverter's settings cannot be, inside the proof's assumptions.</div>
+</div>
+
+@@ WHY A TUNER.
+<p>Adaptive and learned tuning is where the upside is: a policy that reads the site can use less inertia where the grid is strong and more where it is weak, which one fixed setting cannot. The problem is that nothing checks it.</p>
+<p>Two tuners exist. A rule tuned on a test list, and a small learned policy: an MLP with {{mlpHidden}} hidden units that picks one of {{mlpActions}} grid settings from the estimated SCR, trained on {{mlpTrain}} SCR values. Neither is trusted. Both only propose. If the guard rejects a proposal it tries the next setting, or returns a proved power ceiling.</p>
+
+@@ BENCHMARK.
+<p>Every site, every policy, required ride-through {{benchTreqMs}} ms on all sags:</p>
+{{B:verdict}}
+<div class="legend"><span><span class="v ok"><span class="lg">rides</span><span class="sh">ok</span></span> rides every required sag</span><span><span class="v bad"><span class="lg">fails</span><span class="sh">fail</span></span> fails a required sag</span><span><span class="v none"><span class="lg">no proved setting</span><span class="sh">none</span></span> no proved setting: the guard says so instead of guessing</span></div>
+<p>Behind the guard, the rule fails {{benchGuardFails}} sites and the learned MLP fails {{learnedGuardFails}}. The rule does it with a mean inertia of {{benchGuardMeanH}} s, against {{benchFixedMeanH}} s for the fixed setting. Unchecked, the same rule fails {{benchListFails}} and the learned MLP fails {{learnedFails}}. At SCR {{benchGuardNoneScr}} the guard finds no proved setting at rated power: that site needs curtailment or a different mode, and the derate call gives the largest proved power instead of a guess.</p>
+<p>The guard is only as good as its SCR interval. With the estimate off by up to {{sweepErr}}% either way, the most guarded failures in any row of the sweep is {{sweepMaxFails}}. Inside OpenIBR's EMT loop the guard rejected the tuner's proposal in {{silRej}} of {{silRejN}} runs and never admitted a setting that then slipped ({{silAdmSlip}}).</p>
+<h3>Rule benchmark</h3>
+{{T:bench}}
+<h3>Learned policy</h3>
+{{T:learned}}
+<h3>SCR estimation error sweep</h3>
+{{T:sweep}}
+
+@@ LIMITS.
+<p class="note">From the README at build time.</p>
+{{B:limTuner}}
+<p>The tuner in the virtual HIL is a test-list rule for OpenIBR's model, not the learned policy: the learned policy outputs the generic model's damping range, which OpenIBR does not use.</p>
+
+@@ PAPER.
+<p>The benchmark and the learned policy are in the <a href="../site/whitepaper/holdfast_whitepaper.pdf">Holdfast engineering whitepaper</a> (PDF). Code: <a href="https://github.com/sehajr-singhs/holdfast/tree/main/learn"><code>learn/</code></a>, <a href="https://github.com/sehajr-singhs/holdfast/tree/main/bench"><code>bench/</code></a>.</p>
+
+@@ OTHER PARTS.
+{{B:parts}}

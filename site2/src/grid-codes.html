@@ -1,0 +1,39 @@
+<!-- title: Holdfast / Grid codes -->
+<div class="def">
+    <div class="eyebrow">PART. GRID CODES</div>
+    <div class="def-body">Grid codes ask for more than sag ride-through. This part certifies phase jumps, compares them with IEEE 2800-2022, and proves one certificate for a sag, a phase jump and a frequency ramp at the same time.</div>
+</div>
+
+@@ PHASE JUMPS.
+<p>A phase jump is when the grid voltage angle snaps to a new value, for example after a line trips. It is certified with the same energy function, and the certified maximum does not depend on H or D. Against the IEEE 2800-2022 requirement of {{ieeeReq}} degrees, {{ieeeBothOk}} of {{ieeeN}} operating points meet it in both directions. The positive direction falls short at {{ieeePosBelow}} point and the negative at {{ieeeNegBelow}}, mostly at rated power. Jumps of the certified maximum minus {{pjMargin}} degrees were simulated at {{pjPoints}} points per direction: {{pjSlips}} slips.</p>
+<figure><img src="../site/figs/f7_phasejump.png" alt="Certified maximum phase jump against SCR for three power levels, with the IEEE 2800 line"><figcaption>Source: <code>verify/phasejump.json</code>, <code>verify/phasejump_ieee.json</code>.</figcaption></figure>
+<details><summary>Phase jump against IEEE 2800-2022, per operating point</summary>{{T:ieee}}</details>
+<details><summary>Frequency events (simulation, not a certificate)</summary>{{T:freq}}</details>
+
+@@ JOINT CERTIFICATE.
+<p>One proof per H x D x SCR x P0 cell for a sag of any listed depth lasting up to the proved time, a phase jump of up to {{jTheta}} degrees at inception that is undone at clearing, and a monotone frequency ramp of up to {{jRocof}} Hz/s to a final offset of {{jDf}} Hz, all at once. The ramp enters as an input in the rotor-angle frame; the proof bounds how much it can raise the energy after clearing for any ramp shape and duration, and requires the clearing energy plus that rise to stay below the barrier.</p>
+<div class="facts">
+    <div class="fact"><b>{{jTopLowN}} of {{jCellN}}</b><span>cells have a proof with all three at {{jPLo}} to {{jPLoHi}} pu power; {{jTopRatedN}} at rated power</span></div>
+    <div class="fact"><b>{{jSoundSlips}} of {{jSoundFaults}}</b><span>faults slip at the proved time minus 1 ms, at every corner of each class</span></div>
+    <div class="fact"><b>{{jKernSame}} of {{jKernN}}</b><span>boxes where the C port of the joint kernel matches the Python reference</span></div>
+    <div class="fact"><b>{{nsJoint}} ns</b><span>per <code>hf_guard_admit_joint</code> call on the laptop</span></div>
+</div>
+<h3>Cells with a joint proof, per disturbance class and power band</h3>
+{{T:joint}}
+<h3>Soundness by simulation</h3>
+{{T:jointSound}}
+
+@@ VOLTAGE LOOP.
+<p>A voltage loop is only partly covered. The certificate stays sound for slow loops, with a time constant above a per-cell minimum of {{vlTauLo}} to {{vlTauHi}} s ({{vlSlow}} of {{vlN}} cell-sags), and with anti-windup ({{vlAw}} of {{vlN}}). For fast loops it could not be proved in any cell ({{vlFast}} of {{vlN}}). The generalization study's loops, {{vlStudyLo}} to {{vlStudyHi}} s, fall in the unproved gap.</p>
+{{T:vloopSound}}
+{{P:vloop2}}
+
+@@ LIMITS.
+{{L:RESULT_P2.md:What did not work, and limits}}
+{{L:RESULT_H3.md:Honest limits}}
+
+@@ PAPER.
+<p><a href="../site/papers/p3_joint_certificate/p3_joint_certificate.pdf">One certificate for sags, phase jumps and frequency ramps</a> (PDF). Full tables: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_P2.md"><code>RESULT_P2.md</code></a>, <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_H3.md"><code>RESULT_H3.md</code></a>.</p>
+
+@@ OTHER PARTS.
+{{B:parts}}

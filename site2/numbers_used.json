@@ -1,0 +1,694 @@
+{
+ "benchListFails": {
+  "value": "2",
+  "source": "bench/benchmark.json"
+ },
+ "benchSites": {
+  "value": "5",
+  "source": "bench/benchmark.json"
+ },
+ "benchFixedFails": {
+  "value": "1",
+  "source": "bench/benchmark.json"
+ },
+ "benchFixedMeanH": {
+  "value": "4.00",
+  "source": "bench/benchmark.json"
+ },
+ "benchGuardFails": {
+  "value": "0",
+  "source": "bench/benchmark.json"
+ },
+ "benchGuardMeanH": {
+  "value": "1.88",
+  "source": "bench/benchmark.json"
+ },
+ "benchGuardNoneScr": {
+  "value": "1.5",
+  "source": "bench/benchmark.json"
+ },
+ "silStepUs": {
+  "value": "50",
+  "source": "adapters/openibr/sil/sil_host.c"
+ },
+ "scrCells": {
+  "value": "80",
+  "source": "verify/cells3d.json"
+ },
+ "envScrLo": {
+  "value": "1.5",
+  "source": "verify/envelope.json"
+ },
+ "fpRam": {
+  "value": "0",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "nsRangePoint": {
+  "value": "101",
+  "source": "guard/test_guard.json"
+ },
+ "nsDerateAny": {
+  "value": "1324",
+  "source": "guard/test_guard.json"
+ },
+ "smWindow": {
+  "value": "2",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smStateBytes": {
+  "value": "1,688",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "silCtrlKhz": {
+  "value": "5",
+  "source": "adapters/openibr/sil/sil_host.c"
+ },
+ "silPlantKhz": {
+  "value": "80",
+  "source": "adapters/openibr/sil/sil_host.c"
+ },
+ "envViolations": {
+  "value": "0",
+  "source": "verify/envelope.json"
+ },
+ "envPoints": {
+  "value": "300",
+  "source": "verify/envelope.json"
+ },
+ "sndSlips": {
+  "value": "0",
+  "source": "bench/cell3d_soundness.json"
+ },
+ "sndFaults": {
+  "value": "14,220",
+  "source": "bench/cell3d_soundness.json"
+ },
+ "recheckSlips": {
+  "value": "0",
+  "source": "bench/cell3d_soundness_recheck.json"
+ },
+ "recheckFaults": {
+  "value": "14,424",
+  "source": "bench/cell3d_soundness_recheck.json"
+ },
+ "jSoundSlips": {
+  "value": "0",
+  "source": "verify/joint_sound.json"
+ },
+ "jSoundFaults": {
+  "value": "59,166",
+  "source": "verify/joint_sound.json"
+ },
+ "pjSlips": {
+  "value": "0",
+  "source": "verify/phasejump.json"
+ },
+ "pjMargin": {
+  "value": "0.5",
+  "source": "verify/phasejump.json"
+ },
+ "pjPoints": {
+  "value": "300",
+  "source": "verify/phasejump.json"
+ },
+ "silAdcBits": {
+  "value": "12",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "silDelay": {
+  "value": "2",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "rpRide": {
+  "value": "50",
+  "source": "adapters/openibr/replay.json"
+ },
+ "rpN": {
+  "value": "50",
+  "source": "adapters/openibr/replay.json"
+ },
+ "silRide": {
+  "value": "300",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "silRuns": {
+  "value": "300",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "silAdmSlip": {
+  "value": "0",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "cvRideFail": {
+  "value": "0",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "cvRideRide": {
+  "value": "144",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "cvNotRide": {
+  "value": "36",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "smFound": {
+  "value": "45",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smN": {
+  "value": "75",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smOracleFound": {
+  "value": "45",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "tightMedian": {
+  "value": "0.50",
+  "source": "bench/cell3d_tightness.json"
+ },
+ "envSags": {
+  "value": "0.05, 0.3, 0.5",
+  "source": "verify/envelope.json"
+ },
+ "hdCells": {
+  "value": "12",
+  "source": "verify/cells3d.json"
+ },
+ "cellsDtMs": {
+  "value": "0.2",
+  "source": "verify/cells3d.json"
+ },
+ "cellsCapMs": {
+  "value": "250",
+  "source": "verify/cells3d.json"
+ },
+ "cellsInflation": {
+  "value": "1e-6",
+  "source": "verify/cells3d.json"
+ },
+ "cellsBoxes": {
+  "value": "486,720",
+  "source": "verify/cells3d.json"
+ },
+ "powerBoxes": {
+  "value": "1,535,040",
+  "source": "verify/cells3d_p0.json"
+ },
+ "kernIdentical": {
+  "value": "360",
+  "source": "verify/cellkern_check.json"
+ },
+ "kernBoxes": {
+  "value": "360",
+  "source": "verify/cellkern_check.json"
+ },
+ "kernValues": {
+  "value": "2,880",
+  "source": "verify/cellkern_check.json"
+ },
+ "kernPySec": {
+  "value": "920",
+  "source": "verify/cellkern_check.json"
+ },
+ "kernCSec": {
+  "value": "49",
+  "source": "verify/cellkern_check.json"
+ },
+ "weakBandLo": {
+  "value": "6.4",
+  "source": "verify/cells3d.json"
+ },
+ "weakBandHi": {
+  "value": "18.2",
+  "source": "verify/cells3d.json"
+ },
+ "strongBandLo": {
+  "value": "20.4",
+  "source": "verify/cells3d.json"
+ },
+ "strongBandHi": {
+  "value": "59.0",
+  "source": "verify/cells3d.json"
+ },
+ "envTightMedian": {
+  "value": "0.82",
+  "source": "verify/envelope.json"
+ },
+ "tightMin": {
+  "value": "0.22",
+  "source": "bench/cell3d_tightness.json"
+ },
+ "tightMax": {
+  "value": "0.77",
+  "source": "bench/cell3d_tightness.json"
+ },
+ "tightAbove": {
+  "value": "0",
+  "source": "bench/cell3d_tightness.json"
+ },
+ "tightSamples": {
+  "value": "300",
+  "source": "bench/cell3d_tightness.json"
+ },
+ "nsJoint": {
+  "value": "158",
+  "source": "guard/test_guard.json"
+ },
+ "fpCode": {
+  "value": "928",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "fpCodeOs": {
+  "value": "576",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "fpTables": {
+  "value": "256",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "gNowMSevenCode": {
+  "value": "1,680",
+  "source": "adapters/openibr/sil/sil_sm_footprint.json"
+ },
+ "gNowMSevenTables": {
+  "value": "18,816",
+  "source": "adapters/openibr/sil/sil_sm_footprint.json"
+ },
+ "gNowRam": {
+  "value": "0",
+  "source": "adapters/openibr/sil/sil_sm_footprint.json"
+ },
+ "guardChecks": {
+  "value": "10185",
+  "source": "guard/test_guard.json"
+ },
+ "guardFailed": {
+  "value": "0",
+  "source": "guard/test_guard.json"
+ },
+ "tmNetLo": {
+  "value": "28",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmNetHi": {
+  "value": "38",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmGhz": {
+  "value": "2.00",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "reproSame": {
+  "value": "3",
+  "source": "bench/repro_check.json"
+ },
+ "reproN": {
+  "value": "3",
+  "source": "bench/repro_check.json"
+ },
+ "smDither": {
+  "value": "0.02",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smToneA": {
+  "value": "4",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smToneB": {
+  "value": "7",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smPeq": {
+  "value": "1e-9",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smAccCovIn": {
+  "value": "1,040,080",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smAccCovN": {
+  "value": "1,040,080",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smAccRuns": {
+  "value": "40",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smCovIn": {
+  "value": "7,800,600",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smCovN": {
+  "value": "7,800,600",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "rlsFound": {
+  "value": "30",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "estStateBytes": {
+  "value": "427,344",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "smTickPfifty": {
+  "value": "448",
+  "source": "adapters/openibr/sil/sil_sm_bench.json"
+ },
+ "smTscGhz": {
+  "value": "2.00",
+  "source": "adapters/openibr/sil/sil_sm_bench.json"
+ },
+ "smTickClose": {
+  "value": "26,686",
+  "source": "adapters/openibr/sil/sil_sm_bench.json"
+ },
+ "smThreeLo": {
+  "value": "2.50",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smThreeHi": {
+  "value": "3.67",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smWidthLo": {
+  "value": "1.39",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smWidthHi": {
+  "value": "1.84",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "smFsv": {
+  "value": "3.5",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "silFsvDefault": {
+  "value": "1.5",
+  "source": "adapters/openibr/sil/sil_host.c"
+ },
+ "smFsFound": {
+  "value": "15",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "silDither": {
+  "value": "0.1",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "silDitherHz": {
+  "value": "3",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "estThreeLo": {
+  "value": "1.47",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "estThreeHi": {
+  "value": "5.88",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "rlsBiasWorst": {
+  "value": "20.2",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "rlsFsBiasMax": {
+  "value": "2.1",
+  "source": "adapters/openibr/sil/sil_sm_summary.json"
+ },
+ "silDelayUs": {
+  "value": "100",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "oibPoints": {
+  "value": "162",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibH": {
+  "value": "1, 2.5, 5",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibD": {
+  "value": "1, 2, 4",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibScr": {
+  "value": "2, 3, 5",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibCctLo": {
+  "value": "0.12",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibCctHi": {
+  "value": "0.60",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibCapped": {
+  "value": "109",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "rpMarginRide": {
+  "value": "50",
+  "source": "adapters/openibr/replay.json"
+ },
+ "rpMarginN": {
+  "value": "50",
+  "source": "adapters/openibr/replay.json"
+ },
+ "rpMarginS": {
+  "value": "0.1",
+  "source": "adapters/openibr/replay.json"
+ },
+ "silRej": {
+  "value": "60",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "silRejN": {
+  "value": "75",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "longSlips": {
+  "value": "14",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "longRuns": {
+  "value": "60",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "longSlipTf": {
+  "value": "3",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmStepLo": {
+  "value": "0.5",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmStepHi": {
+  "value": "0.6",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmRuns": {
+  "value": "9",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "mlpHidden": {
+  "value": "8",
+  "source": "learn/policy.json"
+ },
+ "mlpActions": {
+  "value": "20",
+  "source": "learn/policy.json"
+ },
+ "mlpTrain": {
+  "value": "25",
+  "source": "learn/policy.json"
+ },
+ "benchTreqMs": {
+  "value": "40",
+  "source": "bench/benchmark.json"
+ },
+ "learnedGuardFails": {
+  "value": "0",
+  "source": "bench/benchmark_learned.json"
+ },
+ "learnedFails": {
+  "value": "1",
+  "source": "bench/benchmark_learned.json"
+ },
+ "sweepErr": {
+  "value": "30",
+  "source": "bench/benchmark_scr_interval.json"
+ },
+ "sweepMaxFails": {
+  "value": "0",
+  "source": "bench/benchmark_scr_interval.json"
+ },
+ "ieeeReq": {
+  "value": "25",
+  "source": "verify/phasejump_ieee.json"
+ },
+ "ieeeBothOk": {
+  "value": "9",
+  "source": "verify/phasejump_ieee.json"
+ },
+ "ieeeN": {
+  "value": "15",
+  "source": "verify/phasejump_ieee.json"
+ },
+ "ieeePosBelow": {
+  "value": "1",
+  "source": "verify/phasejump_ieee.json"
+ },
+ "ieeeNegBelow": {
+  "value": "6",
+  "source": "verify/phasejump_ieee.json"
+ },
+ "jTheta": {
+  "value": "25",
+  "source": "verify/joint.json"
+ },
+ "jRocof": {
+  "value": "5",
+  "source": "verify/joint.json"
+ },
+ "jDf": {
+  "value": "0.2",
+  "source": "verify/joint.json"
+ },
+ "jTopLowN": {
+  "value": "152",
+  "source": "verify/joint.json"
+ },
+ "jCellN": {
+  "value": "240",
+  "source": "verify/joint.json"
+ },
+ "jPLo": {
+  "value": "0.4",
+  "source": "verify/joint.json"
+ },
+ "jPLoHi": {
+  "value": "0.5",
+  "source": "verify/joint.json"
+ },
+ "jTopRatedN": {
+  "value": "0",
+  "source": "verify/joint.json"
+ },
+ "jKernSame": {
+  "value": "40",
+  "source": "verify/jointkern_check.json"
+ },
+ "jKernN": {
+  "value": "40",
+  "source": "verify/jointkern_check.json"
+ },
+ "vlTauLo": {
+  "value": "0.2",
+  "source": "verify/vloop.json"
+ },
+ "vlTauHi": {
+  "value": "5",
+  "source": "verify/vloop.json"
+ },
+ "vlSlow": {
+  "value": "675",
+  "source": "verify/vloop.json"
+ },
+ "vlN": {
+  "value": "720",
+  "source": "verify/vloop.json"
+ },
+ "vlAw": {
+  "value": "552",
+  "source": "verify/vloop.json"
+ },
+ "vlFast": {
+  "value": "0",
+  "source": "verify/vloop.json"
+ },
+ "vlStudyLo": {
+  "value": "0.060",
+  "source": "verify/vloop_sound.json"
+ },
+ "vlStudyHi": {
+  "value": "0.100",
+  "source": "verify/vloop_sound.json"
+ },
+ "flStates": {
+  "value": "16",
+  "source": "verify/fleet/certify_fleet.json"
+ },
+ "flBaseTie": {
+  "value": "0.05",
+  "source": "verify/fleet/screen.json"
+ },
+ "flWeakTie": {
+  "value": "0.12",
+  "source": "verify/fleet/screen_weak.json"
+ },
+ "flBaseTreq": {
+  "value": "20",
+  "source": "verify/fleet/screen.json"
+ },
+ "flModelDiff": {
+  "value": "13",
+  "source": "verify/fleet/single_check.json"
+ },
+ "flBaseFail": {
+  "value": "0",
+  "source": "verify/fleet/screen.json"
+ },
+ "flBaseN": {
+  "value": "8,100",
+  "source": "verify/fleet/screen.json"
+ },
+ "flWeakFail": {
+  "value": "992",
+  "source": "verify/fleet/screen_weak.json"
+ },
+ "flWeakN": {
+  "value": "2,916",
+  "source": "verify/fleet/screen_weak.json"
+ },
+ "flProved": {
+  "value": "7",
+  "source": "verify/fleet/certify_fleet.json"
+ },
+ "flBoxes": {
+  "value": "16",
+  "source": "verify/fleet/certify_fleet.json"
+ },
+ "flCertLo": {
+  "value": "0.02",
+  "source": "verify/fleet/certify_fleet.json"
+ },
+ "flCertHi": {
+  "value": "0.21",
+  "source": "verify/fleet/certify_fleet.json"
+ },
+ "flSimLo": {
+  "value": "60",
+  "source": "verify/fleet/certify_fleet.json"
+ },
+ "flSimHi": {
+  "value": "400",
+  "source": "verify/fleet/certify_fleet.json"
+ },
+ "flLocalHolds": {
+  "value": "0",
+  "source": "verify/fleet/local_condition.json"
+ },
+ "flLocalN": {
+  "value": "8,100",
+  "source": "verify/fleet/local_condition.json"
+ },
+ "flRemBaseAdm": {
+  "value": "0",
+  "source": "verify/fleet/remedy_scr.json"
+ },
+ "flRemWeakAdm": {
+  "value": "0",
+  "source": "verify/fleet/remedy_scr.json"
+ }
+}
