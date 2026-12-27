@@ -44,11 +44,14 @@ certified setting exists there, which is the honest answer (that site needs powe
 ## Limits
 
 - The proofs use a phasor model of one generic inverter against a Thevenin grid. EMT is used for validation only (the
-  virtual HIL section below runs the guard inside OpenIBR's EMT loop); there are no unbalanced-fault proofs, and phase
-  jumps are certified separately (`verify/phasejump.py`) and together with a sag and a frequency ramp in `verify/joint.py` (P2 below).
-
   virtual HIL section below runs the guard inside OpenIBR's EMT loop); unbalanced faults are proved in a
-  sequence-phasor model (`verify/phys/`, below), and phase jumps are certified separately (`verify/phasejump.py`).
+  sequence-phasor model (`verify/phys/`, below), and phase jumps are certified separately (`verify/phasejump.py`) and
+  together with a sag and a frequency ramp in `verify/joint.py` (P2 below).
+- The 2-state guard tables assume the inner voltage loop is slow or held. With a fast terminal-voltage regulator
+  (tau_v = 0.2 ms) the published 2-state time is not safe on stiff grids: 4 of 720 simulated members lost synchronism,
+  all near SCR 37, and 38 more had no equilibrium under that regulator (`RESULT_VLOOP2.md`). The two-timescale
+  certificate covers tau_v up to 0.1 s only in some cells, mostly at 0.5 or 0.75 of the 2-state time, and never for D
+  below 20 at rated power.
 - The C guard uses the proved cell values (`guard/holdfast_cells_autogen.h`, from `verify/export_cells.py`), so any
   (H, D) inside the table is covered by a proof at a grid SCR. SCR between grid values used to be snapped down to the
   next grid value with `proved = 0`, because CCT is not monotone in SCR (worst step down 0.004 s). It is now proved by
@@ -264,3 +267,25 @@ sh adapters/emt3/build.sh && cd adapters/emt3 && python run_emt3.py static && py
 python run_emt3.py closed && python run_emt3.py closed_pcomm1 && python make_result.py
 ```
 <!-- /EMT3 -->
+
+<!-- VLOOP2 -->
+## Fast voltage loops: two-timescale certificate (`verify/vloop2.py`)
+
+- **Model**: the 3-state EMF-lag model tau_v E' = h(delta, Vg) - E, with h the quasi-steady EMF of a terminal-voltage
+  regulator (Vref = 1 pu, closed form, clipped to [0.5, 1.25]). Composite (Kokotovic) function V_eps = W_h + c (E - h)^2
+  with W_h the reduced model's energy; the slow-flow, boundary-layer and cross-term bounds are evaluated in interval
+  arithmetic (`verify/iv.py`) over each H x D x SCR x P0 cell and sag, and one check at tau* covers every tau_v in
+  (0, tau*].
+- **Result**: the class tau_v in (0, 0.1 s], which contains the generalization study's 0.060 to 0.100 s loops, is proved
+  at half the 2-state time in 675 of 5040 cell-sags (87 of 720 at P0 = 1.0, where the old fast-loop statement had 0).
+  It needs D of 20 or more at P0 = 1.0: the bound that fails is the interconnection condition tau_v <= D / (a L) or the
+  boundary-layer energy at clearing, both reported per cell. 0 slips in 1487 simulated faults inside proved classes.
+- **Port contract**: four measurable conditions on an unknown voltage loop (rest point, EMF band during the sag,
+  first-order contraction toward the manifold after clearing, tau_c <= tau*). The study's integrator meets them
+  (measured tau_c about 0.073 s); an anti-windup lag meets them only when it is not held after clearing; a cascaded
+  voltage / current PI with a circular limiter, as implemented here, does not (its EMF falls to the floor during the sag).
+- **Side finding**: with a fast Vt regulator, the published 2-state time is not safe on stiff grids (4 losses of
+  synchronism near SCR 37 in simulation).
+
+Numbers, tables and what did not work: `RESULT_VLOOP2.md`.
+<!-- /VLOOP2 -->
