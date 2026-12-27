@@ -283,12 +283,24 @@ def load():
 # ---------- pending parts: render only if their result files exist
 PENDING = {
     "fleet": {
-        "title": "Fleet certificate",
+        "title": "Fleet: four inverters on one feeder",
         "files": ["RESULT_FLEET.md", "verify/fleet/RESULT_FLEET.md", "verify/fleet/RESULT.md"],
     },
     "joint": {
         "title": "Joint IEEE 2800 certificate, ISS proof for voltage-loop models, estimator fix",
         "files": ["RESULT_P2.md"],
+    },
+    "est": {
+        "title": "Estimator result",
+        "files": ["RESULT_EST.md", "adapters/openibr/sil/RESULT_EST.md"],
+    },
+    "fleet2": {
+        "title": "Fleet, second pass",
+        "files": ["RESULT_FLEET2.md", "verify/fleet/RESULT_FLEET2.md"],
+    },
+    "phys": {
+        "title": "Thermal limits and unbalanced faults",
+        "files": ["RESULT_PHYS.md"],
     },
 }
 
@@ -311,6 +323,22 @@ def readme_limits():
     if p1:
         items += [x for x in _bullets(p1.group(1)) if x.startswith("Not proved")]
     return items
+
+
+def readme_run():
+    """The shell commands of the README's Run section, verbatim, one string per line."""
+    t = (ROOT / "README.md").read_text(encoding="utf-8")
+    sec = re.search(r"^## Run\n(.*?)(?=^## )", t, re.S | re.M).group(1)
+    block = re.search(r"^```[^\n]*\n(.*?)^```", sec, re.S | re.M).group(1)
+    return [ln.rstrip() for ln in block.splitlines() if ln.strip()]
+
+
+def headline(md):
+    """The headline part of a result file: its '## Headline' (or Summary) section, else the text before the first '## '."""
+    m = re.search(r"^## (?:Headline|Summary|Results?|Key results?)\b[^\n]*\n(.*?)(?=^## |\Z)", md, re.S | re.M | re.I)
+    if m: return m.group(1).strip()
+    body = re.sub(r"^# .*\n", "", md, count=1)
+    return re.split(r"^## ", body, maxsplit=1, flags=re.M)[0].strip()
 
 
 def _bullets(sec):
