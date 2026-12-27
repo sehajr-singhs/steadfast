@@ -3,8 +3,10 @@
 #include "holdfast_cells_autogen.h"
 #include "holdfast_cells3d_autogen.h"
 #include "holdfast_joint_autogen.h"
+#ifndef HF_GUARD_CORE_ONLY   /* the OpenIBR SIL build compiles only the core guard (it calls hf_guard_admit_snap) */
 #include "holdfast_phys_autogen.h"
 #include "holdfast_fleet_autogen.h"
+#endif
 
 /* Point table HF_CCT[s][h][d] is certified at grid points (verify/envelope.py).
  * Cell table HF_CCT_CELL[s][j][k] is proved for every (H, D) in [H_j, H_j+1] x [D_k, D_k+1] at grid SCR s (cells.py).
@@ -190,6 +192,7 @@ hf_decision hf_guard_admit_joint(float scr_lo, float scr_hi, float p0, float H, 
     return out;
 }
 
+#ifndef HF_GUARD_CORE_ONLY
 /* ---- Physics extensions ---- */
 
 hf_limit hf_guard_current_limit(float scr_lo, float scr_hi, float p0, float H, float D, float tj0, float t_req)
@@ -281,3 +284,4 @@ hf_fleet_decision hf_guard_admit_fleet(const hf_proposal *p, float t_req, const 
     if (ok) { out.admitted = 1; out.rule = HF_FLEET_OK_TABLE; }
     return out;
 }
+#endif /* HF_GUARD_CORE_ONLY */

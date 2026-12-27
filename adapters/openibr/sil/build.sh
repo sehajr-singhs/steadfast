@@ -22,8 +22,8 @@ SRC="$OI/ieee_cigre_dll/gfm_battery_app.c \
  $OI/ieee_cigre_dll/test_harness/converter_sim.c \
  $OI/ieee_cigre_dll/test_harness/inverter_requests.c"
 # guard object exactly as the SIL links it (OpenIBR tables), plus the repo's own guard (generic tables) for footprint
-gcc -std=c99 -O2 -Wall -c -o $B/holdfast_guard_openibr.o $G/holdfast_guard.c
-gcc -std=c99 -Os -Wall -c -o $B/holdfast_guard_openibr_Os.o $G/holdfast_guard.c
+gcc -std=c99 -O2 -Wall -DHF_GUARD_CORE_ONLY -c -o $B/holdfast_guard_openibr.o $G/holdfast_guard.c
+gcc -std=c99 -Os -Wall -DHF_GUARD_CORE_ONLY -c -o $B/holdfast_guard_openibr_Os.o $G/holdfast_guard.c
 gcc -std=c99 -O2 -Wall -c -o $B/holdfast_guard_repo.o $HERE/../../../guard/holdfast_guard.c
 gcc -std=c99 -Os -Wall -c -o $B/holdfast_guard_repo_Os.o $HERE/../../../guard/holdfast_guard.c
 gcc -std=c99 -O2 -c -o $B/sil_est.o $HERE/sil_est.c
