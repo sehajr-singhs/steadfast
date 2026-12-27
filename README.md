@@ -137,6 +137,11 @@ Against the simulated CCT at 300 random off-grid points the proved value is a me
 - Guard: 426 checks, 0 failed; 181 ns for one SCR value, 282 ns for SCR +-20%, 565 to 1999 ns for a derate call on a loaded laptop (x86, -O2; not an embedded timing claim).
 - `bench/benchmark.py`, `bench/cell_soundness.py` and `bench/benchmark_learned.py` give byte-identical JSON
   (`bench/repro_check.json`); the learned benchmark now calls the legacy `hf_guard_admit_snap` it was published with.
+- The proof tables are specific to the controller model they were proved on. In EMT (RESULT_EMT3.md) the same guard
+  with OpenIBR's own tables was conservative (0 admitted-then-slipped), but with the generic tables a droop + PI
+  controller and a dVOC controller slipped at proved times, and a static worst-case setting matched or beat the
+  guarded tuner on ride-through. Each architecture needs its own reduced-model proof, and the certificate does not
+  cover parameter switches during power ramps (a minimum-damping rule is needed).
 - Not proved: that each member has a single equilibrium crossing inside the pre-fault bracket (checked at every
   simulated point, 0 violations). Rounding is not directed. SCR below 1.5 and P0 below 0.2 pu are not covered.
 
