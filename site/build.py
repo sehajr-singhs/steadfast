@@ -97,48 +97,85 @@ def table_html(head, rows, raw=False, src=None, num_from=1):
 
 
 # ---------- generated blocks
-def diagram(N, have_fleet, have_joint):
-    """Architecture: offline proof and code generation, runtime loop inside OpenIBR's EMT harness, scale and codes."""
+def diagram(N, have):
+    """Architecture: offline proof and code generation, runtime loop inside OpenIBR's EMT harness, scale, codes, physics."""
     def box(x, y, w, h, title, sub, cls="", num=""):
-        s = f'<g class="node {cls}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6"/>'
-        tx = x + 16
-        if num: s += f'<text class="num" x="{tx}" y="{y + 24}">{num}</text>'; tx += 22
+        s = f'<g class="node {cls}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3"/>'
+        tx = x + 14
+        if num: s += f'<text class="num" x="{tx}" y="{y + 24}">{num}</text>'; tx += 26
         s += f'<text class="t" x="{tx}" y="{y + 24}">{title}</text>'
         for k, line in enumerate(sub):
-            s += f'<text class="s" x="{x + 16}" y="{y + 46 + 16 * k}">{line}</text>'
+            s += f'<text class="s" x="{x + 14}" y="{y + 46 + 16 * k}">{line}</text>'
         return s + "</g>"
     def arrow(x1, y1, x2, y2, cls=""):
         return f'<line class="ar {cls}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" marker-end="url(#ah)"/>'
-    fleet_cls = "" if have_fleet else "pending"
-    fleet_sub = ["multi-inverter certificate", "see results below"] if have_fleet else ["multi-inverter certificate", "pending"]
-    codes_sub = [f"IEEE 2800 phase jump: certified per point",
-                 "joint certificate: see results below" if have_joint else "joint certificate: pending"]
+    pend = lambda k: "" if have[k] else "pending"
     g = []
     g.append('<text class="lane" x="0" y="20">OFFLINE, ONCE PER DESIGN</text>')
-    g.append(box(0, 32, 430, 98, "Proof", ["energy (Lyapunov) certificate with basin condition", "interval branch and bound, continuous SCR cells",
-                                             "certified power ceiling"], num="1"))
-    g.append(box(510, 32, 250, 98, "Generated C99 guard", ["tables from the proofs", f"no heap, {N['fpRam']} bytes RAM", f"{N['fpCode']} bytes code"], num="2"))
+    g.append(box(0, 32, 430, 98, "Proof", ["energy (Lyapunov) certificate, basin condition", "interval branch and bound over SCR cells",
+                                             "certified power ceiling"], num="01"))
+    g.append(box(510, 32, 250, 98, "C99 guard", ["tables from the proofs", f"no heap, {N['fpRam']} bytes RAM", f"{N['fpCode']} bytes code"], num="02"))
     g.append(arrow(430, 81, 504, 81))
     g.append(f'<text class="lane" x="0" y="182">RUNTIME, EVERY {N["silStepUs"]} US, INSIDE OPENIBR\'S EMT LOOP</text>')
-    g.append('<rect class="frame" x="-8" y="192" width="1016" height="190" rx="10"/>')
-    g.append(box(0, 212, 180, 92, "Estimator", ["SCR interval", "from V and I"]))
-    g.append(box(225, 212, 190, 92, "Tuner", ["adaptive or learned", "proposes (H, D)"], num="3"))
-    g.append(box(510, 212, 250, 92, "Guard", ["admit, step to next setting,", "or return a power ceiling"], cls="accent"))
-    g.append(box(805, 212, 195, 92, "OpenIBR firmware", [f"controller {N['silCtrlKhz']} kHz", f"EMT plant {N['silPlantKhz']} kHz"]))
+    g.append('<rect class="frame" x="-8" y="192" width="1016" height="190" rx="6"/>')
+    g.append(box(0, 212, 180, 92, "Estimator", ["SCR interval", "from V and I"], num="04"))
+    g.append(box(225, 212, 190, 92, "Tuner", ["rule or learned", "proposes (H, D)"], num="03"))
+    g.append(box(510, 212, 250, 92, "Guard", ["admit, try the next", "setting, or return", "a power ceiling"], cls="accent"))
+    g.append(box(805, 212, 195, 92, "OpenIBR", [f"controller {N['silCtrlKhz']} kHz", f"EMT plant {N['silPlantKhz']} kHz"]))
     g.append(arrow(180, 258, 219, 258)); g.append(arrow(415, 258, 504, 258)); g.append(arrow(760, 258, 799, 258))
     g.append(arrow(635, 130, 635, 206))
     g.append('<text class="s" x="645" y="176">tables</text>')
     g.append('<polyline class="ar" points="902,304 902,340 90,340 90,310" marker-end="url(#ah)"/>')
-    g.append(f'<text class="s" x="300" y="362">{N["silAdcBits"]}-bit ADC, sensor noise, {N["silDelay"]}-sample delay</text>')
-    g.append('<text class="num" x="880" y="370">4</text>')
-    g.append('<text class="s" x="898" y="370" font-weight="600">Virtual HIL</text>')
-    g.append('<text class="lane" x="0" y="420">SCALE AND GRID CODES</text>')
-    g.append(box(0, 432, 430, 82, "Fleet", fleet_sub, cls=fleet_cls, num="5"))
-    g.append(box(510, 432, 490, 82, "Grid codes", codes_sub, num="6"))
+    g.append(f'<text class="s" x="250" y="364">{N["silAdcBits"]}-bit ADC, sensor noise, {N["silDelay"]}-sample delay</text>')
+    g.append('<text class="num" x="800" y="370">05</text>')
+    g.append('<text class="s" x="826" y="370" font-weight="600">virtual HIL</text>')
+    g.append('<text class="lane" x="0" y="420">SCALE, GRID CODES, PHYSICS</text>')
+    g.append(box(0, 432, 300, 82, "Fleet", ["multi-inverter certificate", "and interaction screen" if have["fleet"] else "pending"], cls=pend("fleet"), num="06"))
+    g.append(box(350, 432, 320, 82, "Grid codes", ["IEEE 2800 phase jump, per point",
+                                                  "joint certificate" + ("" if have["joint"] else ": pending")], num="07"))
+    g.append(box(720, 432, 280, 82, "Thermal, unbalanced", ["device limits, unbalanced", "faults" + ("" if have["phys"] else ": pending")], cls=pend("phys"), num="08"))
     return ('<svg class="arch" viewBox="-10 0 1020 520" role="img" aria-label="Holdfast architecture: offline proof, generated guard, '
-            'runtime loop inside the OpenIBR EMT harness, fleet and grid codes">'
+            'runtime loop inside the OpenIBR EMT harness, fleet, grid codes and physics">'
             '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
             '<path d="M0,0 L10,5 L0,10 z"/></marker></defs>' + "".join(g) + "</svg>")
+
+
+def terminal_block():
+    """The README's Run commands, as terminal lines. Every line is in the HTML; the page script types them out."""
+    lines = []
+    for c in hn.readme_run():
+        m = re.match(r"^(.*?)(\s+#.*)?$", c)
+        cmd, com = m.group(1), (m.group(2) or "")
+        lines.append(f'<span class="tl"><span class="ps">$ </span><span class="cmd">{html.escape(cmd)}</span>'
+                     + (f'<span class="com">{html.escape(com)}</span>' if com else "") + "</span>")
+    return "".join(lines)
+
+
+def verdict_block():
+    """Per-site outcome of each tuning policy, from bench/benchmark.json and bench/benchmark_learned.json."""
+    bm = json.loads((ROOT / "bench/benchmark.json").read_text(encoding="utf-8"))
+    bl = json.loads((ROOT / "bench/benchmark_learned.json").read_text(encoding="utf-8"))
+    scr = [r["SCR"] for r in bm["rows"]]
+    assert scr == [r["SCR"] for r in bl["rows"]], "benchmarks use different sites"
+    pol = [("one fixed setting", bm, "fixed", ""), ("rule tuned on a test list", bm, "adaptive", ""),
+           ("learned MLP, unchecked", bl, "learned", ""),
+           ("rule + Holdfast guard", bm, "guarded", "g"), ("learned MLP + Holdfast guard", bl, "learned_guarded", "g")]
+    head = "".join(f"<th>SCR {hn.num(s)}</th>" for s in scr)
+    body = ""
+    for lab, src, key, cls in pol:
+        cells, hs = "", []
+        for r in src["rows"]:
+            v = r[key]["rides_all"]
+            if r[key]["H"] is not None: hs.append(r[key]["H"])
+            if v is True: cells += '<td><span class="v ok" title="rides every required sag"><span class="lg">rides</span><span class="sh">ok</span></span></td>'
+            elif v is False: cells += '<td><span class="v bad" title="fails a required sag"><span class="lg">fails</span><span class="sh">fail</span></span></td>'
+            else: cells += '<td><span class="v none" title="no certified setting: derate or report"><span class="lg">no proved setting</span><span class="sh">none</span></span></td>'
+        nf = sum(1 for r in src["rows"] if r[key]["rides_all"] is False)
+        body += (f'<tr class="{cls}"><th scope="row">{html.escape(lab)}</th>{cells}'
+                 f'<td class="n fc">{nf} of {len(scr)}</td><td class="n">{hn.f2(sum(hs) / len(hs))} s</td></tr>')
+    return (f'<div class="tw"><table class="verdict"><thead><tr><th>policy</th>{head}<th class="fc">fails</th><th>mean H</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div><div class="src">source: <a href="{BLOB}bench/benchmark.json"><code>bench/benchmark.json</code></a>, '
+            f'<a href="{BLOB}bench/benchmark_learned.json"><code>bench/benchmark_learned.json</code></a></div>')
 
 
 def limits_block():
@@ -155,35 +192,54 @@ def upstream_block():
     return f'<ul class="up">{rows}</ul><p class="note">Titles and states read with <code>gh</code> on {d["fetched"]}.</p>'
 
 
+INTRO = {
+    "fleet": "Several inverters on one feeder. Each one's guard only knows its own grid strength, so the question is whether settings that are safe one at a time stay safe together.",
+    "fleet2": "A second pass at the fleet question, rendered from its result file.",
+    "est": "The estimator's result file, rendered at build time.",
+    "joint": "The joint grid-code certificate, rendered from its result file.",
+    "phys": "The proofs above assume balanced faults and ignore device heating. This part adds them, rendered from its result file.",
+}
+
+
 def pending_block(name, section=None):
     """Render a pending part from its result file. If the file is missing, render nothing (an HTML comment only).
+    The headline of the result file is shown, the full file sits in a details element.
     section = (anchor, label) wraps it in a full page section."""
     got = hn.pending(name)
     if not got:
         return f"<!-- pending: {name} (no result file yet: {', '.join(hn.PENDING[name]['files'])}) -->"
     rel, md = got
-    md = re.sub(r"^# .*\n", "", md, count=1)
-    inner = (f'<h3>{html.escape(hn.PENDING[name]["title"])}</h3>'
+    head = hn.headline(md)
+    full = re.sub(r"^# .*\n", "", md, count=1)
+    inner = (f'<p>{html.escape(INTRO[name])}</p>'
+             f'<div class="md">{md_to_html(head, top=4)}</div>'
              f'<p class="note">Rendered from <a href="{BLOB + rel}"><code>{rel}</code></a> at build time.</p>'
-             f'<details><summary>Full result</summary><div class="md">{md_to_html(md, top=4)}</div></details>')
+             f'<details><summary>Full result</summary><div class="md">{md_to_html(full, top=4)}</div></details>')
     if section:
         a, lab = section
-        return f'<section class="sec" id="{a}"><div class="lab">{lab}</div><div class="body">{inner}</div></section>'
-    return f'<div class="pend">{inner}</div>'
+        return (f'<section class="section" id="{a}"><div class="section-label">{lab}</div>'
+                f'<div class="section-content"><h2>{html.escape(hn.PENDING[name]["title"])}.</h2>{inner}</div></section>')
+    return f'<div class="pend"><h3>{html.escape(hn.PENDING[name]["title"])}</h3>{inner}</div>'
 
 
 ALLOW = {"C99", "2800", "2022", "2800-2022", "1", "2", "3", "4", "5", "6", "2-D", "3-D", "#22", "#25", "#26", "#24", "#1780",
-         "#1784", "#1782", "2.0", "404"}
+         "#1784", "#1782", "2.0", "404", "01", "02", "03", "04", "05", "06", "07", "08", "06b", "2026"}
 
 
 def main():
     if "--refresh-upstream" in sys.argv: refresh_upstream()
     bk = hn.load(); N, T = bk.N, bk.T
-    have_fleet, have_joint = hn.pending("fleet") is not None, hn.pending("joint") is not None
-    blocks = {"diagram": diagram(N, have_fleet, have_joint), "limits": limits_block(), "upstream": upstream_block(),
-              "fleet": pending_block("fleet", ("fleet", "<span>Stage 5</span>Fleet")), "joint": pending_block("joint"),
-              "stageFleet": "One certificate for several inverters on a network. " + ("Results below." if have_fleet else "Pending."),
-              "stageCodes": "IEEE 2800 phase jump certified per operating point. " + ("Joint certificate results below." if have_joint else "A joint certificate is pending.")}
+    have = {k: hn.pending(k) is not None for k in hn.PENDING}
+    blocks = {"diagram": diagram(N, have), "limits": limits_block(), "upstream": upstream_block(),
+              "terminal": terminal_block(), "verdict": verdict_block(),
+              "fleet": pending_block("fleet", ("fleet", "06 Fleet.")),
+              "fleetTwo": pending_block("fleet2", ("fleet2", "06b Fleet.")),
+              "phys": pending_block("phys", ("phys", "08 Physics.")),
+              "est": pending_block("est"), "joint": pending_block("joint"),
+              "stageFleet": ('<li><a href="#fleet"><i>06</i>Fleet</a>Several inverters on one feeder: do settings that are safe alone stay safe together?</li>'
+                             if have["fleet"] else '<li><span class="pl"><i>06</i>Fleet</span>Several inverters on one feeder. Pending.</li>'),
+              "stagePhys": ('<li><a href="#phys"><i>08</i>Thermal, unbalanced</a>Device heating and unbalanced faults.</li>'
+                            if have["phys"] else '<li><span class="pl"><i>08</i>Thermal, unbalanced</span>Device heating and unbalanced faults. Pending.</li>')}
     tpl = (SITE / "template.html").read_text(encoding="utf-8")
     used = {}
 
@@ -201,15 +257,15 @@ def main():
     (SITE / "numbers_used.json").write_text(json.dumps(used, indent=1), encoding="utf-8")
     # lint: digits typed into the template itself
     text = re.sub(r"\{\{[^}]+\}\}", " ", tpl)
-    text = re.sub(r"<style>.*?</style>", " ", text, flags=re.S)
+    text = re.sub(r"<(style|script)>.*?</\1>", " ", text, flags=re.S)
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"&#?\w+;", " ", text)
     hits = sorted({w for w in re.findall(r"[#\w.\-]*\d[\w.\-]*", text) if w.strip(".") not in ALLOW})
-    print(f"wrote index.html: {len(used)} numbers from JSON, {len(T)} tables, fleet {'shown' if have_fleet else 'pending'}, "
-          f"joint {'shown' if have_joint else 'pending'}")
+    print(f"wrote index.html: {len(used)} numbers from JSON, {len(T)} tables; result files: "
+          + ", ".join(f"{k} {'shown' if v else 'pending'}" for k, v in have.items()))
     if hits: print("digits typed in template (check each is a name, not a result):", hits)
     # no em dashes
-    assert "\u2014" not in out, "em dash in output"
+    assert "\u2014" not in out and "&" + "mdash;" not in out, "em dash in output"
 
 
 if __name__ == "__main__":
