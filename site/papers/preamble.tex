@@ -1,0 +1,37 @@
+% Shared preamble for the Holdfast short papers (same look as the whitepaper).
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=24mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\definecolor{acc}{HTML}{2353D8}
+\definecolor{ink3}{HTML}{8A8A8A}
+\definecolor{ink2}{HTML}{555555}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\titleformat{\section}{\large\bfseries}{\color{acc}\thesection}{10pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\color{acc}\thesubsection}{8pt}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\newif\iffleettwodone
+\newif\ifphysdone
+\input{gen/numbers.tex}
+\input{gen/pending.tex}
+\newcommand{\papertitle}[2]{{\color{acc}\small\bfseries HOLDFAST TECHNICAL NOTE #1 \quad\color{ink3} December 2026, draft}\\[6pt]
+{\LARGE\bfseries #2}\\[8pt]
+{\normalsize Sehaj Randhir Singh \quad\color{ink3}\href{https://github.com/sehajr-singhs/holdfast}{github.com/sehajr-singhs/holdfast}}\par
+\vspace{2pt}\noindent\rule{\linewidth}{0.6pt}}
+\newcommand{\numbersnote}{{\small\color{ink2} Every number in this note is a macro written by \texttt{make\_numbers.py} from the repository's result files. The full paper is the Holdfast engineering whitepaper.}\par}
+\newcommand{\credits}{\section*{Credits}\small OpenIBR is Heron Power's open-source grid-forming inverter firmware (Apache 2.0, copyright 2025 Heron Power Electronics Company). Holdfast links it at build time and does not copy it. The related \href{https://github.com/sehajr-singhs/gfm-ride-through-generalization}{ride-through generalization study} is advised by Dr.\ Ulrich M\"unz and the Advanced Control and Optimization group at Siemens Technology, Princeton. It uses a public pilot inverter model only. The code and results in this note are the author's.\normalsize}

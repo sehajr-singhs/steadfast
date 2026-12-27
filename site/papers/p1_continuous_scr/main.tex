@@ -1,0 +1,97 @@
+% Holdfast technical note 1. Every number is a macro from gen/numbers.tex (make_numbers.py).
+\input{../preamble.tex}
+\begin{document}
+\papertitle{1}{Proofs over continuous grid strength:\\[2pt] interval certificates and a 1\,KB guard}
+
+\paragraph{Abstract.}
+A grid-forming inverter setting is usually approved by simulating a list of faults at a few grid strengths. This note proves ride-through over whole boxes instead: every inertia $H$, damping $D$ and grid strength SCR inside a cell, every sag depth in the class, and every fault up to a proved length. SCR is a proof dimension, so values between grid points are covered rather than snapped. A second table adds pre-fault power, which gives a certified power ceiling when nothing is proved at rated power. The proofs are compiled into C99 tables and read by a guard with no heap and no recursion. The guard build that runs in OpenIBR's loop is \hffpCode{} bytes of code; the current source with the continuous tables is \hfgNowMSevenCode{} bytes of code plus \hfgNowMSevenTablesKb\,KB of tables on a Cortex-M7. Through the compiled guard, \hfsndFaults{} faults at the proved time minus 1\,ms gave \hfsndSlips{} slips. The price is conservatism: the proved time is a median \hftightMedian{} of the simulated limit.
+
+\numbersnote
+
+\section{Model and the statement proved}
+The inverter is a virtual synchronous machine against a Thevenin grid in phasor form (\texttt{verify/model.py}):
+\begin{equation}
+\dot\delta = \omega_0 w, \qquad 2H\dot w = P_0 - P(\delta) - D w,
+\end{equation}
+with $\omega_0 = 2\pi\cdot\hfmodelHz$\,rad/s, internal EMF $E = \hfmodelE$\,pu behind a virtual reactance $X_V = \hfmodelXv$\,pu, and a grid $V_g$ behind $R + jX_g$ with $R = \hfmodelR$\,pu and $X_g = 1/\mathrm{SCR}$. A circular current limiter keeps $|I| \le \hfmodelImax$\,pu. A fault sags $V_g$ to $V_f$ for a time $T_f$.
+
+After clearing, $W(\delta, w) = H w^2 + V(\delta)$ with $V(\delta) = \omega_0^{-1}\int_{\delta_s}^{\delta}(P(s) - P_0)\,ds$ cannot increase, since $\dot W = -Dw^2$. A clearing state is certified if its energy is below that of the unstable equilibrium and it lies inside the angle bracket $(\delta_s - 2\pi, \delta_u)$. The second condition, the basin condition, matters: without it a state past $\delta_u$ can show low energy and be certified by mistake.
+
+The statement proved for a cell (a box in $H \times D \times X_g$, and in the power table also $P_0$) is: for every parameter point in the box, every sag depth in $\{\hfenvSags\}$\,pu and every fault of length up to $T$, the angle never reaches a bound $u_{lo}$ after clearing, where $u_{lo}$ is at or below the unstable equilibrium of every member of the box.
+
+\section{From points to boxes}
+\begin{itemize}
+\item \textbf{Fault-on enclosure.} Validated first-order interval integration with $H$, $D$, $X_g$ and $P_0$ all intervals, step \hfcellsDtMs\,ms, cap \hfcellsCapMs\,ms. Power over an angle box and an $X_g$ box is bounded by corner values plus Lipschitz pads in both.
+\item \textbf{Post-fault check.} $V$ is built against a lower bound of $P - P_0$ over the whole $X_g$ and $P_0$ box, so one energy check covers every member.
+\item \textbf{Initial state.} With $X_g$ and $P_0$ as intervals the pre-fault equilibrium is not a point. The proof starts from an angle interval that brackets it for every member, found from the sign of the same rigorous bounds.
+\item \textbf{Branch and bound} splits $H$ and $D$ until the check passes.
+\item \textbf{Float edges.} Each proof runs on the cell inflated by a relative \hfcellsInflation{} in $X_g$ and $P_0$, so the guard's float tables and float comparisons stay inside what was proved.
+\end{itemize}
+
+The grid is \hfscrCells{} SCR cells (\hfscrSub{} of equal $X_g$ width per grid interval, from SCR \hfenvScrLo{} to infinity) times \hfhdCells{} $(H, D)$ cells: \hfcellsBoxes{} boxes for the rated table. The power table adds $P_0$ cells from \hfpLo{} to \hfpHi\,pu (\hfpowerBoxes{} boxes). A C port of the box integrator gives exactly the Python values: \hfkernIdentical{} of \hfkernBoxes{} random boxes and all \hfkernValues{} rated-table values (\hfkernPySec\,s in Python, \hfkernCSec\,s in C).
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.78\linewidth]{../../whitepaper/figs/f5_scr_cells.pdf}
+\caption{Proved ride-through per SCR cell for four inertia cells. Each step holds for every SCR, $H$ and $D$ inside its cell and every sag. Source: \texttt{verify/cells3d.json}.}
+\end{figure}
+
+\section{What the tables say}
+In the weakest SCR band the proved time at rated power is \hfweakBandLo{} to \hfweakBandHi\,ms depending on the $(H, D)$ cell; in the strongest it is \hfstrongBandLo{} to \hfstrongBandHi\,ms (Table~\ref{tab:rated}). Inertia buys the most. Across the damping cells of one inertia cell the proved time changes little.
+
+The power table answers a different question: if no setting is proved at rated power, how much power is? Table~\ref{tab:ceil} lists the largest proved power cell per SCR band and required time. In the weakest band at a 40\,ms requirement it is \hfceilWeakForty\,pu. Long requirements run into the \hfcellsCapMs\,ms cap and the first-order enclosure, so at the longest required time most bands have no proved power at all.
+
+\begin{table}[h]\caption{Proved ride-through at rated power [ms], minimum over each SCR band.}\label{tab:rated}\input{gen/tab_rated.tex}\end{table}
+\begin{table}[h]\caption{Largest proved power cell [pu] per SCR band and required time, any $(H, D)$.}\label{tab:ceil}\input{gen/tab_ceiling.tex}\end{table}
+
+\section{The guard}
+The verifier exports its proofs as C tables, and \texttt{guard/holdfast\_guard.c} reads them. It is C99, no heap, no recursion, no RAM of its own.
+\begin{itemize}
+\item \texttt{hf\_guard\_admit\_range(scr\_lo, scr\_hi, H, D, t\_req)} admits only if every SCR in the interval is covered and the minimum proved time over the overlapping cells is at least \texttt{t\_req}. A point SCR is an interval of zero width.
+\item \texttt{hf\_guard\_derate} searches downward from the requested power cell and returns the largest power, and a setting, for which \texttt{t\_req} is proved over the whole SCR interval. The inverter can derate instead of trip.
+\item The old snap-down path is kept as \texttt{hf\_guard\_admit\_snap}, so published results reproduce: \hfreproSame{} of \hfreproN{} published benchmark outputs are byte-identical.
+\end{itemize}
+Unit tests: \hfguardChecks{} checks, \hfguardFailed{} failed. Time per decision on a laptop is \hfnsRangePoint{} to \hfnsDerateAny\,ns depending on the call (Table~\ref{tab:gt}). That is x86 under Windows with other jobs running, not an embedded timing claim.
+
+On size, two builds matter (Table~\ref{tab:gs}). The build used in OpenIBR's loop has only grid-point tables and is \hffpCode{} bytes of code at \texttt{-O2} (\hffpCodeOs{} at \texttt{-Os}), which is where the ``1\,KB'' in the title comes from. The current source also carries the continuous SCR cells, the power table and the joint certificate of note 3: \hfgNowMSevenCode{} bytes of code and \hfgNowMSevenTables{} bytes of tables on a Cortex-M7 at \texttt{-Os}. The tables, not the code, dominate.
+
+\begin{table}[h]\caption{Guard time per decision (laptop, x86).}\label{tab:gt}\input{gen/tab_guardtime.tex}\end{table}
+\begin{table}[h]\caption{Object sizes from the compilers.}\label{tab:gs}\input{gen/tab_guardsize.tex}\end{table}
+
+\section{Checks}
+\paragraph{Soundness through the compiled guard.} Every sample sits strictly inside proved cells and is simulated (RK4) at the proved time minus 1\,ms on all sags (Table~\ref{tab:snd}). \hfsndFaults{} faults, \hfsndSlips{} slips. The bracket column checks the one assumption that is not proved (Section~\ref{sec:lim}). A recheck with a new seed and a guard rebuilt from source: \hfrecheckFaults{} faults, \hfrecheckSlips{} slips.
+
+\paragraph{Tightness.} At \hftightSamples{} random off-grid points the proved value is a median \hftightMedian{} of the simulated limit (range \hftightMin{} to \hftightMax). Proved values above the simulated limit: \hftightAbove. At grid points the older point certificate reaches a median \hfenvTightMedian{}; the box proofs pay for covering everything in between.
+
+\paragraph{Against the old guard.} The old guard snapped SCR down to a grid value and returned a number that was not proved for the true SCR. Over \hfsnapSamples{} random settings the proved value is a median \hfsnapMedian{} times the old one (range \hfsnapMin{} to \hfsnapMax), lower in \hfsnapBelow{} cases.
+
+\begin{table}[h]\caption{Soundness of the SCR cells through the C guard, at the proved time minus 1\,ms.}\label{tab:snd}\input{gen/tab_soundness.tex}\end{table}
+
+\section{Use: a tuner behind the guard}
+The repo's benchmark has \hfbenchSites{} sites and a required ride-through of \hfbenchTreqMs\,ms on every sag (Table~\ref{tab:bench}). A rule tuned on the shallow sag fails \hfbenchListFails{} sites once the deep sags are applied; one fixed setting fails \hfbenchFixedFails{} with a mean $H$ of \hfbenchFixedMeanH\,s. Behind the guard the rule fails \hfbenchGuardFails{} with a mean $H$ of \hfbenchGuardMeanH\,s, and at SCR \hfbenchGuardNoneScr{} the guard reports that no setting is proved at rated power. A learned MLP fails \hflearnedFails{} unchecked and \hflearnedGuardFails{} behind the guard (Table~\ref{tab:learned}).
+
+The guard trusts the SCR interval it is given. With the estimate off by up to \hfsweepErr\% either way and the whole interval required, the most guarded failures in any row of the sweep is \hfsweepMaxFails{} (Table~\ref{tab:sweep}). Where the true SCR falls outside the interval, the proof does not cover the true grid; the sweep still simulates on the true SCR. Note 2 replaces the assumed interval with an estimator.
+
+\begin{table}[h]\caption{Rule benchmark.}\label{tab:bench}\input{gen/tab_bench.tex}\end{table}
+\begin{table}[h]\caption{Learned policy.}\label{tab:learned}\input{gen/tab_learned.tex}\end{table}
+\begin{table}[h]\caption{SCR estimation error, learned policy behind the interval guard.}\label{tab:sweep}\input{gen/tab_sweep.tex}\end{table}
+
+\clearpage
+\section{Limits}\label{sec:lim}
+\begin{itemize}
+\item One generic inverter, phasor model. Not EMT, not hardware. Note 2 checks the guard inside an EMT loop, but with OpenIBR's own machine model and grid-point tables only.
+\item Not proved: that $P - P_0$ has a single up-crossing inside the pre-fault bracket for every member of a box (no second equilibrium pair inside it). It held at every simulated point (the bracket column of Table~\ref{tab:snd}), but that is sampling.
+\item Float rounding is not directed. The \hfcellsInflation{} inflation covers the table edges and the guard's float math, not every operation inside the proof. The margins are much larger than rounding error, but that is an argument, not a proof.
+\item Conservative: a median \hftightMedian{} of the simulated limit off the grid points.
+\item The $(H, D)$ range is fixed by the table (\hfenvHLo{} to \hfenvHHi\,s, \hfenvDLo{} to \hfenvDHi); outside it the guard rejects. SCR below \hfenvScrLo{} and power below \hfpLo\,pu are not covered. Proved times are capped at \hfcellsCapMs\,ms.
+\item The derated setting assumes the inverter really runs inside the returned power cell. If the source drops below the cell, the supervisor has to query the guard again.
+\item The guard is only as good as its SCR interval.
+\end{itemize}
+
+\credits
+
+\begin{thebibliography}{9}\small
+\bibitem{khalil} H. K. Khalil, \emph{Nonlinear Systems}, 3rd ed. Prentice Hall, 2002.
+\bibitem{chiang} H.-D. Chiang, \emph{Direct Methods for Stability Analysis of Electric Power Systems}. Wiley, 2011.
+\end{thebibliography}
+\nocite{khalil,chiang}
+\end{document}

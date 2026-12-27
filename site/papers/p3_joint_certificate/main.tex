@@ -1,0 +1,89 @@
+% Holdfast technical note 3. Every number is a macro from gen/numbers.tex (make_numbers.py).
+\input{../preamble.tex}
+\begin{document}
+\papertitle{3}{One certificate for sags, phase jumps\\[2pt] and frequency ramps}
+
+\paragraph{Abstract.}
+Grid codes such as IEEE 2800-2022 ask an inverter to ride through voltage sags, phase jumps and frequency ramps, and in a real fault these arrive together. This note extends the box certificate of note 1 to one disturbance class that contains all three: a sag of any length up to the proved time, a phase jump of up to $\pm\hfjTheta$ degrees at fault inception that is undone at clearing, and a monotone frequency deviation with rate of change up to \hfjRocof\,Hz/s and final offset up to \hfjDf\,Hz. The frequency part enters as a bounded input whose total effect on the energy is bounded independently of the ramp's shape and duration. The result is useful at part load and weak at rated power: with all three disturbances, \hfjTopLowN{} of \hfjCellN{} cells have a proof at \hfjPLo{} to \hfjPLoHi\,pu and \hfjTopRatedN{} at rated power. Simulation at every corner of each class, at the proved time minus 1\,ms, gave \hfjSoundSlips{} slips in \hfjSoundFaults{} faults. A second question, whether the certificate survives a voltage control loop, gets a partial answer: yes for slow loops and with anti-windup, unproved for fast loops.
+
+\numbersnote
+
+\section{Point-by-point phase jumps}
+The starting point is the per-point phase jump certificate (\texttt{verify/phasejump.py}). A jump of size $\theta$ moves the rotor angle to $\delta_s + \theta$ with $w = 0$ on a healthy grid, so the jump is certified when $V(\delta_s + \theta) < V(\delta_u)$ and the angle stays in the basin. This does not depend on $H$ or $D$. Against the \hfieeeReq\,degree requirement, \hfieeeBothOk{} of \hfieeeN{} operating points meet it in both directions; the positive direction falls short at \hfieeePosBelow{} point and the negative at \hfieeeNegBelow, mostly at rated power (Table~\ref{tab:ieee}). It is a jump without a sag, and frequency events were only simulated. The joint certificate below closes that gap for a defined class.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.8\linewidth]{../../whitepaper/figs/f7_phasejump.pdf}
+\caption{Certified maximum phase jump per point. Source: \texttt{verify/phasejump.json}.}
+\end{figure}
+
+\section{The joint disturbance class}
+All at once: the grid voltage sags to $V_f \in \{\hfenvSags\}$\,pu for any time up to $T$; a phase jump of any size up to $\pm\theta_m$ at inception, undone at clearing; and a grid frequency deviation that starts at zero, moves monotonically, with any shape and duration, to a final offset of at most $\Delta f_m$, with $|\mathrm{ROCOF}| \le r$ at every instant, then stays there. The proved time $T$ holds for every member of the cell ($H \times D \times X_g \times P_0$).
+
+\section{Method}
+In the rotor-angle frame of the nominal reference the frequency deviation is an input in the angle equation, $\dot\delta = \omega_0(w - w_g(t))$ with $w_g = \Delta f / f_0$.
+
+\paragraph{Fault-on.} Validated interval integration as in note 1, with the input bounded by $|w_g(t)| \le \min(\rho t, w_m)$, $\rho = r/f_0$, $w_m = \Delta f_m / f_0$. The jump size is a proof dimension: slices of \hfjSlice\,degrees, each starting from the pre-fault bracket shifted by the slice, with the clearing box shifted back.
+
+\paragraph{Post-fault.} With $\tilde w = w - w_g(t)$ the system is the healthy one with a moving power $p(t) = P_0 - D w_g(t)$ and an inertial input $-2H\dot w_g$. Take $W = H\tilde w^2 + V_{p(t)}(\delta)$, with $V$ built against a lower bound of $P - p$ over $p \in [P_0 - D w_m, P_0 + D w_m]$ and one reference angle $u_{lo}$ for all $p$. Along trajectories
+\begin{equation}
+\dot W \le \frac{H^2 \dot w_g^2}{D} + \frac{(u_{lo} - \delta_L)\,D\,|\dot w_g|}{\omega_0},
+\end{equation}
+where $\delta_L$ is a left barrier where a lower bound of $V_p$ is non-negative for every $p$. Because $\dot w_g^2 \le \rho|\dot w_g|$ and, for a monotone deviation, $\int|\dot w_g|\,dt \le w_m$, the total rise after clearing is at most
+\begin{equation}
+\Delta W = \frac{H^2}{D}\rho\,w_m + \frac{(u_{lo} - \delta_L)\,D\,w_m}{\omega_0},
+\end{equation}
+whatever the ramp's duration. If $\sup W$ at clearing plus $\Delta W$ is below zero, the angle can reach neither $u_{lo}$ nor $\delta_L$.
+
+\paragraph{Grid.} \hfjNsub{} $X_g$ cells per grid SCR interval, $P_0$ cells from \hfjPLo{} to \hfjPHi\,pu, branch and bound on $H$ and $D$, step \hfjDtMs\,ms, cap \hfjCapMs\,ms: \hfjBoxes{} boxes, \hfjSec\,s on a laptop with the C kernel. The C kernel matches the Python reference on \hfjKernSame{} of \hfjKernN{} random boxes.
+
+\section{Results}
+Table~\ref{tab:joint} gives, per disturbance class and power cell, how many of the \hfjCellN{} $(X_g, H, D)$ cells have a proof and the median proved time over them. Read against the two requirement values already in the repo, a \hfjTheta\,degree jump and a \hfjRocof\,Hz/s ROCOF:
+\begin{itemize}
+\item Sag only, rated power: \hfjSagRatedN{} of \hfjCellN{} cells proved, median \hfjSagRatedMed\,ms.
+\item Sag plus a \hfjTheta\,degree jump, rated power: \hfjJumpRatedN{} of \hfjCellN, median \hfjJumpRatedMed\,ms. Part-load cells are all proved.
+\item Sag plus jump plus \hfjRocof\,Hz/s to \hfjDf\,Hz: \hfjTopLowN{} of \hfjCellN{} at \hfjPLo{} to \hfjPLoHi\,pu (median \hfjTopLowMed\,ms), \hfjTopRatedN{} at rated power.
+\end{itemize}
+So the joint class is certified at part load and mostly not at rated power. The certificate does not cite IEEE 2800 clauses: the standard's text was not available when this was done, and the two values above are the ones the repo already used. The required sag durations are left to the caller; the guard compares the proved time with whatever \texttt{t\_req} it is given.
+
+\begin{table}[h]\caption{Joint certificate: cells with a proof out of all cells, then the median proved time [ms], per power cell.}\label{tab:joint}\input{gen/tab_joint.tex}\end{table}
+
+\paragraph{Soundness.} One random member of every cell with a proof above 1\,ms, at the proved time minus 1\,ms, at every corner of its class (jump at $-\theta_m$, 0 and $+\theta_m$; ramp at full ROCOF up and down, and at a quarter ROCOF down). \hfjSoundFaults{} faults, \hfjSoundSlips{} slips (Table~\ref{tab:jsound}). Corners are not the whole class; the proof covers the class, the simulation only samples it.
+
+\begin{table}[h]\caption{Soundness of the joint certificate by simulation.}\label{tab:jsound}\input{gen/tab_jointSound.tex}\end{table}
+
+\paragraph{Guard.} \texttt{hf\_guard\_admit\_joint(scr\_lo, scr\_hi, p0, H, D, t\_req, theta, rocof, df)} uses every stored class that contains the request and returns the largest bound, since each is a proof. It rejects requests outside every class. \hfnsJoint\,ns per call on the laptop over an SCR $\pm$20\% interval.
+
+\paragraph{What did not work.} A first version let the jump at clearing be independent of the jump at inception. With a \hfjTheta\,degree jump it proved \hfjIndepJumpCells{} cells. The kept class undoes the inception jump at clearing; a jump that persists after clearing is covered only without a sag, by the point certificate. In that first run the classes with a final frequency offset of \hfjBigDf\,Hz or more proved \hfjBigDfCells{} cells: damping against the nominal frequency turns a persistent offset into a power shift of $D\,\Delta f / f_0$, and the energy bound uses the whole strip width.
+
+\section{Does the certificate survive a voltage loop?}
+The two-state model holds the EMF magnitude fixed. Real grid-forming controls have a voltage loop. The three-state family (\texttt{verify/vloop.py}) makes $E$ a state, $\tau_v \dot E = E_{ref} - E$, where during the fault the controller may put $E_{ref}$ anywhere in $[1, \hfvlEmax]$ and after clearing $E_{ref} = 1$. A composite function $V_3 = W + c(E - 1)^2$ with $c$ chosen from a Lipschitz bound of $P$ in $E$ is non-increasing after clearing, so the two-state barrier holds if it holds for $V_3$ at clearing. ``Covered'' means the proved time is at least \hfvlQ{} of the two-state time $T_2$ of the same cell. Over \hfvlN{} cell-sags at rated power:
+\begin{itemize}
+\item \textbf{Fast loop} (every $\tau_v$ below some $\tau^\star$): covered in \hfvlFast{} of \hfvlN. With $E$ free in its range the proved time is a median \hfvlFastMed{} of $T_2$ (range \hfvlFastLo{} to \hfvlFastHi). Under current limiting a higher EMF lowers the power at a given angle, so the rotor accelerates more during the fault.
+\item \textbf{Slow loop} (every $\tau_v$ above a per-cell minimum): covered in \hfvlSlow{} of \hfvlN, with that minimum between \hfvlTauLo{} and \hfvlTauHi\,s.
+\item \textbf{Anti-windup} (reference held while the limiter is active): proved for every $\tau_v$ in \hfvlAw{} of \hfvlN.
+\end{itemize}
+The loops of the ride-through generalization study have effective time constants of \hfvlStudyLo{} to \hfvlStudyHi\,s, inside the gap between what is proved for fast and slow loops, and their integrator keeps $E$ away from 1 after clearing. So the study's zero false certifications remain a sweep result, not a proof. Simulation at one random member per cell-sag (Table~\ref{tab:vsound}), including cases outside the proved family: \hfvlSoundFaults{} faults, \hfvlSoundSlips{} slips.
+
+\begin{table}[h]\caption{Voltage-loop family, simulation at the proved time minus 1\,ms.}\label{tab:vsound}\input{gen/tab_vloopSound.tex}\end{table}
+
+\clearpage
+\begin{table}[h]\caption{Point-by-point phase jump against the IEEE 2800-2022 requirement.}\label{tab:ieee}\input{gen/tab_ieee.tex}\end{table}
+
+\section{Limits}
+\begin{itemize}
+\item Phasor model of one inverter on a Thevenin grid. Not EMT, not hardware. The joint certificate has not been run inside OpenIBR's loop.
+\item The frequency part is weak: final offsets up to \hfjDf\,Hz only. Larger offsets, and jumps that persist after clearing together with a sag, are outside the class.
+\item At rated power the full joint class has \hfjTopRatedN{} proved cells. The result is a part-load result.
+\item Voltage loop: the fast-loop statement could not be proved for any cell. The study's loops sit in the gap.
+\item No IEEE 2800 clause numbers are cited; the requirement values are the ones the repo already used.
+\item Same assumptions as note 1: one equilibrium crossing in the pre-fault bracket (sampled, not proved), rounding not directed, proved times capped at \hfjCapMs\,ms.
+\end{itemize}
+
+\credits
+
+\begin{thebibliography}{9}\small
+\bibitem{ieee2800} IEEE Std 2800-2022, \emph{IEEE Standard for Interconnection and Interoperability of Inverter-Based Resources (IBRs) Interconnecting with Associated Transmission Electric Power Systems}.
+\bibitem{chiang} H.-D. Chiang, \emph{Direct Methods for Stability Analysis of Electric Power Systems}. Wiley, 2011.
+\end{thebibliography}
+\nocite{ieee2800,chiang}
+\end{document}
