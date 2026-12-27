@@ -136,7 +136,7 @@
   "source": "verify/cellkern_check.json"
  },
  "nsJoint": {
-  "value": "158",
+  "value": "149",
   "source": "guard/test_guard.json"
  },
  "gNowMSevenCode": {
@@ -152,7 +152,7 @@
   "source": "adapters/openibr/sil/sil_sm_footprint.json"
  },
  "guardChecks": {
-  "value": "10185",
+  "value": "16456",
   "source": "guard/test_guard.json"
  },
  "guardFailed": {
@@ -160,11 +160,11 @@
   "source": "guard/test_guard.json"
  },
  "nsRangePoint": {
-  "value": "101",
+  "value": "88",
   "source": "guard/test_guard.json"
  },
  "nsDerateAny": {
-  "value": "1324",
+  "value": "1187",
   "source": "guard/test_guard.json"
  },
  "fpCodeOs": {
