@@ -52,44 +52,10 @@ certified setting exists there, which is the honest answer (that site needs powe
   the 3-D cells (see the P1 section below); the old behaviour is kept as `hf_guard_admit_snap`.
 - The benchmark's adaptive policy is a rule; the learned policy is in `learn/` (see below).
 - The guard takes an SCR interval and requires every SCR in it to be covered. The proof only holds if the interval
-  really contains the true SCR. The SIL estimator (`adapters/openibr/sil/sil_est.c`) gives such an interval, but its
-  bound is empirical (1.5 times the largest fit residual), its published point estimate is biased low by 12 to 20% for
-  SCR 1.5 to 5 (cause: voltage ADC clipping; fixed with a wider-range estimator channel, see P2), and its state is too
-  large for many DSPs as written.
-
-  bound is empirical (1.5 times the largest fit residual), its point estimate is biased low by 12 to 20% for SCR 1.5 to
-  5 (with the default ADC range, which clips; see `RESULT_EST.md`), and its state is too large for many DSPs as written.
-  The set-membership estimator (`SIL_EST=sm`, below) gives an interval with a derived bound under stated assumptions.
-
-## Proof between grid points (`verify/cells.py`)
-
-The guard table above is certified at grid points. `cells.py` proves a ride-through time for every (H, D) inside each
-grid cell at once: validated interval integration of the fault-on trajectory with H and D as intervals, an analytic
-Lipschitz bound on the limiter's power curve, the energy certificate checked on the whole enclosure at every step,
-and branch and bound (cells split up to 3 times). Result over all 60 cells (`verify/cells.json`): the proved value is a
-median 77% of the corner minimum (range 10% to 83%). SCR is fixed per run here (SCR between grid values is now covered by
-`verify/cells3d.py`, below), and float rounding is not directed (margins are far larger than rounding error).
-
-Compiled into the guard, the cells were checked end to end (`bench/cell_soundness.py`): 400 random (H, D) settings
-strictly between grid points at grid SCRs, each simulated at its proved time minus 1 ms for all three sag depths:
-1,185 faults, 0 slips (`bench/cell_soundness.json`). The benchmark results are unchanged with the new guard.
-
-## OpenIBR adapter (`adapters/openibr/`)
-
-Certifies Heron Power's open OpenIBR controller (through a corrected phasor model of its machine model) over 162
-settings and replays the certified boundary in OpenIBR's own EMT test harness: 50 of 162 points replayed (100 EMT
-runs), 50 of 50 ride through at the certified time and 50 of 50 at the certified time plus 0.1 s. See
-`adapters/openibr/RESULT_openibr.md`. Requires a local OpenIBR clone with the harness patch from
-[openibr-ride-through](https://github.com/sehajr-singhs/openibr-ride-through).
-
-## Virtual HIL: the guard inside OpenIBR's EMT loop (`adapters/openibr/sil/`)
-
-Software in the loop at a fixed 50 us step. `sil_host.c` links OpenIBR's own test-harness plant (80 kHz network and converter)
-and its controller (5 kHz) from a local checkout, and runs the compiled C guard every 50 us behind a 12-bit ADC model with
-sensor noise, a 2-sample transport delay (also seen by OpenIBR's controller), and an online grid strength estimator (RLS with a
-worst-case error interval, needs a 0.1 pu reactive dither). The guard source is unchanged; its tables are regenerated from the
-OpenIBR certificate (`adapters/openibr/envelope_openibr.json`). Full tables and limits: `RESULT_SIL.md`.
-
+  really contains the true SCR. The set-membership estimator (`adapters/openibr/sil/sil_est_sm.c`, RESULT_EST.md) gives
+  an interval that is guaranteed under its stated noise model (Gaussian sensor noise with known sigma, a 2% model-error
+  term checked on one harness, constant grid EMF within each 2 s window); it needs a 3.5 pu voltage ADC range. The
+  earlier RLS estimator (`sil_est.c`) has an empirical bound and is kept for the published SIL results.
 - Estimator, 40 runs (SCR 1.5 to 10, 5 seeds): the interval held the true SCR at every pre-fault step in 40 of 40 runs. The
   point estimate reads the grid weaker than it is by 12 to 20% (mean) for SCR 1.5 to 5, and is within 1% at SCR 10. The
   intervals are wide (SCR 3: 1.47 to 5.88 at worst), so the guard found no certified setting at SCR 1.5, 2 and 3.
