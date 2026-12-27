@@ -1,1 +1,1 @@
-{"checks": 10185, "checks_failed": 0, "ns_admit_rel_err_0.2": 216.1, "ns_range_point": 100.8, "ns_range_pm20pct": 177.2, "ns_derate_fixed_HD": 310.0, "ns_derate_any_HD": 1324.0, "ns_joint_pm20pct": 158.3, "sink": 2.46618e+06}
+{"checks": 15370, "checks_failed": 0, "ns_admit_rel_err_0.2": 192.7, "ns_range_point": 101.8, "ns_range_pm20pct": 172.9, "ns_derate_fixed_HD": 321.0, "ns_derate_any_HD": 1377.0, "ns_joint_pm20pct": 157.4, "ns_current_limit": 2914.0, "ns_admit_fault_LL": 184.1, "ns_admit_fault_ANY": 636.0, "sink": 4.08377e+06}

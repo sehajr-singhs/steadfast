@@ -7,6 +7,7 @@
 #include "holdfast_cells_autogen.h"
 #include "holdfast_cells3d_autogen.h"
 #include "holdfast_joint_autogen.h"
+#include "holdfast_phys_autogen.h"
 
 #define HF_NC_H (HF_N_H - 1)
 #define HF_NC_D (HF_N_D - 1)
@@ -18,7 +19,7 @@ static double ns_per(clock_t t0, long n) { return (double)(clock() - t0) / CLOCK
 int main(void)
 {
     hf_proposal p; hf_decision d, d2; hf_derate r, r2; int i, j, k, x; volatile float sink = 0; clock_t t0;
-    double ns_admit, ns_point, ns_range, ns_derate, ns_derate_any, ns_joint; long N = 10000000L, ND = 1000000L;
+    double ns_admit, ns_point, ns_range, ns_derate, ns_derate_any, ns_joint, ns_limit, ns_fault, ns_fault_any; long N = 10000000L, ND = 1000000L;
     /* 1. on-grid proposals are at least the point certificate and marked proved (unchanged path) */
     for (i = 0; i < HF_N_SCR; i++) for (j = 0; j < HF_N_H; j++) for (k = 0; k < HF_N_D; k++) {
         p.scr_est = HF_SCR_GRID[i]; p.scr_rel_err = 0.0f; p.H = HF_H_GRID[j]; p.D = HF_D_GRID[k];
@@ -126,6 +127,72 @@ int main(void)
         d = hf_guard_admit_joint(2.5f, 3.5f, 0.55f, 0.2f, 15.0f, 0.0f, 0.0f, 0.0f, 0.0f); CHECK(!d.proved && !d.admitted, "joint: H outside rejected");
         d = hf_guard_admit_joint(2.5f, 3.5f, 0.55f, 1.5f, 15.0f, 0.0f, -1.0f, 0.0f, 0.0f); CHECK(!d.proved && !d.admitted, "joint: negative jump rejected");
     }
+    /* 6. thermal-aware current limit */
+    {
+        hf_limit L, L2; int ok_grid, ti;
+        for (i = 0; i < 400; i++) {
+            float s = 1.5f + 0.02f * (float)i, tj = 60.0f + 0.15f * (float)i, tr = 0.01f + 0.0005f * (float)i;
+            L = hf_guard_current_limit(s, s * 1.1f, 1.0f, 2.5f, 15.0f, tj, tr);
+            ok_grid = 0; for (ti = 0; ti < HFP_N_I; ti++) if (L.imax == HFP_IMAX[ti]) ok_grid = 1;
+            CHECK(ok_grid, "limit is a grid value");
+            CHECK(!L.proved || (L.cct_lb >= tr && L.imax >= 1.2f), "proved limit covers t_req");
+            CHECK(!(L.cct_fixed >= tr) || L.proved, "if the static cap is proved, a limit is proved");
+            L2 = hf_guard_current_limit(s, s * 1.1f, 1.0f, 2.5f, 15.0f, tj + 5.0f, tr);
+            CHECK(!L2.proved || (L.proved && L2.imax <= L.imax), "hotter start never raises the limit");
+            L2 = hf_guard_current_limit(s, s * 1.1f, 1.0f, 2.5f, 15.0f, tj, tr + 0.01f);
+            CHECK(!L2.proved || (L.proved && L2.imax <= L.imax), "longer t_req never raises the limit");
+            L2 = hf_guard_current_limit(s, s * 1.1f, 0.85f, 2.5f, 15.0f, tj, tr);
+            CHECK(!L2.proved || L2.cct_lb >= tr, "P0 table path covers t_req");
+        }
+        /* value check against the tables: one SCR value strictly inside an x cell, interior (H, D), Tj0 inside a cell */
+        for (x = 0; x < HF3_N_X; x += 7) {
+            float xg = 0.5f * (HF3_X_EDGE[x] + HF3_X_EDGE[x + 1]), want0, wantb = 0.0f, e, tt;
+            for (k = 0; k < HFP_N_I; k++) {
+                e = HFP_CCT_A[k][x][1][1]; tt = HFP_TTH[k][3]; e = e < tt ? e : tt;
+                if (k == 0) want0 = e;
+                if (e >= 0.02f) wantb = HFP_IMAX[k];
+            }
+            L = hf_guard_current_limit(1.0f / xg, 1.0f / xg, 1.0f, 1.5f, 15.0f, 82.5f, 0.02f);
+            /* the P0 table can only add proofs, so the guard's limit is at least the rated-table one */
+            CHECK(L.cct_fixed >= want0 && (wantb == 0.0f || (L.proved && L.imax >= wantb)), "limit matches the tables");
+        }
+        L = hf_guard_current_limit(3.0f, 3.0f, 1.0f, 2.0f, 20.0f, 40.0f, 0.02f);
+        L2 = hf_guard_current_limit(3.0f, 3.0f, 1.0f, 2.0f, 20.0f, 65.0f, 0.02f);
+        CHECK(L.imax == L2.imax && L.cct_lb == L2.cct_lb, "Tj0 below the heat sink is treated as 65 C");
+        L = hf_guard_current_limit(3.0f, 3.0f, 1.0f, 2.0f, 20.0f, 151.0f, 0.0f); CHECK(!L.proved, "Tj0 above table rejected");
+        L = hf_guard_current_limit(3.0f, 3.0f, 1.0f, 2.0f, 20.0f, 130.0f, 0.001f); CHECK(!L.proved, "Tj0 not reachable under the 1.2 pu history: rejected");
+        L = hf_guard_current_limit(3.0f, 3.0f, 0.1f, 2.0f, 20.0f, 80.0f, 0.0f); CHECK(!L.proved, "P0 below table rejected");
+        L = hf_guard_current_limit(1.4f, 3.0f, 1.0f, 2.0f, 20.0f, 80.0f, 0.0f); CHECK(!L.proved, "SCR below table rejected");
+        L = hf_guard_current_limit(3.0f, 3.0f, 1.0f, 0.2f, 20.0f, 80.0f, 0.0f); CHECK(!L.proved, "H below table rejected");
+    }
+    /* 7. unbalanced faults */
+    for (i = 0; i < 300; i++) {
+        hf_decision a, b, c; int ft;
+        p.scr_est = 1.6f + 0.05f * (float)i; p.scr_rel_err = (i % 3) * 0.1f; p.H = 0.5f + 0.025f * (float)i; p.D = 5.0f + 0.1f * (float)i;
+        a = hf_guard_admit(&p, 0.03f); b = hf_guard_admit_fault(&p, 0.03f, HF_FAULT_BAL);
+        CHECK(a.admitted == b.admitted && a.cct_lb == b.cct_lb && a.proved == b.proved, "balanced class = hf_guard_admit");
+        c = hf_guard_admit_fault(&p, 0.03f, HF_FAULT_ANY);
+        for (ft = HF_FAULT_BAL; ft <= HF_FAULT_LLG; ft++) {
+            b = hf_guard_admit_fault(&p, 0.03f, ft);
+            CHECK(!c.proved || (b.proved && c.cct_lb <= b.cct_lb), "ANY is the minimum over classes");
+            CHECK(!b.proved || b.admitted == (b.cct_lb >= 0.03f), "admitted iff proved time covers t_req");
+        }
+    }
+    for (x = 0; x < HF3_N_X; x += 5) {
+        float xg = 0.5f * (HF3_X_EDGE[x] + HF3_X_EDGE[x + 1]); int ft;
+        p.scr_est = 1.0f / xg; p.scr_rel_err = 0.0f; p.H = 3.0f; p.D = 30.0f;
+        for (ft = 1; ft <= 3; ft++) {
+            d = hf_guard_admit_fault(&p, 0.0f, ft);
+            CHECK(d.proved && d.cct_lb == HFU_CCT[ft - 1][x][2][2], "fault class uses its proved 3-D cell");
+        }
+        d = hf_guard_admit_fault(&p, 0.0f, HF_FAULT_LL);
+        p.scr_rel_err = 0.2f; d2 = hf_guard_admit_fault(&p, 0.0f, HF_FAULT_LL);
+        CHECK(d2.cct_lb <= d.cct_lb + 1e-9f || !d2.proved, "SCR error is conservative for unbalanced classes");
+    }
+    p.scr_est = 3.0f; p.scr_rel_err = 0.0f; p.H = 2.0f; p.D = 20.0f;
+    d = hf_guard_admit_fault(&p, 0.0f, 7); CHECK(!d.proved && !d.admitted, "unknown fault class rejected");
+    d = hf_guard_admit_fault(&p, 0.0f, -1); CHECK(!d.proved && !d.admitted, "negative fault class rejected");
+    p.scr_est = 1.2f; d = hf_guard_admit_fault(&p, 0.0f, HF_FAULT_SLG); CHECK(!d.proved, "unbalanced: SCR below table rejected");
 
     /* timing (one decision per call; inputs vary so the loop is not hoisted) */
     p.scr_est = 2.7f; p.scr_rel_err = 0.2f; p.H = 1.7f; p.D = 17.0f;
@@ -147,8 +214,17 @@ int main(void)
     t0 = clock();
     for (i = 0; i < N; i++) { float s = 1.5f + (float)(i % 850) * 0.01f; d = hf_guard_admit_joint(s, s * 1.2f, 0.55f, 1.7f, 17.0f, 0.01f, 10.0f, 1.0f, 0.2f); sink += d.cct_lb; }
     ns_joint = ns_per(t0, N);
+    for (i = 0; i < ND; i++) { float s = 1.5f + (float)(i % 850) * 0.01f; hf_limit L = hf_guard_current_limit(s, s * 1.2f, 1.0f, 2.0f, 20.0f, 65.0f + (float)(i % 50), 0.04f); sink += L.imax; }
+    ns_limit = ns_per(t0, ND);
+    t0 = clock();
+    for (i = 0; i < N; i++) { p.scr_est = 2.0f + (float)(i % 600) * 0.01f; p.scr_rel_err = 0.2f; d = hf_guard_admit_fault(&p, 0.03f, HF_FAULT_LL); sink += d.cct_lb; }
+    ns_fault = ns_per(t0, N);
+    t0 = clock();
+    for (i = 0; i < ND; i++) { p.scr_est = 2.0f + (float)(i % 600) * 0.01f; p.scr_rel_err = 0.2f; d = hf_guard_admit_fault(&p, 0.03f, HF_FAULT_ANY); sink += d.cct_lb; }
+    ns_fault_any = ns_per(t0, ND);
     printf("{\"checks\": %d, \"checks_failed\": %d, \"ns_admit_rel_err_0.2\": %.1f, \"ns_range_point\": %.1f, "
-           "\"ns_range_pm20pct\": %.1f, \"ns_derate_fixed_HD\": %.1f, \"ns_derate_any_HD\": %.1f, \"ns_joint_pm20pct\": %.1f, \"sink\": %g}\n",
-           checks, fails, ns_admit, ns_point, ns_range, ns_derate, ns_derate_any, ns_joint, (double)sink);
+           "\"ns_range_pm20pct\": %.1f, \"ns_derate_fixed_HD\": %.1f, \"ns_derate_any_HD\": %.1f, \"ns_joint_pm20pct\": %.1f, "
+           "\"ns_current_limit\": %.1f, \"ns_admit_fault_LL\": %.1f, \"ns_admit_fault_ANY\": %.1f, \"sink\": %g}\n",
+           checks, fails, ns_admit, ns_point, ns_range, ns_derate, ns_derate_any, ns_joint, ns_limit, ns_fault, ns_fault_any, (double)sink);
     return fails != 0;
 }

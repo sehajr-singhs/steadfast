@@ -3,6 +3,7 @@
 #include "holdfast_cells_autogen.h"
 #include "holdfast_cells3d_autogen.h"
 #include "holdfast_joint_autogen.h"
+#include "holdfast_phys_autogen.h"
 
 /* Point table HF_CCT[s][h][d] is certified at grid points (verify/envelope.py).
  * Cell table HF_CCT_CELL[s][j][k] is proved for every (H, D) in [H_j, H_j+1] x [D_k, D_k+1] at grid SCR s (cells.py).
@@ -185,5 +186,64 @@ hf_decision hf_guard_admit_joint(float scr_lo, float scr_hi, float p0, float H, 
     }
     if (!any) return out;                                 /* no stored disturbance class contains the request */
     out.proved = 1; out.cct_lb = best; out.admitted = (best >= t_req);
+    return out;
+}
+
+/* ---- Physics extensions ---- */
+
+hf_limit hf_guard_current_limit(float scr_lo, float scr_hi, float p0, float H, float D, float tj0, float t_req)
+{
+    hf_limit out = {0, 1.2f, 0.0f, 0.0f};
+    int hj[2], dk[2], tc[2], pcs[2], nh, nd, nt, np_, i, a;
+    float xl, xh, t, e, v, th, c;
+    if (!scr_to_x(scr_lo, scr_hi, &xl, &xh)) return out;
+    if (H < HF_H_GRID[0] || H > HF_H_GRID[HF_N_H - 1] || D < HF_D_GRID[0] || D > HF_D_GRID[HF_N_D - 1]) return out;
+    if (!(p0 >= HFP_P_EDGE[0] && p0 <= HFP_P_EDGE[HFP_N_P])) return out;
+    t = (tj0 > HFP_TJ_EDGE[0]) ? tj0 : HFP_TJ_EDGE[0];
+    if (!(t <= HFP_TJ_EDGE[HFP_N_TJ])) return out;            /* hotter than the table (or NaN): nothing proved */
+    nh = cells_containing(HF_H_GRID, HF_N_H, H, hj);
+    nd = cells_containing(HF_D_GRID, HF_N_D, D, dk);
+    nt = cells_containing(HFP_TJ_EDGE, HFP_N_TJ + 1, t, tc);
+    np_ = cells_containing(HFP_P_EDGE, HFP_N_P + 1, p0, pcs);
+    for (i = 0; i < HFP_N_I; i++) {
+        e = -1.0f;                                              /* energy proof: best table that covers the request */
+        if (p0 == 1.0f) e = cover(HFP_CCT_A[i], HF3_X_EDGE, HF3_N_X, xl, xh, hj, nh, dk, nd);
+        for (a = 0; a < np_; a++) {
+            v = cover(HFP_CCT_B[i][pcs[a]], HFP_XB_EDGE, HFP_N_XB, xl, xh, hj, nh, dk, nd);
+            if (v > e) e = v;
+        }
+        if (e < 0.0f) return out;                               /* SCR interval leaves the tables */
+        th = 0.0f;                                              /* thermal proof: best Tj0 cell containing t */
+        for (a = 0; a < nt; a++) if (HFP_TTH[i][tc[a]] > th) th = HFP_TTH[i][tc[a]];
+        c = (e < th) ? e : th;
+        if (i == 0) { out.cct_fixed = c; out.cct_lb = c; }
+        if (c >= t_req) { out.proved = 1; out.imax = HFP_IMAX[i]; out.cct_lb = c; }
+    }
+    return out;
+}
+
+hf_decision hf_guard_admit_fault(const hf_proposal *p, float t_req, int fault_type)
+{
+    hf_decision out = {0, 0.0f, 0}, b;
+    int hj[2], dk[2], nh, nd, f;
+    float xl, xh, v, best = 1e30f;
+    if (fault_type == HF_FAULT_BAL) return hf_guard_admit(p, t_req);
+    if (fault_type < HF_FAULT_SLG || fault_type > HF_FAULT_ANY) return out;
+    if (!scr_to_x(p->scr_est * (1.0f - p->scr_rel_err), p->scr_est * (1.0f + p->scr_rel_err), &xl, &xh)) return out;
+    if (p->H < HF_H_GRID[0] || p->H > HF_H_GRID[HF_N_H - 1] || p->D < HF_D_GRID[0] || p->D > HF_D_GRID[HF_N_D - 1]) return out;
+    nh = cells_containing(HF_H_GRID, HF_N_H, p->H, hj);
+    nd = cells_containing(HF_D_GRID, HF_N_D, p->D, dk);
+    for (f = 0; f < HFU_N_F; f++) {
+        if (fault_type != HF_FAULT_ANY && f != fault_type - 1) continue;
+        v = cover(HFU_CCT[f], HF3_X_EDGE, HF3_N_X, xl, xh, hj, nh, dk, nd);
+        if (v < 0.0f) return out;
+        if (v < best) best = v;
+    }
+    if (fault_type == HF_FAULT_ANY) {
+        b = hf_guard_admit(p, t_req);
+        if (!b.proved) return out;
+        if (b.cct_lb < best) best = b.cct_lb;
+    }
+    out.cct_lb = best; out.proved = 1; out.admitted = (best >= t_req);
     return out;
 }

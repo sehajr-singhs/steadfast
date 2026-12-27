@@ -61,4 +61,33 @@ hf_decision hf_guard_admit_snap(const hf_proposal *p, float t_req);
 hf_decision hf_guard_admit_joint(float scr_lo, float scr_hi, float p0, float H, float D, float t_req,
                                  float theta_deg, float rocof_hz_s, float df_hz);
 
+/* ---- Physics extensions (RESULT_PHYS.md). Tables: holdfast_phys_autogen.h. ---- */
+
+typedef struct {
+    int   proved;       /* 1 = imax below is proved for t_req: ride-through (energy certificate) AND junction
+                           temperature below its limit during the fault and after clearing at 1.2 pu */
+    float imax;         /* short-term current limit to apply during the fault [pu]: the largest proved grid value
+                           in 1.2..1.8; 1.2 (the static cap) if nothing is proved */
+    float cct_lb;       /* proved time at imax [s]: min(energy proof, thermal proof) */
+    float cct_fixed;    /* the same at the static 1.2 pu cap, for comparison [s] */
+} hf_limit;
+
+/* Thermal-aware short-term current limit. Every SCR in [scr_lo, scr_hi] must be covered (as hf_guard_admit_range).
+ * p0: pre-fault power [pu]; the P0 cells (0.2..1.0) are used, and at p0 == 1 also the finer rated table.
+ * tj0: junction temperature at fault inception [C]. Valid for any heat sink at or below 65 C; tj0 below 65 C is
+ * treated as 65 C. Assumes the converter current stayed within 1.2 pu before the fault (see RESULT_PHYS.md).
+ * The limit returns to 1.2 pu when the fault clears. */
+hf_limit hf_guard_current_limit(float scr_lo, float scr_hi, float p0, float H, float D, float tj0, float t_req);
+
+/* Fault classes for hf_guard_admit_fault. */
+#define HF_FAULT_BAL 0   /* balanced sag: exactly hf_guard_admit */
+#define HF_FAULT_SLG 1   /* single line to ground */
+#define HF_FAULT_LL  2   /* line to line */
+#define HF_FAULT_LLG 3   /* double line to ground */
+#define HF_FAULT_ANY 4   /* all four classes: minimum of the proved values */
+
+/* hf_guard_admit for a given fault class, rated power, dual-sequence limit |I1| + |I2| <= 1.2 pu with the negative
+ * sequence given up to 0.5 of it, 2-omega ripple bounded. Unknown class: rejected with proved = 0. */
+hf_decision hf_guard_admit_fault(const hf_proposal *p, float t_req, int fault_type);
+
 #endif
