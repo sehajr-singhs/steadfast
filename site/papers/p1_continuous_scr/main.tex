@@ -1,7 +1,7 @@
 % Holdfast technical note 1. Every number is a macro from gen/numbers.tex (make_numbers.py).
 \input{../preamble.tex}
 \begin{document}
-\papertitle{1}{Proofs over continuous grid strength:\\[2pt] interval certificates and a 1\,KB guard}
+\papertitle{1}{Proofs over continuous grid strength:\\[2pt] interval certificates and a compact C guard}
 
 \paragraph{Abstract.}
 A grid-forming inverter setting is usually approved by simulating a list of faults at a few grid strengths. This note proves ride-through over whole boxes instead: every inertia $H$, damping $D$ and grid strength SCR inside a cell, every sag depth in the class, and every fault up to a proved length. SCR is a proof dimension, so values between grid points are covered rather than snapped. A second table adds pre-fault power, which gives a certified power ceiling when nothing is proved at rated power. The proofs are compiled into C99 tables and read by a guard with no heap and no recursion. The guard build that runs in OpenIBR's loop is \hffpCode{} bytes of code; the current source with the continuous tables is \hfgNowMSevenCode{} bytes of code plus \hfgNowMSevenTablesKb\,KB of tables on a Cortex-M7. Through the compiled guard, \hfsndFaults{} faults at the proved time minus 1\,ms gave \hfsndSlips{} slips. The price is conservatism: the proved time is a median \hftightMedian{} of the simulated limit.
