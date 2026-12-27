@@ -1,0 +1,38 @@
+{
+ "points": 60,
+ "balanced": {
+  "sim_ratio_18_over_12": {
+   "median": 1.05,
+   "min": 1.0,
+   "max": 1.064516129032258
+  },
+  "proved_ratio_18_over_12": {
+   "median": 1.0373831775700935,
+   "min": 1.0,
+   "max": 1.0555555555555556
+  },
+  "proved_over_sim_12": 0.47492787579393086,
+  "proved_over_sim_18": 0.4722150819672132,
+  "proved_above_sim": 0,
+  "median_sim_ms_12": 88.8671875,
+  "median_sim_ms_18": 93.26171875
+ },
+ "SLG": {
+  "median_sim_ms_worst_disturbance": 69.3359375,
+  "proved_over_sim": 0.38976,
+  "proved_above_sim": 0,
+  "sim_over_balanced_sim": 0.7689557522123893
+ },
+ "LL": {
+  "median_sim_ms_worst_disturbance": 61.5234375,
+  "proved_over_sim": 0.40493144086021504,
+  "proved_above_sim": 0,
+  "sim_over_balanced_sim": 0.7013513513513514
+ },
+ "LLG": {
+  "median_sim_ms_worst_disturbance": 58.59375,
+  "proved_over_sim": 0.4173392536608408,
+  "proved_above_sim": 0,
+  "sim_over_balanced_sim": 0.6600970873786408
+ }
+}

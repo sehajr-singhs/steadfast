@@ -1,0 +1,46 @@
+{
+ "part1_current_limit": {
+  "samples": 400,
+  "proved": 295,
+  "raised": 295,
+  "faults": 1731,
+  "slips": 0,
+  "thermal_runs": 3462,
+  "thermal_violations": 0,
+  "max_Tj": 147.56376295450718,
+  "bracket_checks": 832,
+  "bracket_violations": 0,
+  "imax_hist": {
+   "1.8": 294,
+   "1.7": 1
+  }
+ },
+ "part2_unbalanced": {
+  "samples": 400,
+  "proved": 400,
+  "faults_cos": 9408,
+  "slips_cos": 0,
+  "faults_adv": 2352,
+  "slips_adv": 0,
+  "bracket_checks": 784,
+  "bracket_violations": 0,
+  "by_fault": {
+   "SLG": {
+    "proved": 128,
+    "faults": 3480,
+    "slips": 0
+   },
+   "LL": {
+    "proved": 140,
+    "faults": 4260,
+    "slips": 0
+   },
+   "LLG": {
+    "proved": 132,
+    "faults": 4020,
+    "slips": 0
+   }
+  }
+ },
+ "seconds": 2431.7804386615753
+}

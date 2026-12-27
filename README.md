@@ -44,8 +44,8 @@ certified setting exists there, which is the honest answer (that site needs powe
 ## Limits
 
 - The proofs use a phasor model of one generic inverter against a Thevenin grid. EMT is used for validation only (the
-  virtual HIL section below runs the guard inside OpenIBR's EMT loop); there are no unbalanced-fault proofs, and phase
-  jumps are certified separately (`verify/phasejump.py`).
+  virtual HIL section below runs the guard inside OpenIBR's EMT loop); unbalanced faults are proved in a
+  sequence-phasor model (`verify/phys/`, below), and phase jumps are certified separately (`verify/phasejump.py`).
 - The C guard uses the proved cell values (`guard/holdfast_cells_autogen.h`, from `verify/export_cells.py`), so any
   (H, D) inside the table is covered by a proof at a grid SCR. SCR between grid values used to be snapped down to the
   next grid value with `proved = 0`, because CCT is not monotone in SCR (worst step down 0.004 s). It is now proved by
@@ -159,3 +159,24 @@ cd verify/fleet && python check_single.py && python certify_fleet.py && python s
 FLEET_NET=weak python screen.py && python local_condition.py && python remedy_scr.py && python make_result_fleet.py
 ```
 The screens took 53 min (weak) and 90 min (base) on 2 Modal CPU cores; the certificate and local-condition runs about 6 min each.
+
+<!-- PHYS -->
+## Electro-thermal current headroom and unbalanced faults (`verify/phys/`)
+
+Junction temperature of one switch position of the Infineon FF6MR12W2M1H_B11 SiC module (public datasheet, final datasheet rev 1.10, 2025-03-14): loss model from the datasheet (conduction I_rms^2 R_on(Tj), switching f_sw E_sw(V, I), recovery and dead time), a 2-state Foster model fitted as an upper envelope of the datasheet's 4-term Z_th, and an interval bound on Tj during and after the fault. The energy certificate is re-proved with the current limit raised to 1.2 to 1.8 pu during the fault (back to 1.2 pu at clearing).
+
+- Thermal-aware short-term limit vs the fixed 1.2 pu cap, rated power, 10560 (SCR, H, D, Tj0) cells: certified ride-through a median 1.04 times longer (range 1.00 to 1.06, largest gain 2.6 ms). Simulation agrees that the gain is small (simulated CCT at 1.8 pu is a median 1.05 times the 1.2 pu value): the virtual-reactance limiter keeps fault current mostly reactive, so more current buys little active power in a deep sag.
+- Thermal proof: with Tj0 = 65 to 70 C, 1.8 pu is thermally proved for 143.6 ms; from 115 to 120 C for 57.0 ms; 1.5 pu holds for the full 250 ms cap at every reachable Tj0 (Tj0 above 122.2 C is not reachable under the pre-fault assumption that the current stayed within 1.2 pu).
+- Simulation through the C guard: 1731 faults at the proved time minus 1 ms with the chosen limit, 0 slips; 3462 Tj runs on the datasheet network, 0 above 150 C (max 147.6 C).
+- Unbalanced SLG, LL, LLG faults: positive and negative sequence (Bollen sag types), limiter |I1| + |I2| <= 1.2 pu (the form that bounds every phase peak), negative sequence given up to half of it, 2-omega ripple as a bounded disturbance. Proved time relative to the balanced proof of the same cell (min over the three voltages): SLG median 0.65; LL median 0.61; LLG median 0.59. Simulation: 11760 faults (real ripple and worst constant disturbance), 0 slips.
+- Guard: `hf_guard_current_limit(scr_lo, scr_hi, p0, H, D, tj0, t_req)` and `hf_guard_admit_fault(p, t_req, fault_type)`; earlier calls unchanged. 5611 checks, 0 failed.
+
+Tables, parameters with sources, and limits: `RESULT_PHYS.md`.
+
+```
+cd verify/phys && gcc -O2 -shared -o cellphys.dll cellphys.c && python thermal.py && python check_kernel.py
+python headroom.py A && python headroom.py B && python unbalanced.py 0.5 && python unbalanced.py 0 && python combine_headroom.py && python export_phys.py
+cd ../../guard && gcc -std=c99 -O2 -o test_guard test_guard.c holdfast_guard.c && ./test_guard && gcc -std=c99 -O2 -shared -o holdfast_guard.dll holdfast_guard.c
+cd ../bench && python phys_soundness.py && python phys_tightness.py && cd ../verify/phys && python make_result_phys.py
+```
+<!-- /PHYS -->
