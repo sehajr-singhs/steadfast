@@ -6,6 +6,7 @@
 #include "holdfast_envelope_autogen.h"
 #include "holdfast_cells_autogen.h"
 #include "holdfast_cells3d_autogen.h"
+#include "holdfast_fleet_autogen.h"
 
 static int fails = 0, checks = 0;
 #define CHECK(c, msg) do { checks++; if (!(c)) { printf("FAIL: %s\n", msg); fails++; } } while (0)
@@ -15,7 +16,7 @@ static double ns_per(clock_t t0, long n) { return (double)(clock() - t0) / CLOCK
 int main(void)
 {
     hf_proposal p; hf_decision d, d2; hf_derate r, r2; int i, j, k, x; volatile float sink = 0; clock_t t0;
-    double ns_admit, ns_point, ns_range, ns_derate, ns_derate_any; long N = 10000000L, ND = 1000000L;
+    double ns_admit, ns_point, ns_range, ns_derate, ns_derate_any, ns_fleet; long N = 10000000L, ND = 1000000L;
     /* 1. on-grid proposals are at least the point certificate and marked proved (unchanged path) */
     for (i = 0; i < HF_N_SCR; i++) for (j = 0; j < HF_N_H; j++) for (k = 0; k < HF_N_D; k++) {
         p.scr_est = HF_SCR_GRID[i]; p.scr_rel_err = 0.0f; p.H = HF_H_GRID[j]; p.D = HF_D_GRID[k];
@@ -75,6 +76,49 @@ int main(void)
     r = hf_guard_derate(1.4f, 2.0f, 1.0f, 0.0f, 0.0f, 0.001f); CHECK(!r.proved, "derate: SCR below table rejected");
     r = hf_guard_derate(1.5f, 2.0f, 0.1f, 0.0f, 0.0f, 0.001f); CHECK(!r.proved, "derate: power below the P0 table rejected");
 
+    /* 6. fleet rule */
+    {
+        hf_fleet_cfg fb = {1, 0.5f}, nofb = {0, 0.0f}, badkp = {1, 100.0f};
+        hf_fleet_decision f;
+        int s_, j_, k_, n_tab = 0;
+        for (i = 0; i < HF_N_SCR; i++) for (j = 0; j < HF_N_H - 1; j++) for (k = 0; k < HF_N_D - 1; k++) {
+            float ts[3] = {0.0f, 0.02f, 0.05f}; int q;
+            p.scr_est = HF_SCR_GRID[i]; p.scr_rel_err = 0.0f;
+            p.H = 0.5f * (HF_H_GRID[j] + HF_H_GRID[j + 1]); p.D = 0.5f * (HF_D_GRID[k] + HF_D_GRID[k + 1]);
+            for (q = 0; q < 3; q++) {
+                d = hf_guard_admit(&p, ts[q]);
+                f = hf_guard_admit_fleet(&p, ts[q], &fb);
+                CHECK(f.local.admitted == d.admitted && f.local.cct_lb == d.cct_lb, "fleet guard keeps the local decision");
+                CHECK(!f.admitted || d.admitted, "fleet rule never admits what the local guard rejects");
+                CHECK(f.admitted == (d.admitted && HF_FLEET_HAS_KP && 0.5f >= HF_FLEET_KP_LO && 0.5f <= HF_FLEET_KP_HI),
+                      "foldback path: admitted iff local admits and kp is in the screened range");
+                f = hf_guard_admit_fleet(&p, ts[q], &badkp);
+                CHECK(!f.admitted && (f.rule == HF_FLEET_REJECT_KP || f.rule == HF_FLEET_REJECT_LOCAL), "kp outside the screened range rejected");
+                f = hf_guard_admit_fleet(&p, ts[q], &nofb);
+                CHECK(f.admitted == (d.admitted && HF_FLEET_CELL_OK[i][j][k]), "no foldback: admitted iff local admits and the cell is in the table");
+                if (f.admitted) n_tab++;
+                f = hf_guard_admit_fleet(&p, ts[q], 0);
+                CHECK(f.admitted == (d.admitted && HF_FLEET_CELL_OK[i][j][k]), "null cfg behaves as no foldback");
+            }
+        }
+        CHECK(n_tab > 0, "table path admits something");
+        /* weak-tie screen settings that failed as a fleet without foldback: (H, D) = (1.5, 7.5) at SCR 3 and (3, 7.5) at SCR 2 */
+        p.scr_est = 3.0f; p.scr_rel_err = 0.0f; p.H = 1.5f; p.D = 7.5f;
+        f = hf_guard_admit_fleet(&p, 0.02f, &nofb); CHECK(hf_guard_admit(&p, 0.02f).admitted && !f.admitted, "known fleet-failing setting rejected without foldback");
+        f = hf_guard_admit_fleet(&p, 0.02f, &fb); CHECK(f.admitted == (HF_FLEET_HAS_KP && 0.5f >= HF_FLEET_KP_LO && 0.5f <= HF_FLEET_KP_HI), "same setting admitted with foldback");
+        p.scr_est = 2.0f; p.H = 3.0f; p.D = 7.5f;
+        f = hf_guard_admit_fleet(&p, 0.02f, &nofb); CHECK(hf_guard_admit(&p, 0.02f).admitted && !f.admitted, "SCR 2, (3, 7.5) rejected without foldback");
+        /* SCR between grid points uses the snapped-down table row; uncertainty uses the worst case */
+        p.scr_est = 2.9f; p.H = 6.0f; p.D = 15.0f;
+        f = hf_guard_admit_fleet(&p, 0.0f, &nofb);
+        CHECK(f.admitted == (hf_guard_admit(&p, 0.0f).admitted && HF_FLEET_CELL_OK[1][3][1]), "off-grid SCR snaps down");
+        /* a point on a shared cell edge needs every containing cell allowed */
+        p.scr_est = 3.0f; p.H = 4.0f; p.D = 7.5f;
+        f = hf_guard_admit_fleet(&p, 0.0f, &nofb);
+        CHECK(f.admitted == (hf_guard_admit(&p, 0.0f).admitted && HF_FLEET_CELL_OK[2][2][0] && HF_FLEET_CELL_OK[2][3][0]), "edge needs both cells");
+        (void)s_; (void)j_; (void)k_;
+    }
+
     /* timing (one decision per call; inputs vary so the loop is not hoisted) */
     p.scr_est = 2.7f; p.scr_rel_err = 0.2f; p.H = 1.7f; p.D = 17.0f;
     t0 = clock();
@@ -92,7 +136,14 @@ int main(void)
     t0 = clock();
     for (i = 0; i < ND; i++) { float s = 1.5f + (float)(i % 850) * 0.01f; r = hf_guard_derate(s, s * 1.2f, 1.0f, 0.0f, 0.0f, 0.04f); sink += r.p_max; }
     ns_derate_any = ns_per(t0, ND);
-    printf("{\"checks\": %d, \"checks_failed\": %d, \"ns_admit_rel_err_0.2\": %.1f, \"ns_range_point\": %.1f, "
+    {
+        hf_fleet_cfg nofb = {0, 0.0f}; hf_fleet_decision f;
+        t0 = clock();
+        for (i = 0; i < N; i++) { p.H = 0.5f + (float)(i % 750) * 0.01f; f = hf_guard_admit_fleet(&p, 0.03f, &nofb); sink += f.local.cct_lb + (float)f.admitted; }
+        ns_fleet = ns_per(t0, N);
+    }
+    printf("{\"ns_admit_fleet_nofb\": %.1f, ", ns_fleet);
+    printf("\"checks\": %d, \"checks_failed\": %d, \"ns_admit_rel_err_0.2\": %.1f, \"ns_range_point\": %.1f, "
            "\"ns_range_pm20pct\": %.1f, \"ns_derate_fixed_HD\": %.1f, \"ns_derate_any_HD\": %.1f, \"sink\": %g}\n",
            checks, fails, ns_admit, ns_point, ns_range, ns_derate, ns_derate_any, (double)sink);
     return fails != 0;

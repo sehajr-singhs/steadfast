@@ -2,6 +2,7 @@
 #include "holdfast_envelope_autogen.h"
 #include "holdfast_cells_autogen.h"
 #include "holdfast_cells3d_autogen.h"
+#include "holdfast_fleet_autogen.h"
 
 /* Point table HF_CCT[s][h][d] is certified at grid points (verify/envelope.py).
  * Cell table HF_CCT_CELL[s][j][k] is proved for every (H, D) in [H_j, H_j+1] x [D_k, D_k+1] at grid SCR s (cells.py).
@@ -157,5 +158,38 @@ found:
     out.proved = 1;
     out.p_cell_lo = HF3_P_EDGE[pc];
     out.p_max = (p_req < HF3_P_EDGE[pc + 1]) ? p_req : HF3_P_EDGE[pc + 1];
+    return out;
+}
+
+/* Fleet rule. Planning SCR for the table path = the worst case scr_est (1 - scr_rel_err), snapped DOWN to the grid
+ * (as in the screen). A proposal on a shared cell edge must be allowed by every cell that contains it. */
+hf_fleet_decision hf_guard_admit_fleet(const hf_proposal *p, float t_req, const hf_fleet_cfg *cfg)
+{
+    hf_fleet_decision out;
+    int si, hj[2], dk[2], nh, nd, a, b, ok;
+    float scr;
+    out.local = hf_guard_admit(p, t_req);
+    out.admitted = 0; out.rule = HF_FLEET_REJECT_LOCAL;
+    if (!out.local.admitted) return out;
+    if (cfg != 0 && cfg->foldback) {
+        if (HF_FLEET_HAS_KP && cfg->kp >= HF_FLEET_KP_LO && cfg->kp <= HF_FLEET_KP_HI) {
+            out.admitted = 1; out.rule = HF_FLEET_OK_FOLDBACK;
+        } else {
+            out.rule = HF_FLEET_REJECT_KP;
+        }
+        return out;
+    }
+    out.rule = HF_FLEET_REJECT_TABLE;
+    scr = p->scr_est * (1.0f - p->scr_rel_err);
+    if (!(scr >= HF_SCR_GRID[0])) return out;
+    for (si = HF_N_SCR - 1; si > 0 && HF_SCR_GRID[si] > scr; si--) {}
+    nh = cells_containing(HF_H_GRID, HF_N_H, p->H, hj);
+    nd = cells_containing(HF_D_GRID, HF_N_D, p->D, dk);
+    if (nh == 0 || nd == 0) return out;
+    ok = 1;
+    for (a = 0; a < nh; a++)
+        for (b = 0; b < nd; b++)
+            if (!HF_FLEET_CELL_OK[si][hj[a]][dk[b]]) ok = 0;
+    if (ok) { out.admitted = 1; out.rule = HF_FLEET_OK_TABLE; }
     return out;
 }
