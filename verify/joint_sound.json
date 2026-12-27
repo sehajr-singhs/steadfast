@@ -1,0 +1,258 @@
+{
+ "what": "joint certificate soundness by simulation, fault at proved time minus 1 ms",
+ "runs": [
+  {
+   "level": "sag only",
+   "cells_with_proof": 4248,
+   "corners": 1,
+   "simulated": 4248,
+   "slips": 0,
+   "per_corner": [
+    {
+     "theta_deg": 0.0,
+     "rocof": 0.0,
+     "df_end": 0.0,
+     "simulated": 4248,
+     "slips": 0
+    }
+   ]
+  },
+  {
+   "level": "sag + 10 deg jump",
+   "cells_with_proof": 4068,
+   "corners": 3,
+   "simulated": 12204,
+   "slips": 0,
+   "per_corner": [
+    {
+     "theta_deg": -10.0,
+     "rocof": 0.0,
+     "df_end": 0.0,
+     "simulated": 4068,
+     "slips": 0
+    },
+    {
+     "theta_deg": 0.0,
+     "rocof": 0.0,
+     "df_end": 0.0,
+     "simulated": 4068,
+     "slips": 0
+    },
+    {
+     "theta_deg": 10.0,
+     "rocof": 0.0,
+     "df_end": 0.0,
+     "simulated": 4068,
+     "slips": 0
+    }
+   ]
+  },
+  {
+   "level": "sag + 25 deg jump",
+   "cells_with_proof": 3993,
+   "corners": 3,
+   "simulated": 11979,
+   "slips": 0,
+   "per_corner": [
+    {
+     "theta_deg": -25.0,
+     "rocof": 0.0,
+     "df_end": 0.0,
+     "simulated": 3993,
+     "slips": 0
+    },
+    {
+     "theta_deg": 0.0,
+     "rocof": 0.0,
+     "df_end": 0.0,
+     "simulated": 3993,
+     "slips": 0
+    },
+    {
+     "theta_deg": 25.0,
+     "rocof": 0.0,
+     "df_end": 0.0,
+     "simulated": 3993,
+     "slips": 0
+    }
+   ]
+  },
+  {
+   "level": "sag + 5 Hz/s to 0.2 Hz",
+   "cells_with_proof": 1548,
+   "corners": 3,
+   "simulated": 4644,
+   "slips": 0,
+   "per_corner": [
+    {
+     "theta_deg": 0.0,
+     "rocof": 5.0,
+     "df_end": 0.2,
+     "simulated": 1548,
+     "slips": 0
+    },
+    {
+     "theta_deg": 0.0,
+     "rocof": 5.0,
+     "df_end": -0.2,
+     "simulated": 1548,
+     "slips": 0
+    },
+    {
+     "theta_deg": 0.0,
+     "rocof": 1.25,
+     "df_end": -0.2,
+     "simulated": 1548,
+     "slips": 0
+    }
+   ]
+  },
+  {
+   "level": "sag + 25 deg jump + 1 Hz/s to 0.2 Hz",
+   "cells_with_proof": 1728,
+   "corners": 9,
+   "simulated": 15552,
+   "slips": 0,
+   "per_corner": [
+    {
+     "theta_deg": -25.0,
+     "rocof": 1.0,
+     "df_end": 0.2,
+     "simulated": 1728,
+     "slips": 0
+    },
+    {
+     "theta_deg": -25.0,
+     "rocof": 1.0,
+     "df_end": -0.2,
+     "simulated": 1728,
+     "slips": 0
+    },
+    {
+     "theta_deg": -25.0,
+     "rocof": 0.25,
+     "df_end": -0.2,
+     "simulated": 1728,
+     "slips": 0
+    },
+    {
+     "theta_deg": 0.0,
+     "rocof": 1.0,
+     "df_end": 0.2,
+     "simulated": 1728,
+     "slips": 0
+    },
+    {
+     "theta_deg": 0.0,
+     "rocof": 1.0,
+     "df_end": -0.2,
+     "simulated": 1728,
+     "slips": 0
+    },
+    {
+     "theta_deg": 0.0,
+     "rocof": 0.25,
+     "df_end": -0.2,
+     "simulated": 1728,
+     "slips": 0
+    },
+    {
+     "theta_deg": 25.0,
+     "rocof": 1.0,
+     "df_end": 0.2,
+     "simulated": 1728,
+     "slips": 0
+    },
+    {
+     "theta_deg": 25.0,
+     "rocof": 1.0,
+     "df_end": -0.2,
+     "simulated": 1728,
+     "slips": 0
+    },
+    {
+     "theta_deg": 25.0,
+     "rocof": 0.25,
+     "df_end": -0.2,
+     "simulated": 1728,
+     "slips": 0
+    }
+   ]
+  },
+  {
+   "level": "sag + 25 deg jump + 5 Hz/s to 0.2 Hz",
+   "cells_with_proof": 1171,
+   "corners": 9,
+   "simulated": 10539,
+   "slips": 0,
+   "per_corner": [
+    {
+     "theta_deg": -25.0,
+     "rocof": 5.0,
+     "df_end": 0.2,
+     "simulated": 1171,
+     "slips": 0
+    },
+    {
+     "theta_deg": -25.0,
+     "rocof": 5.0,
+     "df_end": -0.2,
+     "simulated": 1171,
+     "slips": 0
+    },
+    {
+     "theta_deg": -25.0,
+     "rocof": 1.25,
+     "df_end": -0.2,
+     "simulated": 1171,
+     "slips": 0
+    },
+    {
+     "theta_deg": 0.0,
+     "rocof": 5.0,
+     "df_end": 0.2,
+     "simulated": 1171,
+     "slips": 0
+    },
+    {
+     "theta_deg": 0.0,
+     "rocof": 5.0,
+     "df_end": -0.2,
+     "simulated": 1171,
+     "slips": 0
+    },
+    {
+     "theta_deg": 0.0,
+     "rocof": 1.25,
+     "df_end": -0.2,
+     "simulated": 1171,
+     "slips": 0
+    },
+    {
+     "theta_deg": 25.0,
+     "rocof": 5.0,
+     "df_end": 0.2,
+     "simulated": 1171,
+     "slips": 0
+    },
+    {
+     "theta_deg": 25.0,
+     "rocof": 5.0,
+     "df_end": -0.2,
+     "simulated": 1171,
+     "slips": 0
+    },
+    {
+     "theta_deg": 25.0,
+     "rocof": 1.25,
+     "df_end": -0.2,
+     "simulated": 1171,
+     "slips": 0
+    }
+   ]
+  }
+ ],
+ "total_simulated": 59166,
+ "total_slips": 0,
+ "seconds": 894.217188835144
+}
