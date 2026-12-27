@@ -1,0 +1,295 @@
+{
+ "network": "weak",
+ "kp": 0.5,
+ "H": [
+  3.0,
+  3.0,
+  3.0,
+  3.0
+ ],
+ "D": [
+  15.0,
+  15.0,
+  15.0,
+  15.0
+ ],
+ "beta": 0.05,
+ "eq_residual": 6.661338147750939e-14,
+ "box_sweep": [
+  {
+   "dd": 0.001,
+   "dv": 0.0005,
+   "n_vertex_systems": 1,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode_gap": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.3805056539084117,
+   "solver": "CLARABEL:optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "ok": true,
+   "worst_box_use": 0.9998999999999998,
+   "seconds": 19.5
+  },
+  {
+   "dd": 0.001,
+   "dv": 0.001,
+   "n_vertex_systems": 1,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode_gap": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.3804867705035355,
+   "solver": "CLARABEL:optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "ok": true,
+   "worst_box_use": 0.9999000000000002,
+   "seconds": 18.3
+  },
+  {
+   "dd": 0.001,
+   "dv": 0.002,
+   "n_vertex_systems": 1,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode_gap": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.3804504952731171,
+   "solver": "CLARABEL:optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "ok": true,
+   "worst_box_use": 0.9999000000000002,
+   "seconds": 18.2
+  },
+  {
+   "dd": 0.002,
+   "dv": 0.0005,
+   "n_vertex_systems": 1,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode_gap": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.380328469908989,
+   "solver": "CLARABEL:optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "ok": true,
+   "worst_box_use": 0.9999,
+   "seconds": 20.3
+  },
+  {
+   "dd": 0.002,
+   "dv": 0.001,
+   "n_vertex_systems": 1,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode_gap": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.3803101046092832,
+   "solver": "CLARABEL:optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "ok": true,
+   "worst_box_use": 0.9998999999999998,
+   "seconds": 18.4
+  },
+  {
+   "dd": 0.002,
+   "dv": 0.002,
+   "n_vertex_systems": 1,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode_gap": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.3802748762600454,
+   "solver": "CLARABEL:optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "ok": true,
+   "worst_box_use": 0.9999,
+   "seconds": 18.4
+  },
+  {
+   "dd": 0.005,
+   "dv": 0.0005,
+   "n_vertex_systems": 1,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode_gap": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.379799174456445,
+   "solver": "CLARABEL:optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "ok": true,
+   "worst_box_use": 0.9999,
+   "seconds": 31.2
+  },
+  {
+   "dd": 0.005,
+   "dv": 0.001,
+   "n_vertex_systems": 1,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode_gap": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.379782374467597,
+   "solver": "CLARABEL:optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "ok": true,
+   "worst_box_use": 0.9998999999999998,
+   "seconds": 1451.4
+  },
+  {
+   "dd": 0.005,
+   "dv": 0.002,
+   "n_vertex_systems": 4,
+   "saturated_subboxes": [
+    35,
+    0,
+    35,
+    0
+   ],
+   "mode_gap": [
+    4.8810546875366505,
+    0.0,
+    4.8810546875366505,
+    0.0
+   ],
+   "channels": 28,
+   "vertex_max_real": -1.3398057274419906,
+   "solver": "CLARABEL:solver_error; margin -0.301",
+   "ok": false,
+   "seconds": 44.6
+  }
+ ],
+ "faults": [
+  {
+   "fault": "sag 0.05",
+   "certified_cct_s": 0.0,
+   "with_box": null,
+   "simulated_cct_s": 0.24000000000000002
+  },
+  {
+   "fault": "sag 0.3",
+   "certified_cct_s": 0.0,
+   "with_box": null,
+   "simulated_cct_s": 0.326
+  },
+  {
+   "fault": "sag 0.5",
+   "certified_cct_s": 0.0,
+   "with_box": null,
+   "simulated_cct_s": 0.4
+  },
+  {
+   "fault": "bus inv1",
+   "certified_cct_s": 0.0,
+   "with_box": null,
+   "simulated_cct_s": 0.4
+  },
+  {
+   "fault": "bus inv2",
+   "certified_cct_s": 0.0,
+   "with_box": null,
+   "simulated_cct_s": 0.4
+  }
+ ],
+ "n_proved": 8,
+ "n_boxes": 9,
+ "proved_with_saturation": 0,
+ "largest_proved_with_saturation": null,
+ "seconds": 1644.0947897434235
+}

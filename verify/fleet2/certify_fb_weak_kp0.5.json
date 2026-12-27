@@ -1,0 +1,356 @@
+{
+ "network": "weak",
+ "kp": 0.5,
+ "H": [
+  3.0,
+  3.0,
+  3.0,
+  3.0
+ ],
+ "D": [
+  15.0,
+  15.0,
+  15.0,
+  15.0
+ ],
+ "beta": 0.05,
+ "eq_residual": 6.661338147750939e-14,
+ "box_sweep": [
+  {
+   "dd": 0.005,
+   "dv": 0.002,
+   "saturated_subboxes": [
+    35,
+    0,
+    35,
+    0
+   ],
+   "channels": 28,
+   "vertex_max_real": 12.804889439166846,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 20.9
+  },
+  {
+   "dd": 0.005,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    179,
+    0,
+    179,
+    0
+   ],
+   "channels": 28,
+   "vertex_max_real": 13.21812616161814,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 37.2
+  },
+  {
+   "dd": 0.005,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    515,
+    0,
+    515,
+    0
+   ],
+   "channels": 28,
+   "vertex_max_real": 13.980302074139946,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 36.3
+  },
+  {
+   "dd": 0.005,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    933,
+    24,
+    933,
+    24
+   ],
+   "channels": 36,
+   "vertex_max_real": 32.00395763982721,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 32.5
+  },
+  {
+   "dd": 0.005,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    1207,
+    464,
+    1207,
+    464
+   ],
+   "channels": 36,
+   "vertex_max_real": 61.95653622313255,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 48.1
+  },
+  {
+   "dd": 0.01,
+   "dv": 0.002,
+   "saturated_subboxes": [
+    490,
+    0,
+    490,
+    0
+   ],
+   "channels": 28,
+   "vertex_max_real": 13.345170524736314,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 25.6
+  },
+  {
+   "dd": 0.01,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    535,
+    0,
+    535,
+    0
+   ],
+   "channels": 28,
+   "vertex_max_real": 13.754929484044235,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 34.1
+  },
+  {
+   "dd": 0.01,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    675,
+    0,
+    675,
+    0
+   ],
+   "channels": 28,
+   "vertex_max_real": 14.511094641475616,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 40.5
+  },
+  {
+   "dd": 0.01,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    962,
+    69,
+    962,
+    69
+   ],
+   "channels": 36,
+   "vertex_max_real": 35.35018023937269,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 35.9
+  },
+  {
+   "dd": 0.01,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    1219,
+    491,
+    1219,
+    491
+   ],
+   "channels": 36,
+   "vertex_max_real": 72.02575600099442,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 48.2
+  },
+  {
+   "dd": 0.02,
+   "dv": 0.002,
+   "saturated_subboxes": [
+    870,
+    0,
+    870,
+    0
+   ],
+   "channels": 28,
+   "vertex_max_real": 14.04455082022842,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 39.0
+  },
+  {
+   "dd": 0.02,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    891,
+    11,
+    891,
+    11
+   ],
+   "channels": 36,
+   "vertex_max_real": 29.382922766777313,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 35.7
+  },
+  {
+   "dd": 0.02,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    933,
+    68,
+    933,
+    68
+   ],
+   "channels": 36,
+   "vertex_max_real": 32.92146442881758,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 23.0
+  },
+  {
+   "dd": 0.02,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    1033,
+    224,
+    1033,
+    224
+   ],
+   "channels": 36,
+   "vertex_max_real": 41.99660229348221,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 24.4
+  },
+  {
+   "dd": 0.02,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    1232,
+    556,
+    1232,
+    556
+   ],
+   "channels": 36,
+   "vertex_max_real": 83.33157732146476,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 883.2
+  },
+  {
+   "dd": 0.04,
+   "dv": 0.002,
+   "saturated_subboxes": [
+    1059,
+    540,
+    1059,
+    540
+   ],
+   "channels": 36,
+   "vertex_max_real": 33.36567269497506,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 60.7
+  },
+  {
+   "dd": 0.04,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    1070,
+    550,
+    1070,
+    550
+   ],
+   "channels": 36,
+   "vertex_max_real": 35.05852516152121,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 68.4
+  },
+  {
+   "dd": 0.04,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    1092,
+    570,
+    1092,
+    570
+   ],
+   "channels": 36,
+   "vertex_max_real": 39.36736706627324,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 179.3
+  },
+  {
+   "dd": 0.04,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    1135,
+    610,
+    1135,
+    610
+   ],
+   "channels": 36,
+   "vertex_max_real": 51.09863769504879,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 149.5
+  },
+  {
+   "dd": 0.04,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    1244,
+    732,
+    1244,
+    732
+   ],
+   "channels": 36,
+   "vertex_max_real": 104.84236579880047,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 249.5
+  }
+ ],
+ "faults": [
+  {
+   "fault": "sag 0.05",
+   "certified_cct_s": 0.0,
+   "with_box": null,
+   "simulated_cct_s": 0.24000000000000002
+  },
+  {
+   "fault": "sag 0.3",
+   "certified_cct_s": 0.0,
+   "with_box": null,
+   "simulated_cct_s": 0.326
+  },
+  {
+   "fault": "sag 0.5",
+   "certified_cct_s": 0.0,
+   "with_box": null,
+   "simulated_cct_s": 0.4
+  },
+  {
+   "fault": "bus inv1",
+   "certified_cct_s": 0.0,
+   "with_box": null,
+   "simulated_cct_s": 0.4
+  },
+  {
+   "fault": "bus inv2",
+   "certified_cct_s": 0.0,
+   "with_box": null,
+   "simulated_cct_s": 0.4
+  }
+ ],
+ "n_proved": 0,
+ "n_boxes": 20,
+ "proved_with_saturation": 0,
+ "seconds": 2114.765414237976
+}

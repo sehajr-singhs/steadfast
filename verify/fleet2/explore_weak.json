@@ -1,0 +1,92 @@
+{
+ "none": {
+  "eq_res": 4.440892098500626e-16,
+  "eq_shift": 0.0,
+  "sag 0.05 fail t_req": 109,
+  "sag 0.05 fail promise": 185,
+  "sag 0.3 fail t_req": 3,
+  "sag 0.3 fail promise": 28,
+  "bus inv1 fail t_req": 0,
+  "s": 67.6
+ },
+ "pv_0_0.5": {
+  "eq_res": 6.661338147750939e-14,
+  "eq_shift": 0.0,
+  "sag 0.05 fail t_req": 109,
+  "sag 0.05 fail promise": 185,
+  "sag 0.3 fail t_req": 3,
+  "sag 0.3 fail promise": 28,
+  "bus inv1 fail t_req": 0,
+  "s": 54.2
+ },
+ "pv_0_0.8": {
+  "eq_res": 6.661338147750939e-14,
+  "eq_shift": 0.0,
+  "sag 0.05 fail t_req": 106,
+  "sag 0.05 fail promise": 177,
+  "sag 0.3 fail t_req": 3,
+  "sag 0.3 fail promise": 28,
+  "bus inv1 fail t_req": 0,
+  "s": 68.3
+ },
+ "pv_0_0.95": {
+  "eq_res": 4.440892098500626e-14,
+  "eq_shift": 0.022881397377859214,
+  "sag 0.05 fail t_req": 0,
+  "sag 0.05 fail promise": 0,
+  "sag 0.3 fail t_req": 0,
+  "sag 0.3 fail promise": 0,
+  "bus inv1 fail t_req": 0,
+  "s": 56.6
+ },
+ "vi_1.05_1.0": {
+  "eq_res": 0.7068059547243655,
+  "eq_shift": 0.06660625635026074,
+  "sag 0.05 fail t_req": 300,
+  "sag 0.05 fail promise": 300,
+  "sag 0.3 fail t_req": 300,
+  "sag 0.3 fail promise": 300,
+  "bus inv1 fail t_req": 300,
+  "s": 9.1
+ },
+ "vi_1.05_3.0": {
+  "eq_res": 6.3163934632502805,
+  "eq_shift": 0.02846145843298098,
+  "sag 0.05 fail t_req": 300,
+  "sag 0.05 fail promise": 300,
+  "sag 0.3 fail t_req": 300,
+  "sag 0.3 fail promise": 300,
+  "bus inv1 fail t_req": 300,
+  "s": 4.5
+ },
+ "vi_1.1_3.0": {
+  "eq_res": 0.7156877096096137,
+  "eq_shift": 0.020304177420308767,
+  "sag 0.05 fail t_req": 300,
+  "sag 0.05 fail promise": 300,
+  "sag 0.3 fail t_req": 300,
+  "sag 0.3 fail promise": 300,
+  "bus inv1 fail t_req": 300,
+  "s": 5.8
+ },
+ "ip_0.5": {
+  "eq_res": 6.661338147750939e-14,
+  "eq_shift": 0.0,
+  "sag 0.05 fail t_req": 0,
+  "sag 0.05 fail promise": 0,
+  "sag 0.3 fail t_req": 0,
+  "sag 0.3 fail promise": 0,
+  "bus inv1 fail t_req": 0,
+  "s": 62.1
+ },
+ "ip_2.0": {
+  "eq_res": 6.661338147750939e-14,
+  "eq_shift": 0.0,
+  "sag 0.05 fail t_req": 0,
+  "sag 0.05 fail promise": 0,
+  "sag 0.3 fail t_req": 0,
+  "sag 0.3 fail promise": 0,
+  "bus inv1 fail t_req": 0,
+  "s": 70.8
+ }
+}
