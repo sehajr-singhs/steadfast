@@ -136,7 +136,7 @@
   "source": "verify/cellkern_check.json"
  },
  "guardChecks": {
-  "value": "426",
+  "value": "10185",
   "source": "guard/test_guard.json"
  },
  "guardFailed": {
@@ -144,11 +144,11 @@
   "source": "guard/test_guard.json"
  },
  "nsRangePoint": {
-  "value": "181",
+  "value": "101",
   "source": "guard/test_guard.json"
  },
  "nsDerateAny": {
-  "value": "1999",
+  "value": "1324",
   "source": "guard/test_guard.json"
  },
  "fpCodeOs": {
