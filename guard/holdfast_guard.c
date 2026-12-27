@@ -2,6 +2,7 @@
 #include "holdfast_envelope_autogen.h"
 #include "holdfast_cells_autogen.h"
 #include "holdfast_cells3d_autogen.h"
+#include "holdfast_joint_autogen.h"
 
 /* Point table HF_CCT[s][h][d] is certified at grid points (verify/envelope.py).
  * Cell table HF_CCT_CELL[s][j][k] is proved for every (H, D) in [H_j, H_j+1] x [D_k, D_k+1] at grid SCR s (cells.py).
@@ -157,5 +158,32 @@ found:
     out.proved = 1;
     out.p_cell_lo = HF3_P_EDGE[pc];
     out.p_max = (p_req < HF3_P_EDGE[pc + 1]) ? p_req : HF3_P_EDGE[pc + 1];
+    return out;
+}
+
+hf_decision hf_guard_admit_joint(float scr_lo, float scr_hi, float p0, float H, float D, float t_req,
+                                 float theta_deg, float rocof_hz_s, float df_hz)
+{
+    hf_decision out = {0, 0.0f, 0};
+    int hj[2], dk[2], pc[2], nh, nd, np_, l, a, any = 0;
+    float xl, xh, v, best = 0.0f;
+    if (!scr_to_x(scr_lo, scr_hi, &xl, &xh)) return out;
+    if (H < HF_H_GRID[0] || H > HF_H_GRID[HF_N_H - 1] || D < HF_D_GRID[0] || D > HF_D_GRID[HF_N_D - 1]) return out;
+    if (!(theta_deg >= 0.0f) || !(rocof_hz_s >= 0.0f) || !(df_hz >= 0.0f)) return out;
+    nh = cells_containing(HF_H_GRID, HF_N_H, H, hj);
+    nd = cells_containing(HF_D_GRID, HF_N_D, D, dk);
+    np_ = cells_containing(HFJ_P_EDGE, HFJ_N_P + 1, p0, pc);
+    if (np_ == 0) return out;                             /* pre-fault power outside the table */
+    for (l = 0; l < HFJ_N_LEV; l++) {
+        if (theta_deg > HFJ_THETA_DEG[l] || rocof_hz_s > HFJ_ROCOF[l] || df_hz > HFJ_DF[l]) continue;
+        for (a = 0; a < np_; a++) {                        /* p0 on a shared edge: either cell's proof holds */
+            v = cover(HFJ_CCT[l][pc[a]], HFJ_X_EDGE, HFJ_N_X, xl, xh, hj, nh, dk, nd);
+            if (v < 0.0f) return out;                     /* SCR interval leaves the table */
+            any = 1;
+            if (v > best) best = v;
+        }
+    }
+    if (!any) return out;                                 /* no stored disturbance class contains the request */
+    out.proved = 1; out.cct_lb = best; out.admitted = (best >= t_req);
     return out;
 }

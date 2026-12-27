@@ -4,6 +4,10 @@
   python run_sil.py estimator  estimator error vs the true harness SCR, SCR 1.5 to 10, several noise seeds, no fault
   python run_sil.py closed     closed loop: fixed / tuner / guarded over SCR x sag depth x fault duration
   python run_sil.py nonideal   closed loop at one SCR with the non-idealities switched off one by one
+  python run_sil.py bias       P2: what biases the estimator (measurement path, frame, delay, instruments), no fault
+  python run_sil.py estimator_fixed   P2: the estimator accuracy runs again with the fixed sensing channel
+  python run_sil.py estimator_rerun   P2: the published estimator runs again with the unchanged default path
+  python run_sil.py closed_fixed      P2: guarded closed loop sweep with the fixed sensing channel
 Every number in the result files comes from a run of sil_host.exe; this script only collects and counts.
 """
 import json
@@ -66,12 +70,57 @@ def design():
     print(f"design: {len(res)} runs in {sec} s")
 
 
-def estimator(seeds=(1, 2, 3, 4, 5)):
-    cfgs = [dict(NO_FAULT, HARNESS_SCR=s, SIL_SEED=k) for s in (1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 7.0, 10.0) for k in seeds]
+def estimator(seeds=(1, 2, 3, 4, 5), extra=None, name="sil_estimator.json", what=""):
+    cfgs = [dict(NO_FAULT, HARNESS_SCR=s, SIL_SEED=k, **(extra or {})) for s in (1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 7.0, 10.0)
+            for k in seeds]
     res, sec = run_many(cfgs)
-    json.dump(dict(what="estimator vs true harness SCR, no fault, value at commit time (5.5 s)", seconds=sec,
-                   runs=res), open(HERE / "sil_estimator.json", "w"), indent=1)
-    print(f"estimator: {len(res)} runs in {sec} s")
+    json.dump(dict(what="estimator vs true harness SCR, no fault, value at commit time (5.5 s)" + what, seconds=sec,
+                   extra_env=extra or {}, runs=res), open(HERE / name, "w"), indent=1)
+    print(f"estimator: {len(res)} runs in {sec} s -> {name}")
+
+
+# P2 fix: the estimator gets its own sensing channel (same 12-bit ADC, noise, transport delay) whose voltage full scale
+# is 4 pu instead of 1.5 pu, so the high-frequency content of the harness PCC voltage (sampled peaks up to 2.99 pu
+# before the fault, see sil_bias.json) is not clipped. The controller's ADC path is unchanged.
+FIX = dict(SIL_EST_CH=1, SIL_EST_FSV=4.0)
+
+
+def estimator_fixed():
+    estimator(extra=FIX, name="sil_estimator_fixed.json", what="; P2 fix: estimator sensing channel with 4 pu voltage range")
+
+
+def estimator_rerun():
+    estimator(name="sil_estimator_rerun.json", what="; P2 rerun of the published default path, to check it is unchanged")
+
+
+def bias():
+    """Which part of the measurement path biases the estimate. Seed 1, no fault, SCR 1.5 / 3 / 5 / 10."""
+    variants = {
+        "default (published)": {},
+        "estimator reads the plant directly (no ADC, no delay, no noise)": dict(SIL_EST_SRC=1),
+        "estimator reads the ADC without the transport delay": dict(SIL_EST_SRC=3),
+        "estimator reads the plant through quantization only (12 bit, 1.5 pu range, no noise)": dict(SIL_EST_SRC=4),
+        "estimator reads the plant plus noise only (no quantization, no clipping)": dict(SIL_EST_SRC=5),
+        "estimator frame at exactly 60 Hz": dict(SIL_FRAME_NOMINAL=1),
+        "instrumental variables (dither phase as instrument)": dict(SIL_EST_IV=1),
+        "estimator channel, 1.5 pu range, 1 kHz anti-aliasing filter": dict(SIL_EST_CH=1, SIL_EST_AAF=1000),
+        "estimator channel, 4 pu range, 1 kHz anti-aliasing filter": dict(SIL_EST_CH=1, SIL_EST_FSV=4.0, SIL_EST_AAF=1000),
+        "estimator channel, 4 pu range, 1 kHz anti-aliasing filter, frame at 60 Hz": dict(SIL_EST_CH=1, SIL_EST_FSV=4.0, SIL_EST_AAF=1000,
+                                                                                           SIL_FRAME_NOMINAL=1),
+        "estimator channel, 3.5 pu range": dict(SIL_EST_CH=1, SIL_EST_FSV=3.5),
+        "estimator channel, 4 pu range (the fix)": dict(FIX),
+    }
+    cfgs, keys = [], []
+    for name, v in variants.items():
+        for s in (1.5, 3.0, 5.0, 10.0):
+            cfgs.append(dict(NO_FAULT, HARNESS_SCR=s, SIL_SEED=1, **v)); keys.append(name)
+    res, sec = run_many(cfgs)
+    for k, r in zip(keys, res):
+        r["variant"] = k
+    json.dump(dict(what="P2 estimator bias diagnosis, no fault, seed 1, value at commit time (5.5 s)", seconds=sec,
+                   retries=RETRIES, variants={k: v for k, v in variants.items()}, runs=res),
+              open(HERE / "sil_bias.json", "w"), indent=1)
+    print(f"bias: {len(res)} runs in {sec} s")
 
 
 SCRS = (1.5, 2.0, 3.0, 5.0, 10.0)
@@ -88,6 +137,17 @@ def closed():
                    runs=res),
               open(HERE / "sil_closed.json", "w"), indent=1)
     print(f"closed: {len(res)} runs in {sec} s")
+
+
+def closed_fixed():
+    """The guarded closed-loop sweep again, with the P2 sensing channel for the estimator."""
+    cfgs = [dict(HARNESS_SCR=s, HARNESS_VF=v, HARNESS_TF=tf, SIL_MODE="guarded", SIL_SEED=1, **FIX)
+            for s in SCRS for v in VFS for tf in TFS]
+    res, sec = run_many(cfgs)
+    json.dump(dict(what="P2: closed loop fault sweep, guarded policy, estimator sensing channel with 4 pu voltage range",
+                   SCR=SCRS, VF=VFS, TF=TFS, modes=["guarded"], extra_env=FIX, seconds=sec, retries=RETRIES, runs=res),
+              open(HERE / "sil_closed_fixed.json", "w"), indent=1)
+    print(f"closed_fixed: {len(res)} runs in {sec} s")
 
 
 LONG_TFS = (1.0, 2.0, 3.0)
@@ -196,4 +256,5 @@ def footprint():
 
 if __name__ == "__main__":
     {"design": design, "estimator": estimator, "closed": closed, "closed_long": closed_long, "nonideal": nonideal, "timing": timing,
-     "footprint": footprint, "spectrum": spectrum}[sys.argv[1]]()
+     "footprint": footprint, "spectrum": spectrum, "bias": bias, "estimator_fixed": estimator_fixed,
+     "estimator_rerun": estimator_rerun, "closed_fixed": closed_fixed}[sys.argv[1]]()

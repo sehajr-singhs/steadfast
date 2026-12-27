@@ -54,8 +54,22 @@ static double env_d(const char *k, double d) { const char *v = getenv(k); return
 static unsigned long long rng_s = 88172645463325252ULL;
 static double urand(void) { rng_s ^= rng_s << 13; rng_s ^= rng_s >> 7; rng_s ^= rng_s << 17; return ((rng_s >> 11) + 0.5) * (1.0 / 9007199254740992.0); }
 static double grand(void) { double u1 = urand(), u2 = urand(); return sqrt(-2.0 * log(u1)) * cos(2.0 * M_PI * u2); }
+/* second generator for the estimator's own sensing channel (SIL_EST_AAF > 0), so the controller's noise sequence,
+ * and with it the plant trajectory before the commit, is the same as without that channel */
+static unsigned long long rng_e = 0x2545F4914F6CDD1DULL;
+static double urand_e(void) { rng_e ^= rng_e << 13; rng_e ^= rng_e >> 7; rng_e ^= rng_e << 17; return ((rng_e >> 11) + 0.5) * (1.0 / 9007199254740992.0); }
+static double grand_e(void) { double u1 = urand_e(), u2 = urand_e(); return sqrt(-2.0 * log(u1)) * cos(2.0 * M_PI * u2); }
 
 /* ---------- ADC ---------- */
+static double adc_n(double x_pu, double fs_pu, int bits, double noise)
+{
+    double lsb = 2.0 * fs_pu / (double)(1 << bits), q;
+    x_pu += noise;
+    if (x_pu > fs_pu - lsb) x_pu = fs_pu - lsb;
+    if (x_pu < -fs_pu) x_pu = -fs_pu;
+    q = floor(x_pu / lsb + 0.5) * lsb;
+    return q;
+}
 static double adc(double x_pu, double fs_pu, int bits, double sigma)
 {
     double lsb = 2.0 * fs_pu / (double)(1 << bits), q;
@@ -156,11 +170,22 @@ int main(void)
     double qd = env_d("SIL_QDITHER", 0.1), fd = env_d("SIL_FDITHER", 3.0);
     int ctrl_ideal = (int)env_d("SIL_CTRL_IDEAL", 0);
     int est_iv = (int)env_d("SIL_EST_IV", 0);
+    int est_src = (int)env_d("SIL_EST_SRC", 0);   /* diagnostics: 0 ADC path (default), 1 ideal plant sample, 2 ideal 50 us boxcar mean, 3 ADC sample without the transport delay */
+    /* estimator sensing channel: first-order anti-aliasing filter (corner SIL_EST_AAF Hz, 0 = off: the estimator reads
+     * no filter), then its own ADC (SIL_EST_CH = 1; 0 = the estimator reads the controller's ADC samples, as in the
+     * published runs) with voltage full scale SIL_EST_FSV and with the same range, bits, noise level
+     * and transport delay */
+    int est_ch = (int)env_d("SIL_EST_CH", 0);
+    double aaf_hz = env_d("SIL_EST_AAF", 0.0), aaf_v[3] = {0, 0, 0}, aaf_i[3] = {0, 0, 0};
+    double est_fsv = env_d("SIL_EST_FSV", 1.5); long nclip_ve = 0;
+    double ring_ve[MAXDELAY + 1][3], ring_ie[MAXDELAY + 1][3];
+    double vpk_pre = 0.0, ipk_pre = 0.0; long nclip_v = 0, nclip_i = 0, nadc = 0;   /* ADC range check, estimator window t_est0 <= t < T0 */
+    double acc_v[3] = {0, 0, 0}, acc_i[3] = {0, 0, 0}, evin[3], eiin[3]; int acc_n = 0;
     double H_def = 2.5, D_def = 2.0, kdroop = 1.0;
     const char *trace_path = getenv("SIL_TRACE");
     FILE *tr = trace_path ? fopen(trace_path, "w") : NULL;
     double VB = VLL_NOM * sqrt(2.0 / 3.0), IB = I_RATED * sqrt(2.0);
-    double FSV = 1.5, FSI = 2.5;
+    double FSV = env_d("SIL_FSV", 1.5), FSI = env_d("SIL_FSI", 2.5);
     double i_ac[3] = {0, 0, 0}, v_ac[3] = {0, 0, 0}, v_bridge[3] = {0, 0, 0}, v_dc = 0.0;
     bool pwm = false;
     double ring_v[MAXDELAY + 1][3], ring_i[MAXDELAY + 1][3]; int rpos = 0;
@@ -201,6 +226,8 @@ int main(void)
     QueryPerformanceFrequency(&qf);
     budget_ticks = DT_SUP * (double)qf.QuadPart;
     memset(ring_v, 0, sizeof(ring_v)); memset(ring_i, 0, sizeof(ring_i));
+    memset(ring_ve, 0, sizeof(ring_ve)); memset(ring_ie, 0, sizeof(ring_ie));
+    rng_e ^= (unsigned long long)env_d("SIL_SEED", 1.0) * 0xBF58476D1CE4E5B9ULL;
     if (delay < 0) delay = 0;
     if (delay > MAXDELAY) delay = MAXDELAY;
 
@@ -225,6 +252,11 @@ int main(void)
         double t = n * DT_PLANT;
         ac_network_step(t, DT_PLANT, i_ac, v_ac);
         converter_sim_step(v_bridge, v_ac, pwm, DT_PLANT, i_ac, &v_dc);
+        { int k; for (k = 0; k < 3; k++) { acc_v[k] += v_ac[k] / VB; acc_i[k] += i_ac[k] / IB; } acc_n++; }
+        if (est_ch) {   /* analog anti-aliasing filter, integrated at the plant step (pass-through if aaf_hz = 0) */
+            double a = aaf_hz > 0.0 ? 1.0 - exp(-2.0 * M_PI * aaf_hz * DT_PLANT) : 1.0; int k;
+            for (k = 0; k < 3; k++) { aaf_v[k] += a * (v_ac[k] / VB - aaf_v[k]); aaf_i[k] += a * (i_ac[k] / IB - aaf_i[k]); }
+        }
 
         if (n % SUP_SUB == 0) {
             /* ---- ADC sample into the delay line (this is the sampling instant) ---- */
@@ -236,7 +268,21 @@ int main(void)
                 ring_v[rpos][k] = adc(v_ac[k] / VB, FSV, bits, sv);
                 ring_i[rpos][k] = adc(i_ac[k] / IB, FSI, bits, si);
                 if (fabs(i_ac[k] / IB) > imax_pu && t >= T0) imax_pu = fabs(i_ac[k] / IB);
+                if (t >= t_est0 && t < T0) {
+                    double av = fabs(v_ac[k] / VB), ai = fabs(i_ac[k] / IB);
+                    nadc++;
+                    if (av > vpk_pre) vpk_pre = av;
+                    if (ai > ipk_pre) ipk_pre = ai;
+                    if (av >= FSV - 2.0 * FSV / (double)(1 << bits)) nclip_v++;
+                    if (ai >= FSI - 2.0 * FSI / (double)(1 << bits)) nclip_i++;
+                }
             }
+            if (est_ch)
+                for (k = 0; k < 3; k++) {
+                    if (t >= t_est0 && t < T0 && fabs(aaf_v[k]) >= est_fsv - 2.0 * est_fsv / (double)(1 << bits)) nclip_ve++;
+                    ring_ve[rpos][k] = adc_n(aaf_v[k], est_fsv, bits, sv * grand_e());
+                    ring_ie[rpos][k] = adc_n(aaf_i[k], FSI, bits, si * grand_e());
+                }
             rd = (rpos - delay + (MAXDELAY + 1)) % (MAXDELAY + 1);
             for (k = 0; k < 3; k++) { vmeas[k] = ring_v[rd][k]; imeas[k] = ring_i[rd][k]; }
             rpos = (rpos + 1) % (MAXDELAY + 1);
@@ -244,7 +290,16 @@ int main(void)
             /* ---- supervisory step (timed) ---- */
             ts0 = qpc();
             {
-                double vm = sil_est_frontend(&est, vmeas, imeas, DT_SUP);
+                double vm;
+                for (k = 0; k < 3; k++) {
+                    evin[k] = est_src == 1 ? v_ac[k] / VB : est_src == 2 ? acc_v[k] / acc_n : est_src == 3 ? ring_v[(rpos + MAXDELAY) % (MAXDELAY + 1)][k] : est_ch ? ring_ve[rd][k] : vmeas[k];
+                    eiin[k] = est_src == 1 ? i_ac[k] / IB : est_src == 2 ? acc_i[k] / acc_n : est_src == 3 ? ring_i[(rpos + MAXDELAY) % (MAXDELAY + 1)][k] : est_ch ? ring_ie[rd][k] : imeas[k];
+                    if (est_src == 4) { evin[k] = adc(v_ac[k] / VB, FSV, bits, 0.0); eiin[k] = adc(i_ac[k] / IB, FSI, bits, 0.0); }
+                    if (est_src == 5) { evin[k] = v_ac[k] / VB + sv * grand(); eiin[k] = i_ac[k] / IB + si * grand(); }
+                    acc_v[k] = 0.0; acc_i[k] = 0.0;
+                }
+                acc_n = 0;
+                vm = sil_est_frontend(&est, evin, eiin, DT_SUP);
                 int ok_v = (vm > 0.9 && vm < 1.1);
                 if (!ok_v) { hold_until_ok = 1; hold_t = t; }
                 if (hold_until_ok && ok_v && t - hold_t > 0.5) hold_until_ok = 0;
@@ -373,6 +428,8 @@ int main(void)
                slipped, settled, tripped, t_trip, pwm ? 1 : 0, swing * 180.0 / M_PI, fmin, fmax, fend, vmin_fault, imax_pu,
                (!slipped && settled && !tripped) ? 1 : 0);
         printf("\"est_state_bytes\": %u, ", (unsigned)sizeof(sil_est));
+        printf("\"adc_range_prefault\": {\"v_peak_pu\": %.4f, \"i_peak_pu\": %.4f, \"v_fs_pu\": %g, \"i_fs_pu\": %g, \"samples\": %ld, \"v_clipped\": %ld, \"i_clipped\": %ld}, \"est_src\": %d, \"est_channel\": {\"on\": %d, \"aaf_hz\": %g, \"v_fs_pu\": %g, \"v_clipped\": %ld}, ",
+               vpk_pre, ipk_pre, FSV, FSI, nadc, nclip_v, nclip_i, est_src, est_ch, aaf_hz, est_fsv, nclip_ve);
         printf("\"timing\": {\"per_call_timers\": %d, \"rt_priority\": %d, \"qpc_hz\": %lld, \"tick_ns\": %.3f, \"budget_us\": %.1f, \"guard_calls\": %ld, ", time_calls, (int)env_d("SIL_RT", 0), (long long)qf.QuadPart, tick_ns, DT_SUP * 1e6, n_guard_calls);
         th_print(stdout, "guard_call", &T_call, tick_ns); printf(", ");
         th_print(stdout, "supervisory_step", &T_sup, tick_ns); printf(", ");

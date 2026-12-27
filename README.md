@@ -45,7 +45,7 @@ certified setting exists there, which is the honest answer (that site needs powe
 
 - The proofs use a phasor model of one generic inverter against a Thevenin grid. EMT is used for validation only (the
   virtual HIL section below runs the guard inside OpenIBR's EMT loop); there are no unbalanced-fault proofs, and phase
-  jumps are certified separately (`verify/phasejump.py`).
+  jumps are certified separately (`verify/phasejump.py`) and together with a sag and a frequency ramp in `verify/joint.py` (P2 below).
 - The C guard uses the proved cell values (`guard/holdfast_cells_autogen.h`, from `verify/export_cells.py`), so any
   (H, D) inside the table is covered by a proof at a grid SCR. SCR between grid values used to be snapped down to the
   next grid value with `proved = 0`, because CCT is not monotone in SCR (worst step down 0.004 s). It is now proved by
@@ -53,8 +53,9 @@ certified setting exists there, which is the honest answer (that site needs powe
 - The benchmark's adaptive policy is a rule; the learned policy is in `learn/` (see below).
 - The guard takes an SCR interval and requires every SCR in it to be covered. The proof only holds if the interval
   really contains the true SCR. The SIL estimator (`adapters/openibr/sil/sil_est.c`) gives such an interval, but its
-  bound is empirical (1.5 times the largest fit residual), its point estimate is biased low by 12 to 20% for SCR 1.5 to
-  5, and its state is too large for many DSPs as written.
+  bound is empirical (1.5 times the largest fit residual), its published point estimate is biased low by 12 to 20% for
+  SCR 1.5 to 5 (cause: voltage ADC clipping; fixed with a wider-range estimator channel, see P2), and its state is too
+  large for many DSPs as written.
 
 ## Proof between grid points (`verify/cells.py`)
 
@@ -159,3 +160,23 @@ cd verify/fleet && python check_single.py && python certify_fleet.py && python s
 FLEET_NET=weak python screen.py && python local_condition.py && python remedy_scr.py && python make_result_fleet.py
 ```
 The screens took 53 min (weak) and 90 min (base) on 2 Modal CPU cores; the certificate and local-condition runs about 6 min each.
+
+<!-- P2 -->
+## Joint ride-through certificate, voltage loops, estimator bias (P2)
+
+- **One proof for sag + phase jump + frequency ramp** (`verify/joint.py`, C port `verify/jointkern.c`): per H x D x SCR x P0
+  cell, a sag of any listed depth lasting up to the proved time, a phase jump of up to +-theta at inception (undone at
+  clearing) and a monotone frequency ramp with bounded ROCOF and final offset, all at once. The ramp is an input in the
+  rotor-angle frame; after clearing the energy can rise by at most (H^2/D) rho w_m + (u_lo - delta_L) D w_m / W0 for any
+  ramp shape and duration, and the proof requires the clearing energy plus that rise to stay below the barrier. Checked by
+  simulation at every corner of each class (`verify/joint_sound.py`). Exported to `guard/holdfast_joint_autogen.h`;
+  `hf_guard_admit_joint(...)` admits only if a stored class contains the requested disturbance.
+- **Voltage loop** (`verify/vloop.py`): composite W + c (E - 1)^2 proof for a 3-state EMF-lag family. A fast-loop bound
+  (tau_v <= tau_star) could not be proved for any cell; slow loops (tau_v >= tau_min) and the anti-windup variant are proved
+  for most cells. The generalization study's loops fall in the unproved gap.
+- **SIL estimator bias**: caused by clipping of the PCC voltage in the 1.5 pu ADC range (the harness PCC carries large
+  high-frequency content). An estimator channel with a 4 pu range removes the bias; new result files only, the
+  published SIL files are unchanged.
+
+Numbers, tables and what did not work: `RESULT_P2.md`.
+<!-- /P2 -->
