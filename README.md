@@ -57,6 +57,10 @@ certified setting exists there, which is the honest answer (that site needs powe
   SCR 1.5 to 5 (cause: voltage ADC clipping; fixed with a wider-range estimator channel, see P2), and its state is too
   large for many DSPs as written.
 
+  bound is empirical (1.5 times the largest fit residual), its point estimate is biased low by 12 to 20% for SCR 1.5 to
+  5 (with the default ADC range, which clips; see `RESULT_EST.md`), and its state is too large for many DSPs as written.
+  The set-membership estimator (`SIL_EST=sm`, below) gives an interval with a derived bound under stated assumptions.
+
 ## Proof between grid points (`verify/cells.py`)
 
 The guard table above is certified at grid points. `cells.py` proves a ride-through time for every (H, D) inside each
@@ -98,6 +102,30 @@ OpenIBR certificate (`adapters/openibr/envelope_openibr.json`). Full tables and 
 
 Build with `sh adapters/openibr/sil/build.sh` (needs `~/OpenIBR` on branch `harness/scripted-fault-sweeps`); OpenIBR is
 Apache 2.0, copyright 2025 Heron Power Electronics Company, and is linked at build time, not copied here.
+
+## Set-membership SCR estimator for the SIL (`SIL_EST=sm`)
+
+`adapters/openibr/sil/sil_est_sm.c`: a second estimator behind an env switch (the default build reproduces the committed SIL
+JSON field for field, 20 of 20 runs checked). It demodulates the PCC relation `V = E + R I + (X / w_n)(j w_f I + dI/dt)` at two
+small reactive dither tones (4 and 7 Hz) with a Nuttall window, so the inverter's own dynamics stay out of the error term, and
+bounds the error term by term: Gaussian sensor noise (k = 6.45, exceeded with probability 0.9e-9 per equation), quantization
+(Azuma-Hoeffding), grid EMF leakage (bounded rigorously offline, `sm_leak.py`) and an assumed 2% unmodelled network error
+(measured at most 0.86% on this harness with the noise off). The (R, X) enclosure is a polygon cut by strips; the guard gets
+`[1 / max |Z|, 1 / min |Z|]`. Full tables, assumptions and limits: `RESULT_EST.md`.
+
+- Accuracy, 40 runs (SCR 1.5 to 10, 5 seeds), 0.02 pu per tone: the interval held the true SCR at 1,040,080 of 1,040,080
+  pre-fault steps, and the exact complex impedance stayed inside the polygon at all of them. The mean error of the polygon
+  centre is within 1% at every SCR. Mean width hi/lo: 1.4 at SCR 1.5 to 3, 1.84 at SCR 10.
+- Closed loop, 300 EMT runs: the guard found a certified setting in 45 of 75 guarded runs, the same as the guard fed the
+  exact SCR (45 of 75) and up from 30 of 75 with the RLS estimator. All 300 runs rode through; guard admitted then slipped: 0.
+- The default 1.5 pu voltage ADC range clips on the SIL's pre-fault oscillation (peaks 1.9 to 3.0 pu at SCR 1.5 to 7). This
+  estimator drops clipped windows, so the main runs use a 3.5 pu range. With that range the old RLS point estimate is within
+  2.1% at every SCR: its 12 to 20% low bias was the clipping.
+- 1,688 bytes of state (against 427,344), no heap; Cortex-M7 `-Os` code 5,650 bytes, M4F 9,878 bytes plus soft double;
+  x86 per update p50 448 TSC ticks (2.0 GHz) at -O2, about 17,000 to 27,000 ticks when a window closes (every 0.5 s). No
+  Cortex-M cycle counts (no simulator here).
+- Conditional guarantee: Gaussian noise of known sigma, EMF constant within each 2 s window (a 0.04 pu |V| step detector
+  catches sags that stay inside the voltage band; slow changes are not caught), the 2% model error, Z constant.
 
 ## Learned layer
 

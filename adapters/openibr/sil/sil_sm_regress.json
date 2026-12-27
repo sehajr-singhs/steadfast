@@ -1,0 +1,188 @@
+{
+ "what": "default build (SIL_EST unset) vs committed JSON, all fields except timing",
+ "n": 20,
+ "identical": 20,
+ "seconds": 15.1,
+ "rows": [
+  {
+   "SCR": 1.5,
+   "mode": "fixed",
+   "VF": 1,
+   "TF": 0.1,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 1.5,
+   "mode": "fixed",
+   "VF": 1,
+   "TF": 0.1,
+   "seed": 3,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 2,
+   "mode": "fixed",
+   "VF": 1,
+   "TF": 0.1,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 2,
+   "mode": "fixed",
+   "VF": 1,
+   "TF": 0.1,
+   "seed": 3,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 2.5,
+   "mode": "fixed",
+   "VF": 1,
+   "TF": 0.1,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 2.5,
+   "mode": "fixed",
+   "VF": 1,
+   "TF": 0.1,
+   "seed": 3,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 3,
+   "mode": "fixed",
+   "VF": 1,
+   "TF": 0.1,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 3,
+   "mode": "fixed",
+   "VF": 1,
+   "TF": 0.1,
+   "seed": 3,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 1.5,
+   "mode": "fixed",
+   "VF": 0,
+   "TF": 0.1,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 1.5,
+   "mode": "tuner",
+   "VF": 0.3,
+   "TF": 0.2,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 1.5,
+   "mode": "guarded",
+   "VF": 0.5,
+   "TF": 0.3,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 2,
+   "mode": "guarded_oracle",
+   "VF": 0,
+   "TF": 0.45,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 2,
+   "mode": "fixed",
+   "VF": 0.5,
+   "TF": 0.1,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 3,
+   "mode": "tuner",
+   "VF": 0,
+   "TF": 0.2,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 3,
+   "mode": "guarded",
+   "VF": 0.3,
+   "TF": 0.3,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 3,
+   "mode": "guarded_oracle",
+   "VF": 0.5,
+   "TF": 0.45,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 5,
+   "mode": "fixed",
+   "VF": 0.3,
+   "TF": 0.1,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 5,
+   "mode": "tuner",
+   "VF": 0.5,
+   "TF": 0.2,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 10,
+   "mode": "guarded",
+   "VF": 0,
+   "TF": 0.3,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  },
+  {
+   "SCR": 10,
+   "mode": "guarded_oracle",
+   "VF": 0.3,
+   "TF": 0.45,
+   "seed": 1,
+   "identical": true,
+   "differing_keys": []
+  }
+ ]
+}

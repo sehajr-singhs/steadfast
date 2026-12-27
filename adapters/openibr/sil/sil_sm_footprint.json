@@ -1,0 +1,225 @@
+{
+ "what": "footprint of the set-membership estimator and the guard",
+ "objects": {
+  "x86": {
+   "sizeof_state": 1688,
+   "sizeof_diag": 104,
+   "sil_est_sm.o": {
+    "code_bytes": 9104,
+    "rdata_bytes": 1632,
+    "rw_bytes": 0,
+    "sections": {
+     ".text": 9104,
+     ".data": 0,
+     ".bss": 0,
+     ".xdata": 192,
+     ".pdata": 60,
+     ".rdata": 1632,
+     ".rdata$zzz": 48
+    }
+   },
+   "sil_est_sm_Os.o": {
+    "code_bytes": 8256,
+    "rdata_bytes": 1568,
+    "rw_bytes": 0,
+    "sections": {
+     ".text": 8256,
+     ".data": 0,
+     ".bss": 0,
+     ".xdata": 192,
+     ".pdata": 108,
+     ".rdata": 1568,
+     ".rdata$zzz": 48
+    }
+   },
+   "holdfast_guard_openibr.o": {
+    "code_bytes": 3264,
+    "rdata_bytes": 18944,
+    "rw_bytes": 0,
+    "sections": {
+     ".text": 3264,
+     ".data": 0,
+     ".bss": 0,
+     ".xdata": 96,
+     ".pdata": 72,
+     ".rdata": 18944,
+     ".rdata$zzz": 48
+    }
+   },
+   "holdfast_guard_openibr_Os.o": {
+    "code_bytes": 2064,
+    "rdata_bytes": 18944,
+    "rw_bytes": 0,
+    "sections": {
+     ".text": 2064,
+     ".data": 0,
+     ".bss": 0,
+     ".xdata": 128,
+     ".pdata": 96,
+     ".rdata": 18944,
+     ".rdata$zzz": 48
+    }
+   }
+  },
+  "arm": {
+   "compiler": "arm-none-eabi-gcc.exe (GCC) 13.3.0",
+   "cortex-m7 est_sm -Os": {
+    "flags": "-Os -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb",
+    "code_bytes": 5650,
+    "rodata_bytes": 1176,
+    "rw_bytes": 0,
+    "undefined_symbols": [
+     "cos",
+     "exp",
+     "log",
+     "sin",
+     "sqrt"
+    ]
+   },
+   "cortex-m7 est_sm -O2": {
+    "flags": "-O2 -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb",
+    "code_bytes": 6060,
+    "rodata_bytes": 1176,
+    "rw_bytes": 0,
+    "undefined_symbols": [
+     "cos",
+     "exp",
+     "log",
+     "memcpy",
+     "sin",
+     "sqrt"
+    ]
+   },
+   "cortex-m7 guard -Os": {
+    "flags": "-Os -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb",
+    "code_bytes": 1680,
+    "rodata_bytes": 18816,
+    "rw_bytes": 0,
+    "undefined_symbols": []
+   },
+   "cortex-m7 guard -O2": {
+    "flags": "-O2 -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb",
+    "code_bytes": 2120,
+    "rodata_bytes": 18804,
+    "rw_bytes": 0,
+    "undefined_symbols": []
+   },
+   "cortex-m4f est_sm -Os": {
+    "flags": "-Os -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb",
+    "code_bytes": 9878,
+    "rodata_bytes": 1176,
+    "rw_bytes": 0,
+    "undefined_symbols": [
+     "__aeabi_d2iz",
+     "__aeabi_dadd",
+     "__aeabi_dcmpge",
+     "__aeabi_dcmpgt",
+     "__aeabi_dcmple",
+     "__aeabi_dcmplt",
+     "__aeabi_ddiv",
+     "__aeabi_dmul",
+     "__aeabi_dsub",
+     "__aeabi_i2d",
+     "cos",
+     "exp",
+     "floor",
+     "log",
+     "sin",
+     "sqrt"
+    ]
+   },
+   "cortex-m4f est_sm -O2": {
+    "flags": "-O2 -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb",
+    "code_bytes": 10692,
+    "rodata_bytes": 1176,
+    "rw_bytes": 0,
+    "undefined_symbols": [
+     "__aeabi_d2iz",
+     "__aeabi_dadd",
+     "__aeabi_dcmpge",
+     "__aeabi_dcmpgt",
+     "__aeabi_dcmple",
+     "__aeabi_dcmplt",
+     "__aeabi_ddiv",
+     "__aeabi_dmul",
+     "__aeabi_dsub",
+     "__aeabi_i2d",
+     "cos",
+     "exp",
+     "floor",
+     "log",
+     "memcpy",
+     "sin",
+     "sqrt"
+    ]
+   },
+   "cortex-m4f guard -Os": {
+    "flags": "-Os -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb",
+    "code_bytes": 1694,
+    "rodata_bytes": 18816,
+    "rw_bytes": 0,
+    "undefined_symbols": []
+   },
+   "cortex-m4f guard -O2": {
+    "flags": "-O2 -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb",
+    "code_bytes": 2112,
+    "rodata_bytes": 18804,
+    "rw_bytes": 0,
+    "undefined_symbols": []
+   },
+   "sizeof sm_diag_probe": 104,
+   "sizeof sm_state_probe": 1688,
+   "cycle_simulator": "none available here: no cycle counts are reported"
+  },
+  "stack_usage": {
+   "cortex-m7 -Os": {
+    "zero_window": {
+     "bytes": 0,
+     "kind": "static"
+    },
+    "clip": {
+     "bytes": 440,
+     "kind": "static"
+    },
+    "abort_epoch": {
+     "bytes": 16,
+     "kind": "static"
+    },
+    "qbias": {
+     "bytes": 56,
+     "kind": "static"
+    },
+    "sm_init": {
+     "bytes": 160,
+     "kind": "static"
+    },
+    "sm_update": {
+     "bytes": 296,
+     "kind": "static"
+    }
+   },
+   "x86-64 -O2": {
+    "zero_window": {
+     "bytes": 8,
+     "kind": "static"
+    },
+    "clip": {
+     "bytes": 528,
+     "kind": "static"
+    },
+    "qbias.part.0": {
+     "bytes": 144,
+     "kind": "static"
+    },
+    "sm_init": {
+     "bytes": 304,
+     "kind": "static"
+    },
+    "sm_update": {
+     "bytes": 480,
+     "kind": "static"
+    }
+   }
+  }
+ }
+}
