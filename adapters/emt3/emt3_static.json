@@ -1,0 +1,16 @@
+{
+ "generic": {
+  "H": 8.0,
+  "D": 40.0,
+  "cct_at_scr_1p5": 0.0302,
+  "rule": "(H, D) with the largest proved CCT at the weakest table SCR (1.5), P0 = 1; ties: lowest H, D"
+ },
+ "openibr": {
+  "H": 1.0,
+  "D": 4.0,
+  "cct_at_scr_2": 0.44,
+  "rule": "(H, D) with the largest certified CCT at the weakest OpenIBR table SCR (2), P = 1; ties: lowest H, D"
+ },
+ "curtailment": "P = min(1, SCR / 3.0) from the planning (nominal) SCR",
+ "current_limit_pu": 1.2
+}

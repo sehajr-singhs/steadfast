@@ -180,3 +180,44 @@ The screens took 53 min (weak) and 90 min (base) on 2 Modal CPU cores; the certi
 
 Numbers, tables and what did not work: `RESULT_P2.md`.
 <!-- /P2 -->
+
+<!-- EMT3 -->
+## One guard, three GFM architectures, and an OEM-proxy baseline in EMT (`adapters/emt3/`)
+
+The unchanged C guard runs in closed loop with three structurally different grid-forming controllers:
+- (a) OpenIBR's VSM, linked unchanged;
+- (b) a droop controller with cascaded voltage/current PI and a circular current limiter (Pogaku et al. 2007; Fan et al. 2022);
+- (c) dVOC (Seo et al., APEC 2019) with a virtual-impedance limiter.
+
+The plant is my averaged-switch LCL plant: 40 kHz, Thevenin grid, SCR 1.5 to 10, 12-bit ADC, sensor noise and a 100 us delay.
+
+The fault set covers balanced sags (0 pu for 150 ms, then 0.05, 0.3 and 0.5 pu), SLG and LL faults, +-25 deg phase jumps,
++-5 Hz/s ramps and back-to-back dips. 9,913 EMT runs in total. Full tables and limits: `RESULT_EMT3.md`.
+
+- **(a) OpenIBR VSM: the phasor proof was conservative.**
+  - 0 of 144 fixed-setting points slipped at the proved time minus 1 ms.
+  - The proved time is a median 0.38 of the EMT critical clearing time.
+  - 0 of 340 guard-admitted closed-loop runs slipped.
+- **(b) droop and (c) dVOC: the phasor proof was optimistic, mainly at rated power.**
+  - Slips at the proved time minus 1 ms: 43 of 270 points (droop) and 63 of 270 (dVOC).
+  - After a guard admission, balanced sags inside the proved duty slipped in 4 of 15 droop runs (oracle SCR).
+    The sensitivity sweep gave 9 of 15 and 10 of 24. dVOC: 0.
+  - Many admitted low-damping settings (D = 5) lost synchronism before any fault, when switched in during a dispatch
+    ramp. The certificate does not cover ramps.
+- **OEM-proxy baseline from public guidance did as well or better on ride-through for all three architectures.**
+  - The baseline: fixed worst-case (H, D), fixed 1.2 pu limit, and curtailment to SCR/3 below SCR 3 (mechanism from NERC 2017).
+  - FRT survival out of 136 events:
+
+    | architecture | static | Holdfast (t_req 150 ms) | Holdfast (t_req 40 ms) |
+    |---|---|---|---|
+    | OpenIBR VSM | 131 | 131 | 131 |
+    | droop | 69 | 69 | 44 |
+    | dVOC | 89 | 83 | 48 |
+
+  - Holdfast does beat the unguarded adaptive tuner on droop and dVOC.
+
+```
+sh adapters/emt3/build.sh && cd adapters/emt3 && python run_emt3.py static && python run_emt3.py sound
+python run_emt3.py closed && python run_emt3.py closed_pcomm1 && python make_result.py
+```
+<!-- /EMT3 -->
