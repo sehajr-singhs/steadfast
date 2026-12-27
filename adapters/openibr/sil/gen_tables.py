@@ -109,6 +109,20 @@ static const float SIL_CCT_VF[{len(vf)}][{nS}][{nH}][{nD}] = {{
           + grab("static const float HF3_P_EDGE") + "\n"
           f"static const float HF3_CCT_P[{npp}][{nxp}][{nch}][{ncd}] = {{" + ", ".join(["{" + ", ".join([blk()] * nxp) + "}"] * npp) + "};\n#endif\n")
     (OUT / "holdfast_cells3d_autogen.h").write_text(h3)
+    # joint table (P2): same levels and edges as guard/holdfast_joint_autogen.h, every proved time 0 (no joint proof
+    # exists for OpenIBR's inverter); hf_guard_admit_joint then never admits in the SIL, which does not call it
+    tj = (REPO / "guard" / "holdfast_joint_autogen.h").read_text()
+    grabj = lambda nm: tj[tj.index(nm):tj.index(";", tj.index(nm)) + 1]
+    nl = int(re.search(r"#define HFJ_N_LEV (\d+)", tj).group(1)); njp = int(re.search(r"#define HFJ_N_P (\d+)", tj).group(1))
+    njx = int(re.search(r"#define HFJ_N_X (\d+)", tj).group(1))
+    hj = ("/* SIL copy: same layout as guard/holdfast_joint_autogen.h, every proved time 0 (no joint proof for OpenIBR's\n"
+          " * inverter). The SIL never calls hf_guard_admit_joint. */\n"
+          "#ifndef HOLDFAST_JOINT_AUTOGEN_H\n#define HOLDFAST_JOINT_AUTOGEN_H\n"
+          f"#define HFJ_N_LEV {nl}\n#define HFJ_N_P {njp}\n#define HFJ_N_X {njx}\n"
+          + "\n".join(grabj("static const float " + nm) for nm in ("HFJ_THETA_DEG", "HFJ_ROCOF", "HFJ_DF", "HFJ_P_EDGE", "HFJ_X_EDGE"))
+          + f"\nstatic const float HFJ_CCT[{nl}][{njp}][{njx}][{nch}][{ncd}] = {{"
+          + ", ".join(["{" + ", ".join(["{" + ", ".join([blk()] * njx) + "}"] * njp) + "}"] * nl) + "};\n#endif\n")
+    (OUT / "holdfast_joint_autogen.h").write_text(hj)
     hashes = {}
     for f in ("holdfast_guard.c", "holdfast_guard.h"):
         shutil.copyfile(REPO / "guard" / f, OUT / f)
@@ -118,7 +132,7 @@ static const float SIL_CCT_VF[{len(vf)}][{nS}][{nH}][{nD}] = {{
         hashes[f] = a
     json.dump(dict(source="adapters/openibr/envelope_openibr.json", P=P_INDEX_VALUE, SCR=env["SCR"], H=env["H"],
                    D=env["D"], VF=vf, cct_min_over_vf=cmin.tolist(), guard_source_sha256=hashes,
-                   note="guard C source copied unchanged; only the two autogen table headers differ"),
+                   note="guard C source copied unchanged; only the autogen table headers differ"),
               open(HERE / "build" / "tables.json", "w"), indent=1)
     print("tables written to", OUT)
 
