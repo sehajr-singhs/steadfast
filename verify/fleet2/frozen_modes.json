@@ -1,0 +1,377 @@
+{
+ "note": "modes: L = current-limited, u = not; max_real in 1/s",
+ "rows": [
+  {
+   "network": "weak",
+   "kp": 0.0,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.3807031027847536
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "LuLu",
+     "max_real": 0.8768145925239852
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": 3.0657284342005693
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": 3.0635240444505563
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": 3.155496225079985
+    }
+   ]
+  },
+  {
+   "network": "weak",
+   "kp": 0.25,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.3807031027847536
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "LuLu",
+     "max_real": -1.3156461719725348
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": -1.2752098083809376
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": -1.2694314751611189
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": -1.2595700650678543
+    }
+   ]
+  },
+  {
+   "network": "weak",
+   "kp": 0.5,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.3807031027847536
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "LuLu",
+     "max_real": -1.3384357279627646
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": -1.2800028559618097
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": -1.2677783470593127
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": -1.2604469483733474
+    }
+   ]
+  },
+  {
+   "network": "weak",
+   "kp": 1.0,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.3807031027847536
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "LuLu",
+     "max_real": -1.3152218314464907
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": -1.277464681997148
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": -1.270007337993695
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": -1.2649712987041142
+    }
+   ]
+  },
+  {
+   "network": "weak",
+   "kp": 2.0,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.3807031027847536
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "LuLu",
+     "max_real": -1.322609911525094
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": -1.2879613741114582
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": -1.2627284916555008
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": 3.1554962252991463
+    }
+   ]
+  },
+  {
+   "network": "weak",
+   "kp": 5.0,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.3807031027847536
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "LuLu",
+     "max_real": -1.3633203702639785
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": 0.8961295765731095
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": 3.063524044263478
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": 3.1554962252991463
+    }
+   ]
+  },
+  {
+   "network": "base",
+   "kp": 0.0,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.4185975229897494
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "uuuu",
+     "max_real": -1.4185977427440917
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": 2.3411124551314346
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": 2.428322241469934
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": 2.645055233824759
+    }
+   ]
+  },
+  {
+   "network": "base",
+   "kp": 0.25,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.4185975229897494
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "uuuu",
+     "max_real": -1.4185977427440917
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": -1.260911624348516
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": -1.2573648076684028
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": -1.2553429462030508
+    }
+   ]
+  },
+  {
+   "network": "base",
+   "kp": 0.5,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.4185975229897494
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "uuuu",
+     "max_real": -1.4185977427440917
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": -1.260773592072797
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": -1.2582137417067163
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": -1.2568223644971568
+    }
+   ]
+  },
+  {
+   "network": "base",
+   "kp": 1.0,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.4185975229897494
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "uuuu",
+     "max_real": -1.4185977427440917
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": -1.2629535962031093
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": -1.2613771265444134
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": -1.2603816327247555
+    }
+   ]
+  },
+  {
+   "network": "base",
+   "kp": 2.0,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.4185975229897494
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "uuuu",
+     "max_real": -1.4185977427440917
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": -1.2673034919276014
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": -1.2316149312905775
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": 2.6450552332917385
+    }
+   ]
+  },
+  {
+   "network": "base",
+   "kp": 5.0,
+   "points": [
+    {
+     "angle_shift": 0.0,
+     "modes": "uuuu",
+     "max_real": -1.4185975229897494
+    },
+    {
+     "angle_shift": 0.02,
+     "modes": "uuuu",
+     "max_real": -1.4185977427440917
+    },
+    {
+     "angle_shift": 0.05,
+     "modes": "LLLL",
+     "max_real": -1.1235823061024917
+    },
+    {
+     "angle_shift": 0.1,
+     "modes": "LLLL",
+     "max_real": 2.4283222434525022
+    },
+    {
+     "angle_shift": 0.2,
+     "modes": "LLLL",
+     "max_real": 2.6450552332917385
+    }
+   ]
+  }
+ ]
+}

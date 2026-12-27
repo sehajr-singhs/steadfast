@@ -1,0 +1,214 @@
+{
+ "network": "base",
+ "kp": 0.5,
+ "H": [
+  3.0,
+  3.0,
+  3.0,
+  3.0
+ ],
+ "D": [
+  15.0,
+  15.0,
+  15.0,
+  15.0
+ ],
+ "beta": 0.05,
+ "eq_residual": 8.881784197001252e-14,
+ "box_sweep": [
+  {
+   "dd": 0.005,
+   "dv": 0.008,
+   "n_vertex_systems": 1,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode_gap": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4170117370476545,
+   "solver": "CLARABEL:optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "ok": true,
+   "worst_box_use": 0.9999000000000005,
+   "seconds": 22.3
+  },
+  {
+   "dd": 0.005,
+   "dv": 0.016,
+   "n_vertex_systems": 4,
+   "saturated_subboxes": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "mode_gap": [
+    5.848118950861336,
+    0.0,
+    5.848118950861334,
+    0.0
+   ],
+   "channels": 28,
+   "vertex_max_real": -1.2643581841496847,
+   "solver": "CLARABEL:solver_error; margin -0.0244",
+   "ok": false,
+   "seconds": 37.5
+  },
+  {
+   "dd": 0.01,
+   "dv": 0.008,
+   "n_vertex_systems": 1,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode_gap": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4156625715394955,
+   "solver": "CLARABEL:optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "ok": true,
+   "worst_box_use": 0.9988262093807815,
+   "seconds": 18.3
+  },
+  {
+   "dd": 0.01,
+   "dv": 0.016,
+   "n_vertex_systems": 16,
+   "saturated_subboxes": [
+    59,
+    15,
+    59,
+    15
+   ],
+   "mode_gap": [
+    5.864085764250738,
+    5.097795164859651,
+    5.864085764250736,
+    5.097795164859653
+   ],
+   "channels": 36,
+   "vertex_max_real": 0.050034532408163294,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 11.0
+  },
+  {
+   "dd": 0.02,
+   "dv": 0.008,
+   "n_vertex_systems": 16,
+   "saturated_subboxes": [
+    71,
+    10,
+    71,
+    10
+   ],
+   "mode_gap": [
+    5.8974568724899115,
+    5.118938342833504,
+    5.89745687248991,
+    5.118938342833505
+   ],
+   "channels": 36,
+   "vertex_max_real": -0.13901044450408184,
+   "solver": "CLARABEL:solver_error; margin -0.593",
+   "ok": false,
+   "seconds": 103.5
+  },
+  {
+   "dd": 0.02,
+   "dv": 0.016,
+   "n_vertex_systems": 16,
+   "saturated_subboxes": [
+    225,
+    110,
+    225,
+    110
+   ],
+   "mode_gap": [
+    5.858568928050259,
+    5.083404866263424,
+    5.858568928050256,
+    5.083404866263425
+   ],
+   "channels": 36,
+   "vertex_max_real": 0.7372292657647068,
+   "solver": "skipped (vertex test failed)",
+   "ok": false,
+   "seconds": 11.6
+  }
+ ],
+ "faults": [
+  {
+   "fault": "sag 0.05",
+   "certified_cct_s": 2e-05,
+   "with_box": [
+    0.005,
+    0.008
+   ],
+   "simulated_cct_s": 0.4
+  },
+  {
+   "fault": "sag 0.3",
+   "certified_cct_s": 2e-05,
+   "with_box": [
+    0.005,
+    0.008
+   ],
+   "simulated_cct_s": 0.4
+  },
+  {
+   "fault": "sag 0.5",
+   "certified_cct_s": 3.0000000000000004e-05,
+   "with_box": [
+    0.005,
+    0.008
+   ],
+   "simulated_cct_s": 0.4
+  },
+  {
+   "fault": "bus inv1",
+   "certified_cct_s": 3.0000000000000004e-05,
+   "with_box": [
+    0.005,
+    0.008
+   ],
+   "simulated_cct_s": 0.4
+  },
+  {
+   "fault": "bus inv2",
+   "certified_cct_s": 3.0000000000000004e-05,
+   "with_box": [
+    0.005,
+    0.008
+   ],
+   "simulated_cct_s": 0.4
+  }
+ ],
+ "n_proved": 2,
+ "n_boxes": 6,
+ "proved_with_saturation": 0,
+ "largest_proved_with_saturation": null,
+ "seconds": 207.5483112335205
+}

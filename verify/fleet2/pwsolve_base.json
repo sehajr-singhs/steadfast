@@ -1,0 +1,74 @@
+{
+ "box": {
+  "network": "base",
+  "dd": 0.005,
+  "dv": 0.016,
+  "kp": 0.5,
+  "H": 3,
+  "D": 15
+ },
+ "n_vertex_systems": 4,
+ "vertex_test_max_real": [
+  -1.41,
+  -1.271,
+  -1.272,
+  -1.264
+ ],
+ "note": "pwsolve.py stopped after these configurations; margin = largest t with every vertex LMI <= -t I under trace(P) <= 1e3 (box-normalized, time-scaled units); negative = no certificate of this form found",
+ "runs": [
+  {
+   "tsc": 10.0,
+   "beta": 0.05,
+   "obj": "trace",
+   "status": "error",
+   "margin": null,
+   "interval_ok": null,
+   "s": 63.7
+  },
+  {
+   "tsc": 10.0,
+   "beta": 0.05,
+   "obj": "margin",
+   "status": "optimal",
+   "margin": -0.26181342986069617,
+   "interval_ok": false,
+   "s": 649.6
+  },
+  {
+   "tsc": 10.0,
+   "beta": 0.01,
+   "obj": "trace",
+   "status": "error",
+   "margin": null,
+   "interval_ok": null,
+   "s": 10.4
+  },
+  {
+   "tsc": 10.0,
+   "beta": 0.01,
+   "obj": "margin",
+   "status": "optimal",
+   "margin": -0.2522052772620901,
+   "interval_ok": false,
+   "s": 42.9
+  },
+  {
+   "tsc": 100.0,
+   "beta": 0.05,
+   "obj": "trace",
+   "status": "error",
+   "margin": null,
+   "interval_ok": null,
+   "s": 10.5
+  },
+  {
+   "tsc": 100.0,
+   "beta": 0.05,
+   "obj": "margin",
+   "status": "optimal",
+   "margin": -0.024448406472385713,
+   "interval_ok": false,
+   "s": 177.7
+  }
+ ]
+}

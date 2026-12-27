@@ -1,0 +1,103 @@
+{
+ "note": "base 'bus inv4' not checked (run stopped)",
+ "weak": {
+  "per_fault": {
+   "sag 0.05": {
+    "fails": 992,
+    "stored_fails": 992,
+    "mismatches": 0
+   },
+   "sag 0.3": {
+    "fails": 23,
+    "stored_fails": 23,
+    "mismatches": 0
+   },
+   "sag 0.5": {
+    "fails": 0,
+    "stored_fails": 0,
+    "mismatches": 0
+   },
+   "bus inv1": {
+    "fails": 1,
+    "stored_fails": 1,
+    "mismatches": 0
+   },
+   "bus inv2": {
+    "fails": 0,
+    "stored_fails": 0,
+    "mismatches": 0
+   },
+   "bus inv3": {
+    "fails": 1,
+    "stored_fails": 1,
+    "mismatches": 0
+   },
+   "bus inv4": {
+    "fails": 0,
+    "stored_fails": 0,
+    "mismatches": 0
+   }
+  },
+  "exact": {
+   "n_exact_cases": 6,
+   "verdicts_equal": true,
+   "max_abs_diff_lastdev_ok_cases": 4.440892098500626e-16,
+   "max_abs_diff_maxdev_ok_cases": 4.440892098500626e-16,
+   "seconds_numpy": 68.33040022850037,
+   "seconds_numba": 0.36156153678894043,
+   "fails_t_req": {
+    "sag 0.05": 992,
+    "sag 0.3": 23,
+    "sag 0.5": 0,
+    "bus inv1": 1,
+    "bus inv2": 0,
+    "bus inv3": 1,
+    "bus inv4": 0
+   },
+   "mismatches_vs_stored": {
+    "sag 0.05": 0,
+    "sag 0.3": 0,
+    "sag 0.5": 0,
+    "bus inv1": 0,
+    "bus inv2": 0,
+    "bus inv3": 0,
+    "bus inv4": 0
+   },
+   "seconds_full": 983.4308106899261
+  }
+ },
+ "base": {
+  "per_fault": {
+   "sag 0.05": {
+    "fails": 0,
+    "stored_fails": 0,
+    "mismatches": 0
+   },
+   "sag 0.3": {
+    "fails": 0,
+    "stored_fails": 0,
+    "mismatches": 0
+   },
+   "sag 0.5": {
+    "fails": 0,
+    "stored_fails": 0,
+    "mismatches": 0
+   },
+   "bus inv1": {
+    "fails": 0,
+    "stored_fails": 0,
+    "mismatches": 0
+   },
+   "bus inv2": {
+    "fails": 0,
+    "stored_fails": 0,
+    "mismatches": 0
+   },
+   "bus inv3": {
+    "fails": 0,
+    "stored_fails": 0,
+    "mismatches": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+weak sag 0.05 fails 992 stored 992 mismatch 0 238
+weak sag 0.3 fails 23 stored 23 mismatch 0 445
+weak sag 0.5 fails 0 stored 0 mismatch 0 824
+weak bus inv1 fails 1 stored 1 mismatch 0 859
+weak bus inv2 fails 0 stored 0 mismatch 0 901
+weak bus inv3 fails 1 stored 1 mismatch 0 945
+weak bus inv4 fails 0 stored 0 mismatch 0 983
+weak {"n_exact_cases": 6, "verdicts_equal": true, "max_abs_diff_lastdev_ok_cases": 4.440892098500626e-16, "max_abs_diff_maxdev_ok_cases": 4.440892098500626e-16, "seconds_numpy": 68.33040022850037, "seconds_numba": 0.36156153678894043, "fails_t_req": {"sag 0.05": 992, "sag 0.3": 23, "sag 0.5": 0, "bus inv1": 1, "bus inv2": 0, "bus inv3": 1, "bus inv4": 0}, "mismatches_vs_stored": {"sag 0.05": 0, "sag 0.3": 0, "sag 0.5": 0, "bus inv1": 0, "bus inv2": 0, "bus inv3": 0, "bus inv4": 0}, "seconds_full": 983.4308106899261}
+base sag 0.05 fails 0 stored 0 mismatch 0 120
+base sag 0.3 fails 0 stored 0 mismatch 0 412
+base sag 0.5 fails 0 stored 0 mismatch 0 586
+base bus inv1 fails 0 stored 0 mismatch 0 791
+base bus inv2 fails 0 stored 0 mismatch 0 1035
+base bus inv3 fails 0 stored 0 mismatch 0 2794
+
+[exited with code 0]

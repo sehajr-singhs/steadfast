@@ -90,4 +90,29 @@ hf_limit hf_guard_current_limit(float scr_lo, float scr_hi, float p0, float H, f
  * sequence given up to 0.5 of it, 2-omega ripple bounded. Unknown class: rejected with proved = 0. */
 hf_decision hf_guard_admit_fault(const hf_proposal *p, float t_req, int fault_type);
 
+/* ---------------------------------------------------------------- fleet rule (verify/fleet2, RESULT_FLEET2.md)
+ * Several inverters behind one weak tie can each be admitted locally and still lose synchronism together: after a deep
+ * sag the inverters that run close to the current limit stay current-limited for seconds, and with a constant P_ref the
+ * current-limited mode has an unstable real mode. The fleet rule is local (no communication):
+ *   1. foldback path: the inverter runs current-limit active-power foldback,
+ *        P_ref = P0 * max(0, 1 - kp (|z| - IMAX) / IMAX)   while |z| > IMAX  (z = unlimited current reference),
+ *      with kp inside the screened range [HF_FLEET_KP_LO, HF_FLEET_KP_HI]; then the local decision stands.
+ *   2. no foldback: the setting must also lie in a screened cell table HF_FLEET_CELL_OK for its snapped planning SCR.
+ * Both are screen results (simulation on one feeder, two tie strengths), not proofs. */
+typedef struct {
+    int   foldback;     /* 1 = current-limit P foldback is active in this inverter's controller */
+    float kp;           /* foldback gain (see above) */
+} hf_fleet_cfg;
+
+enum { HF_FLEET_REJECT_LOCAL = 0, HF_FLEET_OK_FOLDBACK = 1, HF_FLEET_OK_TABLE = 2, HF_FLEET_REJECT_KP = 3,
+       HF_FLEET_REJECT_TABLE = 4 };
+
+typedef struct {
+    hf_decision local;  /* unchanged single-inverter decision (hf_guard_admit) */
+    int admitted;       /* local.admitted and the fleet rule holds */
+    int rule;           /* one of the HF_FLEET_* codes above */
+} hf_fleet_decision;
+
+hf_fleet_decision hf_guard_admit_fleet(const hf_proposal *p, float t_req, const hf_fleet_cfg *cfg);
+
 #endif

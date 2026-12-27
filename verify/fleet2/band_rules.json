@@ -1,0 +1,318 @@
+{
+ "ratio_values": [
+  1.25,
+  2.5,
+  5.0,
+  10.0,
+  20.0,
+  40.0
+ ],
+ "band": {
+  "train_combos": 1458,
+  "train_safe": 967,
+  "train_fail": 491,
+  "band": [
+   10.0,
+   20.0
+  ],
+  "weak_train": {
+   "combos": 1458,
+   "safe": 967,
+   "fail": 491,
+   "kept": 3,
+   "kept_fail": 0,
+   "kept_safe": 3,
+   "kept_fail_promise": 0
+  },
+  "weak_heldout": {
+   "combos": 1458,
+   "safe": 957,
+   "fail": 501,
+   "kept": 6,
+   "kept_fail": 1,
+   "kept_safe": 5,
+   "kept_fail_promise": 1
+  },
+  "weak_all": {
+   "combos": 2916,
+   "safe": 1924,
+   "fail": 992,
+   "kept": 9,
+   "kept_fail": 1,
+   "kept_safe": 8,
+   "kept_fail_promise": 1
+  },
+  "base_all": {
+   "combos": 8100,
+   "safe": 8100,
+   "kept": 81,
+   "kept_fail": 0,
+   "kept_safe": 81
+  },
+  "best_band_keeping_half_train_safe": {
+   "a_min": 2.5,
+   "a_max": 20.0,
+   "train_fail": 270,
+   "train_safe_kept": 511
+  },
+  "bands_with_zero_train_fail": [
+   {
+    "a_min": 1.25,
+    "a_max": 1.25,
+    "train_fail": 0,
+    "train_safe_kept": 1
+   },
+   {
+    "a_min": 10.0,
+    "a_max": 10.0,
+    "train_fail": 0,
+    "train_safe_kept": 2
+   },
+   {
+    "a_min": 10.0,
+    "a_max": 20.0,
+    "train_fail": 0,
+    "train_safe_kept": 3
+   },
+   {
+    "a_min": 10.0,
+    "a_max": 40.0,
+    "train_fail": 0,
+    "train_safe_kept": 3
+   },
+   {
+    "a_min": 20.0,
+    "a_max": 20.0,
+    "train_fail": 0,
+    "train_safe_kept": 0
+   },
+   {
+    "a_min": 20.0,
+    "a_max": 40.0,
+    "train_fail": 0,
+    "train_safe_kept": 0
+   },
+   {
+    "a_min": 40.0,
+    "a_max": 40.0,
+    "train_fail": 0,
+    "train_safe_kept": 0
+   }
+  ]
+ },
+ "best_local_admission": {
+  "weak": {
+   "A_scr3": [
+    [
+     1.5,
+     30.0
+    ],
+    [
+     3.0,
+     15.0
+    ],
+    [
+     3.0,
+     30.0
+    ],
+    [
+     6.0,
+     7.5
+    ],
+    [
+     6.0,
+     15.0
+    ],
+    [
+     6.0,
+     30.0
+    ]
+   ],
+   "A_scr2": [
+    [
+     3.0,
+     15.0
+    ],
+    [
+     3.0,
+     30.0
+    ],
+    [
+     6.0,
+     7.5
+    ],
+    [
+     6.0,
+     15.0
+    ],
+    [
+     6.0,
+     30.0
+    ]
+   ],
+   "kept": 900,
+   "kept_safe": 900,
+   "safe_total": 1924,
+   "combos": 2916,
+   "note": "exhaustive over all subset pairs; kept combos have zero failures by construction"
+  },
+  "base_with_scr3_subset": {
+   "kept": 3600,
+   "combos": 8100,
+   "kept_fail": 0,
+   "safe_total": 8100
+  }
+ },
+ "foldback": {
+  "rules_base_ip0.25": {
+   "network": "base",
+   "tag": "ip0.25",
+   "opts": [
+    4.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25
+   ],
+   "eq_shift": 0.0,
+   "combos": 8100,
+   "fail_any_fault": 0,
+   "fail_promise_any_sag": 0,
+   "solo_fail_any": 0,
+   "interaction_any": 0,
+   "kept": 8100,
+   "default_safe": 8100,
+   "with_band": {
+    "kept": 81,
+    "fail": 0,
+    "fail_promise": 0
+   }
+  },
+  "rules_base_ip0.5": {
+   "network": "base",
+   "tag": "ip0.5",
+   "opts": [
+    4.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "eq_shift": 0.0,
+   "combos": 8100,
+   "fail_any_fault": 0,
+   "fail_promise_any_sag": 0,
+   "solo_fail_any": 0,
+   "interaction_any": 0,
+   "kept": 8100,
+   "default_safe": 8100,
+   "with_band": {
+    "kept": 81,
+    "fail": 0,
+    "fail_promise": 0
+   }
+  },
+  "rules_base_ip1": {
+   "network": "base",
+   "tag": "ip1",
+   "opts": [
+    4.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "eq_shift": 0.0,
+   "combos": 8100,
+   "fail_any_fault": 0,
+   "fail_promise_any_sag": 0,
+   "solo_fail_any": 0,
+   "interaction_any": 0,
+   "kept": 8100,
+   "default_safe": 8100,
+   "with_band": {
+    "kept": 81,
+    "fail": 0,
+    "fail_promise": 0
+   }
+  },
+  "rules_weak_ip0.25": {
+   "network": "weak",
+   "tag": "ip0.25",
+   "opts": [
+    4.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25
+   ],
+   "eq_shift": 0.0,
+   "combos": 2916,
+   "fail_any_fault": 0,
+   "fail_promise_any_sag": 0,
+   "solo_fail_any": 0,
+   "interaction_any": 0,
+   "kept": 2916,
+   "default_safe": 1924,
+   "with_band": {
+    "kept": 9,
+    "fail": 0,
+    "fail_promise": 0
+   }
+  },
+  "rules_weak_ip0.5": {
+   "network": "weak",
+   "tag": "ip0.5",
+   "opts": [
+    4.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "eq_shift": 0.0,
+   "combos": 2916,
+   "fail_any_fault": 0,
+   "fail_promise_any_sag": 0,
+   "solo_fail_any": 0,
+   "interaction_any": 0,
+   "kept": 2916,
+   "default_safe": 1924,
+   "with_band": {
+    "kept": 9,
+    "fail": 0,
+    "fail_promise": 0
+   }
+  },
+  "rules_weak_ip1": {
+   "network": "weak",
+   "tag": "ip1",
+   "opts": [
+    4.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "eq_shift": 0.0,
+   "combos": 2916,
+   "fail_any_fault": 0,
+   "fail_promise_any_sag": 0,
+   "solo_fail_any": 0,
+   "interaction_any": 0,
+   "kept": 2916,
+   "default_safe": 1924,
+   "with_band": {
+    "kept": 9,
+    "fail": 0,
+    "fail_promise": 0
+   }
+  }
+ }
+}
