@@ -201,7 +201,8 @@
     <a class="btn" href="whitepaper/holdfast_whitepaper.pdf">Read the whitepaper</a>
     <a class="btn ghost" href="https://github.com/sehajr-singhs/holdfast">Code on GitHub</a>
   </div>
-  <p class="status">Research prototype. Proofs on a phasor model of one inverter. EMT for validation. No hardware yet.</p>
+  <p class="status">Research prototype. Proofs on phasor models. EMT for validation. No hardware yet.</p>
+  <p class="aff">Papers: <a href="whitepaper/holdfast_whitepaper.pdf">full paper (whitepaper)</a> / <a href="papers/p1_continuous_scr/p1_continuous_scr.pdf">Proofs over continuous grid strength: interval certificates and a compact C guard</a> / <a href="papers/p2_open_firmware/p2_open_firmware.pdf">The guard inside open firmware: virtual HIL in OpenIBR's EMT loop and a set-membership grid-strength estimator</a> / <a href="papers/p3_joint_certificate/p3_joint_certificate.pdf">One certificate for sags, phase jumps and frequency ramps</a> / <a href="papers/p4_fleet/p4_fleet.pdf">When safe inverters are unsafe together</a></p>
 
   <div class="def">
     <div class="eyebrow">DEF.</div>
@@ -212,7 +213,7 @@
   <div class="facts keys">
     <div class="fact"><b>{{sndSlips}} <small>slips</small></b><span>in {{sndFaults}} faults simulated at the proved time minus 1 ms, through the C guard</span></div>
     <div class="fact"><b>{{silAdmSlip}} <small>admitted and slipped</small></b><span>in {{silRuns}} EMT runs with the guard inside OpenIBR's loop</span></div>
-    <div class="fact"><b>{{fpCode}} <small>bytes</small></b><span>of guard code, {{fpTables}} bytes of tables, {{fpRam}} bytes of RAM, no heap</span></div>
+    <div class="fact"><b>{{fpCode}} <small>bytes</small></b><span>of guard code in the loop build, {{fpTables}} bytes of tables, {{fpRam}} bytes of RAM, no heap</span></div>
     <div class="fact"><b>{{benchGuardFails}} <small>of {{benchSites}}</small></b><span>sites fail with the guard, against {{benchListFails}} of {{benchSites}} for test-list tuning</span></div>
   </div>
 
@@ -238,10 +239,10 @@
         <li><a href="#proof"><i>01</i>Proof</a>Energy certificate checked over whole boxes of settings and grid strengths.</li>
         <li><a href="#guard"><i>02</i>Guard</a>The proofs compiled into C99 tables. Admits a setting only if its proved time covers the requirement.</li>
         <li><a href="#tuner"><i>03</i>Tuner</a>A rule or a learned policy proposes inertia H and damping D. Never trusted on its own.</li>
-        <li><a href="#estimator"><i>04</i>Estimator</a>Measures grid strength online and hands the guard an interval, not a point.</li>
+        <li><a href="#estimator"><i>04</i>Estimator</a>Measures grid strength online and hands the guard an interval that holds under a stated noise model.</li>
         <li><a href="#hil"><i>05</i>Virtual HIL</a>The compiled guard inside OpenIBR's own EMT loop, with ADC, noise and delay.</li>
         {{B:stageFleet}}
-        <li><a href="#codes"><i>07</i>Grid codes</a>IEEE 2800 phase jumps, certified point by point.</li>
+        <li><a href="#codes"><i>07</i>Grid codes</a>Sags, phase jumps and frequency ramps in one certificate. IEEE 2800 phase jumps point by point.</li>
         {{B:stagePhys}}
       </ol>
     </div>
@@ -268,12 +269,12 @@
   <section class="section" id="guard">
     <div class="section-label">02 Guard.</div>
     <div class="section-content">
-      <h2>The proof, compiled into a few hundred bytes of C.</h2>
-      <p>A proof that lives in a Python notebook doesn't protect anything. So the verifier exports its proofs as C tables, and <code>holdfast_guard.c</code> reads them. It's C99, no heap, no recursion. It takes a proposed (H, D), an SCR interval and a required ride-through time, and it admits the proposal only if the proved time covers the requirement for every SCR in the interval. If nothing is admitted, <code>hf_guard_derate</code> returns the largest proved pre-fault power and a setting, so the inverter can derate instead of trip.</p>
+      <h2>The proof, compiled into about a kilobyte of C code and a table.</h2>
+      <p>A proof that lives in a Python notebook doesn't protect anything. So the verifier exports its proofs as C tables, and <code>holdfast_guard.c</code> reads them. It's C99, no heap, no recursion. It takes a proposed (H, D), an SCR interval and a required ride-through time, and it admits the proposal only if the proved time covers the requirement for every SCR in the interval. If nothing is admitted, <code>hf_guard_derate</code> returns the largest proved pre-fault power and a setting, so the inverter can derate instead of trip. <code>hf_guard_admit_joint</code> also takes a phase jump and a frequency ramp and checks them against the joint certificate ({{nsJoint}} ns per call on the laptop). Two builds matter. The build that runs in OpenIBR's loop has only the grid-point tables: {{fpCode}} bytes of code and {{fpTables}} bytes of tables. The current source carries the continuous SCR cells, the power ceiling and the joint certificate: {{gNowMSevenCode}} bytes of code and {{gNowMSevenTables}} bytes of tables on a Cortex-M7 at <code>-Os</code>, {{gNowRam}} bytes of RAM either way.</p>
       <div class="facts">
         <div class="fact"><b>{{guardChecks}} checks</b><span>{{guardFailed}} failed in the unit tests</span></div>
         <div class="fact"><b>{{nsRangePoint}} to {{nsDerateAny}} ns</b><span>per decision on a laptop, depending on the call. Not an embedded timing claim</span></div>
-        <div class="fact"><b>{{fpCode}} bytes</b><span>of code with OpenIBR's tables, {{fpCodeOs}} bytes size-optimized, {{fpRam}} bytes of RAM</span></div>
+        <div class="fact"><b>{{fpCode}} bytes</b><span>of code in the loop build with OpenIBR's tables, {{fpCodeOs}} bytes size-optimized, {{fpRam}} bytes of RAM</span></div>
         <div class="fact"><b>{{reproSame}} of {{reproN}}</b><span>published benchmarks byte-identical after the guard was extended</span></div>
       </div>
     </div>
@@ -292,13 +293,13 @@
     <div class="section-label">04 Estimator.</div>
     <div class="section-content">
       <h2>The guard is only as good as the grid strength it's given.</h2>
-      <p>The proof is per SCR interval, so the inverter has to know how strong its grid is. The online estimator fits it from measured voltage and current (recursive least squares) and returns a worst-case interval instead of a single number. It needs a small reactive dither to see anything: {{silDither}} pu at {{silDitherHz}} Hz.</p>
+      <p>The proof is per SCR interval, so the inverter has to know how strong its grid is. The estimator is set-membership: it injects two small reactive dither tones ({{smDither}} pu each, at {{smToneA}} and {{smToneB}} Hz), demodulates voltage and current over {{smWindow}} s windows, and cuts a polygon of grid impedances that every equation allows. The error of each equation is bounded term by term: sensor noise, quantization, grid EMF drift and unmodelled network dynamics. The guard gets the SCR interval of the polygon. If the stated noise model and its other assumptions hold, the true impedance is inside the polygon except with probability at most {{smPeq}} per equation.</p>
       <div class="facts">
-        <div class="fact"><b>{{estCovered}} of {{estRuns}}</b><span>runs where the interval held the true SCR at every pre-fault step</span></div>
-        <div class="fact"><b>{{estBiasLo}} to {{estBiasHi}}%</b><span>low bias of the point estimate up to SCR 5. Within {{estTopErr}}% at SCR {{estTopScr}}</span></div>
+        <div class="fact"><b>{{smStateBytes}} bytes</b><span>of estimator state, no heap. The earlier estimator needed {{estStateBytes}}</span></div>
+        <div class="fact"><b>{{smFound}} of {{smN}}</b><span>guarded EMT runs where the guard found a certified setting, the same as with the true SCR ({{smOracleFound}} of {{smN}})</span></div>
       </div>
-      <p>This is the weak link. The interval is wide (at SCR 3, as wide as {{estThreeLo}} to {{estThreeHi}}), so the guard often finds no certified setting even when one would have worked. Its bound is empirical, not proved.</p>
-      <figure><img src="figs/f6_estimator.png" alt="Estimator intervals against the exact harness SCR"><figcaption>The worst-case interval contains the exact value in every run. The point estimate is biased low below SCR 10. Source: <code>adapters/openibr/sil/sil_summary.json</code>.</figcaption></figure>
+      <p>The interval held the true SCR at every supervisory step before the fault: {{smAccCovIn}} of {{smAccCovN}} steps in {{smAccRuns}} no-fault runs, {{smCovIn}} of {{smCovN}} in the closed loop. At SCR 3 it is {{smThreeLo}} to {{smThreeHi}}. This needs a {{smFsv}} pu voltage ADC range. At the default {{silFsvDefault}} pu the voltage channel clips before the fault, the estimator drops those windows, and the guard finds a setting in only {{smFsFound}} of {{smN}}. The guard is safe either way, it just reports no certified setting. The earlier version was recursive least squares with a {{silDither}} pu dither at {{silDitherHz}} Hz. Its interval was empirical, not derived, and wide (at SCR 3, as wide as {{estThreeLo}} to {{estThreeHi}}), and its point estimate read the grid up to {{rlsBiasWorst}}% weak. That bias turned out to be the same clipping: at the wider ADC range the old point estimate is within {{rlsFsBiasMax}}%.</p>
+      <figure><img src="figs/f6_estimator.png" alt="Estimator intervals against the exact harness SCR"><figcaption>The earlier RLS estimator, as published. Its interval contains the exact value in every run; the low bias of the point estimate came from clipping in the voltage ADC channel. Source: <code>adapters/openibr/sil/sil_summary.json</code>.</figcaption></figure>
       {{B:est}}
     </div>
   </section>
@@ -325,9 +326,9 @@
   <section class="section" id="codes">
     <div class="section-label">07 Grid codes.</div>
     <div class="section-content">
-      <h2>IEEE 2800 phase jumps, certified point by point.</h2>
+      <h2>Sags, phase jumps and frequency ramps, certified together.</h2>
       <p>A phase jump is when the grid voltage angle snaps to a new value, for example after a line trips. It's certified with the same energy function, and the certified maximum doesn't depend on H or D. Against the IEEE 2800-2022 requirement of {{ieeeReq}} degrees, {{ieeeBothOk}} of {{ieeeN}} operating points meet it in both directions. The positive direction falls short at {{ieeePosBelow}} point and the negative at {{ieeeNegBelow}}, mostly at rated power. Jumps of the certified maximum minus {{pjMargin}} degrees were simulated at {{pjPoints}} points per direction: {{pjSlips}} slips.</p>
-      <p>Frequency steps and ramps are simulated only, not certified.</p>
+      <p>The joint certificate covers all three at once: a sag of any length up to the proved time, a phase jump of up to {{jTheta}} degrees at inception that is undone at clearing, and a frequency ramp of up to {{jRocof}} Hz/s to a final offset of {{jDf}} Hz. With all three, {{jTopLowN}} of {{jCellN}} cells have a proof at {{jPLo}} to {{jPLoHi}} pu power and {{jTopRatedN}} at rated power. Faults at the proved time minus 1 ms, at every corner of each class: {{jSoundSlips}} slips in {{jSoundFaults}}. Frequency offsets above {{jDf}} Hz and jumps that persist after clearing are not in the joint class. A voltage loop is only partly covered. The certificate stays sound for slow loops, with a time constant above a per-cell minimum of {{vlTauLo}} to {{vlTauHi}} s ({{vlSlow}} of {{vlN}} cell-sags) and with anti-windup ({{vlAw}} of {{vlN}}). For fast loops it could not be proved in any cell.</p>
       <figure><img src="figs/f7_phasejump.png" alt="Certified maximum phase jump against SCR for three power levels, with the IEEE 2800 line"><figcaption>Source: <code>verify/phasejump.json</code>, <code>verify/phasejump_ieee.json</code>.</figcaption></figure>
       {{B:joint}}
     </div>
@@ -367,8 +368,8 @@
       {{T:silTotals}}
       <details><summary>Proved ride-through at rated power [ms], minimum over each SCR band</summary>{{T:rated}}</details>
       <details><summary>Certified power ceiling [pu], largest proved power cell per SCR band</summary>{{T:ceiling}}</details>
-      <details><summary>Online SCR estimator against the exact harness SCR</summary>{{T:estimator}}</details>
-      <details><summary>Guard timing and footprint</summary>{{T:guardtime}}{{T:footprint}}</details>
+      <details><summary>Earlier RLS estimator against the exact harness SCR</summary>{{T:estimator}}</details>
+      <details><summary>Guard timing and footprint of the loop build</summary>{{T:guardtime}}{{T:footprint}}</details>
       <details><summary>Phase jump against IEEE 2800-2022</summary>{{T:ieee}}</details>
       <details><summary>Frequency events (simulation, not a certificate)</summary>{{T:freq}}</details>
     </div>
@@ -397,7 +398,7 @@
   <section class="section" id="paper">
     <div class="section-label">Paper + code.</div>
     <div class="section-content">
-      <p>The <a href="whitepaper/holdfast_whitepaper.pdf">engineering whitepaper</a> is built from the same files: <code>site/whitepaper/make_numbers.py</code> writes every number as a LaTeX macro. The code, the proofs and every result file are on <a href="https://github.com/sehajr-singhs/holdfast">GitHub</a>. The related <a href="https://github.com/sehajr-singhs/gfm-ride-through-generalization">ride-through generalization study</a> asks whether an energy certificate built on a simple model stays sound across settings and richer models.</p>
+      <p>The <a href="whitepaper/holdfast_whitepaper.pdf">engineering whitepaper</a> is the full paper. Four short papers take one part each: <a href="papers/p1_continuous_scr/p1_continuous_scr.pdf">continuous SCR proofs and the guard</a>, <a href="papers/p2_open_firmware/p2_open_firmware.pdf">the guard in open firmware and the set-membership estimator</a>, <a href="papers/p3_joint_certificate/p3_joint_certificate.pdf">the joint grid-code certificate</a> and <a href="papers/p4_fleet/p4_fleet.pdf">the fleet study</a>. All are built from the same files: each <code>make_numbers.py</code> writes every number as a LaTeX macro. The code, the proofs and every result file are on <a href="https://github.com/sehajr-singhs/holdfast">GitHub</a>. The related <a href="https://github.com/sehajr-singhs/gfm-ride-through-generalization">ride-through generalization study</a> asks whether an energy certificate built on a simple model stays sound across settings and richer models.</p>
       <div class="actions" style="margin-top:0">
         <a class="btn" href="whitepaper/holdfast_whitepaper.pdf">Whitepaper (PDF)</a>
         <a class="btn ghost" href="https://github.com/sehajr-singhs/holdfast">github.com/sehajr-singhs/holdfast</a>
@@ -411,7 +412,8 @@
       <p>The commands typed in the terminal at the top are the README's Run section, read at build time. The virtual HIL and this page build with:</p>
 <pre>sh adapters/openibr/sil/build.sh        # needs a local OpenIBR checkout
 python site/make_figs.py &amp;&amp; python site/build.py
-python site/whitepaper/make_numbers.py   # then pdflatex main.tex in site/whitepaper</pre>
+python site/whitepaper/make_numbers.py   # then pdflatex main.tex in site/whitepaper
+sh site/papers/build.sh                  # the four short papers</pre>
     </div>
   </section>
 

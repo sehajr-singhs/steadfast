@@ -1,0 +1,61 @@
+% Holdfast technical note 4. Every number is a macro from gen/numbers.tex (make_numbers.py).
+\input{../preamble.tex}
+\begin{document}
+\papertitle{4}{When safe inverters are unsafe together}
+
+\paragraph{Abstract.}
+The Holdfast guard admits a setting for one inverter from that inverter's own grid strength. On a real feeder several inverters share the network, and each one's planning SCR is computed with the others off. This note asks whether settings that are certified one at a time stay safe together. On a four-inverter feeder with a stiff grid tie, all \hfflBaseN{} locally certified combinations ride through as a fleet. With a weaker shared tie, \hfflWeakFail{} of \hfflWeakN{} locally certified combinations fail a grid sag as a fleet, and in every one of them each member rides the same fault through on its own. Three attempts at a fleet guarantee are reported: a monolithic Lur'e certificate (sound, but it only proves local stability, not ride-through), a per-inverter passivity condition (holds for \hfflLocalHolds{} of \hfflLocalN{} combinations), and a fleet-aware SCR for each guard (safe, but it admits nothing). A cure is an open problem.
+
+\numbersnote
+
+\section{Model}
+Four copies of the Holdfast virtual synchronous machine, each with its own $(H_i, D_i)$, at rated power each. The network has an infinite grid, a grid tie to a substation bus, two radial feeders with two inverters each, and a weak tie between the feeder ends. Lines are lossy and the network is Kron-reduced to the four points of connection, $V = V_{th} + Z I$. Two grid ties are studied: \emph{base}, $X = \hfflBaseTie$\,pu, and \emph{weak}, $X = \hfflWeakTie$\,pu. Each inverter gets a 5\,ms filter on its measured voltage: in a meshed network a current limiter with no lag is an implicit algebraic loop, and the filter makes the model an explicit ODE. With one inverter on a Thevenin grid, the fleet model's simulated critical clearing time is a median \hfflModelMed{} of the single-inverter repo model's, with a largest difference of \hfflModelDiff\,ms.
+
+The planning SCR at each point of connection, with the other inverters off, is \hfflBaseScr{} on the base network and \hfflWeakScr{} on the weak one.
+
+\section{Interaction screen}
+Each inverter's guard admits an $(H, D)$ cell if the cell's proved ride-through time at its planning SCR, snapped down to the cell grid, is at least $t_{req} = \hfflWeakTreq$\,ms. Every combination of admitted cell centres is simulated as a fleet. Faults: grid sags to the three depths the cells are proved for, and a shunt fault at each inverter bus, which is outside that class. The control for each combination is every member alone on the same network with the others disconnected, same faults. An \emph{interaction failure} is a fleet failure where every member, alone, rides the same fault through.
+
+\paragraph{Base tie.} \hfflBaseN{} combinations. Fleet failures on any sag: \hfflBaseFail; interaction failures: \hfflBaseInter; small-signal unstable: \hfflBaseUnstable{} (Table~\ref{tab:base}). On \hfflBaseSampled{} combinations with a simulated fleet CCT, the fleet CCT over the smallest solo CCT of its members is a median \hfflBaseSoloMed{} (minimum \hfflBaseSoloMin): the fleet is somewhat weaker than its weakest member, but the certified margin absorbs it.
+
+\paragraph{Weak tie.} \hfflWeakN{} combinations. Fleet failures on any sag: \hfflWeakFail, all of them interaction failures (\hfflWeakInter); small-signal unstable: \hfflWeakUnstable{} (Table~\ref{tab:weak}). The failures are almost all on the deepest sag. On \hfflWeakSampled{} sampled combinations the fleet CCT is a median \hfflWeakSoloMed{} of the smallest solo CCT (minimum \hfflWeakSoloMin). The fleet is linearly stable at its operating point in every case and still loses synchronism after a sag that each member survives alone. Failure rates broadly fall as the total inertia of the four grows, though not monotonically (Table~\ref{tab:h}), and no threshold on the sum separates safe from unsafe.
+
+\begin{table}[h]\caption{Interaction screen, base grid tie.}\label{tab:base}\input{gen/tab_fleetBase.tex}\end{table}
+\begin{table}[h]\caption{Interaction screen, weak grid tie.}\label{tab:weak}\input{gen/tab_fleetWeak.tex}\end{table}
+\begin{table}[h]\caption{Weak tie: fleet failures by the sum of the four inertias.}\label{tab:h}\input{gen/tab_fleetH.tex}\end{table}
+
+\paragraph{Same setting on every inverter.} The cleanest view is the sampled combinations where all four inverters use one setting (Tables~\ref{tab:ub} and~\ref{tab:uw}). On the base tie the fleet's simulated CCT is somewhat below the weakest member's solo CCT and far above the guards' joint promise, the smallest certified time among the members. On the weak tie the solo CCTs barely move, but the fleet CCT collapses to a fraction of them and lands near the promise, below it for \hfflWeakUniBelow{} of the \hfflWeakUniN{} settings. The guards' certificates were computed for a grid the inverters do not see once they all push current through the same tie.
+
+\begin{table}[h]\caption{Base tie, same setting on all four inverters: worst member alone against the fleet.}\label{tab:ub}\input{gen/tab_fleetUniBase.tex}\end{table}
+\begin{table}[h]\caption{Weak tie, same setting on all four inverters.}\label{tab:uw}\input{gen/tab_fleetUniWeak.tex}\end{table}
+
+The point is not the numbers for this feeder. It is that a per-inverter certificate on the planning SCR is not a fleet guarantee once inverters share a weak tie, and that a solo test of each unit would pass every one of the failing combinations.
+
+\section{Three attempts at a fleet guarantee}
+\paragraph{Monolithic Lur'e certificate.} One quadratic certificate over all \hfflStates{} states (angle, frequency and filtered voltage of each inverter). The local maps from (angle, filtered voltage) to (power, current), limiter included, are enclosed as sector channels in interval arithmetic, the LMI is solved numerically, and every condition is then re-checked in interval arithmetic with the stored solution. It proved \hfflProved{} of \hfflBoxes{} boxes, \hfflProvedSat{} of them with the limiter active. Every box that reaches the current limit (\hfflLimBoxes) fails a necessary condition: some sampled vertex of the sector box is not Hurwitz, so no certificate of this form exists there. The certified clearing times are \hfflCertLo{} to \hfflCertHi\,ms against simulated \hfflSimLo{} to \hfflSimHi\,ms. The certificate is sound but proves local stability of the fleet, not ride-through: every fault leaves the proved set in well under a millisecond. The reason is visible in the model: the filtered voltage starts moving at the rate of the fault voltage step over the 5\,ms filter constant, while the proved voltage box is a few thousandths of a pu (Tables~\ref{tab:lure} and~\ref{tab:fcct}).
+
+\begin{table}[h]\caption{Lur'e certificate, box sweep at rated power (base network, one setting on all four).}\label{tab:lure}\input{gen/tab_fleetLure.tex}\end{table}
+\begin{table}[h]\caption{Certified against simulated clearing time, best over the proved boxes.}\label{tab:fcct}\input{gen/tab_fleetCct.tex}\end{table}
+
+\paragraph{Per-inverter passivity.} A local dissipation inequality per inverter plus a network condition would compose into a fleet certificate. On the largest proved box it holds for \hfflLocalHolds{} of \hfflLocalN{} combinations. The voltage enters the filter state fast, so each local storage needs a large credit on the voltage input, and the network condition pays that credit back, so its allowance goes negative at the same rate. The gap is more than four orders of magnitude.
+
+\paragraph{Fleet-aware SCR.} Each guard could use the impedance it sees when every inverter injects the same current, instead of the planning SCR. That gives \hfflRemBaseScr{} on the base network and \hfflRemWeakScr{} on the weak one, at or below the bottom of the cell grid. Nothing is admitted (\hfflRemBaseAdm{} and \hfflRemWeakAdm{} combinations). That is safe, but it also rejects the \hfflRemBaseOk{} base and \hfflRemWeakOk{} weak combinations that ride through in simulation.
+
+\section{Open problem: a cure}
+\iffleettwodone
+The second pass at this question is reported in \texttt{RESULT\_FLEET2.md}.
+\else
+\textbf{Open, not solved here.} What is missing is a fleet statement that is neither vacuous like the Lur'e box nor empty like the fleet-aware SCR. Candidate directions, none of them tried yet: per-inverter certificates against an interval of grid impedance that covers the coupling through the shared tie; a fleet-level guard that admits combinations rather than single settings; or proofs with the ride-through energy argument of note 1 lifted to the network with the other inverters as bounded inputs. Until one of them works, the guard's certificate should be read as a single-inverter statement, and a feeder with a weak shared tie needs a fleet study.
+\fi
+
+\section{Limits}
+\begin{itemize}
+\item Phasor model, rated power on every inverter, one feeder topology with two grid-tie strengths. Not EMT.
+\item The fleet model adds a voltage filter the single-inverter model does not have.
+\item The screen uses cell centres only, not every $(H, D)$ inside a cell, and one required time. Fleet CCTs are simulated on a sample of combinations, not all.
+\item The solo control is the planning view, with the other inverters disconnected. A guard that measured SCR online with the others running would see something in between.
+\item In the Lur'e certificate the fault-on trajectory is a float RK4 integration, not a validated enclosure, and the vertex test samples vertices. Solver failures are reported as failures, not as proofs that no certificate exists. The passivity search is a bisection on solver feasibility; infeasible there is not a proof.
+\end{itemize}
+
+\credits
+\end{document}

@@ -1,0 +1,16 @@
+\begin{center}\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lllll}
+\toprule
+\textbf{fault} & \textbf{fleet fails at t\_req} & \textbf{fleet fails at the joint promise} & \textbf{some member fails alone} & \textbf{interaction failures} \\
+\midrule
+sag 0.05 & 992 & 1751 & 0 & 992 \\
+sag 0.3 & 23 & 263 & 0 & 23 \\
+sag 0.5 & 0 & 0 & 0 & 0 \\
+bus inv1 & 1 & - & 0 & 1 \\
+bus inv2 & 0 & - & 0 & 0 \\
+bus inv3 & 1 & - & 0 & 1 \\
+bus inv4 & 0 & - & 0 & 0 \\
+\bottomrule
+\end{tabular}}
+\\[2pt]{\scriptsize\color{ink3} source: \texttt{verify/fleet/screen\_weak.json}}
+\end{center}

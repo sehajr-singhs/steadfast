@@ -1,0 +1,16 @@
+\begin{center}\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lllll}
+\toprule
+\textbf{object} & \textbf{target, flags} & \textbf{code bytes} & \textbf{tables bytes} & \textbf{RAM bytes} \\
+\midrule
+guard, loop build (2-D OpenIBR tables) & x86-64, -O2 & 928 & 256 & 0 \\
+guard, current source & x86-64, -O2 & 3264 & 18944 & 0 \\
+guard, current source & x86-64, -Os & 2064 & 18944 & 0 \\
+guard, current source & Cortex-M7, -Os & 1680 & 18816 & 0 \\
+guard, current source & Cortex-M4F, -Os & 1694 & 18816 & 0 \\
+set-membership estimator & x86-64, -O2 & 9104 & 1632 & 0 \\
+set-membership estimator & Cortex-M7, -Os & 5650 & 1176 & 0 \\
+\bottomrule
+\end{tabular}}
+\\[2pt]{\scriptsize\color{ink3} source: \texttt{adapters/openibr/sil/sil\_sm\_footprint.json}}
+\end{center}

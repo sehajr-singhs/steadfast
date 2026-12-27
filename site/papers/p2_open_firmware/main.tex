@@ -1,0 +1,90 @@
+% Holdfast technical note 2. Every number is a macro from gen/numbers.tex (make_numbers.py).
+\input{../preamble.tex}
+\begin{document}
+\papertitle{2}{The guard inside open firmware: virtual HIL in OpenIBR's\\[2pt] EMT loop and a set-membership grid-strength estimator}
+
+\paragraph{Abstract.}
+The ride-through proofs of note 1 are on a phasor model. This note puts the compiled guard inside the EMT test harness of Heron Power's open-source OpenIBR firmware, next to OpenIBR's own controller, behind an ADC model with noise and a transport delay. In \hfsilRuns{} closed-loop EMT runs, \hfsilRide{} rode through, the guard rejected the tuner's proposal in \hfsilRej{} of \hfsilRejN, and it never admitted a setting that then slipped (\hfsilAdmSlip). The guard needs the grid strength as an interval. The earlier estimator, recursive least squares with an empirical bound, was wide and biased. It is replaced by a set-membership estimator whose interval is derived from a stated noise model: \hfsmStateBytes{} bytes of state, two dither tones of \hfsmDither\,pu each, and in the closed loop the guard found a certified setting in \hfsmFound{} of \hfsmN{} runs, the same as when it was given the true SCR (\hfsmOracleFound{} of \hfsmN). The guarantee is conditional, and it needs a wider voltage ADC range than OpenIBR's harness default.
+
+\numbersnote
+
+\section{The loop}
+\texttt{adapters/openibr/sil/sil\_host.c} links OpenIBR's test-harness plant (network and converter, \hfsilPlantKhz\,kHz forward Euler) and its controller (\texttt{gfm\_battery\_app.c}, called at \hfsilCtrlKhz\,kHz) unchanged from a local checkout. A supervisory loop runs every \hfsilStepUs\,$\mu$s:
+\begin{itemize}
+\item an ADC model with \hfsilAdcBits-bit resolution and Gaussian sensor noise ($\sigma = \hfsilNoise$\,pu on V and I);
+\item a \hfsilDelay-sample transport delay (\hfsilDelayUs\,$\mu$s) on V and I, seen by the estimator and by OpenIBR's controller;
+\item an online SCR estimator, a tuner that proposes $(H, D)$, and the guard.
+\end{itemize}
+The guard source is compiled byte for byte. Its tables are generated from the phasor certificate of OpenIBR's machine model: \hfoibPoints{} settings ($H \in \{\hfoibH\}$\,s, $D \in \{\hfoibD\}$, SCR $\in \{\hfoibScr\}$). That certificate was first replayed in OpenIBR's EMT harness: \hfrpRide{} of \hfrpN{} certified points ride through at the certified time, and \hfrpMarginRide{} of \hfrpMarginN{} at the certified time plus \hfrpMarginS\,s. There are no cell proofs for this model, so in the loop the guard can only admit grid values of $(H, D)$. A setting is changed mid-run through OpenIBR's own configuration calls.
+
+\section{Closed loop}
+The sweep is \hfsilRuns{} EMT runs: five SCR values, three sag depths, five durations, four policies (OpenIBR's fixed default, an unchecked test-list tuner, the tuner behind the guard with the estimated interval, and the tuner behind the guard with the true SCR). The required ride-through is \hfsilTreq\,s. Ride-through means no pole slip, settled frequency at the end, and PWM never disabled after fault onset.
+
+\begin{itemize}
+\item All \hfsilRide{} of \hfsilRuns{} runs rode through, under every policy (Table~\ref{tab:sil}). This plant is forgiving at these durations, so the sweep cannot show the guard preventing a failure. It shows the guard does not cause one and stays conservative.
+\item Phasor certificate against EMT: the certificate said ride and EMT rode in \hfcvRideRide{} runs; it said ride and EMT failed in \hfcvRideFail; it gave no certificate and EMT rode in \hfcvNotRide; no certificate existed (SCR below the table) in \hfcvNone. The two disagree only in the conservative direction.
+\item Long sags, far beyond every certified time, were added to find where the plant slips at all: \hflongSlips{} of \hflongRuns{} runs slip, all at \hflongSlipTf\,s.
+\end{itemize}
+\begin{table}[h]\caption{Closed loop inside OpenIBR's EMT loop, earlier RLS estimator.}\label{tab:sil}\input{gen/tab_silTotals.tex}\end{table}
+
+\section{The earlier estimator}
+The first estimator fitted $V = E_0 + E_1(t - t_c) + Z I$ by recursive least squares and turned the RLS gain into a worst-case bound on $|Z|$, given an equation error bound that it did not know. It took that bound as \hfestKappa{} times the largest residual of the fit, so the interval was an assumption, not a derivation. It needed a \hfsilDither\,pu reactive dither at \hfsilDitherHz\,Hz. In \hfestCovered{} of \hfestRuns{} runs its interval held the true SCR at every pre-fault step, but it was wide (at SCR 3, as wide as \hfestThreeLo{} to \hfestThreeHi), its point estimate read the grid up to \hfrlsBiasWorst\% weak, and its state was \hfestStateBytes{} bytes, too large for many DSPs.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.74\linewidth]{../../whitepaper/figs/f6_estimator.pdf}
+\caption{The earlier RLS estimator against the exact harness SCR, as published. Source: \texttt{adapters/openibr/sil/sil\_summary.json}.}
+\end{figure}
+
+\paragraph{The bias was clipping.} OpenIBR's harness network has no filter capacitor at the point of connection, and with the transport delay the PCC voltage carries a large fast oscillation before any fault. At the default ADC range of \hfsilFsvDefault\,pu peak the voltage channel clips. With a \hfsmFsv\,pu range nothing clips, and the same RLS point estimate is within \hfrlsFsBiasMax\% at every SCR tested (Table~\ref{tab:acc}). The bias was a sensor artefact, not a property of the estimator.
+
+\section{The set-membership estimator}
+\paragraph{Equation.} In a synchronous frame turning at a fixed frequency $\omega_f$ within each window, an R-L Thevenin network satisfies at every instant
+\begin{equation}
+V(t) = E(t) + R\,I(t) + \frac{X}{\omega_n}\Big(j\omega_f I(t) + \frac{dI}{dt}\Big),
+\end{equation}
+with $V$ the PCC voltage and $I$ the injected current. The inverter's own dynamics appear on both sides and not in the error term. Two reactive dither tones at \hfsmToneA{} and \hfsmToneB\,Hz, \hfsmDither\,pu each, are added to the reactive power request. Each window (Nuttall, \hfsmWindow\,s, four windows staggered by a quarter) demodulates $V$ and $I$ at each tone and sign, and $dI/dt$ is moved onto the window by summation by parts. Per tone and sign this gives one complex equation $Y = R A + X B + w$.
+
+\paragraph{Error bound.} $|w| \le \varepsilon$ is built term by term:
+\begin{itemize}
+\item \textbf{Sensor noise} (A1): iid Gaussian with a known $\sigma$. The demodulated noise is circular complex Gaussian with a computable variance; the radius $k\sigma$ with $k = \hfsmKg$ is exceeded with a fixed small probability.
+\item \textbf{Quantization}: bounded per sample; Azuma-Hoeffding on the martingale part plus a bias term.
+\item \textbf{Grid EMF} (A2): magnitude at most \hfsmEmax\,pu, turning at a bounded constant frequency in the frame during a window. Its leakage into the tones is bounded from a precomputed table.
+\item \textbf{Unmodelled network dynamics} (A4): $\delta_Z |Z| |A|$ with $\delta_Z = \hfsmDz$. On this harness the largest residual at the exact impedance, with noise off, was \hfsmModelCheck{} of $|Z||A|$, a margin of \hfsmModelMargin{} times. That is a check on one network, not a proof about others.
+\item \textbf{Transport delay}: none needed, since $V$ and $I$ are delayed together.
+\item \textbf{Clipping} (A3): a clipped sample has no bound, so any window that contains one is dropped. A step detector drops windows in progress when $|V|$ jumps, because a sag inside a window breaks A2.
+\end{itemize}
+
+\paragraph{Enclosure.} The $(R, X)$ enclosure is a convex polygon: a prior box, cut by strip pairs per equation, each strip containing the disk $|w| \le \varepsilon$. The guard gets $[\mathrm{SCR}_{lo}, \mathrm{SCR}_{hi}] = [1/\max|Z|, 1/\min|Z|]$ over the polygon, exactly as it got the RLS interval.
+
+\paragraph{Guarantee, as stated.} If A1 to A5 hold (A5: $Z$ constant and inside the prior box), the true $(R, X)$ is in the polygon except with probability at most $n_{eq}\,p_{eq}$, with $p_{eq} = \hfsmPeq$ per equation, by a union bound. Each window starts at a stopping time with its weights fixed, so the statements hold for every window actually formed, including in closed loop where noise feeds back through the controller. It is a probabilistic statement about the estimator under its assumptions, not a statement about the plant or the guard.
+
+\section{Results}
+\paragraph{Accuracy, no fault.} \hfsmAccRuns{} runs (eight SCR values, five seeds) at \hfsmDither\,pu per tone and a \hfsmFsv\,pu voltage range. The interval held the true SCR at every supervisory step from the first window to the fault: \hfsmAccCovIn{} of \hfsmAccCovN{} steps. At SCR 3 it was \hfsmThreeLo{} to \hfsmThreeHi. The mean ratio $\mathrm{SCR}_{hi}/\mathrm{SCR}_{lo}$ ranged \hfsmWidthLo{} to \hfsmWidthHi, widest at the strongest grid, where the dither current is small next to the noise radius. The smallest dither that keeps $\mathrm{SCR}_{lo}$ at or above the guard row of the true SCR was \hfsmDitherMin\,pu per tone.
+
+\begin{table}[h]\caption{Set-membership estimator against the exact harness SCR, with the RLS point-estimate errors at the default and the wider voltage range.}\label{tab:acc}\input{gen/tab_smAcc.tex}\end{table}
+
+\paragraph{Closed loop.} The same EMT sweep, \hfsmClosedRuns{} runs per configuration (Table~\ref{tab:closed}). All \hfsmClosedRide{} rode through. With the set-membership interval the guard found a certified setting in \hfsmFound{} of \hfsmN{} guarded runs, equal to the oracle given the exact SCR (\hfsmOracleFound{} of \hfsmN). The earlier RLS estimator reached \hfrlsFound{} of \hfsmN. The interval held the true SCR at \hfsmCovIn{} of \hfsmCovN{} pre-fault steps. Over \hfsmNeq{} equations, none missed the exact impedance (\hfsmOut), the largest residual was \hfsmMaxRatio{} of $\varepsilon$, and the union bound on any miss in the sweep is \hfsmUnion. Admitted and slipped: \hfsmAdmSlip.
+
+At the default \hfsilFsvDefault\,pu range the voltage channel clips before the fault on every grid weaker than SCR 10, the estimator drops those windows, and the guard found a setting in only \hfsmFsFound{} of \hfsmN. That outcome is safe (the guard reports no certified setting) but useless at weak grids.
+
+A first version had no step detector. In \hfsmNoStepRuns{} runs with a shallow sag the filtered voltage stayed inside the band, windows spanning the sag were used, equations landed outside $\varepsilon$, and the polygon emptied and was reset. All of that was after the commit, so no guard decision used it. The step detector removed it.
+
+\begin{table}[h]\caption{Closed loop, \hfsmN{} guarded runs per policy and configuration.}\label{tab:closed}\input{gen/tab_smClosed.tex}\end{table}
+
+\paragraph{Footprint and timing.} The estimator state is \hfsmStateBytes{} bytes, against \hfestStateBytes{} for RLS. On a Cortex-M7 at \texttt{-Os} the estimator is \hfsmMSevenCode{} bytes of code (Table~\ref{tab:size}). On x86 the normal update costs \hfsmTickPfifty{} TSC ticks at p50 and a window close up to \hfsmTickClose{} ticks (\hfsmTscGhz\,GHz TSC). No Cortex-M cycle counts were measured.
+
+\begin{table}[h]\caption{Object sizes from the compilers.}\label{tab:size}\input{gen/tab_guardsize.tex}\end{table}
+
+\section{Limits}
+\begin{itemize}
+\item Software in the loop on a PC, not hardware in the loop. No real ADC, PWM or DSP. The fixed step is simulated time.
+\item One inverter on OpenIBR's own test network, balanced sags only, one seed in the fault sweep. Every run rode through, so the sweep cannot show the guard preventing a failure.
+\item The guard tables in the loop cover grid points only (\hfoibPoints{} settings), with SCR between grid values snapped down. SCR below the first table row gets no certified setting.
+\item The estimator guarantee is conditional. A1 needs a sensor noise spec; heavier tails need a larger radius or a hard cap. A2 breaks under a grid frequency ramp or an EMF change below the step detector, without being detected. A4 was checked on this one network only.
+\item It needs a \hfsmFsv\,pu voltage ADC range; at OpenIBR's harness default of \hfsilFsvDefault\,pu it gives no interval at weak grids. The pre-fault oscillation that causes the clipping was not analysed.
+\item The probability is per equation, combined by a union bound. Rounding is not directed.
+\item Timing is x86 under Windows only, and Windows is not a real-time OS.
+\end{itemize}
+
+\credits
+\end{document}

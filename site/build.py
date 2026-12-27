@@ -113,12 +113,12 @@ def diagram(N, have):
     g = []
     g.append('<text class="lane" x="0" y="20">OFFLINE, ONCE PER DESIGN</text>')
     g.append(box(0, 32, 430, 98, "Proof", ["energy (Lyapunov) certificate, basin condition", "interval branch and bound over SCR cells",
-                                             "certified power ceiling"], num="01"))
-    g.append(box(510, 32, 250, 98, "C99 guard", ["tables from the proofs", f"no heap, {N['fpRam']} bytes RAM", f"{N['fpCode']} bytes code"], num="02"))
+                                             "power ceiling, joint sag + jump + ramp"], num="01"))
+    g.append(box(510, 32, 250, 98, "C99 guard", ["tables from the proofs", f"no heap, {N['fpRam']} bytes RAM", f"{N['fpCode']} bytes code (loop build)"], num="02"))
     g.append(arrow(430, 81, 504, 81))
     g.append(f'<text class="lane" x="0" y="182">RUNTIME, EVERY {N["silStepUs"]} US, INSIDE OPENIBR\'S EMT LOOP</text>')
     g.append('<rect class="frame" x="-8" y="192" width="1016" height="190" rx="6"/>')
-    g.append(box(0, 212, 180, 92, "Estimator", ["SCR interval", "from V and I"], num="04"))
+    g.append(box(0, 212, 180, 92, "Estimator", ["set-membership", "SCR interval", f"{N['smStateBytes']} B state"], num="04"))
     g.append(box(225, 212, 190, 92, "Tuner", ["rule or learned", "proposes (H, D)"], num="03"))
     g.append(box(510, 212, 250, 92, "Guard", ["admit, try the next", "setting, or return", "a power ceiling"], cls="accent"))
     g.append(box(805, 212, 195, 92, "OpenIBR", [f"controller {N['silCtrlKhz']} kHz", f"EMT plant {N['silPlantKhz']} kHz"]))
@@ -130,9 +130,9 @@ def diagram(N, have):
     g.append('<text class="num" x="800" y="370">05</text>')
     g.append('<text class="s" x="826" y="370" font-weight="600">virtual HIL</text>')
     g.append('<text class="lane" x="0" y="420">SCALE, GRID CODES, PHYSICS</text>')
-    g.append(box(0, 432, 300, 82, "Fleet", ["multi-inverter certificate", "and interaction screen" if have["fleet"] else "pending"], cls=pend("fleet"), num="06"))
-    g.append(box(350, 432, 320, 82, "Grid codes", ["IEEE 2800 phase jump, per point",
-                                                  "joint certificate" + ("" if have["joint"] else ": pending")], num="07"))
+    g.append(box(0, 432, 300, 82, "Fleet", ["interaction screen: safe alone", "is not safe together" if have["fleet"] else "pending"], cls=pend("fleet"), num="06"))
+    g.append(box(350, 432, 320, 82, "Grid codes", ["sag + phase jump + freq. ramp",
+                                                  "one certificate" + ("" if have["joint"] else ": pending")], num="07"))
     g.append(box(720, 432, 280, 82, "Thermal, unbalanced", ["device limits, unbalanced", "faults" + ("" if have["phys"] else ": pending")], cls=pend("phys"), num="08"))
     return ('<svg class="arch" viewBox="-10 0 1020 520" role="img" aria-label="Holdfast architecture: offline proof, generated guard, '
             'runtime loop inside the OpenIBR EMT harness, fleet, grid codes and physics">'
@@ -195,7 +195,7 @@ def upstream_block():
 INTRO = {
     "fleet": "Several inverters on one feeder. Each one's guard only knows its own grid strength, so the question is whether settings that are safe one at a time stay safe together.",
     "fleet2": "A second pass at the fleet question, rendered from its result file.",
-    "est": "The estimator's result file, rendered at build time.",
+    "est": "The set-membership estimator's result file, rendered at build time.",
     "joint": "The joint grid-code certificate, rendered from its result file.",
     "phys": "The proofs above assume balanced faults and ignore device heating. This part adds them, rendered from its result file.",
 }
@@ -223,7 +223,7 @@ def pending_block(name, section=None):
 
 
 ALLOW = {"C99", "2800", "2022", "2800-2022", "1", "2", "3", "4", "5", "6", "2-D", "3-D", "#22", "#25", "#26", "#24", "#1780",
-         "#1784", "#1782", "2.0", "404", "01", "02", "03", "04", "05", "06", "07", "08", "06b", "2026"}
+         "#1784", "#1782", "2.0", "404", "01", "02", "03", "04", "05", "06", "07", "08", "06b", "2026", "Cortex-M7"}
 
 
 def main():
