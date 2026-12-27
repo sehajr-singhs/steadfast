@@ -1,0 +1,40 @@
+<!-- title: Holdfast / Proof -->
+<div class="def">
+    <div class="eyebrow">PART. PROOF</div>
+    <div class="def-body">The offline certificate. For a box of settings, a grid-strength interval and a pre-fault power, it returns a time T that holds for every member of the box, every listed sag depth and every fault up to T long.</div>
+</div>
+
+@@ WHAT IS PROVED.
+<p>Take a box of settings (inertia H, damping D), an interval of grid strength SCR and a pre-fault power P0. The certificate returns a time T. For every member of the box, every sag depth ({{envSags}} pu) and every fault up to T long, the rotor angle never reaches the unstable boundary after the fault clears. That is one statement about infinitely many cases, which is the thing a test list cannot give.</p>
+<p>The model is a generic grid-forming inverter (a virtual synchronous machine with a circular current limiter) against a Thevenin grid of strength SCR, in phasor (RMS) form.</p>
+
+@@ HOW.
+<p>The fault-on trajectory is enclosed by validated interval integration, with H, D, the grid reactance Xg = 1/SCR and P0 all as intervals. After clearing, an energy function W = H&nbsp;w<sup>2</sup> + V(delta) is checked on the whole enclosure. The basin condition is part of the check: the state has to sit below the energy of the unstable equilibrium and inside its angle bracket. The pre-fault equilibrium is not one point when Xg and P0 are intervals, so the proof starts from an angle interval that brackets it for every member. Branch and bound splits H and D until the check passes or the depth limit is reached.</p>
+<p>The SCR grid intervals are cut into {{scrCells}} cells of equal reactance width, times {{hdCells}} (H, D) cells, time step {{cellsDtMs}} ms, proved values capped at {{cellsCapMs}} ms. Each cell is proved inflated by {{cellsInflation}} in Xg and P0, so float32 table edges and the guard's float arithmetic stay inside what was proved. The rated table took {{cellsBoxes}} boxes and the power table {{powerBoxes}}.</p>
+<p>The C port of the box integrator matches the Python reference exactly: {{kernIdentical}} of {{kernBoxes}} random boxes and all {{kernValues}} rated-table values ({{kernPySec}} s in Python, {{kernCSec}} s in C).</p>
+
+@@ NUMBERS.
+<div class="facts">
+    <div class="fact"><b>{{envViolations}} of {{envPoints}}</b><span>grid points violate their certified time, each simulated 1 ms short of it</span></div>
+    <div class="fact"><b>{{sndSlips}} of {{sndFaults}}</b><span>faults slip at the proved time minus 1 ms, through the C guard. Recheck with a new seed: {{recheckSlips}} of {{recheckFaults}}</span></div>
+    <div class="fact"><b>{{weakBandLo}} to {{weakBandHi}} ms</b><span>proved over the whole weakest band (SCR {{envScrLo}} to the next grid value), depending on the (H, D) cell</span></div>
+    <div class="fact"><b>{{strongBandLo}} to {{strongBandHi}} ms</b><span>proved over the strongest band, up to SCR infinity</span></div>
+</div>
+<p>The price is conservatism. At grid points the certified time is a median {{envTightMedian}} of the simulated limit. Over whole SCR cells it is a median {{tightMedian}} (range {{tightMin}} to {{tightMax}}), and it never went above the simulated limit ({{tightAbove}} of {{tightSamples}}).</p>
+<figure><img src="../site/figs/f5_scr_cells.png" alt="Proved ride-through time against grid strength for four inertia cells"><figcaption>Each step is one proved SCR cell. The value holds for every SCR, H and D inside the cell. Source: <code>verify/cells3d.json</code>.</figcaption></figure>
+<h3>Proved ride-through at rated power [ms], minimum over each SCR band</h3>
+{{T:rated}}
+<h3>Certified power ceiling [pu], largest proved power cell per SCR band</h3>
+{{T:ceiling}}
+<h3>Soundness through the C guard</h3>
+{{T:soundness}}
+
+@@ LIMITS.
+{{L:RESULT_P1.md:Limits}}
+<p class="note">These were written with the P1 result. The estimator that supplies the SCR interval came later; see the <a href="estimator.html">estimator page</a>.</p>
+
+@@ PAPER.
+<p><a href="../site/papers/p1_continuous_scr/p1_continuous_scr.pdf">Proofs over continuous grid strength: interval certificates and a compact C guard</a> (PDF). Full tables: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_P1.md"><code>RESULT_P1.md</code></a>.</p>
+
+@@ OTHER PARTS.
+{{B:parts}}

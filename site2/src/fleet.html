@@ -1,0 +1,34 @@
+<!-- title: Holdfast / Fleet -->
+<div class="def">
+    <div class="eyebrow">PART. FLEET</div>
+    <div class="def-body">Several inverters on one feeder. Each one's guard only knows its own grid strength, so the question is whether settings that are safe one at a time stay safe together. With a weak shared grid tie, they do not always.</div>
+</div>
+
+@@ SETUP.
+<p>Four copies of the Holdfast inverter model, each with its own (H, D) from the cell table, on a lossy radial feeder with a grid tie, Kron-reduced to {{flStates}} states. Two grid-tie strengths: base (X = {{flBaseTie}} pu) and weak (X = {{flWeakTie}} pu). Every inverter picks a cell its own guard admits at its planning SCR, with a required time of {{flBaseTreq}} ms. With one inverter, the fleet model and the single-inverter model agree to within {{flModelDiff}} ms of simulated clearing time.</p>
+{{B:dFleet}}
+
+@@ NUMBERS.
+<div class="facts">
+    <div class="fact"><b>{{flBaseFail}} of {{flBaseN}}</b><span>locally admitted combos fail as a fleet with the base grid tie</span></div>
+    <div class="fact"><b>{{flWeakFail}} of {{flWeakN}}</b><span>fail a grid sag together with the weak tie, while every member rides the same sag through alone</span></div>
+    <div class="fact"><b>{{flProved}} of {{flBoxes}}</b><span>boxes proved by the monolithic Lur'e certificate, all limiter-free; certified clearing {{flCertLo}} to {{flCertHi}} ms against simulated {{flSimLo}} to {{flSimHi}} ms</span></div>
+    <div class="fact"><b>{{flLocalHolds}} of {{flLocalN}}</b><span>combos satisfy a per-inverter passivity condition that would imply the fleet certificate</span></div>
+</div>
+<p>The monolithic certificate is a negative result: it proves the fleet is locally stable, not that it rides through. Using a fleet-aware SCR in each guard instead admits nothing in either network ({{flRemBaseAdm}} and {{flRemWeakAdm}} combos), so it is safe but rejects every combo that works. Local certificates are not a fleet guarantee when the inverters share a weak tie.</p>
+<h3>Interaction screen, weak grid tie</h3>
+{{T:fleetWeak}}
+<h3>Interaction screen, base grid tie</h3>
+{{T:fleetBase}}
+<details><summary>Weak tie: failures against total inertia</summary>{{T:fleetH}}</details>
+<details><summary>Lur'e certificate, box by box</summary>{{T:fleetLure}}{{T:fleetCct}}</details>
+{{P:fleet2}}
+
+@@ LIMITS.
+{{L:RESULT_FLEET.md:Limits}}
+
+@@ PAPER.
+<p><a href="../site/papers/p4_fleet/p4_fleet.pdf">When safe inverters are unsafe together</a> (PDF). Full tables: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_FLEET.md"><code>RESULT_FLEET.md</code></a>.</p>
+
+@@ OTHER PARTS.
+{{B:parts}}
