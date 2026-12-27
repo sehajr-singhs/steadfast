@@ -6,7 +6,10 @@
 #include "holdfast_envelope_autogen.h"
 #include "holdfast_cells_autogen.h"
 #include "holdfast_cells3d_autogen.h"
+#include "holdfast_joint_autogen.h"
 
+#define HF_NC_H (HF_N_H - 1)
+#define HF_NC_D (HF_N_D - 1)
 static int fails = 0, checks = 0;
 #define CHECK(c, msg) do { checks++; if (!(c)) { printf("FAIL: %s\n", msg); fails++; } } while (0)
 
@@ -15,7 +18,7 @@ static double ns_per(clock_t t0, long n) { return (double)(clock() - t0) / CLOCK
 int main(void)
 {
     hf_proposal p; hf_decision d, d2; hf_derate r, r2; int i, j, k, x; volatile float sink = 0; clock_t t0;
-    double ns_admit, ns_point, ns_range, ns_derate, ns_derate_any; long N = 10000000L, ND = 1000000L;
+    double ns_admit, ns_point, ns_range, ns_derate, ns_derate_any, ns_joint; long N = 10000000L, ND = 1000000L;
     /* 1. on-grid proposals are at least the point certificate and marked proved (unchanged path) */
     for (i = 0; i < HF_N_SCR; i++) for (j = 0; j < HF_N_H; j++) for (k = 0; k < HF_N_D; k++) {
         p.scr_est = HF_SCR_GRID[i]; p.scr_rel_err = 0.0f; p.H = HF_H_GRID[j]; p.D = HF_D_GRID[k];
@@ -75,6 +78,55 @@ int main(void)
     r = hf_guard_derate(1.4f, 2.0f, 1.0f, 0.0f, 0.0f, 0.001f); CHECK(!r.proved, "derate: SCR below table rejected");
     r = hf_guard_derate(1.5f, 2.0f, 0.1f, 0.0f, 0.0f, 0.001f); CHECK(!r.proved, "derate: power below the P0 table rejected");
 
+    /* 6. joint certificate (sag + phase jump + frequency ramp) */
+    {
+        int l, pp, xx, jj, kk, l0 = -1; float xm, pm, sm;
+        for (l = 0; l < HFJ_N_LEV; l++) if (HFJ_THETA_DEG[l] == 0.0f && HFJ_ROCOF[l] == 0.0f && HFJ_DF[l] == 0.0f) l0 = l;
+        CHECK(l0 >= 0, "joint: a sag-only level exists");
+        /* an interior point returns exactly the best table entry of the levels that contain the request */
+        for (pp = 0; pp < HFJ_N_P; pp++) for (xx = 1; xx < HFJ_N_X; xx++) for (jj = 0; jj < HF_NC_H; jj++) for (kk = 0; kk < HF_NC_D; kk++) {
+            float want = 0.0f;
+            xm = 0.5f * (HFJ_X_EDGE[xx] + HFJ_X_EDGE[xx + 1]); sm = 1.0f / xm;
+            pm = 0.5f * (HFJ_P_EDGE[pp] + HFJ_P_EDGE[pp + 1]);
+            for (l = 0; l < HFJ_N_LEV; l++) if (HFJ_THETA_DEG[l] >= 0.0f && HFJ_ROCOF[l] >= 0.0f && HFJ_DF[l] >= 0.0f && HFJ_CCT[l][pp][xx][jj][kk] > want) want = HFJ_CCT[l][pp][xx][jj][kk];
+            d = hf_guard_admit_joint(sm, sm, pm, 0.5f * (HF_H_GRID[jj] + HF_H_GRID[jj + 1]), 0.5f * (HF_D_GRID[kk] + HF_D_GRID[kk + 1]), 0.0f, 0.0f, 0.0f, 0.0f);
+            CHECK(d.proved && d.cct_lb == want, "joint: zero disturbance takes the best level at an interior point");
+            for (l = 0; l < HFJ_N_LEV; l++) {
+                d2 = hf_guard_admit_joint(sm, sm, pm, 0.5f * (HF_H_GRID[jj] + HF_H_GRID[jj + 1]), 0.5f * (HF_D_GRID[kk] + HF_D_GRID[kk + 1]),
+                                          0.0f, HFJ_THETA_DEG[l], HFJ_ROCOF[l], HFJ_DF[l]);
+                CHECK(d2.proved && d2.cct_lb >= HFJ_CCT[l][pp][xx][jj][kk] && d2.cct_lb <= d.cct_lb,
+                      "joint: a stored level's request is covered by at least that level, never above zero disturbance");
+            }
+        }
+        /* a larger disturbance never raises the bound; admitted only if the bound covers t_req */
+        for (i = 0; i <= 50; i++) {
+            float th = 0.5f * (float)i;
+            d = hf_guard_admit_joint(2.5f, 3.5f, 0.55f, 1.5f, 15.0f, 0.01f, th, 0.0f, 0.0f);
+            d2 = hf_guard_admit_joint(2.5f, 3.5f, 0.55f, 1.5f, 15.0f, 0.01f, th + 0.5f, 0.0f, 0.0f);
+            CHECK(!d2.proved || (d.proved && d2.cct_lb <= d.cct_lb), "joint: larger phase jump never raises the bound");
+            CHECK(!d.admitted || d.cct_lb >= 0.01f, "joint: admitted implies the bound covers t_req");
+            d2 = hf_guard_admit_joint(2.5f, 3.5f, 0.55f, 1.5f, 15.0f, 0.01f, 0.0f, 0.1f * (float)i, 0.004f * (float)i);
+            d = hf_guard_admit_joint(2.5f, 3.5f, 0.55f, 1.5f, 15.0f, 0.01f, 0.0f, 0.0f, 0.0f);
+            CHECK(!d2.proved || d2.cct_lb <= d.cct_lb, "joint: a frequency ramp never raises the bound");
+        }
+        /* an SCR interval is never better than a single SCR inside it */
+        d = hf_guard_admit_joint(2.2f, 2.8f, 0.55f, 1.5f, 15.0f, 0.0f, 10.0f, 0.0f, 0.0f);
+        for (i = 0; i <= 20; i++) {
+            float s = 2.2f + 0.03f * (float)i;
+            d2 = hf_guard_admit_joint(s, s, 0.55f, 1.5f, 15.0f, 0.0f, 10.0f, 0.0f, 0.0f);
+            CHECK(d.proved && d2.proved && d.cct_lb <= d2.cct_lb, "joint: SCR interval bound <= bound at every SCR inside");
+        }
+        /* rejections */
+        d = hf_guard_admit_joint(2.5f, 3.5f, 0.55f, 1.5f, 15.0f, 0.0f, 90.0f, 0.0f, 0.0f); CHECK(!d.proved && !d.admitted, "joint: jump beyond every level rejected");
+        d = hf_guard_admit_joint(2.5f, 3.5f, 0.55f, 1.5f, 15.0f, 0.0f, 0.0f, 10.0f, 0.1f); CHECK(!d.proved && !d.admitted, "joint: ROCOF beyond every level rejected");
+        d = hf_guard_admit_joint(2.5f, 3.5f, 0.55f, 1.5f, 15.0f, 0.0f, 0.0f, 1.0f, 5.0f); CHECK(!d.proved && !d.admitted, "joint: frequency offset beyond every level rejected");
+        d = hf_guard_admit_joint(2.5f, 3.5f, 0.2f, 1.5f, 15.0f, 0.0f, 0.0f, 0.0f, 0.0f); CHECK(!d.proved && !d.admitted, "joint: p0 below the table rejected");
+        d = hf_guard_admit_joint(2.5f, 3.5f, 1.2f, 1.5f, 15.0f, 0.0f, 0.0f, 0.0f, 0.0f); CHECK(!d.proved && !d.admitted, "joint: p0 above the table rejected");
+        d = hf_guard_admit_joint(1.4f, 3.5f, 0.55f, 1.5f, 15.0f, 0.0f, 0.0f, 0.0f, 0.0f); CHECK(!d.proved && !d.admitted, "joint: SCR below the table rejected");
+        d = hf_guard_admit_joint(2.5f, 3.5f, 0.55f, 0.2f, 15.0f, 0.0f, 0.0f, 0.0f, 0.0f); CHECK(!d.proved && !d.admitted, "joint: H outside rejected");
+        d = hf_guard_admit_joint(2.5f, 3.5f, 0.55f, 1.5f, 15.0f, 0.0f, -1.0f, 0.0f, 0.0f); CHECK(!d.proved && !d.admitted, "joint: negative jump rejected");
+    }
+
     /* timing (one decision per call; inputs vary so the loop is not hoisted) */
     p.scr_est = 2.7f; p.scr_rel_err = 0.2f; p.H = 1.7f; p.D = 17.0f;
     t0 = clock();
@@ -92,8 +144,11 @@ int main(void)
     t0 = clock();
     for (i = 0; i < ND; i++) { float s = 1.5f + (float)(i % 850) * 0.01f; r = hf_guard_derate(s, s * 1.2f, 1.0f, 0.0f, 0.0f, 0.04f); sink += r.p_max; }
     ns_derate_any = ns_per(t0, ND);
+    t0 = clock();
+    for (i = 0; i < N; i++) { float s = 1.5f + (float)(i % 850) * 0.01f; d = hf_guard_admit_joint(s, s * 1.2f, 0.55f, 1.7f, 17.0f, 0.01f, 10.0f, 1.0f, 0.2f); sink += d.cct_lb; }
+    ns_joint = ns_per(t0, N);
     printf("{\"checks\": %d, \"checks_failed\": %d, \"ns_admit_rel_err_0.2\": %.1f, \"ns_range_point\": %.1f, "
-           "\"ns_range_pm20pct\": %.1f, \"ns_derate_fixed_HD\": %.1f, \"ns_derate_any_HD\": %.1f, \"sink\": %g}\n",
-           checks, fails, ns_admit, ns_point, ns_range, ns_derate, ns_derate_any, (double)sink);
+           "\"ns_range_pm20pct\": %.1f, \"ns_derate_fixed_HD\": %.1f, \"ns_derate_any_HD\": %.1f, \"ns_joint_pm20pct\": %.1f, \"sink\": %g}\n",
+           checks, fails, ns_admit, ns_point, ns_range, ns_derate, ns_derate_any, ns_joint, (double)sink);
     return fails != 0;
 }
