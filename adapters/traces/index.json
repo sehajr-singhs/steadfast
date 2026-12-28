@@ -1,0 +1,107 @@
+[
+ {
+  "name": "sil_scr5_guarded",
+  "source": "adapters/openibr/sil/sil_closed.json",
+  "selector": {
+   "SCR": 5.0,
+   "VF": 0.0,
+   "TF": 0.3,
+   "mode": "guarded"
+  },
+  "recorded": {
+   "slipped": 0,
+   "ride_through": 1,
+   "max_swing_deg": 8.023
+  },
+  "rerun": {
+   "slipped": 0,
+   "ride_through": 1,
+   "max_swing_deg": 8.023
+  },
+  "match": true
+ },
+ {
+  "name": "sil_scr5_tuner",
+  "source": "adapters/openibr/sil/sil_closed.json",
+  "selector": {
+   "SCR": 5.0,
+   "VF": 0.0,
+   "TF": 0.3,
+   "mode": "tuner"
+  },
+  "recorded": {
+   "slipped": 0,
+   "ride_through": 1,
+   "max_swing_deg": 22.427
+  },
+  "rerun": {
+   "slipped": 0,
+   "ride_through": 1,
+   "max_swing_deg": 22.427
+  },
+  "match": true
+ },
+ {
+  "name": "emt3_droop_scr3_holdfast",
+  "source": "adapters/emt3/emt3_closed_droop.json",
+  "selector": {
+   "SCR": 3.0,
+   "event_name": "sag 0.05 pu 40 ms",
+   "t_req": 0.15,
+   "policy": "holdfast"
+  },
+  "recorded": {
+   "slipped": 0,
+   "ride_through": 1,
+   "max_swing_deg": 7.33
+  },
+  "rerun": {
+   "slipped": 0,
+   "ride_through": 1,
+   "max_swing_deg": 7.33
+  },
+  "match": true
+ },
+ {
+  "name": "emt3_droop_scr3_tuner",
+  "source": "adapters/emt3/emt3_closed_droop.json",
+  "selector": {
+   "SCR": 3.0,
+   "event_name": "sag 0.05 pu 40 ms",
+   "t_req": 0.15,
+   "policy": "tuner"
+  },
+  "recorded": {
+   "slipped": 1,
+   "ride_through": 0,
+   "max_swing_deg": 365.72
+  },
+  "rerun": {
+   "slipped": 1,
+   "ride_through": 0,
+   "max_swing_deg": 365.72
+  },
+  "match": true
+ },
+ {
+  "name": "emt3_droop_scr1p5_oracle",
+  "source": "adapters/emt3/emt3_closed_droop.json",
+  "selector": {
+   "SCR": 1.5,
+   "event_name": "ZVRT 0 pu 150 ms",
+   "t_req": 0.15,
+   "policy": "oracle"
+  },
+  "recorded": {
+   "slipped": 1,
+   "ride_through": 0,
+   "max_swing_deg": 12177.457
+  },
+  "rerun": {
+   "slipped": 1,
+   "ride_through": 0,
+   "max_swing_deg": 12177.457
+  },
+  "match": true
+ }
+]

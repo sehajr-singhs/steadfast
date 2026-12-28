@@ -1,0 +1,7 @@
+\begin{itemize}
+\item Emulated, not hardware. QEMU runs the instruction set of the Cortex-M4F and Cortex-M7; it does not model pipelines, caches, flash wait states or bus timing, so it is not cycle-accurate. Instruction counts are not cycle counts, and no time per call on a real microcontroller is claimed. A hardware test is planned.
+\item Bit identity of the guard is shown for these inputs, these compilers and these flags (floating-point contraction off). The estimator is not bit-identical because the two math libraries round differently; linking the same libm on both sides, or a correctly rounded one, was not tried.
+\item The guard inputs of the repo build are EMT3 decisions rebuilt from the result files and a seeded random sweep, not a log of a live loop; the SIL build's inputs are a log of live SIL runs.
+\item The estimator's instruction counts come from a slice of one run, started from the logged state; the guard's from every eighth call. The largest counts are the largest seen in those subsets, not a proved worst case.
+\item Only the supervisory code runs on the emulated core. The plant and OpenIBR's controller stay on x86 in the SIL; this is not a closed loop through the emulated microcontroller.
+\end{itemize}

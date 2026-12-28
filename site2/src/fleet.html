@@ -6,7 +6,6 @@
 
 @@ SETUP.
 <p>Four copies of the Holdfast inverter model, each with its own (H, D) from the cell table, on a lossy radial feeder with a grid tie, Kron-reduced to {{flStates}} states. Two grid-tie strengths: base (X = {{flBaseTie}} pu) and weak (X = {{flWeakTie}} pu). Every inverter picks a cell its own guard admits at its planning SCR, with a required time of {{flBaseTreq}} ms. With one inverter, the fleet model and the single-inverter model agree to within {{flModelDiff}} ms of simulated clearing time.</p>
-{{B:dFleet}}
 
 @@ NUMBERS.
 <div class="facts">
@@ -22,10 +21,13 @@
 {{T:fleetBase}}
 <details><summary>Weak tie: failures against total inertia</summary>{{T:fleetH}}</details>
 <details><summary>Lur'e certificate, box by box</summary>{{T:fleetLure}}{{T:fleetCct}}</details>
-{{P:fleet2}}
+<h3>A local rule: current-limit power foldback</h3>
+<figure><img src="figs/fig_fleet2.png" alt="Bars of admitted four-inverter combos that fail together, without and with the foldback rule, for the weak and base grid ties."><figcaption>Locally admitted combos that fail a fault together, every fault at the required time. Source: <code>verify/fleet/screen*.json</code>, <code>verify/fleet2/rules_*_ip0.5.json</code>.</figcaption></figure>
+{{S:RESULT_FLEET2.md:Headline}}
 
 @@ LIMITS.
 {{L:RESULT_FLEET.md:Limits}}
+{{L:RESULT_FLEET2.md:Limits}}
 
 @@ PAPER.
 <p><a href="../site/papers/p4_fleet/p4_fleet.pdf">When safe inverters are unsafe together</a> (PDF). Full tables: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_FLEET.md"><code>RESULT_FLEET.md</code></a>.</p>

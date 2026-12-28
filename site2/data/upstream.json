@@ -32,30 +32,6 @@
    "url": "https://github.com/HeronPower/OpenIBR/issues/24",
    "repo": "HeronPower/OpenIBR",
    "kind": "issue"
-  },
-  {
-   "number": 1780,
-   "state": "OPEN",
-   "title": "Add IEEE 57-bus power flow validation case",
-   "url": "https://github.com/PowerGridModel/power-grid-model/pull/1780",
-   "repo": "PowerGridModel/power-grid-model",
-   "kind": "pr"
-  },
-  {
-   "number": 1784,
-   "state": "OPEN",
-   "title": "Add IEEE 118-bus state estimation validation cases with exact measurements (with and without voltage angles)",
-   "url": "https://github.com/PowerGridModel/power-grid-model/pull/1784",
-   "repo": "PowerGridModel/power-grid-model",
-   "kind": "pr"
-  },
-  {
-   "number": 1782,
-   "state": "OPEN",
-   "title": "[IMPROVEMENT] Iterative linear state estimation needs ~290 iterations on IEEE 118 without voltage angle measurements",
-   "url": "https://github.com/PowerGridModel/power-grid-model/issues/1782",
-   "repo": "PowerGridModel/power-grid-model",
-   "kind": "issue"
   }
  ]
 }

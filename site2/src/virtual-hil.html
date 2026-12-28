@@ -7,7 +7,7 @@
 @@ SETUP.
 <p>The proofs are on a phasor model. Real inverters switch, sample and lag. So <code>sil_host.c</code> links OpenIBR's test-harness plant ({{silPlantKhz}} kHz network and converter) and its controller ({{silCtrlKhz}} kHz) from a local checkout, unchanged, and runs the supervisory loop every {{silStepUs}} us behind a {{silAdcBits}}-bit ADC model with sensor noise and a {{silDelay}}-sample transport delay ({{silDelayUs}} us) that OpenIBR's controller also sees.</p>
 <p>The guard source is compiled byte for byte. Its tables come from the certificate of OpenIBR's own machine model: {{oibPoints}} points over H in {{{oibH}}} s, D in {{{oibD}}} and SCR in {{{oibScr}}}, certified times {{oibCctLo}} to {{oibCctHi}} s ({{oibCapped}} of them at the top of the scan).</p>
-{{B:dLoop}}
+<figure><img src="figs/fig_decay_sil.png" alt="Rotor angle change, rotor frequency and PCC voltage against time for a deep sag in OpenIBR's EMT loop, with the tuner's setting and with the setting the guard admitted."><figcaption>SCR {{trGScr}}, a {{trGVf}} pu sag for {{trGTfMs}} ms (gray band). The tuner proposed H {{trTH}} s, D {{trTD}}, proved for {{trTProved}} s, less than the requirement, so the guard rejected it and admitted H {{trGH}} s, D {{trGD}} (proved {{trGProved}} s). Largest swing {{trGSwing}} against {{trTSwing}} deg. Source: <code>adapters/traces/sil_scr5_*.json</code>, reruns of the recorded runs in <code>adapters/openibr/sil/sil_closed.json</code> that reproduce their summaries exactly.</figcaption></figure>
 
 @@ NUMBERS.
 <div class="facts">
@@ -21,7 +21,7 @@
 {{T:silTotals}}
 <h3>Footprint of the loop build</h3>
 {{T:footprint}}
-{{P:emt3}}
+<p>The same guard on two more controller architectures, against a static OEM-style baseline, is on the <a href="emt.html">EMT</a> page.</p>
 
 @@ LIMITS.
 <p class="note">These are the limits of the published SIL runs, which used the earlier RLS estimator; the set-membership estimator's are on the <a href="estimator.html">estimator page</a>.</p>

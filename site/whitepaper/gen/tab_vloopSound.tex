@@ -1,0 +1,14 @@
+\begin{center}\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lrrr}
+\toprule
+\textbf{case} & \textbf{covered by a proof} & \textbf{faults} & \textbf{slips} \\
+\midrule
+slow loop at tau\_min & yes & 675 & 0 \\
+slow loop at 0.99 tau\_min & no & 675 & 0 \\
+anti-windup, tau\_v 1 ms & yes & 552 & 0 \\
+anti-windup, tau\_v 50 ms & yes & 552 & 0 \\
+terminal-voltage loop, 50 ms & no & 720 & 0 \\
+\bottomrule
+\end{tabular}}
+\\[2pt]{\scriptsize\color{ink3} source: \texttt{verify/vloop\_sound.json}}
+\end{center}

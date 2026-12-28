@@ -64,10 +64,22 @@ On size, two builds matter (Table~\ref{tab:gs}). The build used in OpenIBR's loo
 
 \paragraph{Against the old guard.} The old guard snapped SCR down to a grid value and returned a number that was not proved for the true SCR. Over \hfsnapSamples{} random settings the proved value is a median \hfsnapMedian{} times the old one (range \hfsnapMin{} to \hfsnapMax), lower in \hfsnapBelow{} cases.
 
+\begin{figure}[h]
+\centering\includegraphics[width=0.95\linewidth]{../../whitepaper/figs/fig_soundness.pdf}
+\caption{Checks of the proofs by simulation at the proved time minus 1\,ms. Left: the phasor model. Right: averaged-switch EMT, where the generic tables are optimistic for droop and dVOC (whitepaper). Sources: \texttt{bench/*soundness*.json}, \texttt{verify/joint\_sound.json}, \texttt{adapters/emt3/emt3\_summary.json}.}
+\end{figure}
+
+\paragraph{On an emulated microcontroller.} The guard was cross-compiled for a Cortex-M4F and a Cortex-M7 and run under QEMU on \hfpilRepoRec{} recorded and random calls to every entry point. Its decisions are byte-identical to the x86 build in \hfpilGuardIdent{} of \hfpilGuardPairs{} target and optimisation pairs. At \texttt{-Os} on the M4F it is \hfpilGuardFlashMfour{} bytes of flash with all tables and \hfpilGuardRamMfour{} bytes of RAM, and executes a median of \hfpilRangeMedMfour{} instructions per \texttt{hf\_guard\_admit\_range} and \hfpilDerateMedMfour{} per \texttt{hf\_guard\_derate}. QEMU is not cycle-accurate; these are instruction counts on an emulated core, not hardware timing.
+
 \begin{table}[h]\caption{Soundness of the SCR cells through the C guard, at the proved time minus 1\,ms.}\label{tab:snd}\input{gen/tab_soundness.tex}\end{table}
 
 \section{Use: a tuner behind the guard}
 The repo's benchmark has \hfbenchSites{} sites and a required ride-through of \hfbenchTreqMs\,ms on every sag (Table~\ref{tab:bench}). A rule tuned on the shallow sag fails \hfbenchListFails{} sites once the deep sags are applied; one fixed setting fails \hfbenchFixedFails{} with a mean $H$ of \hfbenchFixedMeanH\,s. Behind the guard the rule fails \hfbenchGuardFails{} with a mean $H$ of \hfbenchGuardMeanH\,s, and at SCR \hfbenchGuardNoneScr{} the guard reports that no setting is proved at rated power. A learned MLP fails \hflearnedFails{} unchecked and \hflearnedGuardFails{} behind the guard (Table~\ref{tab:learned}).
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.82\linewidth]{../../whitepaper/figs/f3_benchmark.pdf}
+\caption{Rule benchmark, \hfbenchSites{} sites, required ride-through \hfbenchTreqMs\,ms. Source: \texttt{bench/benchmark.json}.}
+\end{figure}
 
 The guard trusts the SCR interval it is given. With the estimate off by up to \hfsweepErr\% either way and the whole interval required, the most guarded failures in any row of the sweep is \hfsweepMaxFails{} (Table~\ref{tab:sweep}). Where the true SCR falls outside the interval, the proof does not cover the true grid; the sweep still simulates on the true SCR. Note 2 replaces the assumed interval with an estimator.
 

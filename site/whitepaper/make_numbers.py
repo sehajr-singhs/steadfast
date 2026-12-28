@@ -52,10 +52,12 @@ def table_tex(head, rows, src=None, small=True):
         if n < 6 or len(h) < 13 or len(w) < 2:
             return r"\textbf{" + esc(h) + "}"
         cut = min(range(1, len(w)), key=lambda k: abs(len(" ".join(w[:k])) - len(" ".join(w[k:]))))
-        return r"\textbf{\begin{tabular}[b]{@{}l@{}}" + esc(" ".join(w[:cut])) + r"\\" + esc(" ".join(w[cut:])) + r"\end{tabular}}"
+        tail = " ".join(w[cut:])
+        tail = ("{}" + esc(tail)) if tail.startswith("[") else esc(tail)
+        return r"\textbf{\begin{tabular}[b]{@{}l@{}}" + esc(" ".join(w[:cut])) + r"\\" + tail + r"\end{tabular}}"
     body = [r"\begin{tabular}{" + spec + "}", r"\toprule", " & ".join(hd(h) for h in head) + r" \\", r"\midrule"]
     for r in rows:
-        body.append(" & ".join(esc(c) for c in r) + r" \\")
+        body.append(" & ".join(("{}" + esc(c) if esc(c).startswith("[") else esc(c)) for c in r) + r" \\")
     body.append(r"\bottomrule"); body.append(r"\end{tabular}")
     t = "\n".join(body)
     t = r"\begin{center}" + ("\\small" if small else "") + "\n" + r"\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{" + t + "}\n"
@@ -107,6 +109,15 @@ def main():
         (GEN / f"tab_{k}.tex").write_text(table_tex(t["head"], t["rows"], t["src"]), encoding="utf-8")
     lim = "\\begin{itemize}\n" + "\n".join(r"\item " + inline(x) for x in hn.readme_limits()) + "\n\\end{itemize}\n"
     (GEN / "limits.tex").write_text(lim, encoding="utf-8")
+    # the Limits section of each newer result file, verbatim
+    for name, rel, head in [("est", "RESULT_EST.md", "Limits"), ("vloop2", "RESULT_VLOOP2.md", "What did not work, and limits"),
+                            ("phys", "RESULT_PHYS.md", "Limits"), ("fleet2", "RESULT_FLEET2.md", "Limits"),
+                            ("emt3", "RESULT_EMT3.md", "Limits"), ("pil", "RESULT_PIL.md", "Limits"),
+                            ("omc", "RESULT_OMC.md", "Limits")]:
+        t = (hn.ROOT / rel).read_text(encoding="utf-8")
+        m = re.search(r"^## " + re.escape(head) + r"[^\n]*\n(.*?)(?=^## |\Z)", t, re.S | re.M)
+        assert m, (rel, head)
+        (GEN / f"lim_{name}.tex").write_text(md_to_tex(m.group(1)), encoding="utf-8")
     pend = ["% generated: pending parts render only if their result files exist"]
     for name, flag in [("fleet", "fleetdone"), ("joint", "jointdone")]:
         got = hn.pending(name)

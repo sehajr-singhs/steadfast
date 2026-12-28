@@ -1,0 +1,7 @@
+\begin{itemize}
+\item The fleet rule is a screen result on one feeder topology, two tie strengths, P0 = 1 pu, cell centres only, the same faults as part 1 and the 4-inverter (plus a sampled 8-inverter) network. It is simulation evidence, not a proof. Phasor model, not EMT.
+\item The foldback changes the controller, so the single-inverter cells of \texttt{verify/cells.json} (proved without foldback) no longer describe it exactly. The solo control with foldback rode through in every case screened, but the cells were not re-proved with foldback.
+\item The fallback table (no foldback) is fitted in-sample to the weak-tie screen. Applying it to a cell means trusting the cell centre for the whole cell.
+\item The certificate is local (boxes of thousandths of a pu around the post-fault equilibrium). The fault-on trajectory used for the certified CCT is a float RK4 run, not a validated enclosure; the matrices A of the LMI are built in float from interval-rounded sector numbers, as in part 1.
+\item Simulated CCTs are capped at the 400 ms scan limit.
+\end{itemize}

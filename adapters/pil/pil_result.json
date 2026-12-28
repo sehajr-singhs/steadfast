@@ -1,0 +1,715 @@
+{
+ "qemu": "xPack QEMU emulator version 9.2.4",
+ "arm_gcc": "arm-none-eabi-gcc.exe (GCC) 13.3.0",
+ "x86_gcc": "gcc.exe (Rev8, Built by MSYS2 project) 15.2.0",
+ "flags": {
+  "common": "-std=c99 -ffp-contract=off",
+  "m4": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16",
+  "m7": "-mcpu=cortex-m7 -mthumb -mfloat-abi=hard -mfpu=fpv5-d16"
+ },
+ "inputs": {
+  "repo": {
+   "recorded_calls": 2176,
+   "sweep_calls": 4000,
+   "seed": 20261227,
+   "recorded_from": [
+    "adapters/emt3/emt3_closed_droop.json",
+    "adapters/emt3/emt3_closed_dvoc.json"
+   ]
+  },
+  "sil": {
+   "runs": [
+    {
+     "cfg": {
+      "SIL_EST": "sm",
+      "SIL_FSV": 3.5,
+      "HARNESS_SCR": 1.5,
+      "HARNESS_VF": 0.0,
+      "HARNESS_TF": 0.3,
+      "SIL_MODE": "guarded",
+      "SIL_SEED": 1,
+      "SIL_QDITHER": 0.02
+     },
+     "used": {
+      "H": 2.5,
+      "D": 2,
+      "guard_admitted": 0,
+      "guard_cct_lb": 0,
+      "guard_proved": 0,
+      "no_certified_setting": 1
+     },
+     "ride_through": 1
+    },
+    {
+     "cfg": {
+      "SIL_EST": "sm",
+      "SIL_FSV": 3.5,
+      "HARNESS_SCR": 2.0,
+      "HARNESS_VF": 0.0,
+      "HARNESS_TF": 0.3,
+      "SIL_MODE": "guarded",
+      "SIL_SEED": 1,
+      "SIL_QDITHER": 0.02
+     },
+     "used": {
+      "H": 2.5,
+      "D": 2,
+      "guard_admitted": 0,
+      "guard_cct_lb": 0,
+      "guard_proved": 0,
+      "no_certified_setting": 1
+     },
+     "ride_through": 1
+    },
+    {
+     "cfg": {
+      "SIL_EST": "sm",
+      "SIL_FSV": 3.5,
+      "HARNESS_SCR": 3.0,
+      "HARNESS_VF": 0.0,
+      "HARNESS_TF": 0.3,
+      "SIL_MODE": "guarded",
+      "SIL_SEED": 1,
+      "SIL_QDITHER": 0.02
+     },
+     "used": {
+      "H": 1,
+      "D": 4,
+      "guard_admitted": 1,
+      "guard_cct_lb": 0.44,
+      "guard_proved": 0,
+      "no_certified_setting": 0
+     },
+     "ride_through": 1
+    },
+    {
+     "cfg": {
+      "SIL_EST": "sm",
+      "SIL_FSV": 3.5,
+      "HARNESS_SCR": 5.0,
+      "HARNESS_VF": 0.0,
+      "HARNESS_TF": 0.3,
+      "SIL_MODE": "guarded",
+      "SIL_SEED": 1,
+      "SIL_QDITHER": 0.02
+     },
+     "used": {
+      "H": 1,
+      "D": 2,
+      "guard_admitted": 1,
+      "guard_cct_lb": 0.38,
+      "guard_proved": 0,
+      "no_certified_setting": 0
+     },
+     "ride_through": 1
+    },
+    {
+     "cfg": {
+      "SIL_EST": "sm",
+      "SIL_FSV": 3.5,
+      "HARNESS_SCR": 10.0,
+      "HARNESS_VF": 0.0,
+      "HARNESS_TF": 0.3,
+      "SIL_MODE": "guarded",
+      "SIL_SEED": 1,
+      "SIL_QDITHER": 0.02
+     },
+     "used": {
+      "H": 1,
+      "D": 1,
+      "guard_admitted": 1,
+      "guard_cct_lb": 0.3,
+      "guard_proved": 0,
+      "no_certified_setting": 0
+     },
+     "ride_through": 1
+    }
+   ]
+  },
+  "sil_records": {
+   "init": 5,
+   "estimator_samples": 1030000,
+   "guard_calls": 4256126
+  },
+  "sil_estimator_ready_samples": 560010,
+  "repo_calls": 6176
+ },
+ "identity": {
+  "sil m4 -Os": {
+   "records": 5286131,
+   "x86_records": 5286131,
+   "out_bytes": 92275224,
+   "identical": false,
+   "detail": {
+    "guard_identical": true,
+    "est_samples": 1030000,
+    "est_samples_differing": 438008,
+    "est_first_diff": {
+     "run": 0,
+     "sample": 103998,
+     "seconds_into_run": 5.1999
+    },
+    "est_int_outputs_identical": true,
+    "est_max_abs_diff": [
+     1.7763568394002505e-15,
+     3.552713678800501e-15,
+     1.7763568394002505e-15
+    ],
+    "est_max_rel_diff": [
+     5.020680222086333e-16,
+     4.936409572703399e-16,
+     4.229055396574881e-16
+    ],
+    "runs_with_diff": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "final_state_identical": false
+   },
+   "qemu_seconds": 2026.4
+  },
+  "sil m7 -Os": {
+   "records": 5286131,
+   "x86_records": 5286131,
+   "out_bytes": 92275224,
+   "identical": false,
+   "detail": {
+    "guard_identical": true,
+    "est_samples": 1030000,
+    "est_samples_differing": 438008,
+    "est_first_diff": {
+     "run": 0,
+     "sample": 103998,
+     "seconds_into_run": 5.1999
+    },
+    "est_int_outputs_identical": true,
+    "est_max_abs_diff": [
+     1.7763568394002505e-15,
+     3.552713678800501e-15,
+     1.7763568394002505e-15
+    ],
+    "est_max_rel_diff": [
+     5.020680222086333e-16,
+     4.936409572703399e-16,
+     4.229055396574881e-16
+    ],
+    "runs_with_diff": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "final_state_identical": false
+   },
+   "qemu_seconds": 101.4
+  },
+  "sil m4 -O2": {
+   "records": 5286131,
+   "x86_records": 5286131,
+   "out_bytes": 92275224,
+   "identical": false,
+   "detail": {
+    "guard_identical": true,
+    "est_samples": 1030000,
+    "est_samples_differing": 438008,
+    "est_first_diff": {
+     "run": 0,
+     "sample": 103998,
+     "seconds_into_run": 5.1999
+    },
+    "est_int_outputs_identical": true,
+    "est_max_abs_diff": [
+     1.7763568394002505e-15,
+     3.552713678800501e-15,
+     1.7763568394002505e-15
+    ],
+    "est_max_rel_diff": [
+     5.020680222086333e-16,
+     4.936409572703399e-16,
+     4.229055396574881e-16
+    ],
+    "runs_with_diff": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "final_state_identical": false
+   },
+   "qemu_seconds": 3583.8
+  },
+  "sil m7 -O2": {
+   "records": 5286131,
+   "x86_records": 5286131,
+   "out_bytes": 92275224,
+   "identical": false,
+   "detail": {
+    "guard_identical": true,
+    "est_samples": 1030000,
+    "est_samples_differing": 438008,
+    "est_first_diff": {
+     "run": 0,
+     "sample": 103998,
+     "seconds_into_run": 5.1999
+    },
+    "est_int_outputs_identical": true,
+    "est_max_abs_diff": [
+     1.7763568394002505e-15,
+     3.552713678800501e-15,
+     1.7763568394002505e-15
+    ],
+    "est_max_rel_diff": [
+     5.020680222086333e-16,
+     4.936409572703399e-16,
+     4.229055396574881e-16
+    ],
+    "runs_with_diff": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "final_state_identical": false
+   },
+   "qemu_seconds": 1182.9
+  },
+  "sil x86 -O2 vs -Os": {
+   "identical": true
+  },
+  "repo m4 -Os": {
+   "records": 6176,
+   "x86_records": 6176,
+   "out_bytes": 222336,
+   "identical": true,
+   "detail": null,
+   "qemu_seconds": 1.7
+  },
+  "repo m7 -Os": {
+   "records": 6176,
+   "x86_records": 6176,
+   "out_bytes": 222336,
+   "identical": true,
+   "detail": null,
+   "qemu_seconds": 1.6
+  },
+  "repo m4 -O2": {
+   "records": 6176,
+   "x86_records": 6176,
+   "out_bytes": 222336,
+   "identical": true,
+   "detail": null,
+   "qemu_seconds": 1.5
+  },
+  "repo m7 -O2": {
+   "records": 6176,
+   "x86_records": 6176,
+   "out_bytes": 222336,
+   "identical": true,
+   "detail": null,
+   "qemu_seconds": 1.7
+  },
+  "repo x86 -O2 vs -Os": {
+   "identical": true
+  }
+ },
+ "size": {
+  "guard_repo m4 -Os": {
+   "what": "guard (repo source, all entry points, repo tables)",
+   "target": "Cortex-M4F (QEMU mps2-an386)",
+   "text": 3528,
+   "rodata": 162648,
+   "data": 0,
+   "bss": 0,
+   "flash": 166176,
+   "ram": 0,
+   "undefined": []
+  },
+  "guard_openibr m4 -Os": {
+   "what": "guard (SIL build: core only, OpenIBR tables)",
+   "target": "Cortex-M4F (QEMU mps2-an386)",
+   "text": 2124,
+   "rodata": 30520,
+   "data": 0,
+   "bss": 0,
+   "flash": 32644,
+   "ram": 0,
+   "undefined": []
+  },
+  "est_sm m4 -Os": {
+   "what": "set-membership estimator",
+   "target": "Cortex-M4F (QEMU mps2-an386)",
+   "text": 9884,
+   "rodata": 1176,
+   "data": 0,
+   "bss": 0,
+   "flash": 11060,
+   "ram": 0,
+   "undefined": [
+    "__aeabi_d2iz",
+    "__aeabi_dadd",
+    "__aeabi_dcmpge",
+    "__aeabi_dcmpgt",
+    "__aeabi_dcmple",
+    "__aeabi_dcmplt",
+    "__aeabi_ddiv",
+    "__aeabi_dmul",
+    "__aeabi_dsub",
+    "__aeabi_i2d",
+    "cos",
+    "exp",
+    "floor",
+    "log",
+    "sin",
+    "sqrt"
+   ]
+  },
+  "guard_repo m4 -O2": {
+   "what": "guard (repo source, all entry points, repo tables)",
+   "target": "Cortex-M4F (QEMU mps2-an386)",
+   "text": 4940,
+   "rodata": 162648,
+   "data": 0,
+   "bss": 0,
+   "flash": 167588,
+   "ram": 0,
+   "undefined": []
+  },
+  "guard_openibr m4 -O2": {
+   "what": "guard (SIL build: core only, OpenIBR tables)",
+   "target": "Cortex-M4F (QEMU mps2-an386)",
+   "text": 3072,
+   "rodata": 30508,
+   "data": 0,
+   "bss": 0,
+   "flash": 33580,
+   "ram": 0,
+   "undefined": []
+  },
+  "est_sm m4 -O2": {
+   "what": "set-membership estimator",
+   "target": "Cortex-M4F (QEMU mps2-an386)",
+   "text": 10684,
+   "rodata": 1176,
+   "data": 0,
+   "bss": 0,
+   "flash": 11860,
+   "ram": 0,
+   "undefined": [
+    "__aeabi_d2iz",
+    "__aeabi_dadd",
+    "__aeabi_dcmpge",
+    "__aeabi_dcmpgt",
+    "__aeabi_dcmple",
+    "__aeabi_dcmplt",
+    "__aeabi_ddiv",
+    "__aeabi_dmul",
+    "__aeabi_dsub",
+    "__aeabi_i2d",
+    "cos",
+    "exp",
+    "floor",
+    "log",
+    "memcpy",
+    "sin",
+    "sqrt"
+   ]
+  },
+  "guard_repo m7 -Os": {
+   "what": "guard (repo source, all entry points, repo tables)",
+   "target": "Cortex-M7 (QEMU mps2-an500)",
+   "text": 3512,
+   "rodata": 162648,
+   "data": 0,
+   "bss": 0,
+   "flash": 166160,
+   "ram": 0,
+   "undefined": []
+  },
+  "guard_openibr m7 -Os": {
+   "what": "guard (SIL build: core only, OpenIBR tables)",
+   "target": "Cortex-M7 (QEMU mps2-an500)",
+   "text": 2108,
+   "rodata": 30520,
+   "data": 0,
+   "bss": 0,
+   "flash": 32628,
+   "ram": 0,
+   "undefined": []
+  },
+  "est_sm m7 -Os": {
+   "what": "set-membership estimator",
+   "target": "Cortex-M7 (QEMU mps2-an500)",
+   "text": 5640,
+   "rodata": 1176,
+   "data": 0,
+   "bss": 0,
+   "flash": 6816,
+   "ram": 0,
+   "undefined": [
+    "cos",
+    "exp",
+    "log",
+    "sin",
+    "sqrt"
+   ]
+  },
+  "guard_repo m7 -O2": {
+   "what": "guard (repo source, all entry points, repo tables)",
+   "target": "Cortex-M7 (QEMU mps2-an500)",
+   "text": 4928,
+   "rodata": 162648,
+   "data": 0,
+   "bss": 0,
+   "flash": 167576,
+   "ram": 0,
+   "undefined": []
+  },
+  "guard_openibr m7 -O2": {
+   "what": "guard (SIL build: core only, OpenIBR tables)",
+   "target": "Cortex-M7 (QEMU mps2-an500)",
+   "text": 3072,
+   "rodata": 30508,
+   "data": 0,
+   "bss": 0,
+   "flash": 33580,
+   "ram": 0,
+   "undefined": []
+  },
+  "est_sm m7 -O2": {
+   "what": "set-membership estimator",
+   "target": "Cortex-M7 (QEMU mps2-an500)",
+   "text": 6060,
+   "rodata": 1176,
+   "data": 0,
+   "bss": 0,
+   "flash": 7236,
+   "ram": 0,
+   "undefined": [
+    "cos",
+    "exp",
+    "log",
+    "memcpy",
+    "sin",
+    "sqrt"
+   ]
+  }
+ },
+ "libm_check": {
+  "sin": 456,
+  "cos": 472,
+  "exp": 108,
+  "log": 4,
+  "n": 20000
+ },
+ "counts": {
+  "guard m4 -Os": {
+   "target": "Cortex-M4F (QEMU mps2-an386)",
+   "calibration": 1,
+   "seconds": 33.1,
+   "per_call": {
+    "hf_guard_admit": {
+     "n": 65,
+     "min": 66,
+     "p50": 565,
+     "p99": 1726,
+     "max": 1729,
+     "mean": 566.3
+    },
+    "hf_guard_admit_fault": {
+     "n": 75,
+     "min": 42,
+     "p50": 471,
+     "p99": 3705,
+     "max": 4416,
+     "mean": 675.8
+    },
+    "hf_guard_admit_fleet": {
+     "n": 68,
+     "min": 88,
+     "p50": 711,
+     "p99": 1748,
+     "max": 1945,
+     "mean": 666.2
+    },
+    "hf_guard_admit_joint": {
+     "n": 57,
+     "min": 45,
+     "p50": 259,
+     "p99": 689,
+     "max": 768,
+     "mean": 245.8
+    },
+    "hf_guard_admit_range": {
+     "n": 334,
+     "min": 45,
+     "p50": 998,
+     "p99": 3682,
+     "max": 3682,
+     "mean": 1120.4
+    },
+    "hf_guard_admit_snap": {
+     "n": 72,
+     "min": 45,
+     "p50": 59,
+     "p99": 59,
+     "max": 59,
+     "mean": 58.4
+    },
+    "hf_guard_current_limit": {
+     "n": 52,
+     "min": 50,
+     "p50": 1964,
+     "p99": 6105,
+     "max": 7125,
+     "mean": 1561.7
+    },
+    "hf_guard_derate": {
+     "n": 49,
+     "min": 50,
+     "p50": 7939,
+     "p99": 161964,
+     "max": 180477,
+     "mean": 25589.9
+    }
+   }
+  },
+  "sil m4 -Os": {
+   "target": "Cortex-M4F (QEMU mps2-an386)",
+   "calibration": 1,
+   "seconds": 3250.8,
+   "sm_update": {
+    "n": 600,
+    "min": 31954,
+    "p50": 39726,
+    "p99": 40156,
+    "max": 1010844,
+    "mean": 41343.2
+   },
+   "sm_update_window_closes": 1,
+   "hf_guard_admit_snap": {
+    "n": 500,
+    "min": 211,
+    "p50": 236,
+    "p99": 236,
+    "max": 236,
+    "mean": 232.4
+   }
+  },
+  "guard m7 -Os": {
+   "target": "Cortex-M7 (QEMU mps2-an500)",
+   "calibration": 2,
+   "seconds": 26.5,
+   "per_call": {
+    "hf_guard_admit": {
+     "n": 65,
+     "min": 66,
+     "p50": 555,
+     "p99": 1668,
+     "max": 1671,
+     "mean": 552.6
+    },
+    "hf_guard_admit_fault": {
+     "n": 75,
+     "min": 42,
+     "p50": 467,
+     "p99": 3591,
+     "max": 4272,
+     "mean": 660.3
+    },
+    "hf_guard_admit_fleet": {
+     "n": 68,
+     "min": 88,
+     "p50": 700,
+     "p99": 1690,
+     "max": 1879,
+     "mean": 650.8
+    },
+    "hf_guard_admit_joint": {
+     "n": 57,
+     "min": 45,
+     "p50": 259,
+     "p99": 680,
+     "max": 756,
+     "mean": 245.4
+    },
+    "hf_guard_admit_range": {
+     "n": 334,
+     "min": 45,
+     "p50": 970,
+     "p99": 3542,
+     "max": 3542,
+     "mean": 1084.9
+    },
+    "hf_guard_admit_snap": {
+     "n": 72,
+     "min": 45,
+     "p50": 59,
+     "p99": 59,
+     "max": 59,
+     "mean": 58.4
+    },
+    "hf_guard_current_limit": {
+     "n": 52,
+     "min": 50,
+     "p50": 1929,
+     "p99": 5902,
+     "max": 6880,
+     "mean": 1524.1
+    },
+    "hf_guard_derate": {
+     "n": 49,
+     "min": 50,
+     "p50": 7705,
+     "p99": 156149,
+     "max": 173925,
+     "mean": 24749.8
+    }
+   }
+  },
+  "sil m7 -Os": {
+   "target": "Cortex-M7 (QEMU mps2-an500)",
+   "calibration": 2,
+   "seconds": 16.7,
+   "sm_update": {
+    "n": 600,
+    "min": 1228,
+    "p50": 1228,
+    "p99": 1228,
+    "max": 47451,
+    "mean": 1305.0
+   },
+   "sm_update_window_closes": 1,
+   "hf_guard_admit_snap": {
+    "n": 500,
+    "min": 206,
+    "p50": 230,
+    "p99": 230,
+    "max": 230,
+    "mean": 226.5
+   }
+  },
+  "filter_check_m4_Os": {
+   "guard": {
+    "calls": 40,
+    "equal": true
+   },
+   "estimator": {
+    "calls": 300,
+    "equal": true
+   }
+  },
+  "subset": {
+   "guard_calls": 772,
+   "guard_every": 8,
+   "est_run": 2,
+   "est_slice": 600,
+   "est_first_sample": 93698,
+   "est_samples_after_first_ok": 41698,
+   "est_sample_dt_us": 50,
+   "guard_calls_sil": 500,
+   "guard_calls_sil_run": 672022
+  }
+ }
+}

@@ -1,4 +1,100 @@
 {
+ "trGScr": {
+  "value": "5",
+  "source": "adapters/traces/sil_scr5_guarded.json"
+ },
+ "trGVf": {
+  "value": "0",
+  "source": "adapters/traces/sil_scr5_guarded.json"
+ },
+ "trGTfMs": {
+  "value": "300",
+  "source": "adapters/traces/sil_scr5_guarded.json"
+ },
+ "trTH": {
+  "value": "1",
+  "source": "adapters/traces/sil_scr5_tuner.json"
+ },
+ "trTD": {
+  "value": "1",
+  "source": "adapters/traces/sil_scr5_tuner.json"
+ },
+ "trTProved": {
+  "value": "0.12",
+  "source": "adapters/traces/sil_scr5_tuner.json"
+ },
+ "trTSwing": {
+  "value": "22.4",
+  "source": "adapters/traces/sil_scr5_tuner.json"
+ },
+ "trGH": {
+  "value": "1",
+  "source": "adapters/traces/sil_scr5_guarded.json"
+ },
+ "trGD": {
+  "value": "4",
+  "source": "adapters/traces/sil_scr5_guarded.json"
+ },
+ "trGProved": {
+  "value": "0.44",
+  "source": "adapters/traces/sil_scr5_guarded.json"
+ },
+ "trGSwing": {
+  "value": "8.0",
+  "source": "adapters/traces/sil_scr5_guarded.json"
+ },
+ "trDtH": {
+  "value": "0.5",
+  "source": "adapters/traces/emt3_droop_scr3_tuner.json"
+ },
+ "trDtD": {
+  "value": "40",
+  "source": "adapters/traces/emt3_droop_scr3_tuner.json"
+ },
+ "trDhTfMs": {
+  "value": "40",
+  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+ },
+ "trDhVf": {
+  "value": "0.05",
+  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+ },
+ "trDhScr": {
+  "value": "3",
+  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+ },
+ "trDhTreqMs": {
+  "value": "150",
+  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+ },
+ "trDhH": {
+  "value": "8",
+  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+ },
+ "trDhD": {
+  "value": "40",
+  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+ },
+ "trDhSwing": {
+  "value": "7.3",
+  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+ },
+ "trDoScr": {
+  "value": "1.5",
+  "source": "adapters/traces/emt3_droop_scr1p5_oracle.json"
+ },
+ "trDoP": {
+  "value": "0.55",
+  "source": "adapters/traces/emt3_droop_scr1p5_oracle.json"
+ },
+ "trDoH": {
+  "value": "4",
+  "source": "adapters/traces/emt3_droop_scr1p5_oracle.json"
+ },
+ "trDoD": {
+  "value": "5",
+  "source": "adapters/traces/emt3_droop_scr1p5_oracle.json"
+ },
  "benchListFails": {
   "value": "2",
   "source": "bench/benchmark.json"
@@ -27,9 +123,109 @@
   "value": "1.5",
   "source": "bench/benchmark.json"
  },
- "silStepUs": {
-  "value": "50",
-  "source": "adapters/openibr/sil/sil_host.c"
+ "benchTreqMs": {
+  "value": "40",
+  "source": "bench/benchmark.json"
+ },
+ "eOibStatic": {
+  "value": "131",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDrpStatic": {
+  "value": "69",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDvcStatic": {
+  "value": "89",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eRuns": {
+  "value": "136",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eTreqLong": {
+  "value": "150",
+  "source": "adapters/emt3/emt3_closed_droop.json"
+ },
+ "eOibHfLong": {
+  "value": "131",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDrpHfLong": {
+  "value": "69",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDvcHfLong": {
+  "value": "83",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eOibTunLong": {
+  "value": "135",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDrpTunLong": {
+  "value": "34",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDvcTunLong": {
+  "value": "62",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eOibAdm": {
+  "value": "340",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eOibAdmSlip": {
+  "value": "0",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "omcClGrdSlip": {
+  "value": "0",
+  "source": "adapters/openmodelica/omc_closed.json"
+ },
+ "omcClGrdN": {
+  "value": "444",
+  "source": "adapters/openmodelica/omc_closed.json"
+ },
+ "omcClTunSlip": {
+  "value": "105",
+  "source": "adapters/openmodelica/omc_closed.json"
+ },
+ "omcClTunN": {
+  "value": "576",
+  "source": "adapters/openmodelica/omc_closed.json"
+ },
+ "omcNineSlip": {
+  "value": "0",
+  "source": "adapters/openmodelica/omc_ieee9.json"
+ },
+ "omcNineN": {
+  "value": "1,468",
+  "source": "adapters/openmodelica/omc_ieee9.json"
+ },
+ "fTwoWeakBefore": {
+  "value": "992",
+  "source": "verify/fleet/screen_weak.json"
+ },
+ "fTwoWeakN": {
+  "value": "2,916",
+  "source": "verify/fleet2/rules_weak_ip0.5.json"
+ },
+ "fTwoKp": {
+  "value": "0.5",
+  "source": "verify/fleet2/rules_weak_ip0.5.json"
+ },
+ "fTwoWeakAfter": {
+  "value": "0",
+  "source": "verify/fleet2/rules_weak_ip0.5.json"
+ },
+ "fTwoBaseAfter": {
+  "value": "0",
+  "source": "verify/fleet2/rules_base_ip0.5.json"
+ },
+ "fTwoBaseN": {
+  "value": "8,100",
+  "source": "verify/fleet2/rules_base_ip0.5.json"
  },
  "scrCells": {
   "value": "80",
@@ -43,37 +239,9 @@
   "value": "0",
   "source": "adapters/openibr/sil/sil_summary.json"
  },
- "nsRangePoint": {
-  "value": "88",
-  "source": "guard/test_guard.json"
- },
- "nsDerateAny": {
-  "value": "1187",
-  "source": "guard/test_guard.json"
- },
- "smWindow": {
-  "value": "2",
-  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
- },
  "smStateBytes": {
   "value": "1,688",
   "source": "adapters/openibr/sil/sil_sm_accuracy.json"
- },
- "silCtrlKhz": {
-  "value": "5",
-  "source": "adapters/openibr/sil/sil_host.c"
- },
- "silPlantKhz": {
-  "value": "80",
-  "source": "adapters/openibr/sil/sil_host.c"
- },
- "envViolations": {
-  "value": "0",
-  "source": "verify/envelope.json"
- },
- "envPoints": {
-  "value": "300",
-  "source": "verify/envelope.json"
  },
  "sndSlips": {
   "value": "0",
@@ -83,14 +251,6 @@
   "value": "14,220",
   "source": "bench/cell3d_soundness.json"
  },
- "recheckSlips": {
-  "value": "0",
-  "source": "bench/cell3d_soundness_recheck.json"
- },
- "recheckFaults": {
-  "value": "14,424",
-  "source": "bench/cell3d_soundness_recheck.json"
- },
  "jSoundSlips": {
   "value": "0",
   "source": "verify/joint_sound.json"
@@ -99,25 +259,29 @@
   "value": "59,166",
   "source": "verify/joint_sound.json"
  },
- "pjSlips": {
+ "eOibSndSlip": {
   "value": "0",
-  "source": "verify/phasejump.json"
+  "source": "adapters/emt3/emt3_summary.json"
  },
- "pjMargin": {
-  "value": "0.5",
-  "source": "verify/phasejump.json"
+ "eOibSndN": {
+  "value": "108",
+  "source": "adapters/emt3/emt3_summary.json"
  },
- "pjPoints": {
-  "value": "300",
-  "source": "verify/phasejump.json"
+ "eDrpSndSlip": {
+  "value": "43",
+  "source": "adapters/emt3/emt3_summary.json"
  },
- "silAdcBits": {
-  "value": "12",
-  "source": "adapters/openibr/sil/sil_closed.json"
+ "eDrpSndN": {
+  "value": "270",
+  "source": "adapters/emt3/emt3_summary.json"
  },
- "silDelay": {
-  "value": "2",
-  "source": "adapters/openibr/sil/sil_closed.json"
+ "eDvcSndSlip": {
+  "value": "63",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDvcSndN": {
+  "value": "270",
+  "source": "adapters/emt3/emt3_summary.json"
  },
  "rpRide": {
   "value": "50",
@@ -167,6 +331,86 @@
   "value": "0.50",
   "source": "bench/cell3d_tightness.json"
  },
+ "pilGuardIdent": {
+  "value": "8",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilGuardPairs": {
+  "value": "8",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilSilGuard": {
+  "value": "4256126",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilSilRuns": {
+  "value": "5",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilRepoRec": {
+  "value": "6,176",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilEstIdent": {
+  "value": "0",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilSilPairs": {
+  "value": "4",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilEstFirstS": {
+  "value": "5.2",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilEstMaxRel": {
+  "value": "5e-16",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilGuardFlashMfour": {
+  "value": "166,176",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilGuardCodeMfour": {
+  "value": "3,528",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilGuardTabMfour": {
+  "value": "162,648",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilGuardRamMfour": {
+  "value": "0",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilEstFlashMfour": {
+  "value": "11,060",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilEstRamMfour": {
+  "value": "0",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilRangeMedMfour": {
+  "value": "998",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilRangeMaxMfour": {
+  "value": "3,682",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilDerateMedMfour": {
+  "value": "7,939",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilSmMedMfour": {
+  "value": "39,726",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilSmMedMseven": {
+  "value": "1,228",
+  "source": "adapters/pil/pil_result.json"
+ },
  "envSags": {
   "value": "0.05, 0.3, 0.5",
   "source": "verify/envelope.json"
@@ -214,6 +458,22 @@
  "kernCSec": {
   "value": "49",
   "source": "verify/cellkern_check.json"
+ },
+ "envViolations": {
+  "value": "0",
+  "source": "verify/envelope.json"
+ },
+ "envPoints": {
+  "value": "300",
+  "source": "verify/envelope.json"
+ },
+ "recheckSlips": {
+  "value": "0",
+  "source": "bench/cell3d_soundness_recheck.json"
+ },
+ "recheckFaults": {
+  "value": "14,424",
+  "source": "bench/cell3d_soundness_recheck.json"
  },
  "weakBandLo": {
   "value": "6.4",
@@ -287,6 +547,14 @@
   "value": "0",
   "source": "guard/test_guard.json"
  },
+ "nsRangePoint": {
+  "value": "88",
+  "source": "guard/test_guard.json"
+ },
+ "nsDerateAny": {
+  "value": "1187",
+  "source": "guard/test_guard.json"
+ },
  "tmNetLo": {
   "value": "28",
   "source": "adapters/openibr/sil/sil_summary.json"
@@ -317,6 +585,10 @@
  },
  "smToneB": {
   "value": "7",
+  "source": "adapters/openibr/sil/sil_sm_accuracy.json"
+ },
+ "smWindow": {
+  "value": "2",
   "source": "adapters/openibr/sil/sil_sm_accuracy.json"
  },
  "smPeq": {
@@ -415,82 +687,6 @@
   "value": "2.1",
   "source": "adapters/openibr/sil/sil_sm_summary.json"
  },
- "silDelayUs": {
-  "value": "100",
-  "source": "adapters/openibr/sil/sil_closed.json"
- },
- "oibPoints": {
-  "value": "162",
-  "source": "adapters/openibr/envelope_openibr.json"
- },
- "oibH": {
-  "value": "1, 2.5, 5",
-  "source": "adapters/openibr/envelope_openibr.json"
- },
- "oibD": {
-  "value": "1, 2, 4",
-  "source": "adapters/openibr/envelope_openibr.json"
- },
- "oibScr": {
-  "value": "2, 3, 5",
-  "source": "adapters/openibr/envelope_openibr.json"
- },
- "oibCctLo": {
-  "value": "0.12",
-  "source": "adapters/openibr/envelope_openibr.json"
- },
- "oibCctHi": {
-  "value": "0.60",
-  "source": "adapters/openibr/envelope_openibr.json"
- },
- "oibCapped": {
-  "value": "109",
-  "source": "adapters/openibr/envelope_openibr.json"
- },
- "rpMarginRide": {
-  "value": "50",
-  "source": "adapters/openibr/replay.json"
- },
- "rpMarginN": {
-  "value": "50",
-  "source": "adapters/openibr/replay.json"
- },
- "rpMarginS": {
-  "value": "0.1",
-  "source": "adapters/openibr/replay.json"
- },
- "silRej": {
-  "value": "60",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
- "silRejN": {
-  "value": "75",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
- "longSlips": {
-  "value": "14",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
- "longRuns": {
-  "value": "60",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
- "longSlipTf": {
-  "value": "3",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
- "tmStepLo": {
-  "value": "0.5",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
- "tmStepHi": {
-  "value": "0.6",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
- "tmRuns": {
-  "value": "9",
-  "source": "adapters/openibr/sil/sil_summary.json"
- },
  "mlpHidden": {
   "value": "8",
   "source": "learn/policy.json"
@@ -502,10 +698,6 @@
  "mlpTrain": {
   "value": "25",
   "source": "learn/policy.json"
- },
- "benchTreqMs": {
-  "value": "40",
-  "source": "bench/benchmark.json"
  },
  "learnedGuardFails": {
   "value": "0",
@@ -522,6 +714,14 @@
  "sweepMaxFails": {
   "value": "0",
   "source": "bench/benchmark_scr_interval.json"
+ },
+ "silRej": {
+  "value": "60",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "silRejN": {
+  "value": "75",
+  "source": "adapters/openibr/sil/sil_summary.json"
  },
  "ieeeReq": {
   "value": "25",
@@ -542,6 +742,18 @@
  "ieeeNegBelow": {
   "value": "6",
   "source": "verify/phasejump_ieee.json"
+ },
+ "pjMargin": {
+  "value": "0.5",
+  "source": "verify/phasejump.json"
+ },
+ "pjPoints": {
+  "value": "300",
+  "source": "verify/phasejump.json"
+ },
+ "pjSlips": {
+  "value": "0",
+  "source": "verify/phasejump.json"
  },
  "jTheta": {
   "value": "25",
@@ -614,6 +826,86 @@
  "vlStudyHi": {
   "value": "0.100",
   "source": "verify/vloop_sound.json"
+ },
+ "vtTau": {
+  "value": "0.1",
+  "source": "verify/vloop2.json, verify/vloop2_p0_*.json"
+ },
+ "vtN": {
+  "value": "720",
+  "source": "verify/vloop2.json, verify/vloop2_p0_*.json"
+ },
+ "vtOneHalf": {
+  "value": "87",
+  "source": "verify/vloop2.json, verify/vloop2_p0_*.json"
+ },
+ "vtOneTq": {
+  "value": "60",
+  "source": "verify/vloop2.json, verify/vloop2_p0_*.json"
+ },
+ "vtOneNine": {
+  "value": "27",
+  "source": "verify/vloop2.json, verify/vloop2_p0_*.json"
+ },
+ "vtPcells": {
+  "value": "7",
+  "source": "verify/vloop2.json, verify/vloop2_p0_*.json"
+ },
+ "vtAllHalf": {
+  "value": "675",
+  "source": "verify/vloop2.json, verify/vloop2_p0_*.json"
+ },
+ "vtAllTq": {
+  "value": "425",
+  "source": "verify/vloop2.json, verify/vloop2_p0_*.json"
+ },
+ "vtAllNine": {
+  "value": "69",
+  "source": "verify/vloop2.json, verify/vloop2_p0_*.json"
+ },
+ "vtAllN": {
+  "value": "5,040",
+  "source": "verify/vloop2.json, verify/vloop2_p0_*.json"
+ },
+ "vtStiffTauMs": {
+  "value": "0.2",
+  "source": "verify/vloop2_slipcheck.json"
+ },
+ "vtStiffSync": {
+  "value": "4",
+  "source": "verify/vloop2_slipcheck.json"
+ },
+ "vtStiffNoEq": {
+  "value": "38",
+  "source": "verify/vloop2_slipcheck.json"
+ },
+ "phGainPct": {
+  "value": "4",
+  "source": "verify/phys/headroom_summary.json"
+ },
+ "phGainMs": {
+  "value": "1.0",
+  "source": "verify/phys/headroom_summary.json"
+ },
+ "phCells": {
+  "value": "10,560",
+  "source": "verify/phys/headroom_summary.json"
+ },
+ "phLimSlips": {
+  "value": "0",
+  "source": "bench/phys_soundness.json"
+ },
+ "phLimFaults": {
+  "value": "1,731",
+  "source": "bench/phys_soundness.json"
+ },
+ "phUnbSlips": {
+  "value": "0",
+  "source": "bench/phys_soundness.json"
+ },
+ "phUnbFaults": {
+  "value": "11,760",
+  "source": "bench/phys_soundness.json"
  },
  "flStates": {
   "value": "16",
@@ -690,5 +982,237 @@
  "flRemWeakAdm": {
   "value": "0",
   "source": "verify/fleet/remedy_scr.json"
+ },
+ "silPlantKhz": {
+  "value": "80",
+  "source": "adapters/openibr/sil/sil_host.c"
+ },
+ "silCtrlKhz": {
+  "value": "5",
+  "source": "adapters/openibr/sil/sil_host.c"
+ },
+ "silStepUs": {
+  "value": "50",
+  "source": "adapters/openibr/sil/sil_host.c"
+ },
+ "silAdcBits": {
+  "value": "12",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "silDelay": {
+  "value": "2",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "silDelayUs": {
+  "value": "100",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "oibPoints": {
+  "value": "162",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibH": {
+  "value": "1, 2.5, 5",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibD": {
+  "value": "1, 2, 4",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibScr": {
+  "value": "2, 3, 5",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibCctLo": {
+  "value": "0.12",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibCctHi": {
+  "value": "0.60",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "oibCapped": {
+  "value": "109",
+  "source": "adapters/openibr/envelope_openibr.json"
+ },
+ "rpMarginRide": {
+  "value": "50",
+  "source": "adapters/openibr/replay.json"
+ },
+ "rpMarginN": {
+  "value": "50",
+  "source": "adapters/openibr/replay.json"
+ },
+ "rpMarginS": {
+  "value": "0.1",
+  "source": "adapters/openibr/replay.json"
+ },
+ "longSlips": {
+  "value": "14",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "longRuns": {
+  "value": "60",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "longSlipTf": {
+  "value": "3",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmStepLo": {
+  "value": "0.5",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmStepHi": {
+  "value": "0.6",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmRuns": {
+  "value": "9",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "omcVer": {
+  "value": "1.24.4",
+  "source": "adapters/openmodelica/omc_compare.json"
+ },
+ "omcErr": {
+  "value": "8.7e-5",
+  "source": "adapters/openmodelica/omc_compare.json"
+ },
+ "omcCmpN": {
+  "value": "8",
+  "source": "adapters/openmodelica/omc_compare.json"
+ },
+ "omcSndSlips": {
+  "value": "0",
+  "source": "adapters/openmodelica/omc_sound.json"
+ },
+ "omcSndN": {
+  "value": "23,058",
+  "source": "adapters/openmodelica/omc_sound.json"
+ },
+ "omcSndProofN": {
+  "value": "19,278",
+  "source": "adapters/openmodelica/omc_sound.json"
+ },
+ "omcClGrdAdmSlip": {
+  "value": "0",
+  "source": "adapters/openmodelica/omc_closed.json"
+ },
+ "omcGcN": {
+  "value": "300",
+  "source": "adapters/openmodelica/omc_guardcheck.json"
+ },
+ "omcGcMis": {
+  "value": "0",
+  "source": "adapters/openmodelica/omc_guardcheck.json"
+ },
+ "eTreqShort": {
+  "value": "40",
+  "source": "adapters/emt3/emt3_closed_droop.json"
+ },
+ "eOibHfShort": {
+  "value": "131",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDrpHfShort": {
+  "value": "44",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDvcHfShort": {
+  "value": "48",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eOibTunShort": {
+  "value": "135",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDrpTunShort": {
+  "value": "25",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDvcTunShort": {
+  "value": "21",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eOibSndRatio": {
+  "value": "0.38",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "trDoVf": {
+  "value": "0",
+  "source": "adapters/traces/emt3_droop_scr1p5_oracle.json"
+ },
+ "trDoTfMs": {
+  "value": "150",
+  "source": "adapters/traces/emt3_droop_scr1p5_oracle.json"
+ },
+ "pilEstSamples": {
+  "value": "1,030,000",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilRepoRecorded": {
+  "value": "2,176",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilRepoSweep": {
+  "value": "4,000",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilEstIntSame": {
+  "value": "4",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilEstDiffPairs": {
+  "value": "4",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilGuardFlashMseven": {
+  "value": "166,160",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilEstFlashMseven": {
+  "value": "6,816",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilSmMaxMfour": {
+  "value": "1,010,844",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilSmMaxMseven": {
+  "value": "47,451",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilCountCalls": {
+  "value": "772",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilCountSamples": {
+  "value": "600",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilQemu": {
+  "value": "9.2.4",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilLibmN": {
+  "value": "20,000",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilLibmSin": {
+  "value": "456",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilLibmCos": {
+  "value": "472",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilLibmExp": {
+  "value": "108",
+  "source": "adapters/pil/pil_result.json"
+ },
+ "pilLibmLog": {
+  "value": "4",
+  "source": "adapters/pil/pil_result.json"
  }
 }

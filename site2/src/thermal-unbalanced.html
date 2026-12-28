@@ -10,7 +10,8 @@
 {{/IFNOT}}
 {{IF:phys}}
 @@ RESULT.
-{{P:phys}}
+<p>The gain is small. The thermal-aware current limit lengthens the proved ride-through time by a median {{phGainPct}}% ({{phGainMs}} ms) over {{phCells}} rated-power cells, never less than the fixed limit. Unbalanced faults are proved on the same cells, with shorter times than balanced ones. Simulation through the C guard: {{phLimSlips}} slips in {{phLimFaults}} faults with the raised limit, {{phUnbSlips}} in {{phUnbFaults}} unbalanced faults.</p>
+{{S:RESULT_PHYS.md:Summary}}
 
 @@ LIMITS.
 {{L:RESULT_PHYS.md:Limits}}

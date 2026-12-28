@@ -12,3 +12,5 @@ verify/phys/*.ckpt
 verify/phys/*.log
 adapters/emt3/build/
 adapters/emt4/build/
+adapters/pil/build/
+site2/figs/.font/

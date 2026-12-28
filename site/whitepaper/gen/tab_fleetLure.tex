@@ -1,0 +1,25 @@
+\begin{center}\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{llllll}
+\toprule
+\textbf{dd [rad]} & \textbf{dv [pu]} & \textbf{\begin{tabular}[b]{@{}l@{}}sub-boxes with\\limiter active\end{tabular}} & \textbf{\begin{tabular}[b]{@{}l@{}}worst vertex\\real part [1/s]\end{tabular}} & \textbf{solver} & \textbf{proved} \\
+\midrule
+0.005 & 0.002 & 0, 0, 0, 0 & -1.42 & optimal & yes \\
+0.005 & 0.004 & 0, 0, 0, 0 & -1.42 & optimal & yes \\
+0.005 & 0.008 & 0, 0, 0, 0 & -1.42 & optimal & yes \\
+0.005 & 0.016 & 16, 0, 16, 0 & 17.84 & skipped (vertex test failed: no certificate can exist with these sectors) & no \\
+0.01 & 0.002 & 0, 0, 0, 0 & -1.42 & optimal & yes \\
+0.01 & 0.004 & 0, 0, 0, 0 & -1.42 & optimal & yes \\
+0.01 & 0.008 & 0, 0, 0, 0 & -1.42 & optimal & yes \\
+0.01 & 0.016 & 59, 15, 59, 15 & 25.34 & skipped (vertex test failed: no certificate can exist with these sectors) & no \\
+0.02 & 0.002 & 0, 0, 0, 0 & -1.41 & optimal & yes \\
+0.02 & 0.004 & 9, 0, 9, 0 & 17.66 & skipped (vertex test failed: no certificate can exist with these sectors) & no \\
+0.02 & 0.008 & 71, 10, 71, 10 & 24.89 & skipped (vertex test failed: no certificate can exist with these sectors) & no \\
+0.02 & 0.016 & 225, 110, 225, 110 & 27.98 & skipped (vertex test failed: no certificate can exist with these sectors) & no \\
+0.04 & 0.002 & 543, 412, 543, 412 & 25.81 & skipped (vertex test failed: no certificate can exist with these sectors) & no \\
+0.04 & 0.004 & 550, 421, 550, 421 & 26.53 & skipped (vertex test failed: no certificate can exist with these sectors) & no \\
+0.04 & 0.008 & 570, 440, 570, 440 & 28.00 & skipped (vertex test failed: no certificate can exist with these sectors) & no \\
+0.04 & 0.016 & 610, 485, 610, 485 & 31.38 & skipped (vertex test failed: no certificate can exist with these sectors) & no \\
+\bottomrule
+\end{tabular}}
+\\[2pt]{\scriptsize\color{ink3} source: \texttt{verify/fleet/certify\_fleet.json}}
+\end{center}

@@ -56,6 +56,9 @@ certified setting exists there, which is the honest answer (that site needs powe
   (H, D) inside the table is covered by a proof at a grid SCR. SCR between grid values used to be snapped down to the
   next grid value with `proved = 0`, because CCT is not monotone in SCR (worst step down 0.004 s). It is now proved by
   the 3-D cells (see the P1 section below); the old behaviour is kept as `hf_guard_admit_snap`.
+- No hardware yet. The processor-in-the-loop runs the guard and the set-membership estimator on an emulated
+  Cortex-M4F and Cortex-M7 under QEMU (`RESULT_PIL.md`), fed recorded SIL and EMT inputs; QEMU is not cycle-accurate,
+  so it gives bit identity and instruction counts, not timing. A hardware test is planned.
 - The benchmark's adaptive policy is a rule; the learned policy is in `learn/` (see below).
 - The guard takes an SCR interval and requires every SCR in it to be covered. The proof only holds if the interval
   really contains the true SCR. The set-membership estimator (`adapters/openibr/sil/sil_est_sm.c`, RESULT_EST.md) gives
@@ -366,3 +369,24 @@ docker build -t holdfast-omc:1 docker
 ./dock.sh python3 run_ieee9.py              # about 4 min
 python make_result.py                       # writes RESULT_OMC.md
 ```
+
+<!-- PIL -->
+## Processor in the loop on an emulated Cortex-M (`adapters/pil/`)
+
+Emulated, not hardware; a hardware test is planned. Written by `adapters/pil/make_result.py` from `adapters/pil/pil_result.json`; full tables in `RESULT_PIL.md`.
+
+- **Guard: byte-identical to the x86-64 build in 8 of 8 target and optimisation pairs** (Cortex-M4F and Cortex-M7, -Os and -O2; the SIL build's guard calls and the repo guard's calls).
+- **Estimator: byte-identical over whole runs in 0 of 4 pairs.** It calls sin, cos, exp and log, and newlib (Cortex-M) and the Windows C runtime (x86-64) round some of them differently in the last bit: on 20,000 seeded arguments, sin differs in 456, cos in 472, exp in 108, log in 4. The first differing sample is 5.20 s into a run; after that the SCR bounds and point estimate differ by at most a relative 5.0e-16, and the integer outputs (ready, vertex count, equation count) agree in 4 of 4 pairs. The guard calls in that input are the x86 run's, so the replay does not show whether the guard would decide differently on the emulated estimator's interval.
+- SIL inputs: 5 OpenIBR SIL runs (`sil_host.exe` with `SIL_PILLOG`), 1,030,000 estimator samples and 4256126 guard calls, replayed through `sil_est_sm.c` and the guard build the SIL links (OpenIBR tables, `hf_guard_admit_snap`). Guard inputs: 2,176 calls rebuilt from the EMT3 closed-loop runs and 4,000 seeded random calls to every entry point of `guard/holdfast_guard.c`.
+- Size (arm-none-eabi-size, object alone, -Os): repo guard 166,176 bytes of flash on the M4F (3,528 code, 162,648 tables), 166,160 on the M7, 0 bytes of RAM; set-membership estimator 11,060 / 6,816 bytes of flash, 0 bytes of static RAM (its state is the caller's struct).
+- Instructions executed (QEMU instruction trace, not cycles), -Os: `sm_update` median 39,726 on the M4F (doubles in software) and 1,228 on the M7, at most 1,010,844 / 47,451; `hf_guard_admit_range` median 998, `hf_guard_derate` median 7,939 (at most 180,477) on the M4F.
+- QEMU (xPack QEMU emulator version 9.2.4) is not cycle-accurate. No cycle count and no timing claim is made here.
+
+```
+sh adapters/openibr/sil/build.sh      # SIL host (with SIL_PILLOG) and the OpenIBR guard copy
+sh adapters/pil/build.sh              # x86-64, Cortex-M4F and Cortex-M7 builds
+python adapters/pil/gen_inputs.py     # records the SIL runs and writes the guard inputs
+python adapters/pil/run_pil.py        # QEMU (xPack QEMU Arm, QEMU_ARM=path) -> adapters/pil/pil_result.json
+python adapters/pil/make_result.py    # this file
+```
+<!-- /PIL -->

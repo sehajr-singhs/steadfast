@@ -277,7 +277,7 @@ def load():
     s = "verify/freq_event.json"; fe = _j(s)
     b.table("freq", ["event", "rides through / total"], [[ev["name"], f"{ev['passed']} / {ev['total']}"] for ev in fe["events"]], s)
     p("freqT", f0(fe["T"]), s)
-    _guard_now(b); _sm(b); _joint(b); _vloop(b); _fleet(b)
+    _guard_now(b); _sm(b); _joint(b); _vloop(b); _fleet(b); _site6(b); _omc(b)
     return b
 
 
@@ -502,6 +502,144 @@ def _fleet(b):
     p("flRemBaseOk", comma(R["base"]["screen_combos_fleet_ok"]), s); p("flRemWeakOk", comma(R["weak"]["screen_combos_fleet_ok"]), s)
     s = "verify/fleet/single_check.json"; sc = _j(s)
     p("flModelMed", f2(sc["fleet_over_repo_median"]), s); p("flModelDiff", f0(1000 * sc["max_abs_diff_s"]), s)
+
+
+def _site6(b):
+    """Numbers of the newer parts quoted in the site's own prose (EMT3, traces, fleet rule, physics, fast voltage
+    loops, processor-in-the-loop). Each is read from the JSON the part's result file was written from."""
+    p = b.put
+    # EMT3: three architectures, closed loop and the fixed-setting proof checks
+    s = "adapters/emt3/emt3_summary.json"; E = _j(s)
+    C, S = E["closed"], E["sound"]
+    p("eRuns", C["openibr"]["policies"]["static"]["runs"], s)
+    for a, k in (("openibr", "Oib"), ("droop", "Drp"), ("dvoc", "Dvc")):
+        q = C[a]["policies"]
+        p(f"e{k}Static", q["static"]["ride_through"], s)
+        p(f"e{k}HfLong", q["holdfast (t_req 150 ms)"]["ride_through"], s)
+        p(f"e{k}HfShort", q["holdfast (t_req 40 ms)"]["ride_through"], s)
+        p(f"e{k}TunLong", q["tuner (t_req 150 ms)"]["ride_through"], s)
+        p(f"e{k}TunShort", q["tuner (t_req 40 ms)"]["ride_through"], s)
+        p(f"e{k}SndN", S[a]["in"]["with_proof"], s)
+        p(f"e{k}SndSlip", S[a]["in"]["slipped_at_proved_minus_1ms"], s)
+        p(f"e{k}SndRatio", f2(S[a]["in"]["ratio_proved_over_emt_cct_median"]), s)
+    tq = sorted({r["t_req"] for r in _j("adapters/emt3/emt3_closed_droop.json")["runs"]})
+    p("eTreqShort", ms0(tq[0]), "adapters/emt3/emt3_closed_droop.json"); p("eTreqLong", ms0(tq[-1]), "adapters/emt3/emt3_closed_droop.json")
+    assert f"t_req {ms0(tq[-1])} ms" in " ".join(C["droop"]["policies"]) and f"t_req {ms0(tq[0])} ms" in " ".join(C["droop"]["policies"])
+    adm = [q for k_, q in C["openibr"]["policies"].items() if k_.startswith(("holdfast", "oracle"))]
+    p("eOibAdm", sum(q["guard_admitted_runs"] for q in adm), s)
+    p("eOibAdmSlip", sum(q["admitted_then_slipped"] for q in adm), s)
+    # traces (adapters/traces): reruns of recorded runs
+    for name, k in (("sil_scr5_guarded", "trG"), ("sil_scr5_tuner", "trT"), ("emt3_droop_scr3_holdfast", "trDh"),
+                    ("emt3_droop_scr3_tuner", "trDt"), ("emt3_droop_scr1p5_oracle", "trDo")):
+        s = f"adapters/traces/{name}.json"; T = _j(s)
+        assert T["rerun_matches_recorded"], name
+        p(f"{k}Swing", f1(T["recorded"]["max_swing_deg"]), s)
+        p(f"{k}H", num(T["decision"]["H"]), s); p(f"{k}D", num(T["decision"]["D"]), s)
+        if T["kind"] == "sil":
+            p(f"{k}Scr", num(T["cfg"]["HARNESS_SCR"]), s); p(f"{k}Vf", num(T["cfg"]["HARNESS_VF"]), s)
+            p(f"{k}TfMs", ms0(T["cfg"]["HARNESS_TF"]), s); p(f"{k}Proved", num(T["decision"]["guard_cct_lb"]), s)
+        else:
+            p(f"{k}Scr", num(T["cfg"]["scr"]), s); p(f"{k}Vf", num(T["cfg"]["vf"]), s)
+            p(f"{k}TfMs", ms0(T["cfg"]["tf"]), s); p(f"{k}TreqMs", ms0(T["selector"]["t_req"]), s)
+            p(f"{k}P", num(T["decision"]["P"]), s)
+    # fleet rule (verify/fleet2)
+    s = "verify/fleet2/rules_weak_ip0.5.json"; W = _j(s)
+    p("fTwoKp", num(W["opts"][-1]), s); p("fTwoWeakAfter", W["combos_fail_any_fault"], s); p("fTwoWeakN", comma(W["n_combos"]), s)
+    s = "verify/fleet2/rules_base_ip0.5.json"; Bt = _j(s)
+    p("fTwoBaseAfter", Bt["combos_fail_any_fault"], s); p("fTwoBaseN", comma(Bt["n_combos"]), s)
+    s = "verify/fleet/screen_weak.json"; p("fTwoWeakBefore", _j(s)["summary"]["combos_fleet_fail_any_fault"], s)
+    # physics (verify/phys, bench/phys_soundness.json)
+    s = "verify/phys/headroom_summary.json"; G = _j(s)["gain_rated"]
+    p("phGainMed", f2(G["median_ratio"]), s); p("phGainPct", pct(G["median_ratio"] - 1), s)
+    p("phGainMs", f1(G["median_gain_ms"]), s); p("phCells", comma(G["cells"]), s)
+    s = "bench/phys_soundness.json"; PS = _j(s)
+    p("phLimFaults", comma(PS["part1_current_limit"]["faults"]), s); p("phLimSlips", PS["part1_current_limit"]["slips"], s)
+    u = PS["part2_unbalanced"]
+    p("phUnbFaults", comma(u["faults_cos"] + u["faults_adv"]), s); p("phUnbSlips", u["slips_cos"] + u["slips_adv"], s)
+    # fast voltage loops (verify/vloop2*.json through verify/make_result_vloop2.load_all)
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "verify"))
+    import make_result_vloop2 as mv
+    meta, cells = mv.load_all()
+    i10 = meta["taus"].index(0.1)
+    s = "verify/vloop2.json, verify/vloop2_p0_*.json"
+    cov = lambda cs, f: sum(c["c"]["T2"] > 0 and c["c"]["track"]["T"][i10] >= f * c["c"]["T2"] - 1e-12 for c in cs)
+    one = cells[(1.0, 1.0)]
+    allc = [c for cs in cells.values() for c in cs]
+    p("vtTau", f"{meta['taus'][i10]:g}", s)
+    p("vtN", len(one), s); p("vtAllN", comma(len(allc)), s); p("vtPcells", len(cells), s)
+    for f, k in ((0.5, "Half"), (0.75, "Tq"), (0.9, "Nine")):
+        p(f"vtOne{k}", cov(one, f), s); p(f"vtAll{k}", cov(allc, f), s)
+    s = "verify/vloop2_slipcheck.json"; SK = _j(s)
+    kk = sorted((k_ for k_ in SK if k_.startswith("two_state_T2table_tau_")),
+                key=lambda k_: float(re.search(r"tau_([0-9.]+)ms", k_).group(1)))[:1]   # the fastest regulator checked
+    p("vtStiffTauMs", re.search(r"tau_([0-9.]+)ms", kk[0]).group(1), s)
+    K = SK[kk[0]]["counts"]
+    p("vtStiffSync", K["lost_sync"], s); p("vtStiffNoEq", K["no_equilibrium"], s)
+    # processor-in-the-loop (adapters/pil/pil_result.json), once it exists
+    s = "adapters/pil/pil_result.json"
+    if (ROOT / s).exists():
+        R = _j(s); I = R["identity"]; Z = R["size"]; K = R["counts"]
+        cmp_ = {k: v for k, v in I.items() if "records" in v}
+        p("pilRuns", len(cmp_), s)
+        p("pilIdent", sum(v["identical"] for v in cmp_.values()), s)
+        sil = {k: v for k, v in cmp_.items() if k.startswith("sil ")}; rep = {k: v for k, v in cmp_.items() if k.startswith("repo ")}
+        gid = lambda v: v["identical"] or bool(v["detail"] and v["detail"]["guard_identical"])
+        p("pilGuardPairs", len(cmp_), s); p("pilGuardIdent", sum(gid(v) for v in cmp_.values()), s)
+        p("pilSilPairs", len(sil), s); p("pilEstIdent", sum(v["identical"] for v in sil.values()), s)
+        p("pilRepoIdent", sum(v["identical"] for v in rep.values()), s); p("pilRepoPairs", len(rep), s)
+        det = [v["detail"] for v in sil.values() if v["detail"]]
+        if det:
+            p("pilEstIntSame", sum(d["est_int_outputs_identical"] for d in det), s); p("pilEstDiffPairs", len(det), s)
+            p("pilEstMaxRel", f"{max(max(d['est_max_rel_diff']) for d in det):.0e}".replace("e-0", "e-"), s)
+            p("pilEstFirstS", f"{min(d['est_first_diff']['seconds_into_run'] for d in det):.1f}", s)
+            p("pilEstDiffPct", f"{100 * max(d['est_samples_differing'] / d['est_samples'] for d in det):.0f}", s)
+        L = R["libm_check"]
+        p("pilLibmN", comma(L["n"]), s); p("pilLibmSin", L["sin"], s); p("pilLibmCos", L["cos"], s)
+        p("pilLibmExp", L["exp"], s); p("pilLibmLog", L["log"], s)
+        p("pilSilRec", comma(I["sil m4 -Os"]["records"]), s); p("pilRepoRec", comma(I["repo m4 -Os"]["records"]), s)
+        p("pilEstSamples", comma(R["inputs"]["sil_records"]["estimator_samples"]), s)
+        p("pilSilGuard", R["inputs"]["sil_records"]["guard_calls"], s)
+        p("pilSilRuns", R["inputs"]["sil_records"]["init"], s)
+        p("pilRepoRecorded", comma(R["inputs"]["repo"]["recorded_calls"]), s); p("pilRepoSweep", comma(R["inputs"]["repo"]["sweep_calls"]), s)
+        for t, T_ in (("m4", "Mfour"), ("m7", "Mseven")):
+            g = Z[f"guard_repo {t} -Os"]; e = Z[f"est_sm {t} -Os"]; o = Z[f"guard_openibr {t} -Os"]
+            p(f"pilGuardFlash{T_}", comma(g["flash"]), s); p(f"pilGuardCode{T_}", comma(g["text"]), s)
+            p(f"pilGuardTab{T_}", comma(g["rodata"]), s); p(f"pilGuardRam{T_}", comma(g["ram"]), s)
+            p(f"pilOibFlash{T_}", comma(o["flash"]), s)
+            p(f"pilEstFlash{T_}", comma(e["flash"]), s); p(f"pilEstRam{T_}", comma(e["ram"]), s)
+            pc = K[f"guard {t} -Os"]["per_call"]
+            for fn, k in (("hf_guard_admit_range", "Range"), ("hf_guard_derate", "Derate"), ("hf_guard_admit_joint", "Joint"),
+                          ("hf_guard_admit", "Admit")):
+                p(f"pil{k}Med{T_}", comma(pc[fn]["p50"]), s); p(f"pil{k}Max{T_}", comma(pc[fn]["max"]), s)
+            sm = K[f"sil {t} -Os"]["sm_update"]
+            p(f"pilSmMed{T_}", comma(sm["p50"]), s); p(f"pilSmMax{T_}", comma(sm["max"]), s)
+            p(f"pilSnapMed{T_}", comma(K[f"sil {t} -Os"]["hf_guard_admit_snap"]["p50"]), s)
+        p("pilCountCalls", K["subset"]["guard_calls"], s); p("pilCountSamples", comma(K["subset"]["est_slice"]), s)
+        p("pilQemu", R["qemu"].split("version")[-1].strip().split()[0], s)
+
+
+def _omc(b):
+    """OpenModelica / OpenIPSL testbench (adapters/openmodelica/*.json, RESULT_OMC.md)."""
+    p = b.put
+    s = "adapters/openmodelica/omc_compare.json"; C = _j(s)
+    p("omcErr", f"{max(r['max_abs_err_rad'] for r in C['rows']):.1e}".replace("e-0", "e-"), s); p("omcCmpN", len(C["rows"]), s)
+    p("omcVer", C["versions"]["omc"].split()[1] if len(C["versions"]["omc"].split()) > 1 else C["versions"]["omc"], s)
+    s = "adapters/openmodelica/omc_guardcheck.json"; G = _j(s)
+    p("omcGcN", G["n"], s); p("omcGcMis", len(G["mismatches"]), s)
+    s = "adapters/openmodelica/omc_sound.json"; S = _j(s)
+    t = [r for r in S["rows"] if "error" not in r and r["cct"] > 1e-3]
+    p("omcSndN", comma(len(t)), s); p("omcSndSlips", sum(r["slipped"] for r in t), s)
+    p("omcSndProofN", comma(sum(r["sag_in_proof"] for r in t)), s)
+    s = "adapters/openmodelica/omc_closed.json"; CL = _j(s)
+    for pol, k in (("tuner", "Tun"), ("guarded", "Grd")):
+        rr = [r for r in CL["rows"] if r["policy"] == pol and "error" not in r]
+        p(f"omcCl{k}N", len(rr), s); p(f"omcCl{k}Slip", sum(r["slipped"] for r in rr), s)
+        p(f"omcCl{k}AdmSlip", sum(bool(r["slipped"]) and r["admitted"] == 1 for r in rr), s)
+    s = "adapters/openmodelica/omc_ieee9.json"; N9 = _j(s)
+    pr = [r for r in N9["rows"] if "error" not in r and r["mult"] is None]
+    p("omcNineN", comma(len(pr)), s); p("omcNineSlip", sum(r["slip_gfm"] for r in pr), s)
+    p("omcNineSmSlip", sum(r["slip_sm"] for r in pr), s)
 
 
 # ---------- pending parts: render only if their result files exist

@@ -10,6 +10,7 @@ Placeholders:
   {{B:name}}                generated block (diagrams, verdict, upstream, README limits, ...)
   {{L:FILE:Heading}}        the bullets of a section of a repo result file, rendered at build time
   {{P:name}}                a pending result: rendered only if its result file exists, else nothing
+  {{S:FILE:Heading}}        one section of a repo result file, rendered at build time, with a link to the full file
   {{IF:name}}...{{/IF}}     kept only if pending part `name` exists;  {{IFNOT:name}}...{{/IFNOT}} the reverse
 Every number comes from hfnumbers; after writing, the build lists digits typed into the sources so hand-typed
 numbers are easy to spot (the allowlist is names, standards and section numbers, not results).
@@ -53,18 +54,22 @@ PAGES = [  # file, nav label, one line for the parts list
     ("proof.html", "PROOF", "Energy certificate checked over whole boxes of settings, grid strengths and power."),
     ("guard.html", "GUARD", "The proofs compiled into C99 tables; admits, tries the next setting, or derates."),
     ("estimator.html", "ESTIMATOR", "Set-membership grid-strength estimator that hands the guard an SCR interval."),
-    ("virtual-hil.html", "VIRTUAL HIL", "The compiled guard inside OpenIBR's own EMT loop, with ADC, noise and delay."),
-    ("ai-guard.html", "AI + GUARD", "A rule or a learned policy proposes; the guard decides. Benchmark per site."),
+    ("ai-guard.html", "TUNER", "A rule or a learned policy proposes; the guard decides. Benchmark per site."),
     ("grid-codes.html", "GRID CODES", "Sags, phase jumps and frequency ramps in one certificate; IEEE 2800 phase jumps."),
-    ("fleet.html", "FLEET", "Four inverters on one feeder: settings safe alone are not always safe together."),
+    ("voltage-loop.html", "VOLTAGE LOOP", "Two-timescale proof for fast voltage loops, and where it stops."),
     ("thermal-unbalanced.html", "THERMAL + UNBALANCED", "Device heating and unbalanced faults."),
+    ("fleet.html", "FLEET", "Inverters safe alone that fail together, and the local foldback rule that fixes the screen."),
+    ("virtual-hil.html", "VIRTUAL HIL", "The compiled guard inside OpenIBR's own EMT loop, with ADC, noise and delay."),
+    ("openmodelica.html", "OPENMODELICA", "The guard compiled into Modelica: SMIB check, closed loop, and the OpenIPSL IEEE 9-bus."),
+    ("emt.html", "EMT, 3 ARCHITECTURES", "One guard on OpenIBR's VSM, droop and dVOC against a static OEM-style baseline."),
+    ("pil.html", "PROCESSOR IN THE LOOP", "The guard and estimator on an emulated Cortex-M, checked bit for bit against x86."),
 ]
 
 
 # ---------------------------------------------------------------- upstream list (titles and states via gh)
 def refresh_upstream():
     out = []
-    for repo, kind, n in sb.UPSTREAM:
+    for repo, kind, n in [u for u in sb.UPSTREAM if u[0].startswith("HeronPower/")]:
         r = subprocess.run(["gh", kind, "view", str(n), "-R", repo, "--json", "number,title,state,url"],
                            capture_output=True, text=True, check=True)
         d = json.loads(r.stdout); d.update(repo=repo, kind=kind); out.append(d)
@@ -77,149 +82,11 @@ def refresh_upstream():
 def upstream_block():
     d = json.loads((HERE / "data" / "upstream.json").read_text(encoding="utf-8"))
     rows = ""
-    for it in d["items"]:
+    for it in [i for i in d["items"] if i["repo"].startswith("HeronPower/")]:
         kind = "PR" if it["kind"] == "pr" else "ISSUE"
         rows += (f'<li><span class="tag">{html.escape(it["repo"])} {kind} #{it["number"]}</span>'
                  f'<a href="{it["url"]}">{html.escape(it["title"])}</a><span class="state">{it["state"]}</span></li>')
     return f'<ul class="up">{rows}</ul><p class="note">Titles and states read with <code>gh</code> on {d["fetched"]}.</p>'
-
-
-# ---------------------------------------------------------------- collapsible ASCII diagrams (template markup)
-# box-drawing glyphs fall back to other fonts on many devices and break the alignment, so the diagrams
-# are written with box characters here and rendered as plain ASCII, which lines up in any monospace font
-ASCII = str.maketrans({"┌": "+", "┐": "+", "└": "+", "┘": "+", "├": "+", "┤": "+", "┬": "+", "┴": "+", "┼": "+",
-                       "─": "-", "│": "|", "▶": ">", "▼": "v", "▲": "^", "◀": "<"})
-
-
-def collapsible(title, body, note=""):
-    body = body.translate(ASCII)
-    assert all(ord(c) < 128 for c in body), "non-ASCII character in a diagram"
-    n = f'<p class="dnote">{note}</p>' if note else ""
-    return ('<div class="diag"><div class="diag-head" role="button" tabindex="0" onclick="hfToggle(this)" '
-            'onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();hfToggle(this);}">'
-            f'<span class="arrow">&rarr;</span><span>{title}</span></div>'
-            f'<div class="diag-body"><div class="diag-inner"><pre>{html.escape(body)}</pre>{n}</div></div></div>')
-
-
-def diagrams(N):
-    stack = r"""
-            OFFLINE, ONCE PER DESIGN
- ┌──────────────────────────────────────────────┐
- │ PROOF                                        │
- │ energy certificate + basin condition,        │
- │ interval branch and bound over boxes of      │
- │ H x D x SCR x P0                             │
- └──────────────────────┬───────────────────────┘
-                        │ proved times exported as C tables
- ┌──────────────────────▼───────────────────────┐
- │ GUARD   holdfast_guard.c   C99, no heap      │
- └──────────────────────┬───────────────────────┘
-                        │ compiled into the supervisory loop
-            RUNTIME, INSIDE THE INVERTER
- ┌─────────────┐   ┌─────────────┐   ┌─────────────┐
- │ ESTIMATOR   │──▶│ TUNER       │──▶│ GUARD       │
- │ SCR         │   │ rule or     │   │ admit, next │
- │ interval    │──┐│ learned     │┌─▶│ or derate   │
- └─────────────┘  │└─────────────┘│  └──────┬──────┘
-                  └───────────────┘         │ (H, D) or power ceiling
-                                            ▼
-                 ┌─────────────────────────────────────┐
-                 │ INNER CURRENT AND VOLTAGE CONTROL   │
-                 │ OpenIBR firmware, not replaced      │
-                 └─────────────────────────────────────┘
-"""
-    loop = r"""
-   PCC v, i ──▶ ADC MODEL ──▶ ESTIMATOR ──▶ SCR interval [lo, hi]
-                bits, noise,                    │
-                delay                           ▼
-                              TUNER ──▶ proposal (H, D)
-                                                │
-                                                ▼
-                     ┌───────────── GUARD ──────────────┐
-                     │ proved time >= t_req for every   │
-                     │ SCR in [lo, hi] ?                │
-                     └────┬─────────────────────┬───────┘
-                      yes │                     │ no
-                          ▼                     ▼
-                 apply (H, D) through    next setting in the table;
-                 OpenIBR's own setters   if none: hf_guard_derate,
-                                         largest proved P0 + (H, D)
-"""
-    proof = r"""
-  CELL   H x D x Xg x P0, all intervals   (Xg = 1 / SCR)
-                    │
-                    ▼
-  ┌───────────────────────────────┐
-  │ PRE-FAULT ANGLE BRACKET       │  from rigorous bounds on P - P0
-  └───────────────┬───────────────┘
-                  ▼
-  ┌───────────────────────────────┐
-  │ FAULT-ON ENCLOSURE            │  validated interval integration,
-  │ every listed sag depth        │  H, D, Xg, P0 as intervals
-  └───────────────┬───────────────┘
-                  ▼
-  ┌───────────────────────────────┐
-  │ POST-FAULT ENERGY CHECK       │  W = H w^2 + V(delta) below the
-  │ + BASIN CONDITION             │  unstable-equilibrium barrier
-  └───────┬───────────────┬───────┘
-     pass │               │ fail
-          ▼               ▼
-   PROVED TIME T     split H and D (branch and bound),
-          │          retry up to the depth limit
-          ▼
-   C TABLE ──▶ GUARD      check: simulate at T minus 1 ms
-"""
-    fleet = r"""
-     INV 1         INV 2         INV 3         INV 4
-    (H1, D1)      (H2, D2)      (H3, D3)      (H4, D4)
-    own guard     own guard     own guard     own guard
-       │             │             │             │
-  ─────┴─────────────┴─────┬───────┴─────────────┴────
-                           │      lossy radial feeder
-                     GRID TIE  (base or weak)
-                           │
-                        ~ GRID ~
-
-  each guard checks:  my (H, D) is proved at my planning SCR
-  the screen checks:  do the four, together, ride the same sag?
-"""
-    return {
-        "dStack": collapsible("HOLDFAST STACK: OFFLINE PROOF TO RUNTIME", stack,
-                              "The guard sits above the inner loops. It picks settings; it never replaces current or voltage control."),
-        "dLoop": collapsible("RUNTIME LOOP: ONE SUPERVISORY STEP", loop,
-                             f"One step every {N['silStepUs']} us in the virtual HIL. OpenIBR's controller runs at {N['silCtrlKhz']} kHz, the EMT plant at {N['silPlantKhz']} kHz."),
-        "dProof": collapsible("PROOF PIPELINE: ONE CELL", proof,
-                              f"{N['scrCells']} SCR cells times {N['hdCells']} (H, D) cells; checked by {N['sndFaults']} faults at T minus 1 ms through the C guard, {N['sndSlips']} slips."),
-        "dFleet": collapsible("FLEET: FOUR GUARDS, ONE FEEDER", fleet,
-                              f"Weak tie: {N['flWeakFail']} of {N['flWeakN']} locally admitted combos fail a grid sag together while every member rides it alone. Base tie: {N['flBaseFail']} of {N['flBaseN']}."),
-    }
-
-
-# ---------------------------------------------------------------- box row in the style of the cluster-screen site
-def pipe(cells):
-    out = ""
-    for k, (title, text, href, shade) in enumerate(cells, 1):
-        t = f'<a href="{href}">{title}</a>' if href else title
-        out += f'<div class="{"d" if shade else ""}"><b>{k}. {t}</b>{text}</div>'
-    return f'<div class="pipe" style="--n:{len(cells)}">{out}</div>'
-
-
-def pipes(N):
-    return {
-        "pipeOffline": pipe([
-            ("Model", "Generic grid-forming inverter (virtual synchronous machine, current limiter) on a Thevenin grid of strength SCR.", "", False),
-            ("Proof", "Energy certificate and basin condition on whole boxes of H, D, SCR and power.", "proof.html", False),
-            ("Tables", "Proved ride-through times exported as C headers.", "guard.html", False),
-            ("Check", "Faults simulated just short of every proved time; any slip would be a bug.", "#validation", True),
-        ]),
-        "pipeRuntime": pipe([
-            ("Estimator", "SCR interval from PCC voltage and current.", "estimator.html", False),
-            ("Tuner", "A rule or a learned policy proposes inertia H and damping D.", "ai-guard.html", False),
-            ("Guard", "Admits only if the proved time covers the requirement for every SCR in the interval.", "guard.html", False),
-            ("Derate", "Nothing proved: largest proved power and a setting, instead of a guess.", "guard.html", True),
-            ("Inner control", "OpenIBR's current and voltage loops run as before.", "virtual-hil.html", False),
-        ]),
-    }
 
 
 # ---------------------------------------------------------------- result-file sections
@@ -244,6 +111,14 @@ def readme_limits(keys=None):
     if keys: items = [x for x in items if any(k in x for k in keys)]
     assert items, keys
     return '<ul class="limits">' + "".join(f"<li>{sb.inline(x)}</li>" for x in items) + "</ul>"
+
+
+def section_block(rel, heading):
+    """One section of a result file, rendered, plus the source and a link to the whole file."""
+    md = section_md(rel, heading)
+    return (f'<div class="md">{sb.md_to_html(md, top=4)}</div>'
+            f'<p class="src">Section "{html.escape(heading)}" of <a href="{BLOB + rel}"><code>{rel}</code></a> '
+            f'(full result there), rendered at build time.</p>')
 
 
 def pending_block(name):
@@ -303,6 +178,8 @@ def render(src_name, N, T, blocks, used, current):
         if k.startswith("L:"):
             _, rel, head, *skip = k.split(":"); return limits_from(rel, head, skip[0] if skip else None)
         if k.startswith("P:"): return pending_block(k[2:])
+        if k.startswith("S:"):
+            _, rel, head = k.split(":", 2); return section_block(rel, head)
         if k not in N: raise KeyError(f"{src_name}: unknown placeholder {k}")
         used.setdefault(k, {"value": N[k], "source": SRCMAP[k]})
         return html.escape(N[k])
@@ -322,7 +199,7 @@ def render(src_name, N, T, blocks, used, current):
 
 SRCMAP = {}
 
-ALLOW = {"C99", "2800", "2022", "2800-2022", "1", "2", "3", "4", "5", "2026", "Cortex-M7", "-O2", "-Os", "x86",
+ALLOW = {"Cortex-M4", "Cortex-M4F", "M4", "M7", "mps2-an386", "mps2-an500", "x86-64", "IEEE", "C99", "2800", "2022", "2800-2022", "1", "2", "3", "4", "5", "2026", "Cortex-M7", "-O2", "-Os", "x86",
          "p50", "w^2", "H1", "D1", "H2", "D2", "H3", "D3", "H4", "D4", "2.0", "2025"}
 
 
@@ -339,7 +216,7 @@ def main():
     SRCMAP.update(bk.SRC)
     have = {k: pending(k) is not None for k in PENDING}
     blocks = {"upstream": upstream_block(), "verdict": sb.verdict_block(), "limits": readme_limits(),
-              "papers": papers_block(), **diagrams(N), **pipes(N)}
+              "papers": papers_block()}
     for nm, keys in {"limGuard": ["The C guard uses", "Timing on an x86"],
                      "limTuner": ["adaptive policy is a rule", "The guard takes an SCR interval"],
                      "limEst": ["The guard takes an SCR interval", "Estimator, 40"],

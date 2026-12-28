@@ -1,0 +1,33 @@
+<!-- title: Holdfast / Processor in the loop -->
+<div class="def">
+    <div class="eyebrow">PART. PROCESSOR IN THE LOOP</div>
+    <div class="def-body">Emulated Cortex-M, not hardware; a hardware test is planned. The guard and the set-membership estimator, cross-compiled for a microcontroller, run under QEMU on recorded inputs. The guard gives the same bits as the x86 build that ran in the SIL and EMT loops. The estimator does not, quite: its math library rounds differently.</div>
+</div>
+
+@@ WHAT RUNS.
+<p>The same C source is built three ways: x86-64 (the build the virtual HIL and EMT hosts link), Cortex-M4F (QEMU <code>mps2-an386</code>, single-precision FPU, so the estimator's doubles run in software) and Cortex-M7 (QEMU <code>mps2-an500</code>, double-precision FPU), each at -Os and -O2, with floating-point contraction off. A small harness reads recorded inputs through semihosting and writes every result.</p>
+<ul>
+    <li>SIL inputs: every estimator sample and guard call of {{pilSilRuns}} OpenIBR SIL runs, one per grid strength, recorded by <code>sil_host.exe</code> with <code>SIL_PILLOG</code>: {{pilEstSamples}} samples and {{pilSilGuard}} guard calls, through the guard build the SIL links.</li>
+    <li>Guard inputs: {{pilRepoRecorded}} calls rebuilt from the EMT3 closed-loop runs, plus {{pilRepoSweep}} seeded random calls to every entry point of the repo guard, inside and outside its tables.</li>
+</ul>
+
+@@ RESULT.
+<div class="facts">
+    <div class="fact"><b>{{pilGuardIdent}} of {{pilGuardPairs}}</b><span>target and optimisation pairs whose guard decisions are byte-identical to the x86 build</span></div>
+    <div class="fact"><b>{{pilEstIdent}} of {{pilSilPairs}}</b><span>pairs where the estimator's outputs are byte-identical over whole runs. From {{pilEstFirstS}} s into a run its SCR bounds differ by at most a relative {{pilEstMaxRel}}; its integer outputs (ready, vertices, equations) agree in {{pilEstIntSame}} of {{pilEstDiffPairs}}</span></div>
+    <div class="fact"><b>{{pilGuardFlashMfour}} bytes</b><span>flash for the repo guard with all tables, Cortex-M4F -Os ({{pilGuardCodeMfour}} code, {{pilGuardTabMfour}} tables); {{pilGuardFlashMseven}} on the M7. {{pilGuardRamMfour}} bytes of RAM</span></div>
+    <div class="fact"><b>{{pilEstFlashMfour}} bytes</b><span>flash for the set-membership estimator on the M4F ({{pilEstFlashMseven}} on the M7); its state is the caller's, {{smStateBytes}} bytes</span></div>
+    <div class="fact"><b>{{pilSmMedMfour}} / {{pilSmMedMseven}}</b><span>median instructions per estimator sample on the M4F / M7, up to {{pilSmMaxMfour}} / {{pilSmMaxMseven}} when a window closes</span></div>
+</div>
+<figure><img src="figs/fig_pil.png" alt="Horizontal bars, log scale: instructions executed per call for each guard entry point and the estimator update, median and maximum, on the emulated Cortex-M4F and Cortex-M7."><figcaption>Instructions executed per call, counted from QEMU's instruction trace over {{pilCountCalls}} guard calls and {{pilCountSamples}} consecutive estimator samples around a window close. QEMU {{pilQemu}} is not cycle-accurate: these are instruction counts, not cycles or time. Source: <code>adapters/pil/pil_result.json</code>.</figcaption></figure>
+<p><strong>Why the estimator differs.</strong> It calls sin, cos, exp and log. The x86 build uses the Windows C runtime's math library, the Cortex-M builds use newlib's. On {{pilLibmN}} seeded arguments the two give different last bits for sin in {{pilLibmSin}} cases, cos in {{pilLibmCos}}, exp in {{pilLibmExp}} and log in {{pilLibmLog}}. The compiled arithmetic is otherwise the same: the guard, which uses no math library, matches exactly.</p>
+{{S:RESULT_PIL.md:Short version}}
+
+@@ LIMITS.
+{{L:RESULT_PIL.md:Limits}}
+
+@@ CODE.
+<p><a href="https://github.com/sehajr-singhs/holdfast/tree/main/adapters/pil"><code>adapters/pil/</code></a>: harness, startup code, linker script, input generator and the check. Full result: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_PIL.md"><code>RESULT_PIL.md</code></a>.</p>
+
+@@ OTHER PARTS.
+{{B:parts}}
