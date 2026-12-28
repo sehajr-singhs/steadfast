@@ -53,12 +53,57 @@ def font():
         fm.fontManager.addfont(str(dst))
 
 
-font()
-plt.rcParams.update({"font.family": "TeX Gyre Heros", "font.size": 11, "axes.spines.top": False,
-                     "axes.spines.right": False, "axes.edgecolor": "#222222", "axes.labelcolor": "#222222",
-                     "xtick.color": "#222222", "ytick.color": "#222222", "legend.frameon": False,
-                     "pdf.fonttype": 42, "ps.fonttype": 42, "axes.titlesize": 11, "axes.titlelocation": "left",
-                     "lines.linewidth": 1.6, "savefig.facecolor": "white"})
+# Certified Interconnection site style: black ink on a transparent background, monospace, unfilled hatched bars.
+plt.rcParams.update({"font.family": "DejaVu Sans Mono", "font.size": 9.5, "axes.spines.top": False,
+                     "axes.spines.right": False, "axes.edgecolor": INK, "axes.labelcolor": INK,
+                     "xtick.color": INK, "ytick.color": INK, "text.color": INK, "legend.frameon": False,
+                     "pdf.fonttype": 42, "ps.fonttype": 42, "axes.titlesize": 9.5, "axes.titlelocation": "left",
+                     "axes.facecolor": "none", "figure.facecolor": "none", "savefig.transparent": True,
+                     "hatch.color": INK, "hatch.linewidth": 0.6,
+                     "lines.linewidth": 1.4, "axes.linewidth": 0.9})
+
+# Bars are drawn unfilled with a hatch per series (light grey = ////, mid grey = xxxx, black = plain outline).
+_HATCH = {LIGHT.lower(): "////", MID.lower(): "xxxx", INK.lower(): "", "#b0b0b0": "xxxx", "#a8a8a8": "xxxx", "#555555": "xxxx"}
+_orig_bar = matplotlib.axes.Axes.bar
+_orig_plot = matplotlib.axes.Axes.plot
+
+
+def _bar(self, x, height, *args, **kw):
+    c = kw.pop("color", None)
+    if c is None:
+        c = kw.pop("facecolor", None)
+    kw.pop("edgecolor", None)
+    kw["edgecolor"] = INK
+    if c is not None:
+        if isinstance(c, (list, tuple, np.ndarray)):
+            kw["facecolor"] = "none"
+            kw["hatch"] = [_HATCH.get(str(v).lower(), "") for v in c]
+        else:
+            kw["facecolor"] = "none"
+            kw["hatch"] = _HATCH.get(str(c).lower(), "")
+    return _orig_bar(self, x, height, *args, **kw)
+
+
+def _plot(self, *args, **kw):
+    c = kw.get("color")
+    ck = str(c).lower() if c is not None else ""
+    if ck == MID.lower():
+        kw["color"] = INK
+        if "ls" not in kw and "linestyle" not in kw:
+            if kw.get("lw", 1.4) < 3:
+                kw["linestyle"] = "--"
+    elif ck == LIGHT.lower():
+        kw["color"] = INK
+        if "ls" not in kw and "linestyle" not in kw:
+            if kw.get("lw", 1.4) < 3:
+                kw["linestyle"] = ":"
+    if "mec" in kw and str(kw["mec"]).lower() == "white":
+        kw["mec"] = INK
+    return _orig_plot(self, *args, **kw)
+
+
+matplotlib.axes.Axes.bar = _bar
+matplotlib.axes.Axes.plot = _plot
 
 
 def J(rel, fig=None):
@@ -66,11 +111,31 @@ def J(rel, fig=None):
     return json.load(open(ROOT / rel, encoding="utf-8"))
 
 
+def _fit_titles(fig):
+    """Shrink a title that would run past the right edge of the figure (monospace is wider)."""
+    for _ in range(3):
+        fig.canvas.draw(); r = fig.canvas.get_renderer()
+        changed = False
+        for ax in fig.axes:
+            for t in (ax.title, getattr(ax, "_left_title", None), getattr(ax, "_right_title", None)):
+                if t is None or not t.get_text():
+                    continue
+                for _ in range(16):
+                    bb = t.get_window_extent(r)
+                    if bb.x1 <= fig.bbox.x1 - 2 or t.get_fontsize() <= 5.5:
+                        break
+                    t.set_fontsize(t.get_fontsize() - 0.5); changed = True
+                    fig.canvas.draw(); r = fig.canvas.get_renderer()
+        if not changed:
+            break
+
+
 def save(fig, name, old=False):
     fig.tight_layout()
-    fig.savefig(PNG / f"{name}.png", dpi=220)
-    fig.savefig(PDF / f"{name}.pdf")
-    if old: fig.savefig(OLD / f"{name}.png", dpi=220)
+    _fit_titles(fig)
+    fig.savefig(PNG / f"{name}.png", dpi=220, transparent=True)
+    fig.savefig(PDF / f"{name}.pdf", transparent=True)
+    if old: fig.savefig(OLD / f"{name}.png", dpi=220, transparent=True)
     plt.close(fig); print("wrote", name)
 
 
@@ -79,7 +144,7 @@ def barlabels(ax, bars, fmt="{:g}", dy=None):
     for b in bars:
         h = b.get_height()
         ax.text(b.get_x() + b.get_width() / 2, h + (dy if dy is not None else 0.015 * top), fmt.format(h),
-                ha="center", va="bottom", fontsize=9, color="#222222")
+                ha="center", va="bottom", fontsize=9, color=INK)
 
 
 # ---------------------------------------------------------------- traces (adapters/traces/*.json)
@@ -94,7 +159,7 @@ def trace(name, fig):
 
 
 def fault_band(ax, d):
-    ax.axvspan(0, d["t_clear"] - d["t_fault"], color=LIGHT, alpha=0.55, lw=0, zorder=0)
+    ax.axvspan(0, d["t_clear"] - d["t_fault"], facecolor="none", edgecolor=INK, hatch="....", lw=0, alpha=0.5, zorder=0)
 
 
 def decay_sil():
@@ -207,7 +272,7 @@ def soundness():
             ("joint sag + jump + ramp", js["total_simulated"], js["total_slips"]),
             ("thermal current limit", p1["faults"], p1["slips"]),
             ("unbalanced faults", p2["faults_cos"] + p2["faults_adv"], p2["slips_cos"] + p2["slips_adv"])]
-    fig, ax = plt.subplots(1, 2, figsize=(7.6, 3.4), gridspec_kw=dict(width_ratios=[1.5, 1]))
+    fig, ax = plt.subplots(1, 2, figsize=(8.4, 3.4), gridspec_kw=dict(width_ratios=[1.5, 1]))
     a = ax[0]; y = np.arange(len(rows))[::-1]
     a.barh(y, [r[1] for r in rows], 0.6, color=LIGHT)
     a.barh(y, [r[2] for r in rows], 0.6, color=INK)
@@ -222,7 +287,7 @@ def soundness():
     x = np.arange(3)
     a.bar(x, w, 0.6, color=LIGHT, label="points with a proof"); bb = a.bar(x, s, 0.6, color=INK, label="slipped")
     for xx, ww, ss in zip(x, w, s): a.text(xx, max(ss, 1) + 0.02 * max(w), f"{ss} of {ww}", ha="center", va="bottom", fontsize=8.5,
-                                           color="#222222")
+                                           color=INK)
     a.set_xticks(x, [l for _, l in arch], fontsize=9); a.set_ylabel("EMT points")
     a.set_title("averaged-switch EMT (EMT3)", fontsize=10); a.legend(fontsize=8, loc="upper left")
     a.set_ylim(0, max(w) * 1.25)
@@ -233,14 +298,14 @@ def emt3_bars():
     fig_name = "fig_emt3"
     C = J("adapters/emt3/emt3_summary.json", fig_name)["closed"]
     pols = [("static", "static OEM proxy", LIGHT), ("steadfast (t_req 150 ms)", "Steadfast, 150 ms", INK),
-            ("steadfast (t_req 40 ms)", "Steadfast, 40 ms", "#444444"), ("tuner (t_req 150 ms)", "tuner, 150 ms", MID),
+            ("steadfast (t_req 40 ms)", "Steadfast, 40 ms", INK), ("tuner (t_req 150 ms)", "tuner, 150 ms", MID),
             ("tuner (t_req 40 ms)", "tuner, 40 ms", "#b0b0b0")]
     arch = [("openibr", "OpenIBR VSM"), ("droop", "droop + cascaded PI"), ("dvoc", "dVOC")]
     fig, ax = plt.subplots(figsize=(7.4, 3.4))
     w = 0.16; x = np.arange(3)
     for i, (k, lab, col) in enumerate(pols):
         v = [C[a]["policies"][k]["ride_through"] for a, _ in arch]
-        bb = ax.bar(x + (i - 2) * w, v, w, color=col, label=lab, edgecolor="#222222" if col == LIGHT else col, lw=0.5)
+        bb = ax.bar(x + (i - 2) * w, v, w, color=col, label=lab, edgecolor=INK if col == LIGHT else col, lw=0.5)
         for b_ in bb: ax.text(b_.get_x() + w / 2, b_.get_height() + 1.5, f"{b_.get_height():.0f}", ha="center", fontsize=7)
     n = C["openibr"]["policies"]["static"]["runs"]
     ax.set_xticks(x, [l for _, l in arch]); ax.set_ylabel(f"runs that ride through (of {n})")
@@ -259,7 +324,7 @@ def emt4():
             ("tuner (t_req 40 ms)", "tuner, 40 ms", "#b0b0b0")]
     for i, (k, lab, col) in enumerate(pols):
         v = [C[ar]["policies"][k]["ride_through"] for ar, _ in arch]
-        bb = a.bar(x + (i - 1) * w, v, w, color=col, label=lab, edgecolor="#222222" if col == LIGHT else col, lw=0.5)
+        bb = a.bar(x + (i - 1) * w, v, w, color=col, label=lab, edgecolor=INK if col == LIGHT else col, lw=0.5)
         for b_ in bb: a.text(b_.get_x() + w / 2, b_.get_height() + 1.5, f"{b_.get_height():.0f}", ha="center", fontsize=7)
     n = C["droop"]["policies"]["static"]["runs"]
     a.set_xticks(x, [l for _, l in arch]); a.set_ylabel(f"runs that ride through (of {n})")
@@ -273,7 +338,7 @@ def emt4():
         rows.append((f"{lab}\nper-architecture", dd["emt3_points"]["proved_positive"] + dd["random"]["proved_positive"],
                      dd["emt3_points"]["in"]["slipped_at_proved_minus_1ms"] + dd["random"]["in"]["slipped_at_proved_minus_1ms"]))
     y = np.arange(len(rows))[::-1]
-    a.barh(y, [r[1] for r in rows], 0.55, color=LIGHT, edgecolor="#222222", lw=0.5, label="points with a proof")
+    a.barh(y, [r[1] for r in rows], 0.55, color=LIGHT, edgecolor=INK, lw=0.5, label="points with a proof")
     a.barh(y, [r[2] for r in rows], 0.55, color=INK, label="slipped at proved minus 1 ms")
     for yy, r in zip(y, rows): a.text(r[1] * 1.04 + 4, yy, f"{r[2]} of {r[1]}", va="center", fontsize=8)
     a.set_xlim(0, max(r[1] for r in rows) * 1.38); a.set_yticks(y, [r[0] for r in rows], fontsize=8)
@@ -290,7 +355,7 @@ def siemens():
     ride = [G[k]["ride_through"] for k, _ in keys]
     cert = [G[k]["certified"] for k, _ in keys]
     fals = [G[k]["certified_but_slipped"] for k, _ in keys]
-    for i, (v, lab, col, edge) in enumerate(((ride, "ride through", LIGHT, "#222222"), (cert, "certified", INK, INK), (fals, "certified, then slipped", MID, MID))):
+    for i, (v, lab, col, edge) in enumerate(((ride, "ride through", LIGHT, INK), (cert, "certified", INK, INK), (fals, "certified, then slipped", MID, MID))):
         bb = a.bar(x + (i - 1) * w, v, w, color=col, label=lab, edgecolor=edge, lw=0.5)
         for b_ in bb:
             h = b_.get_height()
@@ -336,7 +401,7 @@ def vloop2():
     for i, f in enumerate(sorted(FR)):
         v = [sum(c["c"]["T2"] > 0 and c["c"]["track"]["T"][i10] >= f * c["c"]["T2"] - 1e-12 for c in cs) for cs in cells.values()]
         ax.bar(x + (i - 1) * w, v, w, color=cols[f], label=f"proved time at least {f:g} of the 2-state time",
-               edgecolor="#222222" if f == 0.5 else cols[f], lw=0.5)
+               edgecolor=INK if f == 0.5 else cols[f], lw=0.5)
     n = len(next(iter(cells.values())))
     ax.set_xticks(x, names, fontsize=9); ax.set_xlabel("pre-fault power P0 cell [pu]")
     ax.set_ylabel(f"cell-sags (of {n} each)")
@@ -350,16 +415,16 @@ def pil():
     p = J("adapters/pil/pil_result.json", fig_name)["counts"]
     fns = list(p["guard m4 -Os"]["per_call"])
     short = {k: k.replace("hf_guard_", "") for k in fns}
-    fig, ax = plt.subplots(figsize=(7.4, 3.4))
+    fig, ax = plt.subplots(figsize=(7.4, 3.8))
     y = np.arange(len(fns) + 1)[::-1]
     labels = [short[k] for k in fns] + ["sm_update (estimator)"]
     for j, (t, col, dy) in enumerate([("m4", MID, 0.18), ("m7", INK, -0.18)]):
         g = p[f"guard {t} -Os"]["per_call"]; s = p[f"sil {t} -Os"]["sm_update"]
         med = [g[k]["p50"] for k in fns] + [s["p50"]]; mx = [g[k]["max"] for k in fns] + [s["max"]]
         ax.barh(y + dy, mx, 0.34, color=LIGHT, edgecolor=col, lw=0.8)
-        ax.barh(y + dy, med, 0.34, color=col, label=f"{p[f'guard {t} -Os']['target'].split(' (')[0]}, -Os: median (bar), max (outline)")
+        ax.barh(y + dy, med, 0.34, color=col, label=f"{p[f'guard {t} -Os']['target'].split(' (')[0]} -Os: median bar / max outline")
     ax.set_yticks(y, labels, fontsize=9); ax.set_xscale("log")
-    ax.set_xlabel("instructions executed per call (QEMU, not cycles)"); ax.legend(fontsize=8, loc="lower right")
+    ax.set_xlabel("instructions executed per call (QEMU, not cycles)"); ax.legend(fontsize=7.5, loc="lower left", bbox_to_anchor=(0, 1.02), ncol=2, borderaxespad=0, handlelength=1.6, columnspacing=1.2)
     save(fig, fig_name)
 
 
@@ -373,7 +438,7 @@ def omc():
     n = [len(rr["tuner"]), len(rr["guarded"])]; sl = [sum(r["slipped"] for r in rr["tuner"]), sum(r["slipped"] for r in rr["guarded"])]
     a.bar(x, n, 0.55, color=LIGHT, label="runs"); a.bar(x, sl, 0.55, color=INK, label="slipped")
     for xx, nn, ss in zip(x, n, sl): a.text(xx, nn + 8, f"{ss} of {nn} slip", ha="center", fontsize=8.5)
-    a.set_xticks(x, ["tuner on a\nshort test list", "tuner +\nguard"]); a.set_ylabel("closed-loop runs, all sags at t_req")
+    a.set_xticks(x, ["tuner on a\nshort test list", "tuner +\nguard"]); a.set_ylabel("closed-loop runs, all sags")
     a.set_ylim(0, max(n) * 1.2); a.set_title("OpenModelica SMIB", fontsize=10); a.legend(fontsize=8, loc="upper right")
     a = ax[1]
     t = [r for r in S["rows"] if "error" not in r and r["cct"] > 1e-3]
@@ -393,9 +458,9 @@ def stack():
     fig, ax = plt.subplots(figsize=(7.4, 3.9)); ax.set_axis_off(); ax.set_xlim(0, 100); ax.set_ylim(0, 54)
 
     def box(x, y, w, h, title, sub, shade=False):
-        ax.add_patch(plt.Rectangle((x, y), w, h, fc="#eeeeee" if shade else "white", ec=INK, lw=1.2))
+        ax.add_patch(plt.Rectangle((x, y), w, h, fc="none", ec=INK, lw=1.2, hatch="////" if shade else None))
         ax.text(x + 1.4, y + h - 2.2, title, fontsize=9.5, weight="bold", va="top")
-        ax.text(x + 1.4, y + h - 6.4, sub, fontsize=7.6, va="top", color="#333333", linespacing=1.35)
+        ax.text(x + 1.4, y + h - 6.4, sub, fontsize=7.6, va="top", color=INK, linespacing=1.35)
 
     def arrow(x0, y0, x1, y1):
         ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.0, mutation_scale=9))
@@ -466,12 +531,12 @@ def f5():
     A = J("verify/cells3d.json", fig_name)
     ca = np.array(A["env_cell"], float) * 1000; xe = np.array(A["x_edges"], float); Hc = A["H"]
     fig, ax = plt.subplots(figsize=(6.8, 3.3))
-    shades = ["#cfcfcf", "#a8a8a8", "#8a8a8a", "#555555", "#111111"]
+    shades = ["-", "--", ":", "-."]
     ylab = [ca[-1, j, 0] for j in range(len(Hc) - 1)]
     for j in range(1, len(ylab)): ylab[j] = max(ylab[j], ylab[j - 1] + 3.4)
     for j in range(len(Hc) - 1):
         col = shades[min(j + (len(shades) - (len(Hc) - 1)), len(shades) - 1)]
-        ax.stairs(ca[:, j, 0], xe, color=col, lw=1.8, baseline=None)
+        ax.stairs(ca[:, j, 0], xe, color=INK, lw=1.8, linestyle=col, baseline=None)
         ax.text(xe[-1] * 1.01, ylab[j], f"H {Hc[j]:g} to {Hc[j + 1]:g} s", va="center", fontsize=8)
     ax.set_xlim(0, xe[-1] * 1.25)
     ticks = [10, 5, 3, 2, 1.5]
@@ -489,7 +554,7 @@ def f6():
     for i, x in enumerate(est):
         hi = x["hi_max"] if (x["hi_max"] is not None and x["hi_max"] > 0) else None
         ax.plot([i, i], [x["lo_min"], hi if hi else 40], color=LIGHT, lw=6, solid_capstyle="butt")
-        if hi is None: ax.text(i, 38, "unbounded", ha="center", va="top", fontsize=7, color="#444444", rotation=90)
+        if hi is None: ax.text(i, 38, "unbounded", ha="center", va="top", fontsize=7, color=INK, rotation=90)
         ax.plot([i - 0.25, i + 0.25], [x["exact"]] * 2, color=INK, lw=1.5)
         ax.plot([i, i], [x["hat_min"], x["hat_max"]], color=MID, lw=3, solid_capstyle="butt")
         ax.plot([i], [x["hat_min"]], "o", color=MID, ms=5, mec="white", mew=1)
