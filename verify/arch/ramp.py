@@ -120,7 +120,8 @@ if __name__ == "__main__":
     jobs = [(arch, xe[i], xe[i + 1], pe[p], pe[p + 1], H[h], H[h + 1])
             for i in range(len(xe) - 1) for p in range(len(pe) - 1) for h in range(len(H) - 1)]
     t0 = time.time()
-    with Pool(3) as pool:
+    import os
+    with Pool(int(os.environ.get("PROCS", "3"))) as pool:
         res = pool.map(task, jobs, chunksize=4)
     dmin = np.array([np.nan if r["dmin"] is None else r["dmin"] for r in res]).reshape(len(xe) - 1, len(pe) - 1, len(H) - 1)
     json.dump(dict(what=__doc__, arch=arch, rate=R, margin=MARGIN, dlist=DLIST, x_edges=xe, p_edges=pe, H=H,

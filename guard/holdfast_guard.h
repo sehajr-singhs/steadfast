@@ -115,4 +115,41 @@ typedef struct {
 
 hf_fleet_decision hf_guard_admit_fleet(const hf_proposal *p, float t_req, const hf_fleet_cfg *cfg);
 
+
+/* ---------------------------------------------------------------- per-architecture tables (EMT4, RESULT_EMT4.md)
+ * The tables above are proved for the generic phasor model (verify/model.py). hf_guard_admit_arch selects a table
+ * proved for a reduced-order model of a specific controller architecture (verify/arch/reduced.py, fitted and checked
+ * against EMT): the same certificate (verify/arch/cells_arch.py), cells over SCR x pre-fault power P0 x (H, D).
+ *   HF_ARCH_GENERIC   the generic tables (hf_guard_admit_range at p0 >= 1, the derating table below that)
+ *   HF_ARCH_DROOP_PI  P-f droop with a power filter, cascaded voltage / current PI, circular current-reference limit
+ *                     with conditional integration (the voltage-PI integrator freezes in limiting)
+ *   HF_ARCH_DVOC_VI   dVOC with a threshold virtual-impedance current limit
+ * H and D are the swing-equation equivalents (droop: mp = 1/D, power-filter corner D/(2H); dVOC: eta = w0/D, the
+ * same filter). Tables also carry an EMT ring-down screen: cells whose swing mode grew in EMT are set to 0. */
+#define HF_ARCH_GENERIC  0
+#define HF_ARCH_DROOP_PI 1
+#define HF_ARCH_DVOC_VI  2
+
+/* Fault ride-through certificate for architecture arch at pre-fault power p0 [pu] (0.2..1), every SCR in
+ * [scr_lo, scr_hi]. Rejected (proved = 0) for an unknown arch or outside the table. */
+hf_decision hf_guard_admit_arch(int arch, float scr_lo, float scr_hi, float p0, float H, float D, float t_req);
+
+/* Dispatch-ramp rule (a screen, not a proof; verify/arch/ramp.py). A setpoint ramp at rate r acts on these controllers
+ * as an extra setpoint of 2 H r / D while it lasts, so low damping cannot follow a ramp. Returns the smallest D for
+ * which the screen passed at target power p0, every SCR in [scr_lo, scr_hi] and this H, for ramps up to
+ * HF_RAMP_RATE_MAX pu/s; INFINITY if none passed or outside the table. HF_ARCH_GENERIC: returns the table's lowest D
+ * (no rule; the generic model has no power filter). */
+#define HF_RAMP_RATE_MAX 0.5f
+float hf_guard_ramp_dmin(int arch, float scr_lo, float scr_hi, float p0, float H);
+
+/* Both: fault certificate and, if ramp_pu_s > 0 (a setpoint ramp follows the switch), the ramp rule. A ramp faster
+ * than HF_RAMP_RATE_MAX is rejected for droop and dVOC. */
+hf_decision hf_guard_admit_arch_ramp(int arch, float scr_lo, float scr_hi, float p0, float H, float D, float t_req,
+                                     float ramp_pu_s);
+
+/* Certified power ceiling for an architecture (as hf_guard_derate). H > 0: only (H, D); H <= 0: any table cell, cheapest
+ * H first, then cheapest D (raised to the ramp rule's D if ramp_pu_s > 0 and still inside the cell). */
+hf_derate hf_guard_derate_arch(int arch, float scr_lo, float scr_hi, float p_req, float H, float D, float t_req,
+                               float ramp_pu_s);
+
 #endif

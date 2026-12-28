@@ -176,31 +176,46 @@ def kernel():
         lib = HERE / ("envkern.dll" if sys.platform == "win32" else "envkern.so")
         k = ctypes.CDLL(str(lib)); d, i, P = ctypes.c_double, ctypes.c_int, ctypes.POINTER(ctypes.c_double)
         k.box_cct_env.restype = d
-        k.box_cct_env.argtypes = [d] * 6 + [P, P, i, d, P, i, d, d, d, d, d, d, d]
+        k.box_cct_env.argtypes = [d] * 6 + [P, P, P, P, i, d, P, i, d, d, d, d, d, d, d]
         _K = k
     return _K
 
 
-def box(hl, hh, dml, dmh, pl, ph, flo, fhi, pot):
+BLK = 64                                   # must match envkern.c
+
+
+def blocks(flo, fhi):
+    """per-block min / max of the band tables (blocks of BLK intervals; the last partial block is never used whole)"""
+    n = len(flo) // BLK
+    return (np.ascontiguousarray(flo[:n * BLK].reshape(n, BLK).min(axis=1)),
+            np.ascontiguousarray(fhi[:n * BLK].reshape(n, BLK).max(axis=1)))
+
+
+def box(hl, hh, dml, dmh, pl, ph, flo, fhi, pot, blk=None):
     if pot is None:
         return 0.0
     P = ctypes.POINTER(ctypes.c_double)
-    return kernel().box_cct_env(hl, hh, dml, dmh, pl, ph, flo.ctypes.data_as(P), fhi.ctypes.data_as(P), NS - 1, DS_,
+    if blk is None:
+        blk = blocks(flo, fhi)
+    return kernel().box_cct_env(hl, hh, dml, dmh, pl, ph, flo.ctypes.data_as(P), fhi.ctypes.data_as(P),
+                                blk[0].ctypes.data_as(P), blk[1].ctypes.data_as(P), NS - 1, DS_,
                                 pot["G"].ctypes.data_as(P), pot["iu"], pot["u_lo"], pot["ds_lo"] - 2 * np.pi,
                                 pot["d0_lo"], pot["d0_hi"], DT, TMAX, rd.W0)
 
 
-def bab(hl, hh, dml, dmh, pl, ph, flo, fhi, pot, max_depth, depth=0, c=None):
+def bab(hl, hh, dml, dmh, pl, ph, flo, fhi, pot, max_depth, depth=0, c=None, blk=None):
+    if blk is None:
+        blk = blocks(flo, fhi)
     if c is None:
-        c = box(hl, hh, dml, dmh, pl, ph, flo, fhi, pot)
+        c = box(hl, hh, dml, dmh, pl, ph, flo, fhi, pot, blk)
     if depth >= max_depth or c >= TMAX - 1e-12:
         return c
     hm, dm = (hl + hh) / 2, (dml + dmh) / 2
     kids = [(a, b, e, f) for a, b in ((hl, hm), (hm, hh)) for e, f in ((dml, dm), (dm, dmh))]
-    vals = [box(*k, pl, ph, flo, fhi, pot) for k in kids]
+    vals = [box(*k, pl, ph, flo, fhi, pot, blk) for k in kids]
     if min(vals) <= c + 1e-12:
         return c
-    return max(c, min(bab(*k, pl, ph, flo, fhi, pot, max_depth, depth + 1, v) for k, v in zip(kids, vals)))
+    return max(c, min(bab(*k, pl, ph, flo, fhi, pot, max_depth, depth + 1, v, blk) for k, v in zip(kids, vals)))
 
 
 def task(args):
@@ -241,6 +256,9 @@ if __name__ == "__main__":
     depth = 2
     xe = x_edges(nsub)
     pcells = list(zip(P_EDGES[:-1], P_EDGES[1:]))
+    tag = ""
+    if len(sys.argv) > 4:                      # optional P0-cell slice "a:b" (to split a run over machines)
+        a_, b_ = map(int, sys.argv[4].split(":")); pcells = pcells[a_:b_]; tag = f"_p{a_}_{b_}"
     jobs = [(arch, xe[i], xe[i + 1], pl, ph, depth) for pl, ph in pcells for i in range(len(xe) - 1)]
     t0 = time.time()
     with Pool(procs) as pool:
@@ -251,9 +269,9 @@ if __name__ == "__main__":
                 print(f"{len(res)}/{len(jobs)} ({time.time() - t0:.0f}s)", flush=True)
     nx = len(xe) - 1
     cell = np.array([r[0] for r in res]).reshape(len(pcells), nx, len(H_) - 1, len(D_) - 1, len(VF_))
-    out = dict(arch=arch, x_edges=xe, scr_edges=[(1.0 / x if x > 0 else None) for x in xe], H=H_, D=D_, VF=VF_,
+    out = dict(arch=arch, p_cells=pcells, x_edges=xe, scr_edges=[(1.0 / x if x > 0 else None) for x in xe], H=H_, D=D_, VF=VF_,
                p_edges=P_EDGES, nsub=nsub, max_depth=depth, dt=DT, tmax=TMAX, ns=NS, nxs=NXS, nps=NPS, inflation=INFL,
                seconds=time.time() - t0, brackets=[r[1] for r in res], cell=cell.tolist(),
                env_cell=cell.min(axis=-1).tolist(), fit=(fit() if arch != "generic" else None))
-    json.dump(out, open(HERE / f"cells_{arch}.json", "w"))
-    print(f"wrote cells_{arch}.json in {out['seconds']:.0f}s")
+    json.dump(out, open(HERE / f"cells_{arch}{tag}.json", "w"))
+    print(f"wrote cells_{arch}{tag}.json in {out['seconds']:.0f}s")

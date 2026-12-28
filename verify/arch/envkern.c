@@ -13,13 +13,20 @@ static double dmax4(double a, double b, double c, double d) { double m = a; if (
 static double mn0(double x) { return x < 0 ? x : 0.0; }
 static double mx0(double x) { return x > 0 ? x : 0.0; }
 
-/* power band over angle interval [a, b]: intervals i with S_i = -pi + i ds, i = 0 .. ni-1 */
+/* power band over angle interval [a, b]: intervals i with S_i = -pi + i ds, i = 0 .. ni-1.
+ * Blocks of BLK intervals carry their own min / max (Blo, Bhi) so wide boxes cost O(width / BLK). */
+#define BLK 64
+static const double *g_Blo, *g_Bhi;
 static int P_env(const double *Flo, const double *Fhi, int ni, double ds_, double a, double b, double *lo, double *hi)
 {
     int i0 = (int)floor((a + M_PI) / ds_), i1 = (int)floor((b + M_PI) / ds_), i;
     double mn = INFINITY, mx = -INFINITY;
     if (i0 < 0 || i1 >= ni) return 0;
-    for (i = i0; i <= i1; i++) { if (Flo[i] < mn) mn = Flo[i]; if (Fhi[i] > mx) mx = Fhi[i]; }
+    i = i0;
+    while (i <= i1) {
+        if (i % BLK == 0 && i + BLK - 1 <= i1) { if (g_Blo[i / BLK] < mn) mn = g_Blo[i / BLK]; if (g_Bhi[i / BLK] > mx) mx = g_Bhi[i / BLK]; i += BLK; }
+        else { if (Flo[i] < mn) mn = Flo[i]; if (Fhi[i] > mx) mx = Fhi[i]; i++; }
+    }
     *lo = mn; *hi = mx;
     return 1;
 }
@@ -47,13 +54,14 @@ static double G_sup(const double *G, int iu, double ds_, double a, double b)
 }
 
 double box_cct_env(double hl, double hh, double dml, double dmh, double pl, double ph,
-                   const double *Flo, const double *Fhi, int ni, double ds_,
+                   const double *Flo, const double *Fhi, const double *Blo, const double *Bhi, int ni, double ds_,
                    const double *G, int iu, double u_lo, double low, double d0_lo, double d0_hi,
                    double DT, double TMAX, double W0)
 {
     double dl = d0_lo, dh = d0_hi, wl = 0.0, wh = 0.0, t = 0.0, fl[4], g[4];
     double Bdl, Bdh, Bwl, Bwh, nd0, nd1, nw0, nw1, pd, pw_, Wsup, w2;
     long step = 0; int it, ok;
+    g_Blo = Blo; g_Bhi = Bhi;
     while (t < TMAX - 1e-12) {
         if (!f_env(dl, dh, wl, wh, pl, ph, hl, hh, dml, dmh, Flo, Fhi, ni, ds_, W0, fl)) return t;
         Bdl = dl + mn0(DT * fl[0]); Bdh = dh + mx0(DT * fl[1]);

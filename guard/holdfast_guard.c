@@ -6,6 +6,7 @@
 #ifndef HF_GUARD_CORE_ONLY   /* the OpenIBR SIL build compiles only the core guard (it calls hf_guard_admit_snap) */
 #include "holdfast_phys_autogen.h"
 #include "holdfast_fleet_autogen.h"
+#include "holdfast_arch_autogen.h"
 #endif
 
 /* Point table HF_CCT[s][h][d] is certified at grid points (verify/envelope.py).
@@ -282,6 +283,145 @@ hf_fleet_decision hf_guard_admit_fleet(const hf_proposal *p, float t_req, const 
         for (b = 0; b < nd; b++)
             if (!HF_FLEET_CELL_OK[si][hj[a]][dk[b]]) ok = 0;
     if (ok) { out.admitted = 1; out.rule = HF_FLEET_OK_TABLE; }
+    return out;
+}
+
+/* ---------------------------------------------------------------- per-architecture tables (EMT4)
+ * HFA_CCT[a][p][x][j][k]: proved for every Xg in [HFA_X_EDGE[x], HFA_X_EDGE[x+1]], P0 in [HFA_P_EDGE[p], HFA_P_EDGE[p+1]],
+ * (H, D) in cell (j, k), architecture a (0 = droop, 1 = dVOC), min over the sag depths. Cells are closed: a P0 on a
+ * shared edge may use the larger of the two cells, an Xg interval takes the minimum over the overlapping cells.
+ * HFA_DMIN[a][x][p][j]: ramp screen, smallest passing D (1e30 = none), Xg edges HFA_RX_EDGE. */
+static int arch_index(int arch) { return arch == HF_ARCH_DROOP_PI ? 0 : (arch == HF_ARCH_DVOC_VI ? 1 : -1); }
+
+static float arch_cover(int a, int pc, float xl, float xh, const int *hj, int nh, const int *dk, int nd)
+{
+    return cover(HFA_CCT[a][pc], HFA_X_EDGE, HFA_N_X, xl, xh, hj, nh, dk, nd);
+}
+
+/* generic: proved value at p0 from the P0 table (largest over the P0 cells containing p0); -1 outside */
+static float generic_p(float xl, float xh, float p0, const int *hj, int nh, const int *dk, int nd)
+{
+    int pc; float v, best = -1.0f;
+    for (pc = 0; pc < HF3_N_P; pc++)
+        if (p0 >= HF3_P_EDGE[pc] && p0 <= HF3_P_EDGE[pc + 1]) {
+            v = cover(HF3_CCT_P[pc], HF3_XP_EDGE, HF3_N_XP, xl, xh, hj, nh, dk, nd);
+            if (v > best) best = v;
+        }
+    return best;
+}
+
+hf_decision hf_guard_admit_arch(int arch, float scr_lo, float scr_hi, float p0, float H, float D, float t_req)
+{
+    hf_decision out = {0, 0.0f, 0};
+    int a = arch_index(arch), hj[2], dk[2], nh, nd, pc;
+    float xl, xh, v, best = -1.0f;
+    if (arch == HF_ARCH_GENERIC && p0 >= 1.0f) return hf_guard_admit_range(scr_lo, scr_hi, H, D, t_req);
+    if (a < 0 && arch != HF_ARCH_GENERIC) return out;
+    if (!scr_to_x(scr_lo, scr_hi, &xl, &xh)) return out;
+    if (H < HF_H_GRID[0] || H > HF_H_GRID[HF_N_H - 1] || D < HF_D_GRID[0] || D > HF_D_GRID[HF_N_D - 1]) return out;
+    nh = cells_containing(HF_H_GRID, HF_N_H, H, hj);
+    nd = cells_containing(HF_D_GRID, HF_N_D, D, dk);
+    if (a < 0) best = generic_p(xl, xh, p0, hj, nh, dk, nd);
+    else
+        for (pc = 0; pc < HFA_N_P; pc++)
+            if (p0 >= HFA_P_EDGE[pc] && p0 <= HFA_P_EDGE[pc + 1]) {
+                v = arch_cover(a, pc, xl, xh, hj, nh, dk, nd);
+                if (v < 0.0f) return out;
+                if (v > best) best = v;
+            }
+    if (best < 0.0f) return out;
+    out.cct_lb = best; out.proved = 1; out.admitted = (best >= t_req);
+    return out;
+}
+
+float hf_guard_ramp_dmin(int arch, float scr_lo, float scr_hi, float p0, float H)
+{
+    int a = arch_index(arch), x, p, j, any;
+    float xl, xh, worst = 0.0f, cellbest, v;
+    if (arch == HF_ARCH_GENERIC) return HF_D_GRID[0];
+    if (a < 0 || !scr_to_x(scr_lo, scr_hi, &xl, &xh)) return INFINITY;
+    if (H < HF_H_GRID[0] || H > HF_H_GRID[HF_N_H - 1]) return INFINITY;
+    if (!(xl >= HFA_RX_EDGE[0]) || !(xh <= HFA_RX_EDGE[HFA_RN_X])) return INFINITY;
+    any = 0;
+    for (x = 0; x < HFA_RN_X; x++) {
+        int touches = (xl == xh) ? (xl >= HFA_RX_EDGE[x] && xl <= HFA_RX_EDGE[x + 1])
+                                 : (HFA_RX_EDGE[x] < xh && HFA_RX_EDGE[x + 1] > xl);
+        if (!touches) continue;
+        /* a point on a shared edge belongs to every cell that contains it, so the smallest value over those is valid;
+         * over an interval every Xg cell it overlaps must pass, so the largest */
+        cellbest = INFINITY;
+        for (p = 0; p < HFA_N_P; p++) {
+            if (!(p0 >= HFA_P_EDGE[p] && p0 <= HFA_P_EDGE[p + 1])) continue;
+            for (j = 0; j < HF_NC_H; j++) {
+                if (!(H >= HF_H_GRID[j] && H <= HF_H_GRID[j + 1])) continue;
+                v = HFA_DMIN[a][x][p][j];
+                if (v < cellbest) cellbest = v;
+            }
+        }
+        if (xl == xh) { if (!any || cellbest < worst) worst = cellbest; }
+        else if (cellbest > worst) worst = cellbest;
+        any = 1;
+    }
+    if (!any || worst >= 1e29f) return INFINITY;
+    return worst;
+}
+
+hf_decision hf_guard_admit_arch_ramp(int arch, float scr_lo, float scr_hi, float p0, float H, float D, float t_req,
+                                     float ramp_pu_s)
+{
+    hf_decision d = hf_guard_admit_arch(arch, scr_lo, scr_hi, p0, H, D, t_req);
+    if (ramp_pu_s > 0.0f && arch != HF_ARCH_GENERIC) {
+        if (ramp_pu_s > HF_RAMP_RATE_MAX || !(D >= hf_guard_ramp_dmin(arch, scr_lo, scr_hi, p0, H))) d.admitted = 0;
+    }
+    return d;
+}
+
+hf_derate hf_guard_derate_arch(int arch, float scr_lo, float scr_hi, float p_req, float H, float D, float t_req,
+                               float ramp_pu_s)
+{
+    hf_derate out = {0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    int a = arch_index(arch), pc, j, k, hj[1], dk[1], npc;
+    const float *pe;
+    float xl, xh, v, plo, phi, dm, Dk;
+    if (arch == HF_ARCH_GENERIC) return hf_guard_derate(scr_lo, scr_hi, p_req, H, D, t_req);
+    if (a < 0 || !scr_to_x(scr_lo, scr_hi, &xl, &xh)) return out;
+    pe = HFA_P_EDGE; npc = HFA_N_P;
+    if (!(p_req >= pe[0])) return out;
+    for (pc = npc - 1; pc >= 0; pc--) {
+        if (pe[pc] > p_req) continue;
+        plo = pe[pc]; phi = (p_req < pe[pc + 1]) ? p_req : pe[pc + 1];
+        if (H > 0.0f) {
+            int hh[2], dd[2], nh, nd;
+            if (H < HF_H_GRID[0] || H > HF_H_GRID[HF_N_H - 1] || D < HF_D_GRID[0] || D > HF_D_GRID[HF_N_D - 1]) return out;
+            nh = cells_containing(HF_H_GRID, HF_N_H, H, hh);
+            nd = cells_containing(HF_D_GRID, HF_N_D, D, dd);
+            v = arch_cover(a, pc, xl, xh, hh, nh, dd, nd);
+            if (v < 0.0f) return out;
+            if (ramp_pu_s > 0.0f && (ramp_pu_s > HF_RAMP_RATE_MAX || !(D >= hf_guard_ramp_dmin(arch, scr_lo, scr_hi, phi, H))))
+                continue;
+            if (v >= t_req) { out.H = H; out.D = D; out.cct_lb = v; goto found; }
+        } else {
+            for (j = 0; j < HF_NC_H; j++)
+                for (k = 0; k < HF_NC_D; k++) {
+                    hj[0] = j; dk[0] = k;
+                    v = arch_cover(a, pc, xl, xh, hj, 1, dk, 1);
+                    if (v < 0.0f) return out;
+                    if (!(v >= t_req)) continue;
+                    Dk = HF_D_GRID[k];
+                    if (ramp_pu_s > 0.0f) {
+                        if (ramp_pu_s > HF_RAMP_RATE_MAX) return out;
+                        dm = hf_guard_ramp_dmin(arch, scr_lo, scr_hi, phi, HF_H_GRID[j]);
+                        if (dm > Dk) Dk = dm;
+                        if (!(Dk <= HF_D_GRID[k + 1])) continue;
+                        /* the ramp value is for target power phi; the cell value holds for every P0 in [plo, phi] */
+                    }
+                    out.H = HF_H_GRID[j]; out.D = Dk; out.cct_lb = v; goto found;
+                }
+        }
+    }
+    return out;
+found:
+    out.proved = 1; out.p_cell_lo = plo; out.p_max = phi;
     return out;
 }
 #endif /* HF_GUARD_CORE_ONLY */

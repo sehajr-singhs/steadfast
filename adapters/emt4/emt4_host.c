@@ -88,8 +88,11 @@ static int tuner(double scr_hat, float t)
     return NCAND - 1;
 }
 #else
+/* EMT4: EMT_GUARD = arch (default): the per-architecture tables and the ramp rule; generic: the EMT3 behaviour */
+static int g_arch = HF_ARCH_DROOP_PI, g_use_arch = 1; static float g_ramp = 0.5f;
 static hf_decision guard_iv(double lo, double hi, float H, float D, float t)
 {
+    if (g_use_arch) return hf_guard_admit_arch_ramp(g_arch, (float)lo, hi > 1e6 ? INFINITY : (float)hi, 1.0f, H, D, t, g_ramp);
     return hf_guard_admit_range((float)lo, hi > 1e6 ? INFINITY : (float)hi, H, D, t);
 }
 static int tuner(double scr_hat, float t)
@@ -104,6 +107,7 @@ static double proved_time(double lo, double hi, double P, float H, float D)
 {
     double a = 0.0, b = 0.3; int it;
     float fhi = hi > 1e6 ? INFINITY : (float)hi;
+    if (g_use_arch) { hf_decision d = hf_guard_admit_arch(g_arch, (float)lo, fhi, (float)P, H, D, 0.0f); return d.proved ? d.cct_lb : -1.0; }
     if (P >= 0.999) return guard_iv(lo, hi, H, D, 0.0f).proved ? guard_iv(lo, hi, H, D, 0.0f).cct_lb : -1.0;
     for (it = 0; it < 30; it++) {
         double m = 0.5 * (a + b);
@@ -146,6 +150,11 @@ int main(void)
     droop_t dr; dvoc_t dv;
 #endif
     int use_est = !(pol_fixed || pol_static);
+#ifndef ARCH_OPENIBR
+    g_arch = is_dvoc ? HF_ARCH_DVOC_VI : HF_ARCH_DROOP_PI;
+    g_use_arch = strcmp(env_s("EMT_GUARD", "arch"), "generic") != 0;
+    g_ramp = env_d("EMT_PCOMM", 0.5) < 0.999 ? 0.5f : 0.0f;    /* a setpoint ramp follows the commit unless commissioned at 1 pu */
+#endif
     int dith = (int)env_d("EMT_DITHER", use_est);   /* EMT4: dither can be forced on or off for any policy */
     double t_clr, Tend, tpost = env_d("EMT_TPOST", 3.0);
     plant_t pl;
@@ -159,6 +168,8 @@ int main(void)
     double fmin = 1e9, fmax = -1e9, dfmax = 0.0, t_last_out = -1.0, ipk = 0.0, edef = 0.0, ppre_s = 0.0; long ppre_n = 0;
     double sat_time = 0.0, vmin_pcc = 1e9; int diverged = 0, switched = 0;
     double t_sw = env_d("EMT_TSW", T0 - 1.0), pa_min = 1e9, pa_max = -1e9;
+    /* EMT4 ramp check: hold P at EMT_PHOLD until EMT_THOLD, then ramp to the target at EMT_RATE pu/s (default 0.5) */
+    double P_hold = env_d("EMT_PHOLD", 0.0), t_hold_end = env_d("EMT_THOLD", 0.0), env_rate = env_d("EMT_RATE", 0.5);
     double pr_slip = env_d("EMT_PROBE_SLIP", 0.0), pr_t0 = env_d("EMT_PROBE_T0", 1e9), pr_t1 = env_d("EMT_PROBE_T1", 1e9);
     /* decision */
     int committed = 0, k_prop = -1, nocert = 0, hold_until_ok = 0, sup_count = 0; double hold_t = 0;
@@ -277,7 +288,8 @@ int main(void)
                     if (found >= 0) { cand(found, &H, &D); H_used = H; D_used = D; P_target = 1.0; path = found == kt ? "admitted" : "stepped"; dused = guard_iv(lo, hi, H, D, treq); }
                     else {
 #ifndef ARCH_OPENIBR
-                        hf_derate r = hf_guard_derate((float)lo, hi > 1e6 ? INFINITY : (float)hi, 1.0f, 0.0f, 0.0f, treq);
+                        hf_derate r = g_use_arch ? hf_guard_derate_arch(g_arch, (float)lo, hi > 1e6 ? INFINITY : (float)hi, 1.0f, 0.0f, 0.0f, treq, g_ramp)
+                                                 : hf_guard_derate((float)lo, hi > 1e6 ? INFINITY : (float)hi, 1.0f, 0.0f, 0.0f, treq);
                         if (r.proved && (pol_oracle || est.bound_ready)) { H_used = r.H; D_used = r.D; P_target = r.p_max; path = "derate"; dused.admitted = 1; dused.proved = 1; dused.cct_lb = r.cct_lb; }
                         else
 #endif
@@ -313,7 +325,8 @@ int main(void)
         if (n % CSUB == 0) {
             double Ts = CSUB * DTP, q = (dith && t > t_dither) ? qd * sin(2.0 * M_PI * fd * t) : 0.0;
             /* dispatch: ramp to the target at 0.5 pu/s from t = 0.1 s */
-            if (t > 0.1) { double st = 0.5 * Ts; if (P_cmd < P_target - st) P_cmd += st; else if (P_cmd > P_target + st) P_cmd -= st; else P_cmd = P_target; }
+            if (t > 0.1) { double st = env_rate * Ts, tgt = (t < t_hold_end) ? P_hold : P_target;
+                if (P_cmd < tgt - st) P_cmd += st; else if (P_cmd > tgt + st) P_cmd -= st; else P_cmd = tgt; }
 #ifdef ARCH_OPENIBR
             {
                 double vin[3], iin[3], vbr[3];
@@ -383,8 +396,13 @@ int main(void)
         int nonfinite = !(fabs(ang) < 1e12) || diverged;
         double tset = t_last_out < 0 ? 0.0 : t_last_out - t_clr;
         if (nonfinite) { slipped = 1; settled = 0; }
-        printf("{\"arch\": \"%s\", \"policy\": \"%s\", \"ev\": \"%s\", \"SCR\": %g, \"scr_exact\": %.5f, \"Rg\": %g, \"VF\": %g, \"TF\": %g, \"GAP\": %g, \"RF\": %g, "
+        printf("{\"guard_tables\": \"%s\", \"arch\": \"%s\", \"policy\": \"%s\", \"ev\": \"%s\", \"SCR\": %g, \"scr_exact\": %.5f, \"Rg\": %g, \"VF\": %g, \"TF\": %g, \"GAP\": %g, \"RF\": %g, "
                "\"jump_deg\": %g, \"rocof\": %g, \"df\": %g, \"T0\": %g, \"t_clr\": %g, \"t_req\": %g, \"seed\": %g, ",
+#ifdef ARCH_OPENIBR
+               "openibr_sil",
+#else
+               g_use_arch ? "arch" : "generic",
+#endif
                arch, policy, ev, scr, scr_exact, Rg, VF, TF, GAP, RF, JUMP * 180 / M_PI, ROCOF, DF, T0, t_clr, (double)treq, env_d("EMT_SEED", 1.0));
         printf("\"est\": {\"scr_hat\": %.5f, \"scr_lo\": %.5f, \"scr_hi\": %.5f, \"cov_n\": %ld, \"cov_in\": %ld}, ", scr_hat_c, lo_c, hi_c > 1e6 ? -1.0 : hi_c, cov_n, cov_in);
         printf("\"decision\": {\"path\": \"%s\", \"k_prop\": %d, \"prop_admitted\": %d, \"prop_cct_lb\": %g, \"H\": %g, \"D\": %g, \"P\": %g, \"no_cert\": %d, "
