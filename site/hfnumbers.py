@@ -583,6 +583,20 @@ def _site6(b):
         cmp_ = {k: v for k, v in I.items() if "records" in v}
         p("pilRuns", len(cmp_), s)
         p("pilIdent", sum(v["identical"] for v in cmp_.values()), s)
+        sil = {k: v for k, v in cmp_.items() if k.startswith("sil ")}; rep = {k: v for k, v in cmp_.items() if k.startswith("repo ")}
+        gid = lambda v: v["identical"] or bool(v["detail"] and v["detail"]["guard_identical"])
+        p("pilGuardPairs", len(cmp_), s); p("pilGuardIdent", sum(gid(v) for v in cmp_.values()), s)
+        p("pilSilPairs", len(sil), s); p("pilEstIdent", sum(v["identical"] for v in sil.values()), s)
+        p("pilRepoIdent", sum(v["identical"] for v in rep.values()), s); p("pilRepoPairs", len(rep), s)
+        det = [v["detail"] for v in sil.values() if v["detail"]]
+        if det:
+            p("pilEstIntSame", sum(d["est_int_outputs_identical"] for d in det), s); p("pilEstDiffPairs", len(det), s)
+            p("pilEstMaxRel", f"{max(max(d['est_max_rel_diff']) for d in det):.0e}".replace("e-0", "e-"), s)
+            p("pilEstFirstS", f"{min(d['est_first_diff']['seconds_into_run'] for d in det):.1f}", s)
+            p("pilEstDiffPct", f"{100 * max(d['est_samples_differing'] / d['est_samples'] for d in det):.0f}", s)
+        L = R["libm_check"]
+        p("pilLibmN", comma(L["n"]), s); p("pilLibmSin", L["sin"], s); p("pilLibmCos", L["cos"], s)
+        p("pilLibmExp", L["exp"], s); p("pilLibmLog", L["log"], s)
         p("pilSilRec", comma(I["sil m4 -Os"]["records"]), s); p("pilRepoRec", comma(I["repo m4 -Os"]["records"]), s)
         p("pilEstSamples", comma(R["inputs"]["sil_records"]["estimator_samples"]), s)
         p("pilSilGuard", R["inputs"]["sil_records"]["guard_calls"], s)

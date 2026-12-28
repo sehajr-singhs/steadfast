@@ -56,6 +56,9 @@ certified setting exists there, which is the honest answer (that site needs powe
   (H, D) inside the table is covered by a proof at a grid SCR. SCR between grid values used to be snapped down to the
   next grid value with `proved = 0`, because CCT is not monotone in SCR (worst step down 0.004 s). It is now proved by
   the 3-D cells (see the P1 section below); the old behaviour is kept as `hf_guard_admit_snap`.
+- No hardware yet. The processor-in-the-loop runs the guard and the set-membership estimator on an emulated
+  Cortex-M4F and Cortex-M7 under QEMU (`RESULT_PIL.md`), fed recorded SIL and EMT inputs; QEMU is not cycle-accurate,
+  so it gives bit identity and instruction counts, not timing. A hardware test is planned.
 - The benchmark's adaptive policy is a rule; the learned policy is in `learn/` (see below).
 - The guard takes an SCR interval and requires every SCR in it to be covered. The proof only holds if the interval
   really contains the true SCR. The set-membership estimator (`adapters/openibr/sil/sil_est_sm.c`, RESULT_EST.md) gives
@@ -289,3 +292,6 @@ python run_emt3.py closed && python run_emt3.py closed_pcomm1 && python make_res
 
 Numbers, tables and what did not work: `RESULT_VLOOP2.md`.
 <!-- /VLOOP2 -->
+
+<!-- PIL -->
+<!-- /PIL -->

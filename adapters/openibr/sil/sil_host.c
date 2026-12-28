@@ -20,6 +20,9 @@
  * two tones, SIL_QDITHER (default 0.02 pu each) at SIL_FDITHER and SIL_FDITHER2 (default 4 and 7 Hz), and
  * SIL_SM_T (window, 2 s), SIL_SM_DZ (model error, 0.02), SIL_SM_EMAX (1.2 pu), SIL_SM_P (1e-9 per equation).
  * SIL_FSV / SIL_FSI: ADC full scale (default 1.5 / 2.5 pu peak, unchanged).
+ * SIL_PILLOG (path): record every guard call's inputs and, with SIL_EST=sm, the estimator's configuration and every
+ * sample it is fed, as little-endian binary records (adapters/pil/pil_harness.c replays them on x86 and on an emulated
+ * Cortex-M). Off by default; it changes nothing else.
  */
 #define _USE_MATH_DEFINES
 #include <windows.h>
@@ -105,6 +108,14 @@ static inline unsigned long long tsc(void) { _mm_lfence(); { unsigned long long 
 static LARGE_INTEGER qf;
 static inline unsigned long long qpc(void) { LARGE_INTEGER x; QueryPerformanceCounter(&x); return (unsigned long long)x.QuadPart; }
 
+/* ---------- processor-in-the-loop input log (SIL_PILLOG) ---------- */
+static FILE *pil_log = NULL;
+static void pil_rec(unsigned tag, const void *body, size_t n)
+{
+    if (!pil_log) return;
+    fwrite(&tag, 4, 1, pil_log); fwrite(body, 1, n, pil_log);
+}
+
 /* ---------- guard wrappers ---------- */
 static long n_guard_calls = 0;
 static int time_calls = 1;   /* SIL_TIME_CALLS=0: no per-call timers, so the step timing has no instrumentation inside */
@@ -112,6 +123,7 @@ static hf_decision guard_call(float scr, float H, float D, float treq)
 {
     hf_proposal p; hf_decision d; unsigned long long t0, t1, c0, c1;
     p.scr_est = scr; p.scr_rel_err = 0.0f; p.H = H; p.D = D;
+    if (pil_log) { float g[4]; g[0] = scr; g[1] = H; g[2] = D; g[3] = treq; pil_rec(3u, g, sizeof(g)); }
     if (!time_calls) { n_guard_calls++; return hf_guard_admit_snap(&p, treq); }
     t0 = qpc();
     c0 = tsc();
@@ -256,6 +268,16 @@ int main(void)
         memset(&dg, 0, sizeof(dg));
         dg.have_truth = 1; dg.R = zr_true; dg.X = zx_true;
     }
+    if (getenv("SIL_PILLOG")) {
+        pil_log = fopen(getenv("SIL_PILLOG"), "wb");
+        if (use_sm) {   /* sm_init arguments, then the diagnostic truth */
+            double c[13]; int b = bits;
+            c[0] = DT_SUP; c[1] = env_d("SIL_SM_T", 2.0); c[2] = fd; c[3] = fd2; c[4] = sv; c[5] = si; c[6] = FSV; c[7] = FSI;
+            c[8] = env_d("SIL_SM_EMAX", 1.2); c[9] = env_d("SIL_SM_DZ", 0.02); c[10] = env_d("SIL_SM_P", 1e-9);
+            c[11] = zr_true; c[12] = zx_true;
+            pil_rec(1u, &b, 4); fwrite(c, sizeof(double), 13, pil_log);
+        }
+    }
     est.frame_nominal = (int)env_d("SIL_FRAME_NOMINAL", 0);
     time_calls = (int)env_d("SIL_TIME_CALLS", 1);
     if (env_d("SIL_RT", 0) > 0.5) {   /* timing runs: high priority, one core */
@@ -316,6 +338,7 @@ int main(void)
             if (use_sm) {
                 unsigned long long c0 = 0, c1 = 0;
                 if (time_calls) c0 = tsc();
+                if (pil_log) { int ok = pwm && t >= t_est0; pil_rec(2u, vmeas, 3 * sizeof(double)); fwrite(imeas, sizeof(double), 3, pil_log); fwrite(&ok, 4, 1, pil_log); }
                 sm_update(&sm, vmeas, imeas, pwm && t >= t_est0, &dg);
                 if (time_calls) { c1 = tsc(); th_add(&T_sm_cyc, c1 - c0); }
                 est.vmag = sm.vmag;
@@ -447,6 +470,7 @@ int main(void)
     wall1 = qpc();
     tsc_end = tsc();
     if (tr) fclose(tr);
+    if (pil_log) fclose(pil_log);
 
     {
         double tick_ns = 1e9 / (double)qf.QuadPart;
