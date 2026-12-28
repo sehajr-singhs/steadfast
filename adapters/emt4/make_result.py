@@ -30,15 +30,26 @@ def sound4(arch, d):
     return out
 
 
-def ramp4(d):
+def ramp4(d, arch):
+    import ctypes
+    class Dec(ctypes.Structure):
+        _fields_ = [("admitted", ctypes.c_int), ("cct_lb", ctypes.c_float), ("proved", ctypes.c_int)]
+    lib = ctypes.CDLL(str(HERE / "build" / "hfg.dll")); g = lib.hf_guard_admit_arch
+    g.restype = Dec; g.argtypes = [ctypes.c_int] + [ctypes.c_float] * 6
+    aid = 1 if arch == "droop" else 2
     rs = d["runs"]
+    for r in rs:
+        c = r["cfg"]
+        r["fault_cert"] = float(g(aid, r["scr_exact"], r["scr_exact"], c["p"], c["h"], c["d"], 0.0).cct_lb)
     out = {}
-    for lab, sel in (("rule admits", lambda r: r["rule_admits"]), ("rule rejects", lambda r: not r["rule_admits"])):
+    for lab, sel in (("rule admits", lambda r: r["rule_admits"]), ("rule rejects", lambda r: not r["rule_admits"]),
+                     ("rule admits and fault table > 0", lambda r: r["rule_admits"] and r["fault_cert"] > 0)):
         x = [r for r in rs if sel(r)]
         out[lab] = dict(runs=len(x), prefault_slip=sum(r["emt"]["prefault_slip"] or r["emt"]["slipped"] for r in x))
     lowd = [r for r in rs if r["cfg"]["d"] <= 7.0]
     out["D <= 7 (any rule)"] = dict(runs=len(lowd), prefault_slip=sum(r["emt"]["prefault_slip"] or r["emt"]["slipped"] for r in lowd))
-    out["admitted_slips"] = [dict(SCR=r["cfg"]["scr"], P=r["cfg"]["p"], H=r["cfg"]["h"], D=r["cfg"]["d"], dmin=r["ramp_dmin"])
+    out["admitted_slips"] = [dict(SCR=r["cfg"]["scr"], P=r["cfg"]["p"], H=r["cfg"]["h"], D=r["cfg"]["d"], dmin=r["ramp_dmin"],
+                                  fault_cert=r["fault_cert"])
                              for r in rs if r["rule_admits"] and (r["emt"]["prefault_slip"] or r["emt"]["slipped"])]
     return out
 
@@ -74,7 +85,7 @@ def main():
         s = load(f"emt4_sound_{a}.json"); c = load(f"emt4_closed_{a}.json"); r = load(f"emt4_ramp_{a}.json")
         if s: S["sound"][a] = sound4(a, s)
         if c: S["closed"][a] = m3.closed_summary(a, c)
-        if r: S["ramp"][a] = ramp4(r)
+        if r: S["ramp"][a] = ramp4(r, a)
         S["coverage"][a] = coverage(i)
         S["emt3"][a] = dict(sound=e3["sound"][a], closed=e3["closed"][a]["policies"])
     S["emt3"]["openibr"] = dict(sound=e3["sound"]["openibr"], closed=e3["closed"]["openibr"]["policies"])
@@ -159,16 +170,17 @@ def write(S):
     L.append("### T4. Dispatch-ramp rule in EMT (`emt4_ramp_<arch>.json`)\n")
     L.append("P held at 0.5 pu with (8, 40), then (H, D) switched in and a 0.5 pu/s ramp to P = 0.6, 0.8 or 1.0; no fault. "
              "5 SCRs x 3 P x 5 H x 7 D = 525 runs per architecture. Rule = hf_guard_ramp_dmin at the exact SCR.\n")
-    L.append("| architecture | rule admits: runs, slips | rule rejects: runs, slips | D <= 7: runs, slips |"); L.append("|---|---|---|---|")
+    L.append("| architecture | rule admits: runs, slips | rule rejects: runs, slips | rule admits and the fault table proves > 0 there: runs, slips | D <= 7: runs, slips |"); L.append("|---|---|---|---|---|")
     for a in ARCHS:
         if a not in S["ramp"]: continue
         r = S["ramp"][a]
         L.append(f"| {NAME[a]} | {r['rule admits']['runs']}, {r['rule admits']['prefault_slip']} | {r['rule rejects']['runs']}, {r['rule rejects']['prefault_slip']} | "
+                 f"{r['rule admits and fault table > 0']['runs']}, {r['rule admits and fault table > 0']['prefault_slip']} | "
                  f"{r['D <= 7 (any rule)']['runs']}, {r['D <= 7 (any rule)']['prefault_slip']} |")
     for a in ARCHS:
         if a in S["ramp"] and S["ramp"][a]["admitted_slips"]:
             L.append(f"\n{NAME[a]}: admitted by the rule and slipped: " + "; ".join(
-                f"SCR {x['SCR']}, P {x['P']}, H {x['H']}, D {x['D']} (D_min {x['dmin']:g})" for x in S["ramp"][a]["admitted_slips"]))
+                f"SCR {x['SCR']}, P {x['P']}, H {x['H']}, D {x['D']} (D_min {x['dmin']:g}, fault table {x['fault_cert']:g} s)" for x in S["ramp"][a]["admitted_slips"]))
 
     L.append("\n### T5. What the per-architecture tables prove (`guard/holdfast_arch_autogen.h`)\n")
     L.append("Highest P0 cell top for which some (H, D) cell is proved for 40 ms / 150 ms over the whole SCR band, and the best proved time in the top P0 cell (0.95 to 1.0).\n")
