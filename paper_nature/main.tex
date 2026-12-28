@@ -1,0 +1,220 @@
+% Steadfast paper draft in a Nature Energy-like single-column layout.
+% Result values are imported from the existing generated macros.
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{171717}
+\definecolor{muted}{HTML}{5E5E5E}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{5pt}
+\titlespacing*{\subsection}{0pt}{12pt}{3pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\graphicspath{{figs/}}
+
+\input{gen/numbers.tex}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Provable fault ride-through for grid-forming inverters in an open-source supervisory control stack}\\[9pt]
+{\large Sehaj Randhir Singh}\\[4pt]
+{\small Queens High School for the Sciences at York College, New York}\\[2pt]
+{\small in research collaboration with, and advised by, Dr. Ulrich Munz and the Advanced Control and Optimization group, Siemens Technology, Princeton}
+\end{center}
+
+\begin{abstract}
+Grid-forming inverters will be asked to support power systems with less synchronous inertia and with faster, more variable demand. This paper presents Steadfast, a research prototype that places a runtime guard between adaptive tuning and a grid-forming controller. An offline energy certificate encloses whole boxes of grid strength, inertia, damping and pre-fault power; its result is exported as a C99 table. A set-membership estimator supplies an interval of grid strength, a tuner proposes settings, and the guard admits only proposals certified for every value in that interval, or returns a power ceiling. In the existing results, the compiled guard had no slips in \hfsndFaults{} soundness faults and the independent recheck had no slips in \hfrecheckFaults{} faults. In the OpenIBR virtual HIL loop, all \hfsilRide{} of \hfsilRuns{} runs rode through, with no false certification; the set-membership estimator found a certified setting in \hfsmFound{} of \hfsmN{} runs. Per-architecture EMT tables had no slips in \hfeFourDropSndN{} droop points or \hfeFourDvcSndN{} dVOC points. These are phasor-model proofs with EMT validation and an emulated microcontroller, not hardware evidence.
+\end{abstract}
+
+\section{The problem: adaptive grid-forming control needs a boundary}
+
+The energy transition is changing the disturbance seen by grid-forming inverters. Solar plants, batteries and other converter-connected resources replace some of the electromechanical inertia that once came from synchronous machines. At the same time, large converter-fed industrial loads and AI data centres can change their demand and power-electronic interaction on control timescales. A grid-forming inverter must therefore do more than follow a fixed operating point. It must hold synchronism, limit current and recover after a fault while its controller settings remain appropriate for the grid that is actually present.
+
+The difficulty is not only the controller. It is the approval boundary around the controller. A conventional study chooses a finite list of fault depths, grid strengths and controller settings. Passing that list establishes evidence for those cases, but it does not establish a safe answer between list entries. A tuning rule can be fitted to the list and can still fail at a deeper sag, a weaker tie or the onset of current limiting. A rule that changes inertia $H$ and damping $D$ with the measured grid strength makes this problem more acute: the proposed setting is different at every site, so the study has to cover a family of settings rather than one approved point.
+
+The existing benchmark makes the gap visible. It spans \hfbenchSites{} sites and asks for \hfbenchTreqMs\,ms of ride-through over the three sag depths in the generated benchmark. One fixed setting fails at \hfbenchFixedFails{} site. A test-list rule tuned using the shallow sag fails at \hfbenchListFails{} sites on deeper sags. The same rule behind the Steadfast guard has \hfbenchGuardFails{} failures. At SCR \hfbenchGuardNoneScr{}, the guard reports that no certified rated-power setting exists. That result is intentionally not hidden by choosing a more aggressive proposal: the safe response is to derate or change mode.
+
+The purpose of Steadfast is to make this boundary explicit. The tuner may be a rule or a learned policy, but it is not trusted. The guard accepts a setting only when an offline certificate covers the complete interval supplied by the estimator and the requested ride-through time. This changes the meaning of an adaptive proposal. It is no longer a claim that a point looked good in a selected test list. It is a query against a table whose entries are backed by a proof for a box of uncertainty.
+
+\section{The stack: offline proof, generated guard and runtime loop}
+
+Steadfast separates design-time reasoning from runtime action. The offline stage builds interval certificates for the inverter model, fault family and controller architecture. The resulting clearing-time and power tables are compiled into a small C99 guard. At runtime, measurements at the point of common coupling feed an SCR estimator. The estimator returns an interval, rather than a single optimistic point. A tuner proposes $(H,D)$ and, when required, a pre-fault power level. The guard checks the proposal over every SCR in the interval. It either admits the setting, selects a more conservative setting, or returns a certified power ceiling.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.93\linewidth]{fig_stack.pdf}
+\caption{\textbf{The Steadfast stack.} The design boundary keeps the proof and the runtime decision separate. The guard is the only path from an estimator and tuner proposal to controller settings; the inner current and voltage control remains unchanged.}
+\label{fig:stack}
+\end{figure}
+
+The design figure shows the important containment relation. Proofs cover a model and produce tables. The guard consumes only table lookups and interval comparisons. The estimator and tuner can be replaced, but a replacement cannot bypass the guard. If no setting meets the requested ride-through time at rated power, the guard can return a power ceiling rather than silently admit an unproved point. This is a useful distinction for a research prototype: rejecting a setting is an observable result, not a failed attempt to tune around a missing proof.
+
+The runtime loop was exercised inside the EMT harness of Heron Power's open-source OpenIBR firmware \cite{openibr}. In that virtual HIL arrangement the plant and converter network run at \hfsilPlantKhz\,kHz, the controller runs at \hfsilCtrlKhz\,kHz, and the supervisor runs every \hfsilStepUs\,$\mu$s. The interface includes a \hfsilAdcBits-bit ADC model, Gaussian voltage and current noise with standard deviation \hfsilNoise\,pu, and a \hfsilDelay-sample transport delay of \hfsilDelayUs\,$\mu$s. The guard source is unchanged from the C build used for the certificate. The HIL result is consequently a closed-loop software validation of the interface and decision logic, not a claim about a hardware converter.
+
+The earlier RLS estimator in the HIL experiments used an empirical interval. The current estimator is set-membership based. It injects reactive dither of \hfsmDither\,pu at tones \hfsmToneA{} and \hfsmToneB\,Hz, processes windows of \hfsmWindow\,s, and intersects constraints on the grid impedance. Under the stated sensor, leakage and model assumptions, the true impedance remains in the feasible polygon. The estimator needs a \hfsmFsv\,pu voltage ADC range for the main result; at the \hfsilFsvDefault\,pu default range, clipping makes the safe result more conservative and leaves fewer runs with a usable interval. The estimator is therefore part of the scope, not an invisible implementation detail.
+
+\section{Proofs over whole boxes of settings, grid strength and power}
+
+\subsection{Phasor model and energy certificate}
+
+The base model is a virtual synchronous machine against a Thevenin grid. In phasor RMS variables, the swing states are the angle displacement $\delta$ and normalized frequency deviation $w$:
+
+\begin{equation}
+\dot{\delta}=\omega_0w, \qquad 2H\dot{w}=P_0-P(\delta)-Dw.
+\end{equation}
+
+The internal EMF is \hfmodelE\,pu behind a virtual reactance of \hfmodelXv\,pu. The Thevenin resistance is \hfmodelR\,pu, the grid reactance is represented by $1/\mathrm{SCR}$, and the circular current limiter holds the current at \hfmodelImax\,pu by increasing the virtual reactance. The nominal frequency used by the model is \hfmodelHz\,Hz. A fault changes the grid voltage to a sag value for a specified duration.
+
+After clearing, the certificate uses the energy function, following the direct-method stability framework in the literature \cite{chiang,khalil}.
+
+\begin{equation}
+W(\delta,w)=Hw^2+V(\delta), \qquad
+V(\delta)=\frac{1}{\omega_0}\int_{\delta_s}^{\delta}\left(P(s)-P_0\right)\,ds.
+\end{equation}
+
+For the post-fault model, $\dot W=-Dw^2$ is non-positive. The clearing state must also satisfy a basin condition: its energy is below the unstable-equilibrium energy and its angle remains within the certified bracket. This second condition matters. An angle that has crossed the unstable equilibrium can have a misleading energy value if the basin test is omitted. The certificate is a direct-method argument for the phasor model, not a proof about every inner-loop implementation.
+
+\subsection{Boxes, not isolated points}
+
+The proof treats $H$, $D$, SCR and pre-fault power as intervals. The fault-on trajectory is enclosed by validated first-order interval integration with a \hfcellsDtMs\,ms step and a \hfcellsCapMs\,ms cap. The post-fault energy check is performed on the complete enclosure, using a lower bound on electrical power over the grid and power box. The initial equilibrium is an angle interval that brackets every member of the box. Branch and bound subdivides $H$ and $D$ until the interval test passes. The cell is inflated by a relative \hfcellsInflation{} in the grid reactance and power coordinates before table export, so that the values used by floating-point guard code remain inside the proved region.
+
+The first envelope contains \hfenvPoints{} grid points from SCR \hfenvScrLo{} to \hfenvScrHi{}, $H$ from \hfenvHLo{} to \hfenvHHi\,s and $D$ from \hfenvDLo{} to \hfenvDHi{}, with the three sag depths \hfenvSagsSlash{},pu. A fault one millisecond shorter than each certified time produced \hfenvViolations{} violations. The median certified time was \hfenvTightMedian{} of the simulated limit. This point study is not the final runtime object, because an estimator interval can fall between grid values. The three-dimensional cells extend SCR as a proof dimension, with \hfscrCells{} SCR cells and \hfhdCells{} $(H,D)$ cells, for \hfcellsBoxes{} boxes. A power table adds \hfpowerBoxes{} boxes over $P_0$ from \hfpLo{} to \hfpHi\,pu and provides the maximum proved pre-fault power for a requested ride-through time.
+
+The proof is conservative. At \hftightSamples{} random off-grid samples the median proved-to-simulated ratio was \hftightMedian{}, with a range from \hftightMin{} to \hftightMax{} and no sample above the simulated limit. The result is a usable safety boundary, not an estimate of the exact critical clearing time. SCR below \hfenvScrLo{} and pre-fault power below \hfpLo\,pu are outside the table. The single-equilibrium-crossing assumption was checked by sampling, but is not itself a proof for every possible parameter point.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.96\linewidth]{fig_soundness.pdf}
+\caption{\textbf{Soundness checks across models and fault families.} The phasor checks produced no slips in \hfenvPoints{} grid-point faults, \hfsndFaults{} SCR-cell faults, \hfrecheckFaults{} independent recheck faults, \hfjSoundFaults{} combined sag, phase-jump and ramp faults, \hfphLimFaults{} thermal-limit faults or \hfphUnbFaults{} unbalanced faults. The averaged-switch EMT panel is kept separate because EMT is validation, not the proof model.}
+\label{fig:soundness}
+\end{figure}
+
+\subsection{Compiled guard and conservatism}
+
+The generated tables are consumed by C99 code with no heap and no recursion. A range-admission function requires that the entire SCR interval be covered and that the minimum table time over the overlapping cells meet the requested time. A derating function returns the largest proved pre-fault power when rated power is not admitted. The C unit suite contains \hfguardChecks{} checks with \hfguardFailed{} failures. On an x86 laptop, the measured per-call range was \hfnsRangePoint{} to \hfnsDerateAny\,ns depending on the entry point, which is not an embedded timing claim. The OpenIBR table build contains \hffpCode{} bytes of code at optimization level two, \hffpCodeOs{} bytes at size optimization, \hffpTables{} bytes of tables and \hffpRam{} bytes of RAM.
+
+The guard also makes the estimator assumption explicit. If the supplied SCR interval misses the true grid, the proof does not apply. With the estimator error swept by up to \hfsweepErr\% in either direction and the guard requiring the entire interval, the guarded benchmark had \hfsweepMaxFails{} failures in the worst row. This is a conditional guarantee, but it is a useful one: the condition can be tested, logged and improved without changing the underlying controller.
+
+\section{Grid codes: sag, phase jump and frequency ramp}
+
+The certificate has been extended in separate result streams for grid-code disturbances. A phase jump changes $\delta$ while leaving $w$ unchanged at the instant of the jump. The energy test can therefore certify a maximum jump directly from the post-jump state. Against the IEEE 2800 requirement \cite{ieee2800} of \hfieeeReq\,degrees, \hfieeeBothOk{} of \hfieeeN{} operating points met the requirement in both directions. The positive direction fell short at \hfieeePosBelow{} point and the negative direction at \hfieeeNegBelow{} points. At \hfpjPoints{} points per direction, jumps just below the certified maximum gave \hfpjSlips{} slips.
+
+The joint construction treats a sag, an inception phase jump and a frequency ramp as one disturbance class. Its power cells cover the result from \hfjPLo{} to \hfjPHi\,pu, and the phase-jump slices use \hfjTheta\,degrees with a ramp rate of \hfjRocof\,Hz/s and a final frequency offset of \hfjDf\,Hz in the tested class. The proof uses a bounded disturbance term for the ramp and preserves the basin condition. The joint soundness run produced \hfjSoundSlips{} slips in \hfjSoundFaults{} faults at the proved time minus one millisecond. Frequency events by themselves remain simulation evidence rather than a standalone certificate, so the paper does not present the ramp result as a hardware or grid-wide guarantee.
+
+\section{Voltage loops, thermal limit and unbalanced faults}
+
+The two-state certificate holds the internal EMF fixed. A fast terminal-voltage loop introduces a third state and can change the energy margin. The existing fast-loop slip check is a negative result that must be stated plainly: at $\tau_v=\hfvtStiffTauMs\,$ms on stiff grids, \hfvtStiffSync{} members lost synchronism at the published two-state table time minus one millisecond, and \hfvtStiffNoEq{} more had no equilibrium under that regulator. The two-timescale construction recovers partial coverage, not a universal replacement. For all tested power cells, it proves the half-time fraction in \hfvtAllHalf{} of \hfvtAllN{} cell-sags, the three-quarter fraction in \hfvtAllTq{} and the nine-tenth fraction in \hfvtAllNine{}. The fast voltage loop is therefore an explicit guard input and an open coverage gap, not a parameter that can be ignored.
+
+A thermal-aware short-term current limit adds modest headroom. Over \hfphCells{} rated-power cells, it increased the proved ride-through time by a median \hfphGainPct\% or \hfphGainMs\,ms and never shortened it. Simulation through the C guard produced \hfphLimSlips{} slips in \hfphLimFaults{} faults with the raised limit. Unbalanced single-line-to-ground, line-to-line and double-line-to-ground faults are represented by sequence phasors with a current constraint on the positive and negative sequence components. The proof was shorter than the balanced result, and the guard check produced \hfphUnbSlips{} slips in \hfphUnbFaults{} unbalanced faults. These are phasor results. Inner current-loop dynamics, the DC link and a real thermal sensor are not included in the proof.
+
+\section{Multi-architecture EMT and virtual HIL}
+
+\subsection{Per-architecture EMT tables}
+
+The generic VSM proof does not automatically describe a droop controller or dVOC. In the averaged-switch EMT study, the three controllers were OpenIBR's VSM, droop with cascaded PI loops and dVOC. The per-architecture result therefore fits each controller's reduced power-angle curve and limiter mode, then exports architecture-specific tables through the same guard interface. The generic proof remains useful as a baseline, but it was optimistic for droop and dVOC in EMT.
+
+At the proved time minus one millisecond, the architecture-specific table had no slips in \hfeFourDropSndN{} droop points and no slips in \hfeFourDvcSndN{} dVOC points. At the \hfeTreqShort\,ms closed-loop requirement, droop plus PI rode through \hfeFourDropHfShort{} of \hfeFourDropRuns{} runs, compared with \hfeFourDropStatic{} for the static baseline and \hfeFourDropTunShort{} for the unguarded tuner. dVOC rode through \hfeFourDvcHfShort{} of \hfeFourDvcRuns{} runs, compared with \hfeFourDvcStatic{} for the baseline and \hfeFourDvcTunShort{} for the tuner. The proof remained conservative: its median time was \hfeFourDropRatio{} of the droop EMT limit and \hfeFourDvcRatio{} of the dVOC limit.
+
+Those numbers do not show a universal performance win. The static baseline matched or exceeded Steadfast on some ride-through comparisons, and the architecture-specific proof tables reject some settings by design. A dispatch ramp and unbalanced or back-to-back faults were treated as EMT observations in this study, not as part of the balanced single-machine proof. The droop and dVOC tunings are the tunings used in the repository results; other current limiters and controller tunings would require new reduced models and new certificates.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.94\linewidth]{fig_emt4.pdf}
+\caption{\textbf{Architecture-specific EMT evidence.} The left panel compares closed-loop ride-through at the short requirement for droop plus PI and dVOC. The right panel shows that the per-architecture tables removed the slips seen with generic tables at the proved time minus one millisecond.}
+\label{fig:emt}
+\end{figure}
+
+\subsection{Virtual HIL and the set-membership estimator}
+
+The OpenIBR replay provides a second boundary check. At the certified time, \hfrpRide{} of \hfrpN{} replay points rode through, and \hfrpMarginRide{} of \hfrpMarginN{} rode through at an additional \hfrpMarginS\,s. In the closed loop, \hfsilRide{} of \hfsilRuns{} EMT runs rode through under the policies tested. The certificate said ride and EMT failed in \hfcvRideFail{} cases, while admitted settings slipped in \hfsilAdmSlip{} cases. Thus the reported false-certification count is zero in these HIL results, with the qualification that this is a finite software experiment under its stated plant and seed.
+
+The set-membership estimator held the true SCR inside its interval for \hfsmAccCovIn{} of \hfsmAccCovN{} pre-fault steps. In a separate closed-loop estimator run, it found a certified setting in \hfsmFound{} of \hfsmN{} cases, the same count as when the guard was given the exact SCR, and no admitted run slipped. The interval is deliberately wide in weak and noisy conditions. The earlier RLS point estimate read the grid \hfestBiasLo{} to \hfestBiasHi\% weaker than it was over part of its range, and at SCR \hfestTopScr{} its error was \hfestTopErr\%. These results explain why the guard sometimes rejects a proposal even when a point estimate would appear acceptable.
+
+The set-membership guarantee is conditional on the sensor noise model, the grid EMF remaining sufficiently stable over a window, the stated network model error and an equation-wise probability bound. It is not a proof about a physical sensor. The state occupies \hfsmStateBytes{} bytes in the estimator implementation, and the earlier RLS state occupied \hfestStateBytes{} bytes in the HIL build. The estimator is useful precisely because it exposes these assumptions and turns them into an interval that the guard can consume.
+
+\section{Fleet behavior: local admission is not a fleet guarantee}
+
+A local guard can be sound for each inverter and still miss interaction through a shared feeder. The fleet result places four copies of the inverter model on one radial feeder and gives each inverter its own local proposal and admission decision. On the base tie, \hfflBaseFail{} of \hfflBaseN{} locally admitted combinations failed the fleet screen. On the weak tie, \hfflWeakFail{} of \hfflWeakN{} combinations failed together even though each member rode through the same sag alone. The local failures arise when inverters remain current-limited with a constant active-power reference, so the shared tie changes the effective dynamics after the local decisions have already been made.
+
+The foldback rule reduces the active-power reference while current limiting is active. With gain $k_p=\hffTwoKp$, the weak-tie result becomes \hffTwoWeakAfter{} of \hffTwoWeakN{} failures and the base-tie result becomes \hffTwoBaseAfter{} of \hffTwoBaseN{}. This is a useful safety rule, but it is a simulation screen on one feeder topology, not a fleet proof. The foldback changes the controller, so the original single-inverter cells do not describe it exactly. A fleet-aware SCR input that rejects all uncertain combinations would be safe but unhelpful. The current result instead identifies the interaction and gives a locally computable foldback action whose remaining scope is clear.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.86\linewidth]{fig_fleet2.pdf}
+\caption{\textbf{Four-inverter feeder screen.} Locally admitted combinations can fail together on a weak shared tie. Current-limit active-power foldback removes the observed failures in the screened base and weak ties, but the result is simulation evidence rather than a fleet certificate.}
+\label{fig:fleet}
+\end{figure}
+
+\section{Research collaboration with Siemens Technology}
+
+The two-state single-machine infinite-bus ride-through generalization study was in research collaboration with, and advised by, Dr. Ulrich Munz and the Advanced Control and Optimization group, Siemens Technology, Princeton. The study is included here as a generalization check, not as evidence from Siemens hardware or vendor data. The code and result files are the author's own and use a public pilot inverter model only.
+
+The study builds the certificate on a two-state SMIB model, then tests it against a three-state model with a voltage loop that the certificate did not see and against a three-state model with anti-windup. Across \hfsiemSets{} inverter and grid parameter sets, the three fidelities contributed \hfsiemFaults{} faults. There were \hfsiemFalse{} certified-but-slipped cases. On the two-state model the certificate covered \hfsiemTwoCert{} of \hfsiemTwoRide{} ride-through faults, or \hfsiemTwoShare\%. On the unseen voltage-loop model it covered \hfsiemThreeCert{} of \hfsiemThreeRide{}, or \hfsiemThreeShare\%, and with anti-windup it covered \hfsiemAwCert{} of \hfsiemAwRide{}, or \hfsiemAwShare\%. Across these cases the observed certification share was \hfsiemShareLo\% to \hfsiemShareHi\%.
+
+The important result is not that the two-state certificate transfers automatically. It is that the transfer can be tested as a falsifiable property. The voltage-loop mismatch motivated the two-timescale certificate and the stiff-grid negative check. The EMT mismatch motivated architecture-specific tables. The same study also reinforces the scope of the main claim: soundness was established by finite sweeps over these models, while the certificate itself still relies on the assumptions of the phasor model and its equilibrium bracket.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_siemens.pdf}
+\caption{\textbf{Two-state SMIB generalization.} Ride-through faults and certified faults are shown for the model used to build the certificate, an unseen voltage-loop model and an anti-windup model. No certified-then-slipped case occurred in the reported sweep.}
+\label{fig:siemens}
+\end{figure}
+
+\section{Limits and what remains}
+
+The central limitation is model scope. The main proof is for a single inverter, balanced phasor faults, a Thevenin grid and a specified current-limiter model. EMT is validation, not a replacement for the proof. The architecture-specific EMT work improves alignment for droop plus PI and dVOC, but it remains a reduced single-machine certificate from equilibrium. Unbalanced, phase-jump and ramp cases outside the corresponding proof construction are observations only.
+
+The fast voltage loop is the clearest operational limit. The published two-state time is not safe for the stiff-grid check at $\tau_v=\hfvtStiffTauMs\,$ms. The two-timescale result has partial coverage, with \hfvtAllHalf{} of \hfvtAllN{} all-power cell-sags covered at half time, \hfvtAllTq{} at three-quarter time and \hfvtAllNine{} at nine-tenths. It does not close the gap for every power, damping and grid-strength cell. The sign-blind bound on the voltage-loop cross term and the chosen equilibrium model remain conservative modeling choices.
+
+The set-membership estimator is conditional. Its interval can become wide when the dither is small relative to sensor noise, and the guarantee depends on known noise behavior, a stable grid EMF over the estimation window and a network error term checked on this harness. If the true SCR lies outside the returned interval, the guard's proof no longer applies. A real converter needs a sensor specification, a validated voltage range and a way to handle estimator resets or changing grid conditions.
+
+There is no hardware HIL result here. Processor-in-the-loop runs execute the supervisory code on an emulated Cortex-M under QEMU. QEMU supplies instruction behavior and bit comparisons for the tested inputs, not cycle-accurate timing, cache behavior or a closed loop through a physical microcontroller. A real MCU implementation, a low-voltage converter and thermal-state tracking remain to be tested. The fleet foldback has no interval proof for limiter-active boxes. These are not minor packaging tasks: they are the next checks required before a deployment claim could be made.
+
+\section{Discussion}
+
+Low-inertia, high-renewable grids need grid-forming controls that can adapt to changing strength without turning every adaptive choice into an unbounded validation problem. AI data-centre loads and other converter-dominated demand add a motivation for supervisory boundaries because the grid-forming controller may face changing operating conditions without an operator having time to retune a fixed list. The Steadfast result is a concrete architecture for that boundary: a tuner can remain adaptive, while a proof-backed guard decides whether a proposal is allowed and whether the correct response is derating.
+
+The evidence is deliberately mixed. The phasor certificate and its compiled guard produced zero observed slips in the reported soundness checks. The OpenIBR virtual HIL loop exercised the guard with ADC quantization, noise, delay and an online estimator. Per-architecture EMT tables removed the generic-table slips for droop plus PI and dVOC in their fixed-setting checks. The fleet screen found that local admission is insufficient without an interaction rule. The Siemens collaboration study found no certified-but-slipped case in its finite generalization sweep, but also exposed why a voltage-loop extension is needed.
+
+The stack therefore should be read as a method for making claims narrower and more testable. It does not claim that an offline certificate covers an unmodelled converter, a real feeder or a hardware implementation. It does not claim a universal ride-through improvement over a static setting. It provides a path from an explicit model, through generated tables, to a runtime decision that can return no certified setting. That is a useful foundation for future hardware and system-level studies, provided the assumptions remain visible at the interface.
+
+\section*{Methods}
+
+\subsection*{Model and sector certificate}
+The base model is the virtual synchronous machine described above, with a Thevenin grid and a circular current limiter. Fault-on motion is enclosed by interval integration. Post-fault stability is checked with the energy function and the basin condition. The power-angle lower bound is evaluated over the parameter box. Branch and bound splits the setting dimensions until the interval statement passes. The thermal and sequence-fault extensions use the same guard pattern with their own model-specific bounds. The fleet foldback is not included in this certificate and is reported as a simulation screen.
+
+\subsection*{Guard tables and estimator}
+The verifier exports C headers containing clearing-time and power-ceiling tables. The C99 guard admits only if every SCR in the estimator interval is covered, and it returns a derating decision when rated power is not certified. The set-membership estimator intersects impedance constraints derived from PCC voltage and current measurements with bounded noise, quantization, leakage and model error. The tuner is a proposal mechanism. The repository also includes a small learned policy, but the guard remains the decision authority.
+
+\subsection*{EMT hosts and soundness checks}
+The virtual HIL host links the OpenIBR plant and controller and inserts the unmodified guard into the supervisory loop. The averaged-switch host evaluates OpenIBR's VSM, droop plus cascaded PI and dVOC. The per-architecture tables are fitted from reduced power-angle and limiter-mode models. Soundness checks simulate one millisecond below the proved time and record slips, while closed-loop checks compare static, unguarded and guarded policies. The OpenModelica and OpenIPSL results in the repository are additional phasor-domain checks; they do not add an EMT or hardware claim to this paper.
+
+\subsection*{Data availability}
+All numerical results used here are present in the repository result files and the generated macro file copied into this paper's source tree. The figure PDFs are generated artifacts from the same repository results. No Siemens or vendor model, code or data is included in the study.
+
+\subsection*{Code availability}
+The code, verifier, guard sources, EMT adapters and result files are available at \url{https://github.com/sehajr-singhs/steadfast}. This draft is assembled from the existing Steadfast results and does not modify the whitepaper or site sources.
+
+\textbf{Corresponding author:} Sehaj Randhir Singh, \href{mailto:sehajr.singhs@gmail.com}{sehajr.singhs@gmail.com}.
+
+\bibliographystyle{plain}
+\bibliography{refs_nature}
+
+\end{document}

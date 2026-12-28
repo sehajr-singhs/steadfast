@@ -1,0 +1,7 @@
+\begin{itemize}
+\item A first version tabulated |dP/dE| on bins 5 times coarser in EMF and 4 times coarser in angle; the interval formula's dependency near the saturation boundary overestimated L several times over and tau\_star came out at a few ms. The final tables use 0.005 pu by 0.0008 rad bins. That run is not kept.
+\item The Young split of the w e cross term throws away its sign. Right after clearing E is above h, which adds electrical power and helps the first swing, but the bound charges it as harm (\texttt{iss}). A sign-aware proof needs validated integration of the post-fault boundary layer over several tau\_v; with the first-order box scheme used here the box grows roughly like exp(omega\_s t) over the swing, so it was not attempted.
+\item h is the closed-form Vt = 1 manifold with the limiter inactive. A real Vt integrator under current limiting settles elsewhere; the contract tests show this matters little for S3 (C2 held) but it is a modelling choice.
+\item One equilibrium bracket per cell is certified by interval bounds; the interval code rounds outward, but the fault-on enclosure and potential tables reuse the non-directed code of cells3d.py, as in the rest of the repo.
+\item The c iteration did not converge in a few cell-sags (\texttt{noconv}, at most 7 per P0 cell); they count as not proved.
+\end{itemize}

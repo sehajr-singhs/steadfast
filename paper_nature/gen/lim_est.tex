@@ -1,0 +1,8 @@
+\begin{itemize}
+\item The guarantee is conditional. A1 takes the sensor noise as iid Gaussian with a known sigma; a real sensor needs that spec, and heavier tails would need a larger k or a hard noise cap. A2 needs the grid EMF to hold its magnitude and frequency within each 2 s window; a grid frequency ramp, or an EMF change smaller than the 0.04 pu step detector, breaks it without being detected. A4 (delta\_Z = 0.02) was checked on this one harness network only. A5 assumes Z constant during an epoch; an empty polygon (none in the final runs) resets to the prior box.
+\item The probability is per equation, combined by a union bound; it is not a statement about the plant or the guard.
+\item The default 1.5 pu V ADC range clips on this SIL's pre-fault oscillation at SCR 1.5, 2, 2.5, 3, 4, 5, 7, and then this estimator gives no interval (safe, but no certified setting). The main results need a 3.5 pu V range. The oscillation itself comes from the 2-sample delay in OpenIBR's controller input; I did not analyse it.
+\item The intervals are widest at SCR 10 (mean hi/lo 1.84 at 0.02 pu per tone): the dither current is small there relative to the noise radius, and the RLS interval at SCR 10 is narrower (but empirical). Against the RLS at the same 3.5 pu range the set-membership interval is about as wide at SCR 1.5 and 2.5 and narrower at 2, 3, 4, 5 and 7, where the RLS upper end is unbounded at 4 to 7.
+\item Rounding is not directed (as elsewhere in the repo); eps carries a 1e-9 relative and 1e-12 absolute margin. The leakage table was computed in double precision with a 1e-9 margin.
+\item One plant, one seed in the closed loop, x86 timing only, no Cortex-M cycle counts.
+\end{itemize}

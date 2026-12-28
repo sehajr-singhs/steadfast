@@ -1,0 +1,6 @@
+\begin{itemize}
+\item Phasor (RMS) only, balanced faults only. OpenIPSL is phasor domain; nothing here checks EMT behaviour.
+\item The SMIB section is a re-implementation of the same equations on a different solver, so it checks the numerics and the guard integration, not the modeling assumptions behind the proofs.
+\item In the 9-bus system the certificate's assumptions do not hold exactly: the grid is not an ideal source behind a fixed impedance (machines swing, exciters act, the fault changes the Thevenin impedance), the GFM EMF is set by the power flow (E is not 1.0), the network X/R differs from the proof's R = 0.02, and a bus fault is not one of the three proved sag depths. So the 9-bus result is an empirical test of the certificate outside its proof, not a proof. The equivalent SCR is a transient-reactance Thevenin estimate, not a measurement.
+\item No thermal (heat-port) model was built in this pass.
+\end{itemize}
