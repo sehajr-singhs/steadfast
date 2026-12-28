@@ -50,7 +50,7 @@ if snd:
       "interval of +-20% given to the guard and the true SCR at both ends and the middle; H {0.5 .. 8} (9 values), D {5 .. 40} "
       "(7 values), most of them between table grid points; P0 {0.4, 0.7, 1.0}; sags 0.05, 0.3, 0.5 pu (the proved set) and, "
       "with exact SCR only, 0.15 and 0.4 pu (between proved depths, not covered by any proof).\n")
-    w("| sag set | runs with a proved time > 1 ms | slips (angle reached du) | still swinging at 4 s (|w| > 1e-4 or angle 0.05 rad off; bounded, not a slip) |\n|---|---|---|---|")
+    w("| sag set | runs with a proved time > 1 ms | slips (angle reached du) | still swinging at 4 s (speed above 1e-4 pu or angle 0.05 rad off; bounded, not a slip) |\n|---|---|---|---|")
     for lab, f in (("proved depths 0.05 / 0.3 / 0.5", True), ("between depths 0.15 / 0.4 (no proof)", False)):
         tt = [r for r in t if r["sag_in_proof"] == f]
         w(f"| {lab} | {len(tt)} | {sum(r['slipped'] for r in tt)} | {sum(r['unsettled'] for r in tt)} |")
@@ -72,11 +72,11 @@ if cl:
       f"Tuner: per site, the smallest H (D = {cl['tune_D']}) that rides through the shallow 0.5 pu sag for t_req at the ESTIMATED SCR in "
       "OpenModelica (tuning on a short test list). Guarded: the tuner's proposal, stepped up in H (then D) until the guard admits; "
       "the guard is then called again inside the model. Every resulting setting is simulated for all three sags at t_req at the true SCR.\n")
-    w("| policy | sites with a setting | runs | slips | admitted and slipped |\n|---|---|---|---|---|")
+    w("| policy | sites with a setting | runs | slips | slipped although the guard admits that setting |\n|---|---|---|---|---|")
     for pol in ("tuner", "guarded"):
         rr = [r for r in cl["rows"] if r["policy"] == pol and "error" not in r]
         ns = sum(1 for s in cl["sites"] if (s["tuned"] if pol == "tuner" else s["guarded"]) is not None)
-        adm = sum(r["slipped"] and r["admitted"] == 1 for r in rr) if pol == "guarded" else "n/a"
+        adm = sum(r["slipped"] and r["admitted"] == 1 for r in rr)
         w(f"| {pol} | {ns} of {len(cl['sites'])} | {len(rr)} | {sum(r['slipped'] for r in rr)} | {adm} |")
     nos = [s for s in cl["sites"] if s["guarded"] is None]
     w(f"\nSites where the guard found no proved setting for t_req (the inverter has to derate or use another mode): {len(nos)}. "
