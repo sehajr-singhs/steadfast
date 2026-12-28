@@ -90,27 +90,36 @@ if n9:
     w("`HoldfastOMC.IEEE9GFM` uses OpenIPSL's 9-bus data and components (PSAT Order4 machines with type II exciters on generators "
       "1 and 3, constant-impedance loads, pi lines, transformers). Generator 2 (bus 3, 85 MW) is replaced by `HoldfastOMC.GFM_VSM` "
       "(an OpenIPSL-pin component with the model.py dynamics) behind an extra tie reactance Xtie. The GFM EMF magnitude E comes from "
-      "the power flow (not 1.0 as in the proofs). No governors (as in the OpenIPSL example). Faults: OpenIPSL PwFault at buses 3 to 9, "
-      "bolted or X = 0.05 pu, from 0.5 s, 3 s simulated after.\n")
+      "the power flow (not 1.0 as in the proofs). No governors (as in the OpenIPSL example). Faults: OpenIPSL PwFault at buses 3 to 9, X = 0.001 pu (near-bolted) "
+      "or X = 0.05 pu, R = 0, from 0.5 s, 3 s simulated after.\n")
     w("Equivalent SCR (`ieee9_eq.py`): Thevenin impedance at the GFM bus on the GFM base with the machines as transient reactances "
       "x1d or x1q and loads as their impedances. The guard gets [0.9 min, 1.1 max] of the two. The equivalent sag is |Vth during the fault| / |Vth before| "
       "with machine EMFs held; the smaller of the two machine models is listed.\n")
-    w("| Xtie pu | P0 | SCR (x1d / x1q) | interval to guard | |Vth| | E | proved (H, D) settings of 15 | proved time range ms |\n|---|---|---|---|---|---|---|---|")
+    w("| Xtie pu | P0 | SCR (x1d / x1q) | interval to guard | Vth magnitude | E | proved (H, D) settings of 15 | proved time range ms |\n|---|---|---|---|---|---|---|---|")
     for c in n9["cases"]:
         pr = [s for s in c["settings"] if s["proved"] and s["cct"] > 1e-3]
         rng = f"{1000 * min(s['cct'] for s in pr):.1f} to {1000 * max(s['cct'] for s in pr):.1f}" if pr else "none"
         rr = c["eq"]["rows"]
         w(f"| {c['Xtie']} | {c['P0']:.2f} | {rr['x1d']['scr']:.2f} / {rr['x1q']['scr']:.2f} | {c['scr_lo']:.2f} to {c['scr_hi']:.2f} | {rr['x1d']['Vth']:.3f} | {c['E']:.3f} | {len(pr)} | {rng} |")
     rows = [r for r in n9["rows"] if "error" not in r]
-    w(f"\nRuns: {len(n9['rows'])}, errors {len(n9['rows']) - len(rows)}. Largest pre-fault angle drift: {max(r['prefault_drift'] for r in rows):.1e} rad (the network starts in steady state).\n")
-    w("| fault length | equivalent sag | runs | GFM lost synchronism | machines separated | median max swing rad |\n|---|---|---|---|---|---|")
+    er = [r for r in n9["rows"] if "error" in r]
+    w(f"\nRuns: {len(n9['rows'])}, errors {len(er)} (" + ", ".join(sorted(set(f"bus {r['bus']} X {r['fX']}" for r in er))) + ": the nonlinear solver failed during the fault; not counted)." + f" Largest pre-fault angle drift: {max(r['prefault_drift'] for r in rows):.1e} rad (the network starts in steady state).\n")
+    w("| fault length | equivalent sag | runs | GFM lost synchronism | of those, machines stayed together | machines separated | median max swing rad |\n|---|---|---|---|---|---|---|")
     import statistics as st
     for m, lab in ((None, "proved time - 1 ms"), (2.0, "2 x proved time"), (4.0, "4 x proved time")):
         for sl, (a, b) in (("below 0.05 pu (deeper than any proved sag)", (-1, 0.05)), ("0.05 to 0.5 pu", (0.05, 0.5)), ("above 0.5 pu", (0.5, 9))):
             rr = [r for r in rows if r["mult"] == m and a <= r["Vf_eq"] < b]
             if not rr: continue
-            w(f"| {lab} | {sl} | {len(rr)} | {sum(r['slip_gfm'] for r in rr)} | {sum(r['slip_sm'] for r in rr)} | {st.median(r['max_rel'] for r in rr):.2f} |")
+            w(f"| {lab} | {sl} | {len(rr)} | {sum(r['slip_gfm'] for r in rr)} | {sum(r['slip_gfm'] and not r['slip_sm'] for r in rr)} | {sum(r['slip_sm'] for r in rr)} | {st.median(r['max_rel'] for r in rr):.2f} |")
     w("")
+    pr = [r for r in rows if r["mult"] is None]
+    ratio = [r["max_rel"] / n9["cases"][r["case"]]["smib_margin"] for r in pr]
+    w(f"At the proved time the largest GFM swing against the machine COI was {max(r['max_rel'] for r in pr):.2f} rad. Divided by the equivalent "
+      f"SMIB's distance from its stable to its unstable equilibrium (model.py at the lower x1d/x1q SCR and P0), the swing is at most {max(ratio):.2f} "
+      f"(median {sorted(ratio)[len(ratio) // 2]:.2f}). Swings that small say the "
+      "proved times are far from the 9-bus system's real critical times: the test is a soundness test, not a tightness test. "
+      "With the fault four times as long the GFM did lose synchronism in some runs, so the slip detector does fire. Where the two machines "
+      "separate from each other, the COI is not a meaningful reference and the GFM count in those rows is not informative on its own.\n")
     bad = [r for r in rows if r["mult"] is None and r["slip_gfm"]]
     if bad:
         w("Slips at the proved time:\n\n| Xtie | P0 | H | D | fault bus | fault X | proved ms | equivalent sag |\n|---|---|---|---|---|---|---|---|")
