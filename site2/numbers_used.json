@@ -179,6 +179,82 @@
   "value": "0",
   "source": "adapters/emt3/emt3_summary.json"
  },
+ "eTreqShort": {
+  "value": "40",
+  "source": "adapters/emt3/emt3_closed_droop.json"
+ },
+ "eFourDropHfShort": {
+  "value": "87",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropRuns": {
+  "value": "136",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropStatic": {
+  "value": "69",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropTunShort": {
+  "value": "25",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcHfShort": {
+  "value": "52",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcStatic": {
+  "value": "89",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcTunShort": {
+  "value": "21",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropWeakStatic": {
+  "value": "3",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropCurtStatic": {
+  "value": "8,760",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropMeanPStatic": {
+  "value": "0.875",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropCurtHfShort": {
+  "value": "17,082",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropMeanPHfShort": {
+  "value": "0.756",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcCurtHfShort": {
+  "value": "33,726",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcMeanPHfShort": {
+  "value": "0.519",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropMeanPTunShort": {
+  "value": "1",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropSlipTunShort": {
+  "value": "111",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcSlipTunShort": {
+  "value": "96",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcRuns": {
+  "value": "136",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
  "omcClGrdSlip": {
   "value": "0",
   "source": "adapters/openmodelica/omc_closed.json"
@@ -258,26 +334,6 @@
  "eDvcSndN": {
   "value": "270",
   "source": "adapters/emt3/emt3_summary.json"
- },
- "eTreqShort": {
-  "value": "40",
-  "source": "adapters/emt3/emt3_closed_droop.json"
- },
- "eFourDropHfShort": {
-  "value": "87",
-  "source": "adapters/emt4/emt4_summary.json"
- },
- "eFourDropRuns": {
-  "value": "136",
-  "source": "adapters/emt4/emt4_summary.json"
- },
- "eFourDropStatic": {
-  "value": "69",
-  "source": "adapters/emt4/emt4_summary.json"
- },
- "eFourDropTunShort": {
-  "value": "25",
-  "source": "adapters/emt4/emt4_summary.json"
  },
  "eFourDropRatio": {
   "value": "0.19",
@@ -1206,18 +1262,6 @@
  "trDoTfMs": {
   "value": "150",
   "source": "adapters/traces/emt3_droop_scr1p5_oracle.json"
- },
- "eFourDvcHfShort": {
-  "value": "52",
-  "source": "adapters/emt4/emt4_summary.json"
- },
- "eFourDvcStatic": {
-  "value": "89",
-  "source": "adapters/emt4/emt4_summary.json"
- },
- "eFourDvcTunShort": {
-  "value": "21",
-  "source": "adapters/emt4/emt4_summary.json"
  },
  "eFourDropRampSlip": {
   "value": "3",

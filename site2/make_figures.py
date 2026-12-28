@@ -587,9 +587,34 @@ def f7():
     save(fig, fig_name, old=True)
 
 
+def energy():
+    fig_name = "fig_energy"
+    C = J("adapters/emt4/emt4_summary.json", fig_name)["closed"]
+    arch = [("droop", "droop + PI"), ("dvoc", "dVOC")]
+    pols = [("static", "static baseline", LIGHT), ("steadfast (t_req 40 ms)", "Steadfast, 40 ms", INK),
+            ("tuner (t_req 40 ms)", "tuner, 40 ms", MID)]
+    fig, ax = plt.subplots(1, 2, figsize=(7.6, 3.1))
+    x = np.arange(2); w = 0.24
+    for i, (k, lab, col) in enumerate(pols):
+        curt = [C[a]["policies"][k]["curtail_pu_h_per_year_all_sites"] / 1000 for a, _ in arch]
+        ride = [C[a]["policies"][k]["ride_through"] for a, _ in arch]
+        b0 = ax[0].bar(x + (i - 1) * w, curt, w, color=col, label=lab, lw=0.5)
+        b1 = ax[1].bar(x + (i - 1) * w, ride, w, color=col, label=lab, lw=0.5)
+        for b_, v in zip(b0, curt):
+            ax[0].text(b_.get_x() + w / 2, v + 0.8, f"{v:.1f}", ha="center", va="bottom", fontsize=7.5)
+        for b_, v in zip(b1, ride):
+            ax[1].text(b_.get_x() + w / 2, v + 2, f"{v:.0f}", ha="center", va="bottom", fontsize=7.5)
+    ax[0].set_xticks(x, [l for _, l in arch]); ax[0].set_ylabel("steady curtailment [1,000 pu-h/yr]")
+    ax[0].set_title("energy held back to stay ready", fontsize=9.5); ax[0].set_ylim(0, 42)
+    ax[1].set_xticks(x, [l for _, l in arch]); ax[1].set_ylabel("runs that ride through (of 136)")
+    ax[1].set_title("faults ridden through", fontsize=9.5); ax[1].set_ylim(0, 132)
+    ax[1].legend(fontsize=7.5, loc="upper right")
+    save(fig, fig_name)
+
+
 def main():
     only = sys.argv[1:]
-    jobs = dict(decay_sil=decay_sil, decay_emt3=decay_emt3, hero=hero_gif, benchmark=benchmark, soundness=soundness,
+    jobs = dict(decay_sil=decay_sil, decay_emt3=decay_emt3, hero=hero_gif, benchmark=benchmark, soundness=soundness, energy=energy,
                 emt3=emt3_bars, emt4=emt4, siemens=siemens, fleet2=fleet2, omc=omc, vloop2=vloop2, pil=pil, stack=stack, f1=f1, f2=f2, f4=f4, f5=f5, f6=f6, f7=f7)
     for k, fn in jobs.items():
         if only and k not in only: continue

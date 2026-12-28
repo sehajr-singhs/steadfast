@@ -63,18 +63,31 @@ certified setting exists there, which is the honest answer (that site needs powe
   Cortex-M4F and Cortex-M7 under QEMU (`RESULT_PIL.md`), fed recorded SIL and EMT inputs; QEMU is not cycle-accurate,
   so it gives bit identity and instruction counts, not timing. A hardware test is planned.
 - The benchmark's adaptive policy is a rule; the learned policy is in `learn/` (see below).
+- Against the static OEM proxy in the three-architecture EMT study (generic tables, 150 ms requirement) Steadfast ties
+  the baseline on OpenIBR and falls back to the static setting on droop + dVOC, so it does not win on ride-through
+  there; with the per-architecture tables at 40 ms it wins on droop + PI (87 vs 69 runs) and loses on dVOC (52 vs 89).
+  The static baseline keeps its ride-through by holding P = min(1, SCR/3) on weak grids (8,760 pu-h/yr of steady
+  curtailment over the 8 sites); Steadfast curtails more at 40 ms (17,082 pu-h/yr droop + PI, 33,726 pu-h/yr dVOC)
+  and the unguarded tuner curtails none but slips on most faults (at 150 ms: 102 of 136 droop + PI, 72 of 136 dVOC).
 - The guard takes an SCR interval and requires every SCR in it to be covered. The proof only holds if the interval
   really contains the true SCR. The set-membership estimator (`adapters/openibr/sil/sil_est_sm.c`, RESULT_EST.md) gives
   an interval that is guaranteed under its stated noise model (Gaussian sensor noise with known sigma, a 2% model-error
   term checked on one harness, constant grid EMF within each 2 s window); it needs a 3.5 pu voltage ADC range. The
   earlier RLS estimator (`sil_est.c`) has an empirical bound and is kept for the published SIL results.
-- Estimator, 40 runs (SCR 1.5 to 10, 5 seeds): the interval held the true SCR at every pre-fault step in 40 of 40 runs. The
-  point estimate reads the grid weaker than it is by 12 to 20% (mean) for SCR 1.5 to 5, and is within 1% at SCR 10. The
-  intervals are wide (SCR 3: 1.47 to 5.88 at worst), so the guard found no certified setting at SCR 1.5, 2 and 3.
-- Closed loop, 300 EMT runs (5 SCRs x 3 sags x 5 durations up to 0.6 s x 4 policies): every run rode through, under every
-  policy, including the unchecked tuner. The guard rejected the tuner's proposal in 60 of 75 runs. Guard admitted and slipped: 0.
-  The phasor certificate never predicted a ride-through that EMT missed; it is conservative against this EMT plant
-  (36 runs it did not cover still rode through). Slips only appear on 0 pu sags of 3 s, far beyond every certified time.
+- Estimator (set-membership, `sil_est_sm.c`; `RESULT_EST.md`): the interval held the true SCR at 1,040,080 of 1,040,080
+  pre-fault steps in 40 runs (SCR 1.5 to 10, 5 seeds); in closed loop the guard found a certified setting in 45 of 75
+  guarded runs, the same as the guard fed the exact SCR, and no admitted run slipped. This replaces the earlier RLS
+  estimator (`sil_est.c`), which is kept only for the published SIL results: its point estimate read the grid weaker
+  than it is by 12 to 20% (mean) and its intervals were wide (SCR 3: 1.47 to 5.88 at worst), so with it the guard
+  found no certified setting at SCR 1.5, 2 and 3.
+- Closed loop with the old generic tables, 300 EMT runs (5 SCRs x 3 sags x 5 durations up to 0.6 s, 4 policies): every
+  run rode through, under every policy. Guard admitted and slipped: 0. The phasor certificate never predicted a
+  ride-through that EMT missed; it is conservative against this EMT plant. With the per-architecture tables (`emt4`,
+  `RESULT_EMT4.md`), fixed-setting soundness is 0 slips at the proved time minus 1 ms for 380 droop + PI points and
+  162 dVOC points; closed loop at a 40 ms requirement, droop + PI rides through 87 of 136 runs (static 69, tuner 25)
+  and dVOC 52 of 136 (static 89, tuner 21). The per-architecture proof is still conservative: proved time is a median
+  0.19 of the simulated limit for droop + PI and 0.08 for dVOC. Slips only appear on 0 pu sags of 3 s, far beyond
+  every certified time.
 - Timing on an x86 laptop (not a DSP): 28 to 38 TSC ticks (2.0 GHz TSC) per guard call at p50 after the timer overhead,
   supervisory step p50 0.5 to 0.6 us (9 runs), guard object 928 bytes of code and 256 bytes of tables at -O2, no RAM.
 

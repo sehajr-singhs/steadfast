@@ -668,6 +668,12 @@ def _emt4(b):
         low = next(kk for kk in R if kk.startswith("D <= "))
         p(f"eFour{k}RampLowSlip", R[low]["prefault_slip"], s); p(f"eFour{k}RampLowN", R[low]["runs"], s)
         if a == "droop": p("eFourLowD", low.split()[-1], s)
+        # steady curtailment and mean power (T3 table of RESULT_EMT4.md)
+        for tag, key in (("Static", "static"), ("HfShort", "steadfast (t_req 40 ms)"), ("TunShort", "tuner (t_req 40 ms)")):
+            p(f"eFour{k}Curt{tag}", comma(q[key]["curtail_pu_h_per_year_all_sites"]), s)
+            p(f"eFour{k}MeanP{tag}", f"{q[key]['mean_P']:.3g}", s)
+            p(f"eFour{k}Slip{tag}", q[key]["slipped"], s)
+        p(f"eFour{k}WeakStatic", q["static"]["sites_below_rated"], s)
 
 
 def _siemens(b):

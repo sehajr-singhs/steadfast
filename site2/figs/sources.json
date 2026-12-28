@@ -71,5 +71,8 @@
  ],
  "fig_siemens": [
   "site2/data/siemens_generalize.json"
+ ],
+ "fig_energy": [
+  "adapters/emt4/emt4_summary.json"
  ]
 }
