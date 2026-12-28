@@ -27,7 +27,7 @@ SRC="$OI/ieee_cigre_dll/gfm_battery_app.c \
  $LIB/companion_algorithms/power_limiter_A/power_limiter_A.c \
  $LIB/design_specific_examples/circuit_controls_B/circuit_controls_B.c \
  $LIB/helper_lib/cmplx.c $LIB/helper_lib/timers.c"
-gcc -std=c99 -O2 -DARCH_OPENIBR -I$OI/ieee_cigre_dll -I$OI -I$G -I$SIL -I$HERE -o $B/emt3_openibr.exe \
+gcc -std=c99 -O2 -DARCH_OPENIBR -DHF_GUARD_CORE_ONLY -I$OI/ieee_cigre_dll -I$OI -I$G -I$SIL -I$HERE -o $B/emt3_openibr.exe \
   $HERE/emt3_host.c $HERE/plant.c $SIL/sil_est.c $G/holdfast_guard.c $SRC -lm
 sha256sum $REPO/guard/holdfast_guard.c $G/holdfast_guard.c > $B/guard_sha256.txt
 cat $B/guard_sha256.txt
