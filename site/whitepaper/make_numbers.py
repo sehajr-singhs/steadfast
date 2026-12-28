@@ -112,8 +112,8 @@ def main():
     # the Limits section of each newer result file, verbatim
     for name, rel, head in [("est", "RESULT_EST.md", "Limits"), ("vloop2", "RESULT_VLOOP2.md", "What did not work, and limits"),
                             ("phys", "RESULT_PHYS.md", "Limits"), ("fleet2", "RESULT_FLEET2.md", "Limits"),
-                            ("emt3", "RESULT_EMT3.md", "Limits"), ("pil", "RESULT_PIL.md", "Limits"),
-                            ("omc", "RESULT_OMC.md", "Limits")]:
+                            ("emt3", "RESULT_EMT3.md", "Limits"), ("emt4", "RESULT_EMT4.md", "Limits"),
+                            ("pil", "RESULT_PIL.md", "Limits"), ("omc", "RESULT_OMC.md", "Limits")]:
         t = (hn.ROOT / rel).read_text(encoding="utf-8")
         m = re.search(r"^## " + re.escape(head) + r"[^\n]*\n(.*?)(?=^## |\Z)", t, re.S | re.M)
         assert m, (rel, head)

@@ -64,5 +64,12 @@
  ],
  "fig_pil": [
   "adapters/pil/pil_result.json"
+ ],
+ "fig_emt4": [
+  "adapters/emt4/emt4_summary.json",
+  "adapters/emt3/emt3_summary.json"
+ ],
+ "fig_siemens": [
+  "site2/data/siemens_generalize.json"
  ]
 }

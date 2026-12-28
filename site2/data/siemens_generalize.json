@@ -1,0 +1,32 @@
+{
+ "source": "https://github.com/sehajr-singhs/gfm-ride-through-generalization",
+ "note": "Snapshot of final_table.json from the separate Siemens-advised study (public pilot inverter model, 234 inverter and grid parameter sets, 3 model fidelities, 14040 faults each).",
+ "sets": 234,
+ "faults_per_model": 14040,
+ "models": {
+  "2s": {
+   "label": "2-state (the model the certificate is built on)",
+   "certified_but_slipped": 0,
+   "ride_through": 7077,
+   "certified": 6413,
+   "share": 0.906,
+   "cases": 14040
+  },
+  "3s": {
+   "label": "3-state, voltage loop the certificate never saw",
+   "certified_but_slipped": 0,
+   "ride_through": 7610,
+   "certified": 6495,
+   "share": 0.853,
+   "cases": 14040
+  },
+  "3s_aw": {
+   "label": "3-state, voltage loop with anti-windup",
+   "certified_but_slipped": 0,
+   "ride_through": 7342,
+   "certified": 6553,
+   "share": 0.893,
+   "cases": 14040
+  }
+ }
+}

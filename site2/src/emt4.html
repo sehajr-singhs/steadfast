@@ -1,0 +1,26 @@
+<!-- title: Holdfast / Per-architecture proofs -->
+<div class="def">
+    <div class="eyebrow">PART. PER-ARCHITECTURE PROOFS</div>
+    <div class="def-body">In the EMT study the generic phasor tables were optimistic for two of the three grid-forming controllers. This part gives droop with cascaded PI and dVOC their own reduced models, proof tables and guard entry points, plus a minimum-damping rule for dispatch ramps. One kernel and one guard serve every architecture: OpenIBR's VSM, droop with PI, and dVOC.</div>
+</div>
+
+@@ RESULT.
+<div class="facts">
+    <div class="fact"><b>{{eFourDropSndSlip}} of {{eFourDropSndN}}</b><span>proved droop + PI points slip at the proved time minus 1 ms with the per-architecture table (the generic table slipped {{eDrpSndSlip}} of {{eDrpSndN}}); dVOC: {{eFourDvcSndSlip}} of {{eFourDvcSndN}} (generic: {{eDvcSndSlip}} of {{eDvcSndN}})</span></div>
+    <div class="fact"><b>{{eFourDropHfShort}} of {{eFourDropRuns}}</b><span>closed-loop runs ride through for droop + PI behind the guard at a {{eTreqShort}} ms requirement (static setting {{eFourDropStatic}}, unguarded tuner {{eFourDropTunShort}}); dVOC: {{eFourDvcHfShort}}, static {{eFourDvcStatic}}, tuner {{eFourDvcTunShort}}</span></div>
+    <div class="fact"><b>{{eFourDropRampSlip}} of {{eFourDropRampAdm}}</b><span>droop ramp runs admitted by the rule that then slipped; dVOC: {{eFourDvcRampSlip}} of {{eFourDvcRampAdm}}</span></div>
+    <div class="fact"><b>{{eFourDropRatio}} / {{eFourDvcRatio}}</b><span>median proved time over the EMT critical clearing time, droop / dVOC: the price is conservatism</span></div>
+</div>
+<figure><img src="figs/fig_emt4.png" alt="Left: closed-loop runs that ride through at a 40 ms requirement, for droop + PI and dVOC, with the static baseline, Holdfast and the unguarded tuner. Right: fixed-setting points with a proof and the number that slipped at the proved time minus 1 ms, generic tables against per-architecture tables."><figcaption>Left: {{eFourDropRuns}} closed-loop runs per policy across the grid-strength and event sweep. Right: light bars are points with a proof, black is the number that slipped at the proved time minus 1 ms. Source: <code>adapters/emt4/emt4_summary.json</code>, <code>adapters/emt3/emt3_summary.json</code>.</figcaption></figure>
+<p><strong>How the two architectures differ from the generic model.</strong> Both controllers are the swing equation by construction. The difference is the electrical power the controller sees and what its limiter does to it. For droop + PI, the circular current-reference limiter has a mode where the current stays locked to the controller's frame and droop has no synchronising power; the reduced model carries that mode and the normal voltage mode. For dVOC, the threshold virtual-impedance limiter chatters; a constant effective impedance per grid-voltage level, fitted from forced-slip probes, models its power-angle curve.</p>
+<p><strong>Dispatch ramp.</strong> A setpoint ramp at rate r acts as an extra setpoint of (2H/D) times r for as long as it lasts. The ramp screen gives a minimum D per cell ({{eFourDropRampNoD}} droop cells and {{eFourDvcRampNoD}} dVOC cells have no passing D, so the guard derates or refuses there). With D at most {{eFourLowD}} the ramp slips in {{eFourDropRampLowSlip}} of {{eFourDropRampLowN}} droop runs and {{eFourDvcRampLowSlip}} of {{eFourDvcRampLowN}} dVOC runs.</p>
+<p><strong>What this does not show.</strong> Neither table proves a setting at rated power, so the closed-loop runs use derated power. The ring-down screen sets {{eFourDropMasked}} droop cells to zero where the swing mode grew in EMT. Of the {{eFourDropRuns}} droop runs at the short requirement the guard admitted a setting in {{eFourDropAdm}} and {{eFourDropAdmSlip}} then slipped outside the certified duty ({{eFourDropInDutySlip}} of {{eFourDropInDuty}} in-duty runs). The models are reduced and partly fitted; soundness against EMT is an empirical result, not a theorem.</p>
+
+@@ LIMITS.
+{{L:RESULT_EMT4.md:Limits}}
+
+@@ CODE.
+<p><a href="https://github.com/sehajr-singhs/holdfast/tree/main/verify/arch"><code>verify/arch/</code></a>, <a href="https://github.com/sehajr-singhs/holdfast/tree/main/adapters/emt4"><code>adapters/emt4/</code></a>, <a href="https://github.com/sehajr-singhs/holdfast/blob/main/guard/holdfast_arch_autogen.h"><code>guard/holdfast_arch_autogen.h</code></a>. Full result: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_EMT4.md"><code>RESULT_EMT4.md</code></a>.</p>
+
+@@ OTHER PARTS.
+{{B:parts}}

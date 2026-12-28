@@ -1,10 +1,13 @@
 # Holdfast
 
-Certified physical AI for grid-forming inverters. A supervisory layer (fixed rules today, a learned policy next)
-proposes controller settings; a certificate decides whether they are allowed. This repository is the first
-end-to-end slice of that stack: verifier, generated C guard, and a closed-loop benchmark.
+Open-source, generalizable supervisory control stack for grid-forming inverters. A supervisory layer (a rule or a
+learned policy) proposes controller settings; a certificate decides whether they are allowed. The stack covers the
+offline proofs on phasor models, the generated C guard, a grid-strength estimator, and tests in EMT (three controller
+architectures, with per-architecture tables for droop + PI and dVOC), in OpenModelica with OpenIPSL, and on an
+emulated Cortex-M. One guard, one kernel, every architecture.
 
-Status: research prototype, phasor (RMS) model, one inverter on a Thevenin grid. Not EMT, not hardware.
+Status: research prototype. Proofs on phasor models, EMT for validation, processor-in-the-loop on an emulated
+Cortex-M under QEMU (not hardware). Limits are listed at the end.
 
 ## Pieces
 

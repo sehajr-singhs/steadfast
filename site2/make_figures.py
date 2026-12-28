@@ -248,6 +248,58 @@ def emt3_bars():
     save(fig, fig_name)
 
 
+def emt4():
+    fig_name = "fig_emt4"
+    S = J("adapters/emt4/emt4_summary.json", fig_name)
+    C, D = S["closed"], S["sound"]
+    arch = [("droop", "droop + PI"), ("dvoc", "dVOC")]
+    fig, ax = plt.subplots(1, 2, figsize=(7.6, 3.3))
+    a = ax[0]; x = np.arange(2); w = 0.24
+    pols = [("static", "static OEM proxy", LIGHT), ("holdfast (t_req 40 ms)", "Holdfast, 40 ms", INK),
+            ("tuner (t_req 40 ms)", "tuner, 40 ms", "#b0b0b0")]
+    for i, (k, lab, col) in enumerate(pols):
+        v = [C[ar]["policies"][k]["ride_through"] for ar, _ in arch]
+        bb = a.bar(x + (i - 1) * w, v, w, color=col, label=lab, edgecolor="#222222" if col == LIGHT else col, lw=0.5)
+        for b_ in bb: a.text(b_.get_x() + w / 2, b_.get_height() + 1.5, f"{b_.get_height():.0f}", ha="center", fontsize=7)
+    n = C["droop"]["policies"]["static"]["runs"]
+    a.set_xticks(x, [l for _, l in arch]); a.set_ylabel(f"runs that ride through (of {n})")
+    a.set_ylim(0, n * 1.2); a.set_title("closed loop at a 40 ms requirement", fontsize=10); a.legend(fontsize=7.5, loc="upper right")
+    a = ax[1]
+    rows = []
+    for ar, lab in arch:
+        s3 = J("adapters/emt3/emt3_summary.json", fig_name)["sound"][ar]["in"]
+        rows.append((f"{lab}\ngeneric tables", s3["with_proof"], s3["slipped_at_proved_minus_1ms"]))
+        dd = D[ar]
+        rows.append((f"{lab}\nper-architecture", dd["emt3_points"]["proved_positive"] + dd["random"]["proved_positive"],
+                     dd["emt3_points"]["in"]["slipped_at_proved_minus_1ms"] + dd["random"]["in"]["slipped_at_proved_minus_1ms"]))
+    y = np.arange(len(rows))[::-1]
+    a.barh(y, [r[1] for r in rows], 0.55, color=LIGHT, edgecolor="#222222", lw=0.5, label="points with a proof")
+    a.barh(y, [r[2] for r in rows], 0.55, color=INK, label="slipped at proved minus 1 ms")
+    for yy, r in zip(y, rows): a.text(r[1] * 1.04 + 4, yy, f"{r[2]} of {r[1]}", va="center", fontsize=8)
+    a.set_xlim(0, max(r[1] for r in rows) * 1.38); a.set_yticks(y, [r[0] for r in rows], fontsize=8)
+    a.set_xlabel("points with a proof (black: slipped)"); a.set_title("soundness in EMT", fontsize=10)
+    save(fig, fig_name)
+
+
+def siemens():
+    fig_name = "fig_siemens"
+    G = J("site2/data/siemens_generalize.json", fig_name)["models"]
+    keys = [("2s", "2-state\n(the model built on)"), ("3s", "3-state\nvoltage loop"), ("3s_aw", "3-state\nanti-windup")]
+    fig, a = plt.subplots(figsize=(6.4, 3.1))
+    x = np.arange(3); w = 0.26
+    ride = [G[k]["ride_through"] for k, _ in keys]
+    cert = [G[k]["certified"] for k, _ in keys]
+    fals = [G[k]["certified_but_slipped"] for k, _ in keys]
+    for i, (v, lab, col, edge) in enumerate(((ride, "ride through", LIGHT, "#222222"), (cert, "certified", INK, INK), (fals, "certified, then slipped", MID, MID))):
+        bb = a.bar(x + (i - 1) * w, v, w, color=col, label=lab, edgecolor=edge, lw=0.5)
+        for b_ in bb:
+            h = b_.get_height()
+            a.text(b_.get_x() + w / 2, h + max(ride) * 0.015, f"{h:,}", ha="center", fontsize=7.5)
+    a.set_xticks(x, [l for _, l in keys]); a.set_ylabel("faults")
+    a.set_ylim(0, max(ride) * 1.16); a.legend(fontsize=8, ncol=3, loc="upper right")
+    save(fig, fig_name)
+
+
 def fleet2():
     fig_name = "fig_fleet2"
     w0 = J("verify/fleet/screen_weak.json", fig_name)["summary"]; b0 = J("verify/fleet/screen.json", fig_name)["summary"]
@@ -473,7 +525,7 @@ def f7():
 def main():
     only = sys.argv[1:]
     jobs = dict(decay_sil=decay_sil, decay_emt3=decay_emt3, hero=hero_gif, benchmark=benchmark, soundness=soundness,
-                emt3=emt3_bars, fleet2=fleet2, omc=omc, vloop2=vloop2, pil=pil, stack=stack, f1=f1, f2=f2, f4=f4, f5=f5, f6=f6, f7=f7)
+                emt3=emt3_bars, emt4=emt4, siemens=siemens, fleet2=fleet2, omc=omc, vloop2=vloop2, pil=pil, stack=stack, f1=f1, f2=f2, f4=f4, f5=f5, f6=f6, f7=f7)
     for k, fn in jobs.items():
         if only and k not in only: continue
         if k == "pil" and not (ROOT / "adapters/pil/pil_result.json").exists():

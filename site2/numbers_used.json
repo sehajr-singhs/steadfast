@@ -227,6 +227,66 @@
   "value": "8,100",
   "source": "verify/fleet2/rules_base_ip0.5.json"
  },
+ "eFourDropSndSlip": {
+  "value": "0",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropSndN": {
+  "value": "380",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eDrpSndSlip": {
+  "value": "43",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDrpSndN": {
+  "value": "270",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eFourDvcSndSlip": {
+  "value": "0",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcSndN": {
+  "value": "162",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eDvcSndSlip": {
+  "value": "63",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eDvcSndN": {
+  "value": "270",
+  "source": "adapters/emt3/emt3_summary.json"
+ },
+ "eTreqShort": {
+  "value": "40",
+  "source": "adapters/emt3/emt3_closed_droop.json"
+ },
+ "eFourDropHfShort": {
+  "value": "87",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropRuns": {
+  "value": "136",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropStatic": {
+  "value": "69",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropTunShort": {
+  "value": "25",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropRatio": {
+  "value": "0.19",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcRatio": {
+  "value": "0.08",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
  "scrCells": {
   "value": "80",
   "source": "verify/cells3d.json"
@@ -265,22 +325,6 @@
  },
  "eOibSndN": {
   "value": "108",
-  "source": "adapters/emt3/emt3_summary.json"
- },
- "eDrpSndSlip": {
-  "value": "43",
-  "source": "adapters/emt3/emt3_summary.json"
- },
- "eDrpSndN": {
-  "value": "270",
-  "source": "adapters/emt3/emt3_summary.json"
- },
- "eDvcSndSlip": {
-  "value": "63",
-  "source": "adapters/emt3/emt3_summary.json"
- },
- "eDvcSndN": {
-  "value": "270",
   "source": "adapters/emt3/emt3_summary.json"
  },
  "rpRide": {
@@ -410,6 +454,26 @@
  "pilSmMedMseven": {
   "value": "1,228",
   "source": "adapters/pil/pil_result.json"
+ },
+ "siemSets": {
+  "value": "234",
+  "source": "site2/data/siemens_generalize.json"
+ },
+ "siemFaults": {
+  "value": "42,120",
+  "source": "site2/data/siemens_generalize.json"
+ },
+ "siemFalse": {
+  "value": "0",
+  "source": "site2/data/siemens_generalize.json"
+ },
+ "siemShareLo": {
+  "value": "85",
+  "source": "site2/data/siemens_generalize.json"
+ },
+ "siemShareHi": {
+  "value": "91",
+  "source": "site2/data/siemens_generalize.json"
  },
  "envSags": {
   "value": "0.05, 0.3, 0.5",
@@ -1107,10 +1171,6 @@
   "value": "0",
   "source": "adapters/openmodelica/omc_guardcheck.json"
  },
- "eTreqShort": {
-  "value": "40",
-  "source": "adapters/emt3/emt3_closed_droop.json"
- },
  "eOibHfShort": {
   "value": "131",
   "source": "adapters/emt3/emt3_summary.json"
@@ -1146,6 +1206,106 @@
  "trDoTfMs": {
   "value": "150",
   "source": "adapters/traces/emt3_droop_scr1p5_oracle.json"
+ },
+ "eFourDvcHfShort": {
+  "value": "52",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcStatic": {
+  "value": "89",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcTunShort": {
+  "value": "21",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropRampSlip": {
+  "value": "3",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropRampAdm": {
+  "value": "284",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcRampSlip": {
+  "value": "0",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcRampAdm": {
+  "value": "194",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropRampNoD": {
+  "value": "81",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcRampNoD": {
+  "value": "262",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourLowD": {
+  "value": "rule)",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropRampLowSlip": {
+  "value": "83",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropRampLowN": {
+  "value": "150",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcRampLowSlip": {
+  "value": "62",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDvcRampLowN": {
+  "value": "150",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropMasked": {
+  "value": "521",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropAdm": {
+  "value": "85",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropAdmSlip": {
+  "value": "42",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropInDutySlip": {
+  "value": "0",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "eFourDropInDuty": {
+  "value": "15",
+  "source": "adapters/emt4/emt4_summary.json"
+ },
+ "siemThreeCert": {
+  "value": "6,495",
+  "source": "site2/data/siemens_generalize.json"
+ },
+ "siemThreeRide": {
+  "value": "7,610",
+  "source": "site2/data/siemens_generalize.json"
+ },
+ "siemAwCert": {
+  "value": "6,553",
+  "source": "site2/data/siemens_generalize.json"
+ },
+ "siemAwRide": {
+  "value": "7,342",
+  "source": "site2/data/siemens_generalize.json"
+ },
+ "siemTwoCert": {
+  "value": "6,413",
+  "source": "site2/data/siemens_generalize.json"
+ },
+ "siemTwoRide": {
+  "value": "7,077",
+  "source": "site2/data/siemens_generalize.json"
  },
  "pilEstSamples": {
   "value": "1,030,000",

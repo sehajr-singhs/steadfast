@@ -62,6 +62,8 @@ PAGES = [  # file, nav label, one line for the parts list
     ("virtual-hil.html", "VIRTUAL HIL", "The compiled guard inside OpenIBR's own EMT loop, with ADC, noise and delay."),
     ("openmodelica.html", "OPENMODELICA", "The guard compiled into Modelica: SMIB check, closed loop, and the OpenIPSL IEEE 9-bus."),
     ("emt.html", "EMT, 3 ARCHITECTURES", "One guard on OpenIBR's VSM, droop and dVOC against a static OEM-style baseline."),
+    ("emt4.html", "PER-ARCHITECTURE PROOFS", "Separate reduced models and proof tables for droop + PI and dVOC, and a dispatch-ramp damping rule."),
+    ("siemens.html", "SIEMENS COLLABORATION", "A two-state SMIB certificate for fault ride-through, and whether it generalizes to richer models and EMT."),
     ("pil.html", "PROCESSOR IN THE LOOP", "The guard and estimator on an emulated Cortex-M, checked bit for bit against x86."),
 ]
 

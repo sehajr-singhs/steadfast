@@ -277,7 +277,7 @@ def load():
     s = "verify/freq_event.json"; fe = _j(s)
     b.table("freq", ["event", "rides through / total"], [[ev["name"], f"{ev['passed']} / {ev['total']}"] for ev in fe["events"]], s)
     p("freqT", f0(fe["T"]), s)
-    _guard_now(b); _sm(b); _joint(b); _vloop(b); _fleet(b); _site6(b); _omc(b)
+    _guard_now(b); _sm(b); _joint(b); _vloop(b); _fleet(b); _site6(b); _omc(b); _emt4(b); _siemens(b)
     return b
 
 
@@ -640,6 +640,49 @@ def _omc(b):
     pr = [r for r in N9["rows"] if "error" not in r and r["mult"] is None]
     p("omcNineN", comma(len(pr)), s); p("omcNineSlip", sum(r["slip_gfm"] for r in pr), s)
     p("omcNineSmSlip", sum(r["slip_sm"] for r in pr), s)
+
+
+def _emt4(b):
+    """Per-architecture tables for droop + PI and dVOC, and the dispatch-ramp rule (adapters/emt4/emt4_summary.json)."""
+    p = b.put
+    s = "adapters/emt4/emt4_summary.json"; S = _j(s)
+    C, D = S["closed"], S["sound"]
+    for a, k in (("droop", "Drop"), ("dvoc", "Dvc")):
+        q = C[a]["policies"]
+        p(f"eFour{k}Runs", q["static"]["runs"], s)
+        p(f"eFour{k}Static", q["static"]["ride_through"], s)
+        for tag, key in (("HfLong", "holdfast (t_req 150 ms)"), ("HfShort", "holdfast (t_req 40 ms)"),
+                         ("TunLong", "tuner (t_req 150 ms)"), ("TunShort", "tuner (t_req 40 ms)")):
+            p(f"eFour{k}{tag}", q[key]["ride_through"], s)
+        hf = q["holdfast (t_req 40 ms)"]
+        p(f"eFour{k}Adm", hf["guard_admitted_runs"], s); p(f"eFour{k}AdmSlip", hf["admitted_then_slipped"], s)
+        p(f"eFour{k}InDuty", hf["admitted_in_duty_runs"], s); p(f"eFour{k}InDutySlip", hf["admitted_then_slipped_in_duty"], s)
+        p(f"eFour{k}SndN", D[a]["emt3_points"]["proved_positive"] + D[a]["random"]["proved_positive"], s)
+        p(f"eFour{k}SndSlip", D[a]["emt3_points"]["in"]["slipped_at_proved_minus_1ms"] + D[a]["random"]["in"]["slipped_at_proved_minus_1ms"], s)
+        p(f"eFour{k}Ratio", f2(D[a]["emt3_points"]["in"]["ratio_proved_over_emt_cct_median"]), s)
+        T = S["tables"][a]
+        p(f"eFour{k}Cells", comma(T["cells"]), s); p(f"eFour{k}Proved", comma(T["proved_positive"]), s)
+        p(f"eFour{k}Masked", T["masked_by_ringdown"], s); p(f"eFour{k}RampNoD", T["ramp_no_rule_cells"], s)
+        R = S["ramp"][a]
+        p(f"eFour{k}RampAdm", R["rule admits"]["runs"], s); p(f"eFour{k}RampSlip", R["rule admits"]["prefault_slip"], s)
+        low = next(kk for kk in R if kk.startswith("D <= "))
+        p(f"eFour{k}RampLowSlip", R[low]["prefault_slip"], s); p(f"eFour{k}RampLowN", R[low]["runs"], s)
+        if a == "droop": p("eFourLowD", low.split()[-1], s)
+
+
+def _siemens(b):
+    """Siemens-advised ride-through generalization study (site2/data/siemens_generalize.json, snapshot of the study repo)."""
+    p = b.put
+    s = "site2/data/siemens_generalize.json"; G = _j(s)
+    p("siemSets", G["sets"], s); p("siemFaults", comma(G["faults_per_model"] * len(G["models"])), s)
+    p("siemFaultsPer", comma(G["faults_per_model"]), s)
+    for k, tag in (("2s", "Two"), ("3s", "Three"), ("3s_aw", "Aw")):
+        M = G["models"][k]
+        p(f"siem{tag}Ride", comma(M["ride_through"]), s); p(f"siem{tag}Cert", comma(M["certified"]), s)
+        p(f"siem{tag}False", M["certified_but_slipped"], s); p(f"siem{tag}Share", pct(M["share"]), s)
+    p("siemFalse", sum(M["certified_but_slipped"] for M in G["models"].values()), s)
+    p("siemShareLo", pct(min(M["share"] for M in G["models"].values())), s)
+    p("siemShareHi", pct(max(M["share"] for M in G["models"].values())), s)
 
 
 # ---------- pending parts: render only if their result files exist
