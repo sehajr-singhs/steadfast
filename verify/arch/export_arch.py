@@ -60,7 +60,10 @@ def f32down(a):
 
 
 def fmt(v):
-    return f"{float(v):.9g}f"
+    t = f"{float(v):.9g}"
+    if "." not in t and "e" not in t:
+        t += ".0"
+    return t + "f"
 
 
 def arr(a):
@@ -70,8 +73,12 @@ def arr(a):
 
 
 if __name__ == "__main__":
+    import sys
+    partial = "--partial" in sys.argv                   # allow a missing architecture (filled with 0 = nothing proved)
     info = {}; tabs = []
     for arch in ARCHS:
+        if partial and not glob.glob(str(HERE / f"cells_{arch}*.json")):
+            tabs.append(None); info[arch] = dict(missing=True); continue
         base, cell = merge(arch)
         env = cell.min(axis=-1)                                   # min over sag depths: [p, x, h, d]
         mask, bad = ring_mask(arch, base["x_edges"], base["p_edges"], base["H"], base["D"])
@@ -79,11 +86,19 @@ if __name__ == "__main__":
         tabs.append(f32down(out))
         info[arch] = dict(cells=int(env.size), proved_positive=int((env > 0).sum()), masked_by_ringdown=int((~mask & (env > 0)).sum()),
                           exported_positive=int((out > 0).sum()), ringdown_failures=bad, seconds=base["seconds"])
+    shape = next(t.shape for t in tabs if t is not None)
+    tabs = [np.zeros(shape, np.float32) if t is None else t for t in tabs]
     xe = np.array(base["x_edges"]); pe = np.array(base["p_edges"])
-    R = [json.load(open(HERE / f"ramp_{a}.json")) for a in ARCHS]
+    R = [json.load(open(HERE / f"ramp_{a}.json")) if (HERE / f"ramp_{a}.json").exists() else None for a in ARCHS]
+    R = [r if r is not None else dict(next(q for q in R if q is not None), dmin=None) for r in R]
+    for r in R:
+        if r["dmin"] is None:
+            ref = next(q for q in R if q["dmin"] is not None)["dmin"]
+            r["dmin"] = [[[None for _ in b] for b in a] for a in ref]
     rxe = np.array(R[0]["x_edges"])
     dmin = np.array([[[[1e30 if v is None else v for v in r2] for r2 in r1] for r1 in r["dmin"]] for r in R])   # [a, x, p, h]
     for a, r in zip(ARCHS, R):
+        info.setdefault(a, {})
         info[a]["ramp_no_rule_cells"] = int(sum(v is None for r1 in r["dmin"] for r2 in r1 for v in r2))
         info[a]["ramp_rate"] = r["rate"]
     T = np.array(tabs)
@@ -104,3 +119,5 @@ if __name__ == "__main__":
     (REPO / "guard" / "holdfast_arch_autogen.h").write_text("\n".join(h))
     json.dump(info, open(HERE / "arch_tables.json", "w"), indent=1)
     print(json.dumps({a: {k: v for k, v in info[a].items() if k != "ringdown_failures"} for a in info}, indent=1))
+    if partial:
+        print("PARTIAL EXPORT: missing architectures have no proved cells and no ramp rule")

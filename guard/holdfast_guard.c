@@ -1,3 +1,4 @@
+#include <math.h>
 #include "holdfast_guard.h"
 #include "holdfast_envelope_autogen.h"
 #include "holdfast_cells_autogen.h"

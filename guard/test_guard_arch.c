@@ -34,8 +34,7 @@ int main(void)
             p0 = 0.5f * (HFA_P_EDGE[p] + HFA_P_EDGE[p + 1]);
             H = 0.5f * (HF_H_GRID[j] + HF_H_GRID[j + 1]); D = 0.5f * (HF_D_GRID[k] + HF_D_GRID[k + 1]);
             d = hf_guard_admit_arch(arch, 1.0f / xm, 1.0f / xm, p0, H, D, 0.0f);
-            CHECK(d.proved && fabsf(d.cct_lb - HFA_CCT[a][p][x][j][k]) <= 1e-7f * (1.0f + HFA_CCT[a][p][x][j][k]) ||
-                  (d.proved && d.cct_lb >= HFA_CCT[a][p][x][j][k]), "interior point uses its own cell (or a neighbour sharing the float edge)");
+            CHECK(d.proved && d.cct_lb >= HFA_CCT[a][p][x][j][k], "interior point gets at least its own cell's value");
         }
     }
     /* 3. an SCR interval is never better than any SCR inside it; wider is never better */
