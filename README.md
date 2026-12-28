@@ -289,3 +289,41 @@ python run_emt3.py closed && python run_emt3.py closed_pcomm1 && python make_res
 
 Numbers, tables and what did not work: `RESULT_VLOOP2.md`.
 <!-- /VLOOP2 -->
+
+## OpenModelica and OpenIPSL testbench (`adapters/openmodelica/`, `RESULT_OMC.md`)
+
+The guard on an open, industry-used modeling platform. Versions: OpenModelica 1.24.4 (official Docker image
+`openmodelica/openmodelica:v1.24.4-minimal`), Modelica Standard Library 4.1.0 (the models ask for 4.0.0; omc uses 4.1.0,
+which declares itself compatible), OpenIPSL v3.0.1, gcc 11.4. Build file: `adapters/openmodelica/docker/Dockerfile`.
+
+- `HoldfastOMC.SMIB` is the model.py VSM (same limiter, same parameters) in Modelica. Against model.py the angle differs by
+  at most 8.7e-05 rad over 4 s in 8 cases, including two that lose synchronism, and every ride-through verdict agrees.
+- The C guard is compiled into the Modelica models as an external C function: `HoldfastOMC/Resources/Include/hf_modelica.h`
+  includes `guard/holdfast_guard.c` itself. On 300 random queries it returns exactly what the same source returns through
+  ctypes. In `HoldfastOMC.GuardedSMIB` the guard picks (H, D) and the proved time from the SCR interval at initialization.
+- Soundness: 23058 sags at the proved time minus 1 ms (SCR 1.5 to 20, exact or +-20% interval, H and D on and off the table
+  grid, P0 0.4 / 0.7 / 1.0, sags 0.05 / 0.3 / 0.5 and, outside any proof, 0.15 / 0.4): 0 slips.
+- Closed loop: a tuner that tunes on the shallow sag only slips in 105 of 576 runs; none of those settings is admitted by
+  the guard. Guarded settings: 0 slips in 444 runs; 44 of 192 sites get no proved setting (derate or another mode).
+- Multi-machine: OpenIPSL's IEEE 9-bus system with generator 2 replaced by the GFM (an OpenIPSL-pin component) behind a tie
+  reactance, equivalent SCR 1.2 to 4.9 on the GFM base from a transient-reactance Thevenin calculation (the 3 weakest
+  cases get no proved setting, so nothing to test there). Faults at buses 3 to 9
+  for the proved time minus 1 ms: 0 losses of synchronism in 1468 runs. At 4 times the proved time the GFM did lose
+  synchronism in 53 of 196 runs, so the detector works. The proved times are far below this network's real critical times.
+
+Limits: phasor (RMS) only. OpenIPSL is a phasor-domain library, so this says nothing about EMT behaviour. In the 9-bus system
+the proof's assumptions do not hold exactly (machines swing, the fault changes the Thevenin impedance, E comes from the power
+flow, bus faults are not the proved sag depths), so that part is an empirical test outside the proof. 4 near-bolted faults at
+bus 5 stopped the nonlinear solver and are not counted. No thermal heat-port model was built.
+
+Run (Git Bash, Docker Desktop running):
+```
+cd adapters/openmodelica
+docker build -t holdfast-omc:1 docker
+./dock.sh python3 compare_smib.py           # model.py check
+./dock.sh python3 run_smib.py guardcheck    # Modelica guard vs ctypes guard
+./dock.sh python3 run_smib.py sound         # about 19 min on 3 processes
+./dock.sh python3 run_smib.py closed
+./dock.sh python3 run_ieee9.py              # about 4 min
+python make_result.py                       # writes RESULT_OMC.md
+```
