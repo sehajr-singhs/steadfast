@@ -164,7 +164,7 @@ def write(S):
         P = S["closed"][a]["policies"]; names = list(P)
         L.append(f"{NAME[a]}:\n"); L.append("| SCR | " + " | ".join(names) + " |"); L.append("|---|" + "---|" * len(names))
         for s in next(iter(P.values()))["sites"]:
-            L.append(f"| {s} | " + " | ".join(f"({P[n]['sites'][s]['H']:g}, {P[n]['sites'][s]['D']:g}) P {P[n]['sites'][s]['P']:.2f} {P[n]['sites'][s]['path']}, {P[n]['per_scr'][s]}/17" for n in names) + " |")
+            L.append(f"| {s} | " + " | ".join(f"({P[n]['sites'][s]['H']:g}, {P[n]['sites'][s]['D']:g}) P {P[n]['sites'][s]['P']:.2f} {P[n]['sites'][s]['path']}, {P[n]['per_scr'][str(float(s))]}/17" for n in names) + " |")
         L.append("")
 
     L.append("### T4. Dispatch-ramp rule in EMT (`emt4_ramp_<arch>.json`)\n")

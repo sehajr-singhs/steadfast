@@ -268,6 +268,45 @@ python run_emt3.py closed && python run_emt3.py closed_pcomm1 && python make_res
 ```
 <!-- /EMT3 -->
 
+<!-- EMT4 -->
+## Per-architecture proofs: droop + PI and dVOC, and a dispatch-ramp rule (`verify/arch/`, `adapters/emt4/`)
+
+In EMT3 the generic phasor tables were optimistic for two of the three architectures. The fix has two parts: a
+reduced model per architecture (the swing equation with that architecture's own power-angle curve and limiter mode),
+and a minimum-damping rule for dispatch ramps. One kernel serves every architecture; the tables are
+`guard/holdfast_arch_autogen.h` and the API is `hf_guard_admit_arch`, `hf_guard_ramp_dmin`,
+`hf_guard_admit_arch_ramp`, `hf_guard_derate_arch`. `test_guard_arch` 59,213 checks, 0 failed; `test_guard` unchanged
+(16,456 checks). Full tables and limits: `RESULT_EMT4.md`.
+
+- **(b) droop + cascaded PI**: the circular current-reference limiter has a mode where the current stays locked to the
+  controller's frame and droop has no synchronising power. The reduced model carries that mode and the voltage mode.
+- **(c) dVOC**: the threshold virtual-impedance limiter chatters. A chatter mode with a constant effective impedance
+  per grid-voltage level, fitted from forced-slip probes, models the power-angle curve.
+- **Soundness (fixed settings, balanced sags, proved time minus 1 ms)**: 0 of 380 proved droop points slipped (the
+  generic tables slipped 43 of 270); 0 of 162 proved dVOC points slipped (generic: 63 of 270). The price is
+  conservatism: the proved time is a median 0.19 (droop) and 0.08 (dVOC) of the EMT critical clearing time.
+- **Closed loop at a 40 ms requirement**: droop, Holdfast rides through 87 of 136 runs against 69 for the static
+  setting and 25 for the unguarded tuner; the guard admitted a setting in 85 runs and 42 of them slipped outside the
+  certified duty (0 of 15 in-duty runs). dVOC: 52 of 136, static 89, tuner 21; 0 admitted-then-slipped.
+- **Dispatch ramp**: a setpoint ramp at rate r acts as an extra setpoint of 2Hr/D for as long as it lasts (the EMT
+  dispatch rate is 0.5 pu/s). The ramp screen gives a minimum D per (SCR, P0, H) cell; 81 droop cells and 262 dVOC
+  cells have no passing D, so the guard derates or refuses there.
+- **Limits.** The per-architecture tables prove no setting at rated power (best proved power cell 0.85 pu for droop,
+  0.60 for dVOC at 40 ms), so the closed-loop runs use derated power. The ramp rule admitted 3 droop runs that
+  slipped (SCR 10, H 0.5, D 5 or 7); cells with D at most 7 slipped in 83 of 150 droop and 62 of 150 dVOC ramp runs.
+  A ring-down screen sets 521 droop cells to 0 where the swing mode grew in EMT. The models are reduced and partly
+  fitted, the envelope pads are sampled Lipschitz bounds, the ring-down screen covers measured corners only, and
+  rounding is not directed. The method carries over to other controllers, the numbers do not.
+
+```
+sh adapters/emt4/build.sh && cd adapters/emt4 && python probe.py all && python probe.py val && python ringdown.py
+cd ../../verify/arch && python fit_reduced.py && python cells_arch.py droop 8 4 && python cells_arch.py dvoc 8 4
+python ramp.py droop 4 && python ramp.py dvoc 4 && python export_arch.py
+cd ../../adapters/emt4 && sh build.sh && python run_emt4.py sound && python run_emt4.py ramp
+python run_emt4.py closed && python make_result.py
+```
+<!-- /EMT4 -->
+
 <!-- VLOOP2 -->
 ## Fast voltage loops: two-timescale certificate (`verify/vloop2.py`)
 
