@@ -21,11 +21,12 @@
     <div class="fact"><b>{{strongBandLo}} to {{strongBandHi}} ms</b><span>proved over the strongest band, up to SCR infinity</span></div>
 </div>
 <p>The price is conservatism. At grid points the certified time is a median {{envTightMedian}} of the simulated limit. Over whole SCR cells it is a median {{tightMedian}} (range {{tightMin}} to {{tightMax}}), and it never went above the simulated limit ({{tightAbove}} of {{tightSamples}}).</p>
-<figure><img src="../site/figs/f5_scr_cells.png" alt="Proved ride-through time against grid strength for four inertia cells"><figcaption>Each step is one proved SCR cell. The value holds for every SCR, H and D inside the cell. Source: <code>verify/cells3d.json</code>.</figcaption></figure>
+<figure><img src="figs/f5_scr_cells.png" alt="Proved ride-through time against grid strength for four inertia cells"><figcaption>Each step is one proved SCR cell. The value holds for every SCR, H and D inside the cell. Source: <code>verify/cells3d.json</code>.</figcaption></figure>
 <h3>Proved ride-through at rated power [ms], minimum over each SCR band</h3>
 {{T:rated}}
 <h3>Certified power ceiling [pu], largest proved power cell per SCR band</h3>
 {{T:ceiling}}
+<figure><img src="figs/fig_soundness.png" alt="Faults simulated at the proved time minus 1 ms per check, with slips, and EMT points per architecture."><figcaption>Every check of the proofs by simulation. Left: the phasor model the proofs are about. Right: averaged-switch EMT, where the proof is conservative for OpenIBR's VSM and optimistic for droop and dVOC (<a href="emt.html">EMT</a>). Source: <code>bench/*soundness*.json</code>, <code>verify/joint_sound.json</code>, <code>adapters/emt3/emt3_summary.json</code>.</figcaption></figure>
 <h3>Soundness through the C guard</h3>
 {{T:soundness}}
 

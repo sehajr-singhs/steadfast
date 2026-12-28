@@ -2,77 +2,77 @@
 <div class="def">
     <div class="eyebrow">DEF.</div>
     <div class="def-body">
-        Holdfast is an open-source certified supervisory layer for grid-forming inverter control: an offline proof, a compiled C guard, a grid-strength estimator and a tuner, tested inside Heron Power's open-source OpenIBR firmware.
+        Holdfast is an open-source supervisory control stack for grid-forming inverters: offline proofs of fault ride-through, a compiled C guard, a grid-strength estimator, a tuner, proofs for voltage loops, grid codes, device heating and unbalanced faults, a fleet rule, and tests in EMT across three controller architectures and on an emulated microcontroller.
         <br><br>
         It does not replace the inverter's inner current and voltage control. It sits above it and decides which settings (inertia H, damping D) the inverter may use. A setting is used only if a proof says it rides through the faults it has to, at the grid strength the inverter is measuring. When nothing is proved, the guard returns the largest proved power, so the inverter derates instead of guessing.
         <br><br>
         Advised by Dr. Ulrich M&uuml;nz and the Advanced Control and Optimization group, Siemens Technology, Princeton, on the <a href="https://github.com/sehajr-singhs/gfm-ride-through-generalization">ride-through generalization study</a>.
         <br><br>
-        Research prototype. Proofs on phasor models, EMT for validation, no hardware yet. Every number on this site is read from the repo's result files when the page is built (<a href="numbers_used.json">audit list</a>).
+        Research prototype. Proofs on phasor models, EMT for validation, processor-in-the-loop on an emulated Cortex-M (not hardware; a hardware test is planned). Every number on this site is read from the repo's result files when the page is built (<a href="numbers_used.json">audit list</a>).
     </div>
 </div>
+
+<figure class="hero"><img src="figs/hero.gif" alt="Animated grayscale chart: rotor angle and frequency of OpenIBR's grid-forming firmware through a deep voltage sag, with the tuner's unchecked setting and with the setting the Holdfast guard admitted. The guarded setting swings less and settles without the overshoot."><figcaption>OpenIBR's own firmware in its EMT test loop, SCR {{trGScr}}, a {{trGVf}} pu sag for {{trGTfMs}} ms. Gray: the tuner's setting (H {{trTH}} s, D {{trTD}}), proved for only {{trTProved}} s, swings {{trTSwing}} deg. Black: the setting the guard admitted instead (H {{trGH}} s, D {{trGD}}, proved for {{trGProved}} s), {{trGSwing}} deg. Both ride through here; the guarded one does it with the smaller swing and no overshoot. Source: <code>adapters/traces/sil_scr5_*.json</code>, reruns of runs in <code>adapters/openibr/sil/sil_closed.json</code>.</figcaption></figure>
 
 @@ MISSION.
 <p>Make every controller setting a grid-forming inverter uses come with a proof that it rides through the faults it is required to, and make that proof small enough to run inside the firmware.</p>
 <p>Grid-forming inverters hold up voltage and frequency on grids with less and less spinning machinery. Their ride-through depends on settings, on how strong the grid is, and on the moment the current limiter engages. Holdfast turns that dependence into a table of proved statements and a small C guard, no heap and no RAM, that checks every proposed setting against it.</p>
 <p>The learning goes into the tuner, where it can help: a policy that reads the site can use less inertia where the grid is strong and more where it is weak. The tuner only proposes. The guard decides.</p>
 
+@@ IMPACT.
+<p><strong>The disturbance dies out.</strong> In the averaged-switch EMT model with droop control, the unguarded tuner's setting (H {{trDtH}} s, D {{trDtD}}) slips a pole after a {{trDhTfMs}} ms sag to {{trDhVf}} pu at SCR {{trDhScr}}. Holdfast had no proof for the {{trDhTreqMs}} ms requirement there, kept the static setting (H {{trDhH}} s, D {{trDhD}}), and the swing stays at {{trDhSwing}} deg and decays.</p>
+<figure><img src="figs/fig_decay_emt3.png" alt="Two panels of angle change against time after a fault. Left: the unguarded tuner's setting slips 360 degrees while the Holdfast setting swings a few degrees and settles. Right: a setting the guard admitted at SCR 1.5 that still slipped."><figcaption>Left: droop + cascaded PI, SCR {{trDhScr}}. Right, a negative result: at SCR {{trDoScr}} the guard, given the exact SCR, derated to {{trDoP}} pu with H {{trDoH}} s, D {{trDoD}}, and the inverter still slipped. For droop and dVOC the phasor proof is optimistic (see <a href="emt.html">EMT</a>). Gray band: the fault. Source: <code>adapters/traces/emt3_droop_*.json</code>.</figcaption></figure>
+<p><strong>Fewer failed sites, less inertia.</strong> On the repo's benchmark a rule tuned on the shallow sag fails {{benchListFails}} of {{benchSites}} sites once the deep sags are applied. One fixed setting for every site fails {{benchFixedFails}}, with a mean inertia of {{benchFixedMeanH}} s everywhere. Behind the guard the same rule fails {{benchGuardFails}} of {{benchSites}} with a mean inertia of {{benchGuardMeanH}} s, and at SCR {{benchGuardNoneScr}} it reports that no certified setting exists at rated power, which is the honest answer.</p>
+<figure><img src="figs/f3_benchmark.png" alt="Bar charts: sites failing a required sag and mean inertia used, for one fixed setting, a tuner tuned on a test list, and the tuner behind the guard."><figcaption>Required ride-through {{benchTreqMs}} ms on every listed sag. Source: <code>bench/benchmark.json</code>.</figcaption></figure>
+<p><strong>Against a static OEM-style baseline, Holdfast does not win on ride-through.</strong> In the three-architecture EMT study the static baseline (fixed worst-case setting, curtailment on weak grids) rides through {{eOibStatic}}, {{eDrpStatic}} and {{eDvcStatic}} of {{eRuns}} runs on OpenIBR's VSM, droop and dVOC. Holdfast at a {{eTreqLong}} ms requirement gets {{eOibHfLong}}, {{eDrpHfLong}} and {{eDvcHfLong}}; the unguarded tuner {{eOibTunLong}}, {{eDrpTunLong}} and {{eDvcTunLong}}. Holdfast beats the unguarded tuner on droop and dVOC and ties the baseline on OpenIBR, where the guard admitted a setting in {{eOibAdm}} runs and {{eOibAdmSlip}} of them slipped.</p>
+<figure><img src="figs/fig_emt3.png" alt="Grouped bars of runs that ride through, per architecture, for the static baseline, Holdfast at two requirements and the unguarded tuner at two requirements."><figcaption>Main closed-loop sweep, {{eRuns}} runs per bar. Source: <code>adapters/emt3/emt3_summary.json</code>.</figcaption></figure>
+<p><strong>Safe alone, safe together.</strong> Four inverters each admitted by their own guard can still fail together behind a weak tie: {{fTwoWeakBefore}} of {{fTwoWeakN}} combos did. A local current-limit power foldback (kp {{fTwoKp}}) brings that to {{fTwoWeakAfter}}, and {{fTwoBaseAfter}} of {{fTwoBaseN}} on the base tie. That is a simulation screen, not a proof (<a href="fleet.html">fleet</a>).</p>
+
 @@ WHY.
 <p><strong>A test list says the listed cases passed. A proof says what happens between them.</strong></p>
 <p>Inverters are approved by passing a fixed list of simulated faults. The failures that matter sit in the gaps: deep sags, weak grids, the limiter engaging. A setting that passed the list has never been checked anywhere else, and every new site or setting change means another study.</p>
-<p>Adaptive tuning makes this worse. A tuner fitted to the list looks perfect on the list. In the repo's benchmark a rule tuned on the shallow sag fails {{benchListFails}} of {{benchSites}} sites once the deep sags are applied. One fixed setting for every site fails {{benchFixedFails}}, and carries a mean inertia of {{benchFixedMeanH}} s everywhere to get there. Behind the Holdfast guard the same rule fails {{benchGuardFails}} of {{benchSites}} with a mean inertia of {{benchGuardMeanH}} s, and at SCR {{benchGuardNoneScr}} it reports that no certified setting exists at rated power, which is the honest answer.</p>
-<p>The proof is one statement over a whole box of settings, grid strengths and fault lengths. The rest of the stack exists to carry that statement down into firmware.</p>
+<p>Adaptive tuning makes this worse: a tuner fitted to the list looks perfect on the list. The proof is one statement over a whole box of settings, grid strengths and fault lengths. The rest of the stack exists to carry that statement down into firmware.</p>
 
-@@ ARCHITECTURE.
-<p>Two layers, on two timescales. Offline, once per design, the proof runs and its results are exported as C tables. At runtime, inside the inverter's supervisory loop, the estimator, tuner and guard run above the unchanged inner control.</p>
-<div class="lane">OFFLINE, ONCE PER DESIGN</div>
-{{B:pipeOffline}}
-<div class="lane">RUNTIME, EVERY {{silStepUs}} US IN THE VIRTUAL HIL</div>
-{{B:pipeRuntime}}
-<p class="note">Shaded boxes are where the stack says no: a check that would catch an unsound proof, and the derate path when nothing is proved.</p>
-<p><strong>1. Proof (offline).</strong><br>An energy (Lyapunov) certificate with the basin condition, checked by validated interval integration on whole boxes of H, D, grid strength SCR and pre-fault power. {{scrCells}} SCR cells cover SCR {{envScrLo}} to infinity, so grid strengths between grid points are proved, not snapped. A joint version covers a sag, a phase jump and a frequency ramp at once.</p>
-<p><strong>2. Guard (runtime, per decision).</strong><br>C99, no heap, {{fpRam}} bytes of RAM. It admits a proposed (H, D) only if the proved time covers the required ride-through time for every SCR in the measured interval, tries the next setting otherwise, and returns a proved power ceiling when nothing is admitted. {{nsRangePoint}} to {{nsDerateAny}} ns per decision on a laptop, which is not an embedded timing claim.</p>
-<p><strong>3. Estimator (runtime, {{smWindow}} s windows).</strong><br>Set-membership: two small reactive dither tones, demodulated at the point of connection, give a polygon of grid impedances and an SCR interval that holds under a stated noise model. {{smStateBytes}} bytes of state.</p>
-<p><strong>4. Tuner (runtime).</strong><br>A rule or a small learned policy proposes (H, D) from the estimated SCR. Never trusted on its own.</p>
-<p><strong>5. Inner control (unchanged).</strong><br>In the virtual HIL this is OpenIBR's own controller at {{silCtrlKhz}} kHz against its EMT plant at {{silPlantKhz}} kHz. The guard changes settings through OpenIBR's own setter calls; it never touches the current or voltage loops.</p>
-
-@@ PARTS.
-<p>Each part has its own page with the explanation, its numbers, its limits and its paper.</p>
+@@ THE STACK.
+<p>Two layers, on two timescales. Offline, once per design, the proofs run and their results are exported as C tables. At runtime, inside the inverter's supervisory loop, the estimator, tuner and guard run above the unchanged inner control.</p>
+<figure><img src="figs/fig_stack.png" alt="Block diagram: offline proof, grid-code proofs and C tables; at runtime the estimator feeds the tuner, the tuner feeds the guard, the guard derates if nothing is proved, all above unchanged inner current and voltage control."><figcaption>The guard picks settings; it never replaces current or voltage control.</figcaption></figure>
+<p><strong>Proof.</strong> An energy certificate with the basin condition, by validated interval integration on whole boxes of H, D, grid strength SCR and pre-fault power. {{scrCells}} SCR cells cover SCR {{envScrLo}} to infinity, so grid strengths between grid points are proved, not snapped.</p>
+<p><strong>Guard.</strong> C99, no heap, {{fpRam}} bytes of RAM. It admits a proposed (H, D) only if the proved time covers the required time for every SCR in the measured interval, tries the next setting otherwise, and returns a proved power ceiling when nothing is admitted.</p>
+<p><strong>Estimator.</strong> Set-membership: two small reactive dither tones give a polygon of grid impedances and an SCR interval that holds under a stated noise model, in {{smStateBytes}} bytes of state.</p>
+<p><strong>Tuner.</strong> A rule or a small learned policy proposes (H, D). Never trusted on its own.</p>
+<p><strong>Grid codes, voltage loop, thermal and unbalanced faults, fleet.</strong> The same certificate extended to a sag, a phase jump and a frequency ramp at once; a two-timescale proof for fast voltage loops; a thermal-aware current limit; unbalanced faults; and a local rule for several inverters on one feeder.</p>
+<p><strong>Tests.</strong> The compiled guard inside OpenIBR's own EMT loop; one guard across three architectures in an averaged-switch EMT model; and the guard and estimator on an emulated Cortex-M.</p>
+<h3>Parts</h3>
 {{B:parts}}
-
-@@ PRELIMINARY DIAGRAMS.
-<p style="margin-bottom: 1.5rem;">The stack, the runtime loop, the proof of one cell and the fleet question. Click to expand.</p>
-{{B:dStack}}
-{{B:dLoop}}
-{{B:dProof}}
-{{B:dFleet}}
 
 @@ VALIDATION.
 <p><strong>Soundness checks.</strong> A proof is only useful if it is never wrong, so every proved time is attacked by simulation just short of it. Any slip would mean a bug in the proof.</p>
+<figure><img src="figs/fig_soundness.png" alt="Left: horizontal bars of faults simulated at the proved time minus 1 ms for six checks, all with zero slips. Right: EMT points with a proof and how many slipped, for three architectures."><figcaption>Left, on the phasor model the proofs are about: {{sndSlips}} of {{sndFaults}} faults slip through the C guard, {{jSoundSlips}} of {{jSoundFaults}} for the joint certificate. Right, in averaged-switch EMT the proof is conservative for OpenIBR's VSM ({{eOibSndSlip}} of {{eOibSndN}}) and optimistic for droop ({{eDrpSndSlip}} of {{eDrpSndN}}) and dVOC ({{eDvcSndSlip}} of {{eDvcSndN}}). Source: <code>bench/*soundness*.json</code>, <code>verify/joint_sound.json</code>, <code>adapters/emt3/emt3_summary.json</code>.</figcaption></figure>
 <div class="facts">
-    <div class="fact"><b>{{envViolations}} of {{envPoints}}</b><span>grid points violate their certified time, each simulated 1 ms short of it</span></div>
-    <div class="fact"><b>{{sndSlips}} of {{sndFaults}}</b><span>faults slip at the proved time minus 1 ms, through the C guard (SCR cells, intervals, derated power). New seed: {{recheckSlips}} of {{recheckFaults}}</span></div>
-    <div class="fact"><b>{{jSoundSlips}} of {{jSoundFaults}}</b><span>faults slip at every corner of the joint sag, phase jump and frequency ramp classes</span></div>
-    <div class="fact"><b>{{pjSlips}} slips</b><span>for phase jumps of the certified maximum minus {{pjMargin}} degrees at {{pjPoints}} points per direction</span></div>
-</div>
-<p><strong>EMT.</strong> The proofs are on a phasor model, so the compiled guard is also run inside OpenIBR's EMT test harness, behind a {{silAdcBits}}-bit ADC model with sensor noise and a {{silDelay}}-sample delay.</p>
-<div class="facts">
-    <div class="fact"><b>{{rpRide}} of {{rpN}}</b><span>certified points of OpenIBR's own machine model ride through in EMT at the certified time</span></div>
-    <div class="fact"><b>{{silRide}} of {{silRuns}}</b><span>closed-loop EMT runs ride through. The guard admitted a setting that then slipped: {{silAdmSlip}}</span></div>
-    <div class="fact"><b>{{cvRideFail}} false calls</b><span>the phasor certificate never predicted a ride-through that EMT missed ({{cvRideRide}} agreed, {{cvNotRide}} conservative)</span></div>
+    <div class="fact"><b>{{rpRide}} of {{rpN}}</b><span>certified points of OpenIBR's own machine model ride through in its EMT harness at the certified time</span></div>
+    <div class="fact"><b>{{silRide}} of {{silRuns}}</b><span>closed-loop EMT runs inside OpenIBR ride through. The guard admitted a setting that then slipped: {{silAdmSlip}}</span></div>
+    <div class="fact"><b>{{cvRideFail}} false calls</b><span>the phasor certificate never predicted a ride-through that OpenIBR's EMT missed ({{cvRideRide}} agreed, {{cvNotRide}} conservative)</span></div>
     <div class="fact"><b>{{smFound}} of {{smN}}</b><span>guarded runs find a certified setting with the set-membership estimator, the same as with the exact SCR ({{smOracleFound}} of {{smN}})</span></div>
 </div>
-<p>The price is conservatism: over whole SCR cells the proved time is a median {{tightMedian}} of the simulated limit. Details on the <a href="proof.html">proof</a> and <a href="virtual-hil.html">virtual HIL</a> pages.</p>
-{{P:emt3}}
+<p>The price is conservatism: over whole SCR cells the proved time is a median {{tightMedian}} of the simulated limit. Details on the <a href="proof.html">proof</a>, <a href="virtual-hil.html">virtual HIL</a> and <a href="emt.html">EMT</a> pages.</p>
+
+@@ HARDWARE.
+<p><strong>Emulated Cortex-M, not hardware; a hardware test is planned.</strong> The guard and the set-membership estimator are cross-compiled with arm-none-eabi-gcc and run under QEMU on an emulated Cortex-M4F and Cortex-M7, fed inputs recorded from the SIL and EMT runs. Their outputs match the x86 build byte for byte in {{pilIdent}} of {{pilRuns}} comparisons ({{pilEstSamples}} estimator samples and {{pilSilGuard}} guard calls from {{pilSilRuns}} SIL runs, and {{pilRepoRec}} calls to every guard entry point).</p>
+<div class="facts">
+    <div class="fact"><b>{{pilGuardFlashMfour}} bytes</b><span>flash for the whole guard with all its tables on the Cortex-M4F at -Os ({{pilGuardCodeMfour}} code, {{pilGuardTabMfour}} tables), {{pilGuardRamMfour}} bytes of RAM</span></div>
+    <div class="fact"><b>{{pilEstFlashMfour}} bytes</b><span>flash for the estimator, {{pilEstRamMfour}} bytes of static RAM outside its state</span></div>
+    <div class="fact"><b>{{pilRangeMedMfour}} instructions</b><span>median per <code>hf_guard_admit_range</code> call on the M4F (largest {{pilRangeMaxMfour}}); <code>hf_guard_derate</code> median {{pilDerateMedMfour}}</span></div>
+    <div class="fact"><b>{{pilSmMedMfour}} instructions</b><span>median per estimator sample on the M4F, where doubles are software; {{pilSmMedMseven}} on the M7 with its double FPU</span></div>
+</div>
+<p>QEMU counts instructions, not cycles. No cycle or timing claim is made. Details: <a href="pil.html">processor in the loop</a>.</p>
 
 @@ OPEN SOURCE.
 <p>Holdfast is Apache 2.0, on <a href="https://github.com/sehajr-singhs/holdfast">GitHub</a> with every proof, result file and the scripts that write this site. Its virtual HIL builds against <a href="https://github.com/HeronPower/OpenIBR">OpenIBR</a>, Heron Power's open-source grid-forming inverter firmware (Apache 2.0, copyright 2025 Heron Power Electronics Company), linked at build time and not copied. The harness patch for scripted fault sweeps is in <a href="https://github.com/sehajr-singhs/openibr-ride-through">openibr-ride-through</a>.</p>
 <h3>Upstream contributions</h3>
 {{B:upstream}}
-<p class="note">Power Grid Model is separate upstream work. It is not used inside Holdfast.</p>
 
 @@ PAPERS.
-<p>The whitepaper is the full paper. Four short papers take one part each. All are built from the same result files: each <code>make_numbers.py</code> writes every number as a LaTeX macro.</p>
+<p>The whitepaper is the full paper. Four short papers take one part each. All are built from the same result files: each <code>make_numbers.py</code> writes every number as a LaTeX macro, and the figures are the ones on this site.</p>
 {{B:papers}}
 
 @@ LIMITS.

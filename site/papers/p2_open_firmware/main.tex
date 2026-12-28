@@ -27,6 +27,11 @@ The sweep is \hfsilRuns{} EMT runs: five SCR values, three sag depths, five dura
 \end{itemize}
 \begin{table}[h]\caption{Closed loop inside OpenIBR's EMT loop, earlier RLS estimator.}\label{tab:sil}\input{gen/tab_silTotals.tex}\end{table}
 
+\begin{figure}[h]
+\centering\includegraphics[width=0.82\linewidth]{../../whitepaper/figs/fig_decay_sil.pdf}
+\caption{A deep sag inside OpenIBR's EMT loop: SCR \hftrGScr, \hftrGVf\,pu for \hftrGTfMs\,ms (gray band). The tuner proposed $H = \hftrTH$\,s, $D = \hftrTD$, proved for only \hftrTProved\,s; the guard rejected it and admitted $H = \hftrGH$\,s, $D = \hftrGD$ (proved \hftrGProved\,s). Largest swing \hftrGSwing{} against \hftrTSwing{} degrees; both ride through. Source: \texttt{adapters/traces/sil\_scr5\_*.json}, reruns of recorded runs that reproduce their summaries exactly.}
+\end{figure}
+
 \section{The earlier estimator}
 The first estimator fitted $V = E_0 + E_1(t - t_c) + Z I$ by recursive least squares and turned the RLS gain into a worst-case bound on $|Z|$, given an equation error bound that it did not know. It took that bound as \hfestKappa{} times the largest residual of the fit, so the interval was an assumption, not a derivation. It needed a \hfsilDither\,pu reactive dither at \hfsilDitherHz\,Hz. In \hfestCovered{} of \hfestRuns{} runs its interval held the true SCR at every pre-fault step, but it was wide (at SCR 3, as wide as \hfestThreeLo{} to \hfestThreeHi), its point estimate read the grid up to \hfrlsBiasWorst\% weak, and its state was \hfestStateBytes{} bytes, too large for many DSPs.
 
@@ -74,6 +79,9 @@ A first version had no step detector. In \hfsmNoStepRuns{} runs with a shallow s
 \paragraph{Footprint and timing.} The estimator state is \hfsmStateBytes{} bytes, against \hfestStateBytes{} for RLS. On a Cortex-M7 at \texttt{-Os} the estimator is \hfsmMSevenCode{} bytes of code (Table~\ref{tab:size}). On x86 the normal update costs \hfsmTickPfifty{} TSC ticks at p50 and a window close up to \hfsmTickClose{} ticks (\hfsmTscGhz\,GHz TSC). No Cortex-M cycle counts were measured.
 
 \begin{table}[h]\caption{Object sizes from the compilers.}\label{tab:size}\input{gen/tab_guardsize.tex}\end{table}
+
+\section{On an emulated microcontroller}
+The estimator and the guard build that runs in this loop were cross-compiled for a Cortex-M4F and a Cortex-M7 and replayed under QEMU on every input of \hfpilSilRuns{} SIL runs (\hfpilEstSamples{} estimator samples, \hfpilSilGuard{} guard calls), logged by the SIL host. The outputs, including the estimator's whole state at the end, are byte-identical to the x86 build. The estimator is \hfpilEstFlashMfour{} bytes of flash on the M4F and executes a median of \hfpilSmMedMfour{} instructions per sample there (doubles in software) and \hfpilSmMedMseven{} on the M7, at most \hfpilSmMaxMfour{} and \hfpilSmMaxMseven{} when a window closes. QEMU is not cycle-accurate: no cycle or timing claim is made, and this is not hardware.
 
 \section{Limits}
 \begin{itemize}

@@ -66,6 +66,13 @@ The loops of the ride-through generalization study have effective time constants
 
 \begin{table}[h]\caption{Voltage-loop family, simulation at the proved time minus 1\,ms.}\label{tab:vsound}\input{gen/tab_vloopSound.tex}\end{table}
 
+\paragraph{Later: a two-timescale proof for fast loops.} A second certificate (\texttt{verify/vloop2.py}) treats the regulator's EMF as a fast state around its quasi-steady value. At rated power every $\tau_v$ up to \hfvtTau\,s, which covers the study's loops, is proved at half the 2-state time in \hfvtOneHalf{} of \hfvtN{} cell-sags and at nine tenths in \hfvtOneNine{} (Figure~\ref{fig:vloop2}), against \hfvlFast{} for the statement above. It also found that the 2-state table time is not safe for a fast terminal-voltage regulator on stiff grids (\hfvtStiffSync{} members lost synchronism).
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.86\linewidth]{../../whitepaper/figs/fig_vloop2.pdf}
+\caption{Cell-sags proved for every voltage-loop time constant up to \hfvtTau\,s, at three fractions of the 2-state time, per power cell. Source: \texttt{verify/vloop2.json}, \texttt{verify/vloop2\_p0\_*.json}.}\label{fig:vloop2}
+\end{figure}
+
 \clearpage
 \begin{table}[h]\caption{Point-by-point phase jump against the IEEE 2800-2022 requirement.}\label{tab:ieee}\input{gen/tab_ieee.tex}\end{table}
 

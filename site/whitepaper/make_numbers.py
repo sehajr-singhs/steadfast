@@ -107,6 +107,14 @@ def main():
         (GEN / f"tab_{k}.tex").write_text(table_tex(t["head"], t["rows"], t["src"]), encoding="utf-8")
     lim = "\\begin{itemize}\n" + "\n".join(r"\item " + inline(x) for x in hn.readme_limits()) + "\n\\end{itemize}\n"
     (GEN / "limits.tex").write_text(lim, encoding="utf-8")
+    # the Limits section of each newer result file, verbatim
+    for name, rel, head in [("est", "RESULT_EST.md", "Limits"), ("vloop2", "RESULT_VLOOP2.md", "What did not work, and limits"),
+                            ("phys", "RESULT_PHYS.md", "Limits"), ("fleet2", "RESULT_FLEET2.md", "Limits"),
+                            ("emt3", "RESULT_EMT3.md", "Limits"), ("pil", "RESULT_PIL.md", "Limits")]:
+        t = (hn.ROOT / rel).read_text(encoding="utf-8")
+        m = re.search(r"^## " + re.escape(head) + r"[^\n]*\n(.*?)(?=^## |\Z)", t, re.S | re.M)
+        assert m, (rel, head)
+        (GEN / f"lim_{name}.tex").write_text(md_to_tex(m.group(1)), encoding="utf-8")
     pend = ["% generated: pending parts render only if their result files exist"]
     for name, flag in [("fleet", "fleetdone"), ("joint", "jointdone")]:
         got = hn.pending(name)

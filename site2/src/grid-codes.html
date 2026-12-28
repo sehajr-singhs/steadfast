@@ -6,7 +6,7 @@
 
 @@ PHASE JUMPS.
 <p>A phase jump is when the grid voltage angle snaps to a new value, for example after a line trips. It is certified with the same energy function, and the certified maximum does not depend on H or D. Against the IEEE 2800-2022 requirement of {{ieeeReq}} degrees, {{ieeeBothOk}} of {{ieeeN}} operating points meet it in both directions. The positive direction falls short at {{ieeePosBelow}} point and the negative at {{ieeeNegBelow}}, mostly at rated power. Jumps of the certified maximum minus {{pjMargin}} degrees were simulated at {{pjPoints}} points per direction: {{pjSlips}} slips.</p>
-<figure><img src="../site/figs/f7_phasejump.png" alt="Certified maximum phase jump against SCR for three power levels, with the IEEE 2800 line"><figcaption>Source: <code>verify/phasejump.json</code>, <code>verify/phasejump_ieee.json</code>.</figcaption></figure>
+<figure><img src="figs/f7_phasejump.png" alt="Certified maximum phase jump against SCR for three power levels, with the IEEE 2800 line"><figcaption>Source: <code>verify/phasejump.json</code>, <code>verify/phasejump_ieee.json</code>.</figcaption></figure>
 <details><summary>Phase jump against IEEE 2800-2022, per operating point</summary>{{T:ieee}}</details>
 <details><summary>Frequency events (simulation, not a certificate)</summary>{{T:freq}}</details>
 
@@ -26,7 +26,7 @@
 @@ VOLTAGE LOOP.
 <p>A voltage loop is only partly covered. The certificate stays sound for slow loops, with a time constant above a per-cell minimum of {{vlTauLo}} to {{vlTauHi}} s ({{vlSlow}} of {{vlN}} cell-sags), and with anti-windup ({{vlAw}} of {{vlN}}). For fast loops it could not be proved in any cell ({{vlFast}} of {{vlN}}). The generalization study's loops, {{vlStudyLo}} to {{vlStudyHi}} s, fall in the unproved gap.</p>
 {{T:vloopSound}}
-{{P:vloop2}}
+<p>The newer two-timescale proof for fast loops, and the stiff-grid finding, are on the <a href="voltage-loop.html">voltage loop</a> page.</p>
 
 @@ LIMITS.
 {{L:RESULT_P2.md:What did not work, and limits}}

@@ -43,7 +43,12 @@ The point is not the numbers for this feeder. It is that a per-inverter certific
 
 \section{Open problem: a cure}
 \iffleettwodone
-The second pass at this question is reported in \texttt{RESULT\_FLEET2.md}.
+The second pass at this question is reported in \texttt{RESULT\_FLEET2.md}. The failures come from inverters that stay current-limited with a constant power reference. A local current-limit active-power foldback (gain \hffTwoKp) brings the weak-tie failures from \hffTwoWeakBefore{} to \hffTwoWeakAfter{} of \hffTwoWeakN{} locally admitted combinations, and \hffTwoBaseAfter{} of \hffTwoBaseN{} on the base tie (Figure~\ref{fig:fl2}). That is a simulation screen, not a proof: no certificate was found for boxes that reach the limiter.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.72\linewidth]{../../whitepaper/figs/fig_fleet2.pdf}
+\caption{Locally admitted four-inverter combinations that fail a fault together, without and with the foldback rule. Sources: \texttt{verify/fleet/screen*.json}, \texttt{verify/fleet2/rules\_*\_ip0.5.json}.}\label{fig:fl2}
+\end{figure}
 \else
 \textbf{Open, not solved here.} What is missing is a fleet statement that is neither vacuous like the Lur'e box nor empty like the fleet-aware SCR. Candidate directions, none of them tried yet: per-inverter certificates against an interval of grid impedance that covers the coupling through the shared tie; a fleet-level guard that admits combinations rather than single settings; or proofs with the ride-through energy argument of note 1 lifted to the network with the other inverters as bounded inputs. Until one of them works, the guard's certificate should be read as a single-inverter statement, and a feeder with a weak shared tie needs a fleet study.
 \fi

@@ -20,9 +20,7 @@ REPO = "https://github.com/sehajr-singhs/holdfast"
 BLOB = REPO + "/blob/main/"
 
 UPSTREAM = [("HeronPower/OpenIBR", "pr", 22), ("HeronPower/OpenIBR", "pr", 25), ("HeronPower/OpenIBR", "pr", 26),
-            ("HeronPower/OpenIBR", "issue", 24),
-            ("PowerGridModel/power-grid-model", "pr", 1780), ("PowerGridModel/power-grid-model", "pr", 1784),
-            ("PowerGridModel/power-grid-model", "issue", 1782)]
+            ("HeronPower/OpenIBR", "issue", 24)]
 
 
 def refresh_upstream():

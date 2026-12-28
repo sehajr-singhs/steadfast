@@ -1,0 +1,23 @@
+<!-- title: Holdfast / Voltage loop -->
+<div class="def">
+    <div class="eyebrow">PART. VOLTAGE LOOP</div>
+    <div class="def-body">The ride-through proofs on the other pages hold the inverter's internal voltage fixed. Real inverters regulate it. This part proves ride-through with a voltage loop of time constant tau_v in the model, for every tau_v up to a per-cell bound, and says where that stops.</div>
+</div>
+
+@@ WHAT IS PROVED.
+<p>A third state, the internal voltage E, follows a terminal-voltage regulator with lag tau_v. The proof combines the 2-state energy with the error between E and the regulator's quasi-steady value (a two-timescale, or singular perturbation, argument), checked in interval arithmetic. A pass at one tau_v holds for every faster loop. The generalization study's loops sit at {{vlStudyLo}} to {{vlStudyHi}} s, so the question is whether every tau_v up to {{vtTau}} s is covered.</p>
+<figure><img src="figs/fig_vloop2.png" alt="Bars of cell-sags whose proof for every voltage-loop time constant up to the study range reaches half, three quarters or nine tenths of the 2-state proved time, for seven power cells."><figcaption>Cell-sags (of {{vtN}} per power cell) proved for every tau_v up to {{vtTau}} s, at three fractions of the 2-state proved time. At rated power: {{vtOneHalf}}, {{vtOneTq}} and {{vtOneNine}}; over all {{vtPcells}} power cells {{vtAllHalf}}, {{vtAllTq}} and {{vtAllNine}} of {{vtAllN}}. Before this proof, fast loops were proved in {{vlFast}} of {{vlN}} cell-sags. Source: <code>verify/vloop2.json</code>, <code>verify/vloop2_p0_*.json</code>.</figcaption></figure>
+<p><strong>Partly closed, not closed.</strong> Coverage at rated power comes only from high damping, and at lower power the fast-loop model has a shorter proof than the fixed-voltage one, so a fast regulator cannot inherit nine tenths of the 2-state time there.</p>
+<p><strong>A negative side finding.</strong> The published 2-state table time is not safe for a fast terminal-voltage regulator on stiff grids: with tau_v = {{vtStiffTauMs}} ms, {{vtStiffSync}} members lost synchronism at the table time minus 1 ms and {{vtStiffNoEq}} more had no equilibrium under that regulator. A deployment that uses the 2-state number with such a loop needs this 3-state check.</p>
+
+@@ READING THE RESULT.
+{{S:RESULT_VLOOP2.md:5. Reading the result}}
+
+@@ LIMITS.
+{{L:RESULT_VLOOP2.md:What did not work, and limits}}
+
+@@ PAPER.
+<p>In the <a href="../site/whitepaper/holdfast_whitepaper.pdf">Holdfast engineering whitepaper</a> (PDF). Full tables: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_VLOOP2.md"><code>RESULT_VLOOP2.md</code></a>.</p>
+
+@@ OTHER PARTS.
+{{B:parts}}
