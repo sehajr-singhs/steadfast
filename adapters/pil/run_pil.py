@@ -31,9 +31,10 @@ OUT_SIZE = {1: 4, 2: 36, 3: 12}
 REPO_REC = 4 + 36 + 4
 REPO_OUT = 4 + 32
 REPO_EVERY = 8          # count run: every 8th guard call of repo_in.bin
-EST_SLICE = 4000        # count run: consecutive estimator samples
+EST_SLICE = 600         # count run: consecutive estimator samples (around one window close)
+COUNT_OPTS = ["Os"]     # instruction counts at -Os only (the size claims are -Os; -O2 is checked for bit identity)
 EST_RUN = 2             # count run: which SIL run (index into inputs_meta.json, SCR 3)
-SIL_GUARD_COUNT = 2000  # count run: this many of that run's guard calls, evenly spaced
+SIL_GUARD_COUNT = 500   # count run: this many of that run's guard calls, evenly spaced
 
 
 def qemu(target, elf, workdir, trace=None, dfilter=None):
@@ -119,6 +120,16 @@ def identity(sil_in, repo_in):
                 print(kind, t, opt, "identical" if same else "DIFFERENT", f"{sec:.1f} s", flush=True)
         res[f"{kind} x86 -O2 vs -Os"] = dict(identical=refs["O2"] == refs["Os"])
     return res
+
+
+def libm_check():
+    """sin, cos, exp, log on the same seeded doubles: x86-64 (Windows UCRT) against newlib on the emulated M7.
+    Returns how many results differ, per function (libm_check.c)."""
+    xs = np.random.default_rng(1).uniform(-50, 50, 20000).astype("<f8").tobytes()
+    a, _, _ = replay(B / "libm_x86.exe", xs)
+    b_, _, _ = replay(B / "libm_m7.elf", xs, target="m7")
+    A = np.frombuffer(a["out"], "<f8").reshape(-1, 4); Bm = np.frombuffer(b_["out"], "<f8").reshape(-1, 4)
+    return {f: int((A[:, i] != Bm[:, i]).sum()) for i, f in enumerate(["sin", "cos", "exp", "log"])} | dict(n=int(len(A)))
 
 
 # ---------------------------------------------------------------- 2. size
@@ -238,12 +249,13 @@ def counts(sil_in, repo_in):
     slice_b = b"".join(run[int(o):int(o) + REC_SIZE[2]] for o in so[k0:k0 + EST_SLICE])
     gsel = go[::max(1, len(go) // SIL_GUARD_COUNT)][:SIL_GUARD_COUNT]
     guard_b = b"".join(run[int(o):int(o) + REC_SIZE[3]] for o in gsel)
-    init = run[:REC_SIZE[1]]
-    head = init + struct.pack("<I", 4) + struct.pack("<I", sz) + state
+    # no sm_init record: the loaded state already holds the configuration, and sm_init on a core without a double
+    # FPU runs long enough (its window and leakage set-up) to swamp the trace
+    head = struct.pack("<I", 4) + struct.pack("<I", sz) + state
     sil_count_in = head + slice_b + guard_b
     n_close = int(sum(1 for k in range(k0, k0 + EST_SLICE) if neq[k] != neq[k - 1]))
     for t in TARGETS:
-        for opt in OPTS:
+        for opt in COUNT_OPTS:
             cc = B / f"count_{t}_{opt}.json"
             if cc.exists() and "--force" not in sys.argv:
                 res.update(json.loads(cc.read_text(encoding="utf-8"))); print("cached", cc.name, flush=True); continue

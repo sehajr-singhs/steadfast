@@ -52,10 +52,12 @@ def table_tex(head, rows, src=None, small=True):
         if n < 6 or len(h) < 13 or len(w) < 2:
             return r"\textbf{" + esc(h) + "}"
         cut = min(range(1, len(w)), key=lambda k: abs(len(" ".join(w[:k])) - len(" ".join(w[k:]))))
-        return r"\textbf{\begin{tabular}[b]{@{}l@{}}" + esc(" ".join(w[:cut])) + r"\\" + esc(" ".join(w[cut:])) + r"\end{tabular}}"
+        tail = " ".join(w[cut:])
+        tail = ("{}" + esc(tail)) if tail.startswith("[") else esc(tail)
+        return r"\textbf{\begin{tabular}[b]{@{}l@{}}" + esc(" ".join(w[:cut])) + r"\\" + tail + r"\end{tabular}}"
     body = [r"\begin{tabular}{" + spec + "}", r"\toprule", " & ".join(hd(h) for h in head) + r" \\", r"\midrule"]
     for r in rows:
-        body.append(" & ".join(esc(c) for c in r) + r" \\")
+        body.append(" & ".join(("{}" + esc(c) if esc(c).startswith("[") else esc(c)) for c in r) + r" \\")
     body.append(r"\bottomrule"); body.append(r"\end{tabular}")
     t = "\n".join(body)
     t = r"\begin{center}" + ("\\small" if small else "") + "\n" + r"\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{" + t + "}\n"

@@ -61,5 +61,8 @@
   "adapters/openmodelica/omc_sound.json",
   "adapters/openmodelica/omc_closed.json",
   "adapters/openmodelica/omc_ieee9.json"
+ ],
+ "fig_pil": [
+  "adapters/pil/pil_result.json"
  ]
 }

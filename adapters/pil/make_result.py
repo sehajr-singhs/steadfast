@@ -118,7 +118,7 @@ def main():
     w("```\nsh adapters/openibr/sil/build.sh      # SIL host (with SIL_PILLOG) and the OpenIBR guard copy\n"
       "sh adapters/pil/build.sh              # x86-64, Cortex-M4F and Cortex-M7 builds\n"
       "python adapters/pil/gen_inputs.py     # records the SIL runs and writes the guard inputs\n"
-      "python adapters/pil/run_pil.py        # QEMU (xPack QEMU Arm, QEMU_ARM=path) -> adapters/pil/pil_result.json\n"
+            "python adapters/pil/run_pil.py        # QEMU (xPack QEMU Arm, QEMU_ARM=path) -> adapters/pil/pil_result.json\n"
       "python adapters/pil/make_result.py    # this file\n```")
     out = "\n".join(L) + "\n"
     assert "\u2014" not in out

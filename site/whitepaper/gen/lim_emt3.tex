@@ -1,0 +1,12 @@
+\begin{itemize}
+\item One seed. One R value (0.02 pu). The SLG/LL fault resistance is 0.01 pu. Durations are 40 and 150 ms rather than a dense scan. The fixed-setting checks bisect the EMT CCT in 6 steps (about 9 ms for droop and dVOC, 16 ms for OpenIBR) and cap it at 0.6 s or 1.0 s.
+\item The droop and dVOC controllers are mine, tuned until stable in steady state: - droop: voltage-loop gain x16 and 0.5 feed-forward, after a discrete linear analysis showed the textbook gains and full feed-forward unstable with 100 us delay; - dVOC: limiter threshold raised from 1.0 to 1.1 pu.
+\end{itemize}
+Other OEM tunings would behave differently. In particular, droop schemes that freeze the power loop during current limiting (common in practice) were not tested.
+
+\begin{itemize}
+\item The dVOC (H, D) mapping depends on a power filter I added. Unfiltered dVOC has H = 0 and is outside the guard's table.
+\item OpenIBR sees the capacitor node of my LCL plant, not its own harness network, so the SIL numbers are not reproduced here. They are a different plant.
+\item The proofs are balanced, single-machine, from equilibrium. The unbalanced, ramp and back-to-back rows are EMT observations only. The joint guard (\texttt{hf\_guard\_admit\_joint}) was not used in the loop.
+\item "Settled" needs the frequency within 0.05 Hz in the last 0.5 s. Lightly damped settings that ring longer count as "not settled", and are listed separately from slips.
+\end{itemize}

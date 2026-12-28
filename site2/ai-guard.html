@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Holdfast / AI + Guard</title>
     <link rel="icon" href="data:,">
-    <meta name="description" content="Holdfast: an open-source certified supervisory layer for grid-forming inverter control.">
+    <meta name="description" content="Holdfast: an open-source certified supervisory control stack for grid-forming inverters.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,7 +123,8 @@
         .pend { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(0, 0, 0, 0.15); }
 
         figure { margin: 0 0 1.5rem; }
-        figure img { width: 100%; display: block; border: 1px solid rgba(0, 0, 0, 0.12); background: #fff; }
+        figure img { width: 100%; max-width: 100%; display: block; border: 1px solid #d6d6d6; background: #fff; }
+        figure.hero { margin: 0 0 3rem; }
         figcaption { font-size: 0.625rem; color: rgba(0, 0, 0, 0.55); margin-top: 0.4rem; line-height: 1.6; }
 
         ul.up li, ul.parts li, ul.papers li { padding: 0.55rem 0 0.55rem 0 !important; border-bottom: 1px solid rgba(0, 0, 0, 0.12); margin: 0 !important; display: grid; gap: 1rem; align-items: baseline; }
@@ -198,6 +199,7 @@
 <div class="legend"><span><span class="v ok"><span class="lg">rides</span><span class="sh">ok</span></span> rides every required sag</span><span><span class="v bad"><span class="lg">fails</span><span class="sh">fail</span></span> fails a required sag</span><span><span class="v none"><span class="lg">no proved setting</span><span class="sh">none</span></span> no proved setting: the guard says so instead of guessing</span></div>
 <p>Behind the guard, the rule fails 0 sites and the learned MLP fails 0. The rule does it with a mean inertia of 1.88 s, against 4.00 s for the fixed setting. Unchecked, the same rule fails 2 and the learned MLP fails 1. At SCR 1.5 the guard finds no proved setting at rated power: that site needs curtailment or a different mode, and the derate call gives the largest proved power instead of a guess.</p>
 <p>The guard is only as good as its SCR interval. With the estimate off by up to 30% either way, the most guarded failures in any row of the sweep is 0. Inside OpenIBR's EMT loop the guard rejected the tuner's proposal in 60 of 75 runs and never admitted a setting that then slipped (0).</p>
+<figure><img src="figs/f3_benchmark.png" alt="Bar charts: sites failing a required sag and mean inertia used, for one fixed setting, a tuner tuned on a test list, and the tuner behind the guard."><figcaption>Required ride-through 40 ms on every listed sag. Source: <code>bench/benchmark.json</code>.</figcaption></figure>
 <h3>Rule benchmark</h3>
 <div class="tw"><table><thead><tr><th>policy</th><th>sites failing a required sag</th><th>sites flagged no certified setting</th><th>mean H where a setting was used</th></tr></thead><tbody><tr><td>fixed (one setting for every site)</td><td class="n">1 of 5 (SCR 1.5)</td><td class="n">0</td><td class="n">4.00 s</td></tr><tr><td>adaptive, tuned on a test list</td><td class="n">2 of 5 (SCR 1.5, 2)</td><td class="n">0</td><td class="n">0.60 s</td></tr><tr><td>adaptive + Holdfast guard</td><td class="n">0 of 5</td><td class="n">1 (SCR 1.5)</td><td class="n">1.88 s</td></tr></tbody></table></div><div class="src">source: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/bench/benchmark.json"><code>bench/benchmark.json</code></a></div>
 <h3>Learned policy</h3>
@@ -211,7 +213,7 @@
 
 </div></section><section class="section"><div class="section-label">PAPER.</div><div class="section-content"><p>The benchmark and the learned policy are in the <a href="../site/whitepaper/holdfast_whitepaper.pdf">Holdfast engineering whitepaper</a> (PDF). Code: <a href="https://github.com/sehajr-singhs/holdfast/tree/main/learn"><code>learn/</code></a>, <a href="https://github.com/sehajr-singhs/holdfast/tree/main/bench"><code>bench/</code></a>.</p>
 
-</div></section><section class="section"><div class="section-label">OTHER PARTS.</div><div class="section-content"><ul class="parts"><li><a href="proof.html">PROOF</a><span>Energy certificate checked over whole boxes of settings, grid strengths and power.</span></li><li><a href="guard.html">GUARD</a><span>The proofs compiled into C99 tables; admits, tries the next setting, or derates.</span></li><li><a href="estimator.html">ESTIMATOR</a><span>Set-membership grid-strength estimator that hands the guard an SCR interval.</span></li><li><a href="virtual-hil.html">VIRTUAL HIL</a><span>The compiled guard inside OpenIBR&#x27;s own EMT loop, with ADC, noise and delay.</span></li><li><a href="grid-codes.html">GRID CODES</a><span>Sags, phase jumps and frequency ramps in one certificate; IEEE 2800 phase jumps.</span></li><li><a href="fleet.html">FLEET</a><span>Four inverters on one feeder: settings safe alone are not always safe together.</span></li><li><a href="thermal-unbalanced.html">THERMAL + UNBALANCED</a><span>Device heating and unbalanced faults.</span></li></ul>
+</div></section><section class="section"><div class="section-label">OTHER PARTS.</div><div class="section-content"><ul class="parts"><li><a href="proof.html">PROOF</a><span>Energy certificate checked over whole boxes of settings, grid strengths and power.</span></li><li><a href="guard.html">GUARD</a><span>The proofs compiled into C99 tables; admits, tries the next setting, or derates.</span></li><li><a href="estimator.html">ESTIMATOR</a><span>Set-membership grid-strength estimator that hands the guard an SCR interval.</span></li><li><a href="grid-codes.html">GRID CODES</a><span>Sags, phase jumps and frequency ramps in one certificate; IEEE 2800 phase jumps.</span></li><li><a href="voltage-loop.html">VOLTAGE LOOP</a><span>Two-timescale proof for fast voltage loops, and where it stops.</span></li><li><a href="thermal-unbalanced.html">THERMAL + UNBALANCED</a><span>Device heating and unbalanced faults.</span></li><li><a href="fleet.html">FLEET</a><span>Inverters safe alone that fail together, and the local foldback rule that fixes the screen.</span></li><li><a href="virtual-hil.html">VIRTUAL HIL</a><span>The compiled guard inside OpenIBR&#x27;s own EMT loop, with ADC, noise and delay.</span></li><li><a href="openmodelica.html">OPENMODELICA</a><span>The guard compiled into Modelica: SMIB check, closed loop, and the OpenIPSL IEEE 9-bus.</span></li><li><a href="emt.html">EMT, 3 ARCHITECTURES</a><span>One guard on OpenIBR&#x27;s VSM, droop and dVOC against a static OEM-style baseline.</span></li><li><a href="pil.html">PROCESSOR IN THE LOOP</a><span>The guard and estimator on an emulated Cortex-M, checked bit for bit against x86.</span></li></ul>
 </div></section>
         </div>
     </main>

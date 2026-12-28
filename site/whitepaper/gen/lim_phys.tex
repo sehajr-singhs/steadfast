@@ -1,0 +1,10 @@
+\begin{itemize}
+\item Phasor model of one generic inverter, as everywhere in this repository. Not EMT, not hardware. The unbalanced model is sequence phasors with an algebraic negative-sequence loop; inner current loops and the DC link are not modelled.
+\item Thermal: datasheet typical values and curves read by eye from the rendered datasheet (rounded conservatively); module-to-module spread, aging, and the heat sink's own transient are not covered. The heat sink is taken as constant at 65 C (or cooler).
+\item Linear upper bounds on E\_sw(I) and E\_rec(I) rely on the curves being convex between 15 and 300 A, as plotted. The R\_on(Tj) chords rely on the plotted convexity. The loss model ignores the effect of the modulation index on per-switch loss sharing beyond the average.
+\item Pre-fault assumption for the thermal proof: the current stayed within 1.2 pu before the fault, so each Foster node is at most r\_i P12. A second fault soon after a first one that used a raised limit violates it; the supervisor must then fall back to 1.2 pu or track the node states.
+\item Tj0 is an input. The guard trusts it; a real converter estimates it (NTC plus a thermal observer) with an error that must be added before calling the guard.
+\item Not proved, checked by sampling: the single-crossing bracket assumption of \texttt{cells3d.py} (bracket column above). Float rounding is not directed. Proved times are capped at 250 ms.
+\item The ripple is treated as an arbitrary bounded disturbance, which is conservative: a real 2-omega ripple averages out over 8.3 ms. No power-measurement filter is assumed; a filter would shrink the ripple bound.
+\item The kappa = 0 sensitivity run used branch-and-bound depth 2, the kappa = 0.5 run depth 3.
+\end{itemize}
