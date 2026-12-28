@@ -1,0 +1,24 @@
+<!-- title: Holdfast / OpenModelica -->
+<div class="def">
+    <div class="eyebrow">PART. OPENMODELICA</div>
+    <div class="def-body">The unchanged C guard compiled into Modelica models as an external function, on OpenModelica {{omcVer}} with the OpenIPSL library: a single-machine check against the repo's own model, a closed loop with a tuner, and the IEEE 9-bus system with one generator replaced by the grid-forming inverter. Phasor domain throughout, not EMT.</div>
+</div>
+
+@@ RESULT.
+<div class="facts">
+    <div class="fact"><b>{{omcErr}} rad</b><span>largest angle difference between the Modelica single-machine model and <code>verify/model.py</code> over {{omcCmpN}} cases, including two that lose synchronism; every verdict agrees</span></div>
+    <div class="fact"><b>{{omcSndSlips}} of {{omcSndN}}</b><span>faults slip at the proved time minus 1 ms, with the guard called inside the model ({{omcSndProofN}} at proved sag depths)</span></div>
+    <div class="fact"><b>{{omcClGrdSlip}} of {{omcClGrdN}}</b><span>closed-loop runs slip behind the guard (admitted and slipped: {{omcClGrdAdmSlip}}); the unguarded tuner slipped in {{omcClTunSlip}} of {{omcClTunN}}</span></div>
+    <div class="fact"><b>{{omcNineSlip}} of {{omcNineN}}</b><span>IEEE 9-bus runs (OpenIPSL, generator 2 replaced by the GFM) lose synchronism at the proved time minus 1 ms</span></div>
+</div>
+<figure><img src="figs/fig_omc.png" alt="Left: closed-loop runs and slips for the unguarded tuner and the tuner behind the guard. Right: faults at the proved time minus 1 ms in the SMIB and the IEEE 9-bus system, with zero slips."><figcaption>Left: a tuner fitted to a short test list against the same tuner behind the guard, every sag at the required time, true SCR. Right: soundness checks. The guard inside Modelica matched the C build on {{omcGcN}} of {{omcGcN}} random queries ({{omcGcMis}} mismatches). Source: <code>adapters/openmodelica/omc_*.json</code>.</figcaption></figure>
+<p><strong>What this does not show.</strong> It is phasor domain (OpenIPSL is an RMS library) with balanced, near-bolted faults. In the 9-bus system the proved times are far below the system's real critical clearing times, so it is a soundness check, not a tightness check.</p>
+
+@@ LIMITS.
+{{L:RESULT_OMC.md:Limits}}
+
+@@ CODE.
+<p><a href="https://github.com/sehajr-singhs/holdfast/tree/main/adapters/openmodelica"><code>adapters/openmodelica/</code></a>. Full result: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_OMC.md"><code>RESULT_OMC.md</code></a>.</p>
+
+@@ OTHER PARTS.
+{{B:parts}}

@@ -60,6 +60,7 @@ PAGES = [  # file, nav label, one line for the parts list
     ("thermal-unbalanced.html", "THERMAL + UNBALANCED", "Device heating and unbalanced faults."),
     ("fleet.html", "FLEET", "Inverters safe alone that fail together, and the local foldback rule that fixes the screen."),
     ("virtual-hil.html", "VIRTUAL HIL", "The compiled guard inside OpenIBR's own EMT loop, with ADC, noise and delay."),
+    ("openmodelica.html", "OPENMODELICA", "The guard compiled into Modelica: SMIB check, closed loop, and the OpenIPSL IEEE 9-bus."),
     ("emt.html", "EMT, 3 ARCHITECTURES", "One guard on OpenIBR's VSM, droop and dVOC against a static OEM-style baseline."),
     ("pil.html", "PROCESSOR IN THE LOOP", "The guard and estimator on an emulated Cortex-M, checked bit for bit against x86."),
 ]

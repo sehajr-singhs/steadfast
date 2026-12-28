@@ -57,7 +57,7 @@
 \noindent\rule{\linewidth}{0.4pt}
 
 \paragraph{Summary.}
-Holdfast is a supervisory control stack for grid-forming inverters. An offline proof says which faults a controller setting rides through. A generated C99 guard enforces that proof at runtime. A set-membership estimator gives the guard an interval of grid strength. A tuner proposes settings, and the guard decides whether they are allowed. The proofs are extended to a sag with a phase jump and a frequency ramp, fast voltage loops, a thermal-aware current limit and unbalanced faults, and a local rule covers several inverters on one feeder. The loop has been run inside the EMT test harness of Heron Power's open-source OpenIBR firmware \cite{openibr}, across three controller architectures in an averaged-switch EMT model, and on an emulated Cortex-M.
+Holdfast is a supervisory control stack for grid-forming inverters. An offline proof says which faults a controller setting rides through. A generated C99 guard enforces that proof at runtime. A set-membership estimator gives the guard an interval of grid strength. A tuner proposes settings, and the guard decides whether they are allowed. The proofs are extended to a sag with a phase jump and a frequency ramp, fast voltage loops, a thermal-aware current limit and unbalanced faults, and a local rule covers several inverters on one feeder. The loop has been run inside the EMT test harness of Heron Power's open-source OpenIBR firmware \cite{openibr}, in OpenModelica with the OpenIPSL IEEE 9-bus system, across three controller architectures in an averaged-switch EMT model, and on an emulated Cortex-M.
 This paper says exactly what is proved, what is only simulated, and what is missing. Some of what is missing is negative: against a static OEM-style baseline, Holdfast did not win on ride-through in EMT (Section~\ref{sec:emt3}).
 Status: research prototype. The proofs use a phasor model of one inverter. EMT is used for validation. The processor-in-the-loop runs on an emulated microcontroller, not hardware; a hardware test is planned.
 
@@ -247,6 +247,17 @@ Several inverters each admitted by their own guard can fail together behind a we
 
 Limits, from \texttt{RESULT\_FLEET2.md}:
 {\sloppy\input{gen/lim_fleet2.tex}}
+
+\section{OpenModelica and OpenIPSL}\label{sec:omc}
+The unchanged C guard was compiled into Modelica models as an external function and run on OpenModelica \hfomcVer{} with the OpenIPSL library (\texttt{adapters/openmodelica/}). The Modelica single-machine model matches \texttt{verify/model.py} to \hfomcErr\,rad in angle over \hfomcCmpN{} cases, with every verdict the same, and the guard inside Modelica matched the C build on \hfomcGcN{} random queries (\hfomcGcMis{} mismatches). Faults at the proved time minus 1\,ms with the guard called inside the model: \hfomcSndSlips{} slips in \hfomcSndN. In a closed loop the guarded tuner slipped in \hfomcClGrdSlip{} of \hfomcClGrdN{} runs (admitted and slipped: \hfomcClGrdAdmSlip), against \hfomcClTunSlip{} of \hfomcClTunN{} for a tuner fitted to a short test list. In OpenIPSL's IEEE 9-bus system with generator 2 replaced by the grid-forming inverter, \hfomcNineSlip{} of \hfomcNineN{} faults at the proved time minus 1\,ms lost synchronism. This is phasor domain only, with balanced near-bolted faults, and the proved times are far below the 9-bus system's real critical times: a soundness check, not a tightness check.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.86\linewidth]{figs/fig_omc.pdf}
+\caption{OpenModelica. Left: closed loop, tuner alone against tuner behind the guard. Right: faults at the proved time minus 1\,ms. Source: \texttt{adapters/openmodelica/omc\_*.json}.}
+\end{figure}
+
+Limits, from \texttt{RESULT\_OMC.md}:
+{\sloppy\input{gen/lim_omc.tex}}
 
 \section{EMT across three architectures}\label{sec:emt3}
 One unchanged guard ran on three grid-forming controllers in an averaged-switch EMT model with an LCL filter, a 12-bit ADC model and transport delay (\texttt{adapters/emt3/}): OpenIBR's virtual synchronous machine (linked unchanged), droop with cascaded PI loops, and dVOC. A static OEM-style baseline (a fixed worst-case setting, a fixed current limit, curtailment on weak grids) was run on the same sweep.

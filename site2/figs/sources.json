@@ -56,5 +56,10 @@
  "f7_phasejump": [
   "verify/phasejump.json",
   "verify/phasejump_ieee.json"
+ ],
+ "fig_omc": [
+  "adapters/openmodelica/omc_sound.json",
+  "adapters/openmodelica/omc_closed.json",
+  "adapters/openmodelica/omc_ieee9.json"
  ]
 }

@@ -311,6 +311,30 @@ def pil():
     save(fig, fig_name)
 
 
+def omc():
+    fig_name = "fig_omc"
+    S = J("adapters/openmodelica/omc_sound.json", fig_name); CL = J("adapters/openmodelica/omc_closed.json", fig_name)
+    N9 = J("adapters/openmodelica/omc_ieee9.json", fig_name)
+    fig, ax = plt.subplots(1, 2, figsize=(7.4, 3.2))
+    a = ax[0]; x = np.arange(2)
+    rr = {pol: [r for r in CL["rows"] if r["policy"] == pol and "error" not in r] for pol in ("tuner", "guarded")}
+    n = [len(rr["tuner"]), len(rr["guarded"])]; sl = [sum(r["slipped"] for r in rr["tuner"]), sum(r["slipped"] for r in rr["guarded"])]
+    a.bar(x, n, 0.55, color=LIGHT, label="runs"); a.bar(x, sl, 0.55, color=INK, label="slipped")
+    for xx, nn, ss in zip(x, n, sl): a.text(xx, nn + 8, f"{ss} of {nn} slip", ha="center", fontsize=8.5)
+    a.set_xticks(x, ["tuner on a\nshort test list", "tuner +\nguard"]); a.set_ylabel("closed-loop runs, all sags at t_req")
+    a.set_ylim(0, max(n) * 1.2); a.set_title("OpenModelica SMIB", fontsize=10); a.legend(fontsize=8, loc="upper right")
+    a = ax[1]
+    t = [r for r in S["rows"] if "error" not in r and r["cct"] > 1e-3]
+    pr = [r for r in N9["rows"] if "error" not in r and r["mult"] is None]
+    rows = [("SMIB", len(t), sum(r["slipped"] for r in t)), ("IEEE 9-bus\n(OpenIPSL)", len(pr), sum(r["slip_gfm"] for r in pr))]
+    y = np.arange(2)[::-1]
+    a.barh(y, [r[1] for r in rows], 0.5, color=LIGHT); a.barh(y, [r[2] for r in rows], 0.5, color=INK)
+    for yy, r in zip(y, rows): a.text(r[1] * 1.05, yy, f"{r[2]} slips in {r[1]:,}", va="center", fontsize=8.5)
+    a.set_xscale("log"); a.set_xlim(100, max(r[1] for r in rows) * 40); a.set_yticks(y, [r[0] for r in rows], fontsize=9)
+    a.set_xlabel("faults at the proved time minus 1 ms"); a.set_title("soundness in OpenModelica", fontsize=10)
+    save(fig, fig_name)
+
+
 def stack():
     """The stack diagram, drawn (no numbers)."""
     fig_name = "fig_stack"
@@ -449,7 +473,7 @@ def f7():
 def main():
     only = sys.argv[1:]
     jobs = dict(decay_sil=decay_sil, decay_emt3=decay_emt3, hero=hero_gif, benchmark=benchmark, soundness=soundness,
-                emt3=emt3_bars, fleet2=fleet2, vloop2=vloop2, pil=pil, stack=stack, f1=f1, f2=f2, f4=f4, f5=f5, f6=f6, f7=f7)
+                emt3=emt3_bars, fleet2=fleet2, omc=omc, vloop2=vloop2, pil=pil, stack=stack, f1=f1, f2=f2, f4=f4, f5=f5, f6=f6, f7=f7)
     for k, fn in jobs.items():
         if only and k not in only: continue
         if k == "pil" and not (ROOT / "adapters/pil/pil_result.json").exists():

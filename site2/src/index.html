@@ -2,7 +2,7 @@
 <div class="def">
     <div class="eyebrow">DEF.</div>
     <div class="def-body">
-        Holdfast is an open-source supervisory control stack for grid-forming inverters: offline proofs of fault ride-through, a compiled C guard, a grid-strength estimator, a tuner, proofs for voltage loops, grid codes, device heating and unbalanced faults, a fleet rule, and tests in EMT across three controller architectures and on an emulated microcontroller.
+        Holdfast is an open-source supervisory control stack for grid-forming inverters: offline proofs of fault ride-through, a compiled C guard, a grid-strength estimator, a tuner, proofs for voltage loops, grid codes, device heating and unbalanced faults, a fleet rule, and tests in OpenModelica with OpenIPSL, in EMT across three controller architectures, and on an emulated microcontroller.
         <br><br>
         It does not replace the inverter's inner current and voltage control. It sits above it and decides which settings (inertia H, damping D) the inverter may use. A setting is used only if a proof says it rides through the faults it has to, at the grid strength the inverter is measuring. When nothing is proved, the guard returns the largest proved power, so the inverter derates instead of guessing.
         <br><br>
@@ -26,6 +26,8 @@
 <figure><img src="figs/f3_benchmark.png" alt="Bar charts: sites failing a required sag and mean inertia used, for one fixed setting, a tuner tuned on a test list, and the tuner behind the guard."><figcaption>Required ride-through {{benchTreqMs}} ms on every listed sag. Source: <code>bench/benchmark.json</code>.</figcaption></figure>
 <p><strong>Against a static OEM-style baseline, Holdfast does not win on ride-through.</strong> In the three-architecture EMT study the static baseline (fixed worst-case setting, curtailment on weak grids) rides through {{eOibStatic}}, {{eDrpStatic}} and {{eDvcStatic}} of {{eRuns}} runs on OpenIBR's VSM, droop and dVOC. Holdfast at a {{eTreqLong}} ms requirement gets {{eOibHfLong}}, {{eDrpHfLong}} and {{eDvcHfLong}}; the unguarded tuner {{eOibTunLong}}, {{eDrpTunLong}} and {{eDvcTunLong}}. Holdfast beats the unguarded tuner on droop and dVOC and ties the baseline on OpenIBR, where the guard admitted a setting in {{eOibAdm}} runs and {{eOibAdmSlip}} of them slipped.</p>
 <figure><img src="figs/fig_emt3.png" alt="Grouped bars of runs that ride through, per architecture, for the static baseline, Holdfast at two requirements and the unguarded tuner at two requirements."><figcaption>Main closed-loop sweep, {{eRuns}} runs per bar. Source: <code>adapters/emt3/emt3_summary.json</code>.</figcaption></figure>
+<p><strong>On an open modeling platform.</strong> Compiled into Modelica on OpenModelica, the guard let {{omcClGrdSlip}} of {{omcClGrdN}} closed-loop runs slip, where a tuner fitted to a short test list slipped in {{omcClTunSlip}} of {{omcClTunN}}. In the OpenIPSL IEEE 9-bus system with one generator replaced by the inverter, {{omcNineSlip}} of {{omcNineN}} faults at the proved time minus 1 ms lost synchronism. Phasor domain only, and a soundness check rather than a tightness check (<a href="openmodelica.html">OpenModelica</a>).</p>
+<figure><img src="figs/fig_omc.png" alt="Left: closed-loop runs and slips for the unguarded tuner and the tuner behind the guard in OpenModelica. Right: faults at the proved time minus 1 ms in the SMIB and IEEE 9-bus system, with zero slips."><figcaption>Source: <code>adapters/openmodelica/omc_*.json</code>.</figcaption></figure>
 <p><strong>Safe alone, safe together.</strong> Four inverters each admitted by their own guard can still fail together behind a weak tie: {{fTwoWeakBefore}} of {{fTwoWeakN}} combos did. A local current-limit power foldback (kp {{fTwoKp}}) brings that to {{fTwoWeakAfter}}, and {{fTwoBaseAfter}} of {{fTwoBaseN}} on the base tie. That is a simulation screen, not a proof (<a href="fleet.html">fleet</a>).</p>
 
 @@ WHY.
@@ -41,7 +43,7 @@
 <p><strong>Estimator.</strong> Set-membership: two small reactive dither tones give a polygon of grid impedances and an SCR interval that holds under a stated noise model, in {{smStateBytes}} bytes of state.</p>
 <p><strong>Tuner.</strong> A rule or a small learned policy proposes (H, D). Never trusted on its own.</p>
 <p><strong>Grid codes, voltage loop, thermal and unbalanced faults, fleet.</strong> The same certificate extended to a sag, a phase jump and a frequency ramp at once; a two-timescale proof for fast voltage loops; a thermal-aware current limit; unbalanced faults; and a local rule for several inverters on one feeder.</p>
-<p><strong>Tests.</strong> The compiled guard inside OpenIBR's own EMT loop; one guard across three architectures in an averaged-switch EMT model; and the guard and estimator on an emulated Cortex-M.</p>
+<p><strong>Tests.</strong> The compiled guard inside OpenIBR's own EMT loop; inside Modelica models on OpenModelica, up to the OpenIPSL IEEE 9-bus system; one guard across three architectures in an averaged-switch EMT model; and the guard and estimator on an emulated Cortex-M.</p>
 <h3>Parts</h3>
 {{B:parts}}
 

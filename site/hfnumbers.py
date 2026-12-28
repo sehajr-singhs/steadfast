@@ -277,7 +277,7 @@ def load():
     s = "verify/freq_event.json"; fe = _j(s)
     b.table("freq", ["event", "rides through / total"], [[ev["name"], f"{ev['passed']} / {ev['total']}"] for ev in fe["events"]], s)
     p("freqT", f0(fe["T"]), s)
-    _guard_now(b); _sm(b); _joint(b); _vloop(b); _fleet(b); _site6(b)
+    _guard_now(b); _sm(b); _joint(b); _vloop(b); _fleet(b); _site6(b); _omc(b)
     return b
 
 
@@ -617,6 +617,29 @@ def _site6(b):
             p(f"pilSnapMed{T_}", comma(K[f"sil {t} -Os"]["hf_guard_admit_snap"]["p50"]), s)
         p("pilCountCalls", K["subset"]["guard_calls"], s); p("pilCountSamples", comma(K["subset"]["est_slice"]), s)
         p("pilQemu", R["qemu"].split("version")[-1].strip().split()[0], s)
+
+
+def _omc(b):
+    """OpenModelica / OpenIPSL testbench (adapters/openmodelica/*.json, RESULT_OMC.md)."""
+    p = b.put
+    s = "adapters/openmodelica/omc_compare.json"; C = _j(s)
+    p("omcErr", f"{max(r['max_abs_err_rad'] for r in C['rows']):.1e}".replace("e-0", "e-"), s); p("omcCmpN", len(C["rows"]), s)
+    p("omcVer", C["versions"]["omc"].split()[1] if len(C["versions"]["omc"].split()) > 1 else C["versions"]["omc"], s)
+    s = "adapters/openmodelica/omc_guardcheck.json"; G = _j(s)
+    p("omcGcN", G["n"], s); p("omcGcMis", len(G["mismatches"]), s)
+    s = "adapters/openmodelica/omc_sound.json"; S = _j(s)
+    t = [r for r in S["rows"] if "error" not in r and r["cct"] > 1e-3]
+    p("omcSndN", comma(len(t)), s); p("omcSndSlips", sum(r["slipped"] for r in t), s)
+    p("omcSndProofN", comma(sum(r["sag_in_proof"] for r in t)), s)
+    s = "adapters/openmodelica/omc_closed.json"; CL = _j(s)
+    for pol, k in (("tuner", "Tun"), ("guarded", "Grd")):
+        rr = [r for r in CL["rows"] if r["policy"] == pol and "error" not in r]
+        p(f"omcCl{k}N", len(rr), s); p(f"omcCl{k}Slip", sum(r["slipped"] for r in rr), s)
+        p(f"omcCl{k}AdmSlip", sum(bool(r["slipped"]) and r["admitted"] == 1 for r in rr), s)
+    s = "adapters/openmodelica/omc_ieee9.json"; N9 = _j(s)
+    pr = [r for r in N9["rows"] if "error" not in r and r["mult"] is None]
+    p("omcNineN", comma(len(pr)), s); p("omcNineSlip", sum(r["slip_gfm"] for r in pr), s)
+    p("omcNineSmSlip", sum(r["slip_sm"] for r in pr), s)
 
 
 # ---------- pending parts: render only if their result files exist
