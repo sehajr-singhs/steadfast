@@ -4,7 +4,7 @@
   python run_emt3.py sound     per architecture: fault at the proved time minus 1 ms and the EMT critical clearing time
                                by bisection, fixed settings, balanced sags -> emt3_sound_<arch>.json
   python run_emt3.py closed_pcomm1   the estimator policies again with commissioning at 1.0 pu (no ramp after an admit)
-  python run_emt3.py closed    closed loop: static / tuner / holdfast / oracle over SCR x the full fault set
+  python run_emt3.py closed    closed loop: static / tuner / steadfast / oracle over SCR x the full fault set
                                -> emt3_closed_<arch>.json
 Every number in the result files comes from a run of an emt3 host; this script only chooses inputs, collects and counts.
 At most 3 host processes at a time.
@@ -158,7 +158,7 @@ def closed(arch, st, pcomm=None):
             if pcomm is None: cfgs.append(dict(com, policy="static"))
             else: com["pcomm"] = pcomm
             for treq in (0.15, 0.04):
-                for pol in ("tuner", "holdfast", "oracle"):
+                for pol in ("tuner", "steadfast", "oracle"):
                     cfgs.append(dict(com, policy=pol, treq=treq))
     t0 = time.time()
     res = run_many(cfgs)

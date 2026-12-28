@@ -2,8 +2,8 @@
  * Joint ride-through proof (verify/joint.py): sag to any of [0.05, 0.3, 0.5] pu for up to the stored time, a grid phase jump of
  * any size up to HFJ_THETA_DEG at inception that is undone at clearing, and a monotone grid frequency ramp with
  * |ROCOF| <= HFJ_ROCOF Hz/s to a final offset of at most HFJ_DF Hz, all at once. Valid for every member of the cell. */
-#ifndef HOLDFAST_JOINT_AUTOGEN_H
-#define HOLDFAST_JOINT_AUTOGEN_H
+#ifndef STEADFAST_JOINT_AUTOGEN_H
+#define STEADFAST_JOINT_AUTOGEN_H
 #define HFJ_N_LEV 6
 #define HFJ_N_P 6
 #define HFJ_N_X 20

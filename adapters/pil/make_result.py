@@ -40,7 +40,7 @@ def main():
       f"estimator samples and {sr['guard_calls']} guard calls, replayed through `sil_est_sm.c` and the guard build the "
       f"SIL links (OpenIBR tables, `hf_guard_admit_snap`). Guard inputs: {c(inp['repo']['recorded_calls'])} calls "
       f"rebuilt from the EMT3 closed-loop runs and {c(inp['repo']['sweep_calls'])} seeded random calls to every entry "
-      f"point of `guard/holdfast_guard.c`.")
+      f"point of `guard/steadfast_guard.c`.")
     g4, g7 = Z["guard_repo m4 -Os"], Z["guard_repo m7 -Os"]; e4, e7 = Z["est_sm m4 -Os"], Z["est_sm m7 -Os"]
     w(f"- Size (arm-none-eabi-size, object alone, -Os): repo guard {c(g4['flash'])} bytes of flash on the M4F "
       f"({c(g4['text'])} code, {c(g4['rodata'])} tables), {c(g7['flash'])} on the M7, {c(g4['ram'])} bytes of RAM; "
@@ -59,9 +59,9 @@ def main():
     w(f"| flags | `{R['flags']['common']}`; M4F `{R['flags']['m4']}`; M7 `{R['flags']['m7']}`; -Os and -O2 |")
     w("| targets | QEMU `mps2-an386` (Cortex-M4F) and `mps2-an500` (Cortex-M7), code at 0x0, data at 0x20000000, "
       "newlib with semihosting file I/O (`--specs=rdimon.specs`, own startup) |")
-    w("| SIL build | `adapters/openibr/sil/build/guard_openibr/holdfast_guard.c` (byte copy of the repo guard) with "
+    w("| SIL build | `adapters/openibr/sil/build/guard_openibr/steadfast_guard.c` (byte copy of the repo guard) with "
       "`-DHF_GUARD_CORE_ONLY` and the OpenIBR tables, plus `adapters/openibr/sil/sil_est_sm.c` |")
-    w("| repo build | `guard/holdfast_guard.c` with the repo tables, all entry points |")
+    w("| repo build | `guard/steadfast_guard.c` with the repo tables, all entry points |")
     w("| comparison | the harness writes every result struct (and the estimator's interval, readiness, vertex and "
       "equation counts after every sample, and its whole state at the end); files compared byte for byte |\n")
     w("## Bit identity\n")

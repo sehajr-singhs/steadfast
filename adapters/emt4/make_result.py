@@ -57,7 +57,7 @@ def ramp4(d, arch):
 def coverage(arch_i):
     """highest P0 cell top with some (H, D) cell proved >= t, per table SCR band, from the exported header values"""
     import re
-    h = (REPO / "guard" / "holdfast_arch_autogen.h").read_text()
+    h = (REPO / "guard" / "steadfast_arch_autogen.h").read_text()
     def grab(name):
         m = re.search(name + r"\[[^=]*= (\{.*?\});", h, re.S)
         return np.array(json.loads(m.group(1).replace("{", "[").replace("}", "]").replace("f", "")))
@@ -182,7 +182,7 @@ def write(S):
             L.append(f"\n{NAME[a]}: admitted by the rule and slipped: " + "; ".join(
                 f"SCR {x['SCR']}, P {x['P']}, H {x['H']}, D {x['D']} (D_min {x['dmin']:g}, fault table {x['fault_cert']:g} s)" for x in S["ramp"][a]["admitted_slips"]))
 
-    L.append("\n### T5. What the per-architecture tables prove (`guard/holdfast_arch_autogen.h`)\n")
+    L.append("\n### T5. What the per-architecture tables prove (`guard/steadfast_arch_autogen.h`)\n")
     L.append("Highest P0 cell top for which some (H, D) cell is proved for 40 ms / 150 ms over the whole SCR band, and the best proved time in the top P0 cell (0.95 to 1.0).\n")
     L.append("| architecture | SCR band | P0 max, 40 ms | P0 max, 150 ms | best proved at P0 0.95 to 1.0 [s] |"); L.append("|---|---|---|---|---|")
     for a in ARCHS:

@@ -1772,7 +1772,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 8
      }
     },
-    "holdfast (t_req 150 ms)": {
+    "steadfast (t_req 150 ms)": {
      "runs": 136,
      "ride_through": 131,
      "slipped": 4,
@@ -2084,7 +2084,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 8
      }
     },
-    "holdfast (t_req 40 ms)": {
+    "steadfast (t_req 40 ms)": {
      "runs": 136,
      "ride_through": 131,
      "slipped": 4,
@@ -2569,7 +2569,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 150 ms)": {
+    "steadfast (t_req 150 ms)": {
      "runs": 136,
      "ride_through": 69,
      "slipped": 67,
@@ -2881,7 +2881,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 40 ms)": {
+    "steadfast (t_req 40 ms)": {
      "runs": 136,
      "ride_through": 44,
      "slipped": 92,
@@ -3301,7 +3301,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 3,
       "vf": 0.05,
@@ -3325,7 +3325,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 3,
       "vf": 0.3,
@@ -3349,7 +3349,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 3,
       "vf": 0.5,
@@ -3373,7 +3373,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 4,
       "vf": 0.05,
@@ -3397,7 +3397,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 4,
       "vf": 0.3,
@@ -3421,7 +3421,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 4,
       "vf": 0.5,
@@ -3445,7 +3445,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 5,
       "vf": 0.05,
@@ -3469,7 +3469,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 5,
       "vf": 0.3,
@@ -3493,7 +3493,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 5,
       "vf": 0.5,
@@ -3505,7 +3505,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 7,
       "vf": 0.05,
@@ -3529,7 +3529,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 7,
       "vf": 0.3,
@@ -3553,7 +3553,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 7,
       "vf": 0.5,
@@ -3577,7 +3577,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 10,
       "vf": 0.05,
@@ -3601,7 +3601,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 10,
       "vf": 0.3,
@@ -3625,7 +3625,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 10,
       "vf": 0.5,
@@ -3919,7 +3919,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 150 ms)": {
+    "steadfast (t_req 150 ms)": {
      "runs": 136,
      "ride_through": 83,
      "slipped": 41,
@@ -4231,7 +4231,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 40 ms)": {
+    "steadfast (t_req 40 ms)": {
      "runs": 136,
      "ride_through": 48,
      "slipped": 60,
@@ -4603,7 +4603,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 3,
       "vf": 0.05,
@@ -4627,7 +4627,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 3,
       "vf": 0.05,
@@ -4663,7 +4663,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 3,
       "vf": 0.3,
@@ -4687,7 +4687,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 3,
       "vf": 0.3,
@@ -4723,7 +4723,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 3,
       "vf": 0.5,
@@ -4747,7 +4747,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 3,
       "vf": 0.5,
@@ -4783,7 +4783,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 4,
       "vf": 0.05,
@@ -4807,7 +4807,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 4,
       "vf": 0.05,
@@ -4831,7 +4831,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 4,
       "vf": 0.3,
@@ -4855,7 +4855,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 4,
       "vf": 0.5,
@@ -4879,7 +4879,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 4,
       "vf": 0.5,
@@ -4903,7 +4903,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 5,
       "vf": 0.05,
@@ -4915,7 +4915,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 5,
       "vf": 0.3,
@@ -4927,7 +4927,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 5,
       "vf": 0.5,
@@ -5107,7 +5107,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 150 ms)": {
+    "steadfast (t_req 150 ms)": {
      "runs": 136,
      "ride_through": 37,
      "slipped": 99,
@@ -5419,7 +5419,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 40 ms)": {
+    "steadfast (t_req 40 ms)": {
      "runs": 136,
      "ride_through": 4,
      "slipped": 121,
@@ -5635,7 +5635,7 @@
     "notcov_fail": 223,
     "ride_fail_runs": [
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 1.5,
       "vf": 0.05,
@@ -5659,7 +5659,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 1.5,
       "vf": 0.05,
@@ -5695,7 +5695,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 1.5,
       "vf": 0.3,
@@ -5719,7 +5719,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 1.5,
       "vf": 0.3,
@@ -5755,7 +5755,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 1.5,
       "vf": 0.5,
@@ -5779,7 +5779,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 1.5,
       "vf": 0.5,
@@ -5815,7 +5815,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 2,
       "vf": 0.05,
@@ -5839,7 +5839,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2,
       "vf": 0.05,
@@ -5875,7 +5875,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 2,
       "vf": 0.3,
@@ -5899,7 +5899,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2,
       "vf": 0.3,
@@ -5935,7 +5935,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 2,
       "vf": 0.5,
@@ -5959,7 +5959,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2,
       "vf": 0.5,
@@ -5995,7 +5995,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2.5,
       "vf": 0.05,
@@ -6019,7 +6019,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2.5,
       "vf": 0.3,
@@ -6031,7 +6031,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2.5,
       "vf": 0.5,
@@ -6043,7 +6043,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 3,
       "vf": 0.05,
@@ -6067,7 +6067,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 3,
       "vf": 0.3,
@@ -6091,7 +6091,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 4,
       "vf": 0.05,
@@ -6115,7 +6115,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 5,
       "vf": 0.05,
@@ -6139,7 +6139,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 5,
       "vf": 0.3,
@@ -6163,7 +6163,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 7,
       "vf": 0.05,
@@ -6187,7 +6187,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 7,
       "vf": 0.3,
@@ -6211,7 +6211,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 10,
       "vf": 0.05,
@@ -6235,7 +6235,7 @@
       "prefault_slip": 0
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 10,
       "vf": 0.3,
@@ -6425,7 +6425,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 150 ms)": {
+    "steadfast (t_req 150 ms)": {
      "runs": 136,
      "ride_through": 71,
      "slipped": 65,
@@ -6737,7 +6737,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 40 ms)": {
+    "steadfast (t_req 40 ms)": {
      "runs": 136,
      "ride_through": 17,
      "slipped": 65,
@@ -7061,7 +7061,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 2,
       "vf": 0.05,
@@ -7085,7 +7085,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2,
       "vf": 0.05,
@@ -7121,7 +7121,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 2,
       "vf": 0.3,
@@ -7145,7 +7145,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2,
       "vf": 0.3,
@@ -7181,7 +7181,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 2,
       "vf": 0.5,
@@ -7205,7 +7205,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2,
       "vf": 0.5,
@@ -7241,7 +7241,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 2.5,
       "vf": 0.05,
@@ -7265,7 +7265,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2.5,
       "vf": 0.05,
@@ -7301,7 +7301,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 2.5,
       "vf": 0.3,
@@ -7325,7 +7325,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2.5,
       "vf": 0.3,
@@ -7361,7 +7361,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 2.5,
       "vf": 0.5,
@@ -7385,7 +7385,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 2.5,
       "vf": 0.5,
@@ -7421,7 +7421,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 3,
       "vf": 0.05,
@@ -7445,7 +7445,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 3,
       "vf": 0.05,
@@ -7469,7 +7469,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 3,
       "vf": 0.3,
@@ -7493,7 +7493,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 3,
       "vf": 0.3,
@@ -7517,7 +7517,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.15,
       "SCR": 3,
       "vf": 0.5,
@@ -7541,7 +7541,7 @@
       "prefault_slip": 1
      },
      {
-      "policy": "holdfast",
+      "policy": "steadfast",
       "t_req": 0.04,
       "SCR": 3,
       "vf": 0.5,

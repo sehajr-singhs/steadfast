@@ -230,7 +230,7 @@ def footprint():
     subprocess.run([str(bin_ / "gcc.exe"), "-std=c99", f"-I{HERE}", "-o", str(B / "sm_sizeof.exe"), str(probe)], check=True)
     so = subprocess.run([str(B / "sm_sizeof.exe")], capture_output=True, text=True, check=True).stdout.split()
     out["x86"]["sizeof_state"] = int(so[0]); out["x86"]["sizeof_diag"] = int(so[1])
-    for name in ("sil_est_sm.o", "sil_est_sm_Os.o", "holdfast_guard_openibr.o", "holdfast_guard_openibr_Os.o"):
+    for name in ("sil_est_sm.o", "sil_est_sm_Os.o", "steadfast_guard_openibr.o", "steadfast_guard_openibr_Os.o"):
         secs = _sections(str(bin_ / "objdump.exe"), B / name)
         out["x86"][name] = dict(code_bytes=secs.get(".text", 0), rdata_bytes=secs.get(".rdata", 0),
                                 rw_bytes=secs.get(".data", 0) + secs.get(".bss", 0), sections=secs)
@@ -243,7 +243,7 @@ def footprint():
         targets = {"cortex-m7": ["-mcpu=cortex-m7", "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-mthumb"],
                    "cortex-m4f": ["-mcpu=cortex-m4", "-mfpu=fpv4-sp-d16", "-mfloat-abi=hard", "-mthumb"]}
         for tname, flags in targets.items():
-            for src, tag in ((HERE / "sil_est_sm.c", "est_sm"), (G / "holdfast_guard.c", "guard")):
+            for src, tag in ((HERE / "sil_est_sm.c", "est_sm"), (G / "steadfast_guard.c", "guard")):
                 for opt in ("-Os", "-O2"):
                     o = B / f"arm_{tname}_{tag}{opt}.o"
                     cmd = [str(arm), "-std=c99", opt, "-Wall", "-ffunction-sections", "-fdata-sections", *flags,

@@ -1,7 +1,7 @@
 # P1 result: continuous SCR, SCR error bounds and a certified power ceiling
 
 Scripts: `verify/cells3d.py` (proofs), `verify/cellkern.c` (C port of the box integrator), `verify/export_cells3d.py`,
-`guard/holdfast_guard.c`, `guard/test_guard.c`, `bench/cell3d_soundness.py`, `bench/derate_table.py`,
+`guard/steadfast_guard.c`, `guard/test_guard.c`, `bench/cell3d_soundness.py`, `bench/derate_table.py`,
 `bench/benchmark_scr_interval.py`, `bench/cell3d_tightness.py`, `bench/repro_check.py`, `verify/make_result_p1.py` (this file).
 Data: `verify/cells3d.json`, `verify/cells3d_p0.json`, `verify/cellkern_check.json`, `bench/cell3d_soundness.json`,
 `bench/derate_table.json`, `bench/benchmark_scr_interval.json`, `bench/cell3d_tightness.json`, `bench/repro_check.json`,

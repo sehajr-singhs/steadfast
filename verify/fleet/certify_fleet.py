@@ -1,7 +1,7 @@
 """Step 2: monolithic Lur'e certificate for the 4-inverter fleet, certified fault-clearing times, and simulated CCTs.
 
-Base setting: every inverter at H = 3 s, D = 15 (centre of the Holdfast cell H in [2, 4], D in [10, 20], which is
-locally proved at both local SCRs for t_req = 20 ms, see screen.py). P0 = 1.0 pu each (the Holdfast cell table's power).
+Base setting: every inverter at H = 3 s, D = 15 (centre of the Steadfast cell H in [2, 4], D in [10, 20], which is
+locally proved at both local SCRs for t_req = 20 ms, see screen.py). P0 = 1.0 pu each (the Steadfast cell table's power).
 1. Box sweep: for each box (|d delta_i| <= dd, |d v_i| <= dv) compute interval sectors, the vertex test (necessary
    condition), solve the LMI, and prove it in interval arithmetic.
 2. Faults: shunt reactance xf = 0.05 pu at each inverter bus, and grid sags to Vf in {0.05, 0.3, 0.5, 0.9}.

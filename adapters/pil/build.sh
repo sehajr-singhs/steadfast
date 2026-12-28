@@ -17,17 +17,17 @@ LINK="--specs=rdimon.specs -nostartfiles -T $HERE/pil.ld -Wl,--gc-sections"
 for opt in O2 Os; do
   # x86-64 reference builds
   gcc $STRICT -$opt -DPIL_SIL -DHF_GUARD_CORE_ONLY -I$G -I$SIL -o $B/pil_sil_x86_$opt.exe \
-    $HERE/pil_harness.c $G/holdfast_guard.c $SIL/sil_est_sm.c -lm
-  gcc $STRICT -$opt -DPIL_REPO -I$REPO/guard -o $B/pil_repo_x86_$opt.exe $HERE/pil_harness.c $REPO/guard/holdfast_guard.c -lm
+    $HERE/pil_harness.c $G/steadfast_guard.c $SIL/sil_est_sm.c -lm
+  gcc $STRICT -$opt -DPIL_REPO -I$REPO/guard -o $B/pil_repo_x86_$opt.exe $HERE/pil_harness.c $REPO/guard/steadfast_guard.c -lm
   for t in m4 m7; do
     [ $t = m4 ] && F=$M4 || F=$M7
     arm-none-eabi-gcc $STRICT -$opt $F -DPIL_SIL -DHF_GUARD_CORE_ONLY -I$G -I$SIL $LINK -Wl,-Map=$B/pil_sil_${t}_$opt.map -o $B/pil_sil_${t}_$opt.elf \
-      $HERE/startup.c $HERE/pil_harness.c $G/holdfast_guard.c $SIL/sil_est_sm.c -lm
+      $HERE/startup.c $HERE/pil_harness.c $G/steadfast_guard.c $SIL/sil_est_sm.c -lm
     arm-none-eabi-gcc $STRICT -$opt $F -DPIL_REPO -I$REPO/guard $LINK -Wl,-Map=$B/pil_repo_${t}_$opt.map -o $B/pil_repo_${t}_$opt.elf \
-      $HERE/startup.c $HERE/pil_harness.c $REPO/guard/holdfast_guard.c -lm
+      $HERE/startup.c $HERE/pil_harness.c $REPO/guard/steadfast_guard.c -lm
     # objects alone, for flash / RAM size
-    arm-none-eabi-gcc $STRICT -$opt $F -c -o $B/guard_repo_${t}_$opt.o $REPO/guard/holdfast_guard.c
-    arm-none-eabi-gcc $STRICT -$opt $F -DHF_GUARD_CORE_ONLY -I$G -c -o $B/guard_openibr_${t}_$opt.o $G/holdfast_guard.c
+    arm-none-eabi-gcc $STRICT -$opt $F -c -o $B/guard_repo_${t}_$opt.o $REPO/guard/steadfast_guard.c
+    arm-none-eabi-gcc $STRICT -$opt $F -DHF_GUARD_CORE_ONLY -I$G -c -o $B/guard_openibr_${t}_$opt.o $G/steadfast_guard.c
     arm-none-eabi-gcc $STRICT -$opt $F -I$SIL -c -o $B/est_sm_${t}_$opt.o $SIL/sil_est_sm.c
   done
 done

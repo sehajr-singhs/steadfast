@@ -10,7 +10,7 @@ Scripts in \texttt{verify/fleet/}. Raw data: \texttt{single\_check.json}, \textt
 \end{itemize}
 \paragraph{Model (\texttt{fleet\_model.py})}
 \begin{itemize}
-\item Four copies of the Holdfast VSM (E = 1, virtual reactance 0.15 pu, circular current limit 1.2 pu, 60 Hz), each with its own (H\_i, D\_i), at P0 = 1.0 pu each.
+\item Four copies of the Steadfast VSM (E = 1, virtual reactance 0.15 pu, circular current limit 1.2 pu, 60 Hz), each with its own (H\_i, D\_i), at P0 = 1.0 pu each.
 \item Network: infinite grid, grid tie to a substation bus, two radial feeders (buses 1-2 and 3-4, lines 0.03 + j0.15 pu) and a weak tie 0.06 + j0.40 pu between the feeder ends. Lossy lines, no shunts, Kron-reduced to the four PCCs (V = Vth + Z I).
 \item Two grid ties: \texttt{base} X = 0.05 pu and \texttt{weak} X = 0.12 pu (R = X / 5).
 \item One addition to the single-inverter model: a 5 ms filter on the measured PCC voltage. In a meshed network a current limiter without any lag is an implicit algebraic loop; the filter makes the model an explicit ODE.

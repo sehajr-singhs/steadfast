@@ -1,7 +1,7 @@
 """EMT replay of the certified OpenIBR boundary in OpenIBR's own test harness.
 
 For each envelope point with certified CCT > 0, run the real OpenIBR controller DLL in its C test harness (via
-holdfast-gfm/emt/run_emt.py, 80 kHz converter + network) at:
+steadfast-gfm/emt/run_emt.py, 80 kHz converter + network) at:
   - Tf = certified CCT        (soundness: must ride through)
   - Tf = certified CCT + 0.1  (remaining margin)
 The harness uses the point's H, D, kDroop = 1, Xs = 0.3, Ilim = 1.6 through the env overrides HF_H, HF_D,
@@ -20,7 +20,7 @@ from multiprocessing import Pool
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
-GFM = pathlib.Path.home() / "holdfast-gfm"
+GFM = pathlib.Path.home() / "steadfast-gfm"
 MAX_RUNS = 100  # 50 points x 2; with the 48 pilot runs and 2 timing probes this keeps the session at 150 EMT runs
 WORKERS = 4
 RUNS_DIR = HERE / "_emt_runs"
@@ -100,7 +100,7 @@ def main():
     failures = [r for r in cert if not r["ride_through"]]
 
     out = dict(
-        source="OpenIBR controller DLL in its own ieee_cigre_dll C test harness (holdfast-gfm/emt/run_emt.py)",
+        source="OpenIBR controller DLL in its own ieee_cigre_dll C test harness (steadfast-gfm/emt/run_emt.py)",
         settings=dict(kDroop=KDROOP, Xs=XS, Ilim=ILIM),
         max_runs=MAX_RUNS, runs=int(len(jobs)), workers=WORKERS,
         n_points_with_cct_gt_0=n_pos,

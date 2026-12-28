@@ -1,4 +1,4 @@
-within HoldfastOMC;
+within SteadfastOMC;
 model GFM_VSM "OpenIPSL-compatible phasor GFM inverter: VSM swing (verify/model.py), EMF E behind XV, circular current limit by a grown virtual reactance"
   extends OpenIPSL.Electrical.Essentials.pfComponent(final enabledisplayPF=false, final enablefn=false,
     final enableangle_0=true, final enablev_0=true, final enableQ_0=true, final enableP_0=true,

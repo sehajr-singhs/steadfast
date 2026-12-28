@@ -13,8 +13,8 @@ python "$E3/gen_generic.py" && cp $E3/build/generic/tuner_generic.h $B/generic/
 python "$SIL/gen_tables.py"
 CF="-std=c99 -O2 -Wall -Wno-unused-variable"
 gcc $CF -I$REPO/guard -I$SIL -I$HERE -I$E3 -I$B/generic -o $B/emt4_generic.exe \
-  $HERE/emt4_host.c $E3/plant.c $HERE/ctrl.c $SIL/sil_est.c $REPO/guard/holdfast_guard.c -lm
-gcc $CF -shared -o $B/hfg.dll $REPO/guard/holdfast_guard.c
+  $HERE/emt4_host.c $E3/plant.c $HERE/ctrl.c $SIL/sil_est.c $REPO/guard/steadfast_guard.c -lm
+gcc $CF -shared -o $B/hfg.dll $REPO/guard/steadfast_guard.c
 G=$SIL/build/guard_openibr
 LIB=$OI/c_language_library
 SRC="$OI/ieee_cigre_dll/gfm_battery_app.c \
@@ -27,6 +27,6 @@ SRC="$OI/ieee_cigre_dll/gfm_battery_app.c \
  $LIB/design_specific_examples/circuit_controls_B/circuit_controls_B.c \
  $LIB/helper_lib/cmplx.c $LIB/helper_lib/timers.c"
 gcc -std=c99 -O2 -DARCH_OPENIBR -DHF_GUARD_CORE_ONLY -I$OI/ieee_cigre_dll -I$OI -I$G -I$SIL -I$HERE -I$E3 -o $B/emt4_openibr.exe \
-  $HERE/emt4_host.c $E3/plant.c $SIL/sil_est.c $G/holdfast_guard.c $SRC -lm
-sha256sum $REPO/guard/holdfast_guard.c $G/holdfast_guard.c > $B/guard_sha256.txt
+  $HERE/emt4_host.c $E3/plant.c $SIL/sil_est.c $G/steadfast_guard.c $SRC -lm
+sha256sum $REPO/guard/steadfast_guard.c $G/steadfast_guard.c > $B/guard_sha256.txt
 echo built $B/emt4_generic.exe $B/emt4_openibr.exe

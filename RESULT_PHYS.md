@@ -1,6 +1,6 @@
 # Physics extensions: electro-thermal current headroom and unbalanced faults
 
-Scripts: `verify/phys/thermal.py`, `verify/phys/cellphys.c` (box integrator), `verify/phys/physcommon.py`, `verify/phys/check_kernel.py`, `verify/phys/headroom.py`, `verify/phys/combine_headroom.py`, `verify/phys/unbalanced.py`, `verify/phys/export_phys.py`, `bench/phys_soundness.py`, `bench/phys_tightness.py`, `guard/holdfast_guard.c`, `guard/test_guard.c`, `verify/phys/make_result_phys.py` (this file). Data: `verify/phys/*.json`, `bench/phys_soundness.json`, `bench/phys_tightness.json`, `guard/test_guard.json`.
+Scripts: `verify/phys/thermal.py`, `verify/phys/cellphys.c` (box integrator), `verify/phys/physcommon.py`, `verify/phys/check_kernel.py`, `verify/phys/headroom.py`, `verify/phys/combine_headroom.py`, `verify/phys/unbalanced.py`, `verify/phys/export_phys.py`, `bench/phys_soundness.py`, `bench/phys_tightness.py`, `guard/steadfast_guard.c`, `guard/test_guard.c`, `verify/phys/make_result_phys.py` (this file). Data: `verify/phys/*.json`, `bench/phys_soundness.json`, `bench/phys_tightness.json`, `guard/test_guard.json`.
 
 Same phasor model of one generic grid-forming inverter as the rest of the repository. Not EMT, not hardware.
 
@@ -351,7 +351,7 @@ Published results with the rebuilt guard (`bench/repro_check.py`): `benchmark.py
 
 ## Guard
 
-`hf_guard_current_limit(scr_lo, scr_hi, p0, H, D, tj0, t_req)` returns the largest proved limit in 1.2..1.8 pu for the required time (or proved = 0 and 1.2 pu), the proved time at that limit and at 1.2 pu. `hf_guard_admit_fault(p, t_req, fault_type)` with HF_FAULT_BAL (= `hf_guard_admit`, unchanged), SLG, LL, LLG or ANY (minimum over the four). Tables in `guard/holdfast_phys_autogen.h` (`verify/phys/export_phys.py`).
+`hf_guard_current_limit(scr_lo, scr_hi, p0, H, D, tj0, t_req)` returns the largest proved limit in 1.2..1.8 pu for the required time (or proved = 0 and 1.2 pu), the proved time at that limit and at 1.2 pu. `hf_guard_admit_fault(p, t_req, fault_type)` with HF_FAULT_BAL (= `hf_guard_admit`, unchanged), SLG, LL, LLG or ANY (minimum over the four). Tables in `guard/steadfast_phys_autogen.h` (`verify/phys/export_phys.py`).
 
 `guard/test_guard.c`: 5611 checks, 0 failed. Mean time per call on this laptop (x86, gcc -O2, shared machine; not an embedded timing claim):
 

@@ -40,8 +40,8 @@ def main():
                                                      L("sil_closed.json"), L("sil_timing.json"), L("sil_footprint.json"),
                                                      L("sil_spectrum.json"))
     r0 = est["runs"][0]
-    A("# Holdfast virtual HIL: the C guard inside OpenIBR's EMT loop\n")
-    A("Software in the loop at a fixed step. The compiled C99 guard (`guard/holdfast_guard.c`, unchanged) runs every 50 us "
+    A("# Steadfast virtual HIL: the C guard inside OpenIBR's EMT loop\n")
+    A("Software in the loop at a fixed step. The compiled C99 guard (`guard/steadfast_guard.c`, unchanged) runs every 50 us "
       "inside OpenIBR's 80 kHz EMT test-harness loop, next to OpenIBR's own controller, with measurement non-idealities and "
       "an online grid strength estimator in front of it. Code: `adapters/openibr/sil/`. Every number below comes from a JSON "
       "file written by `run_sil.py` from runs of `sil_host.exe`; this file is written by `make_result.py`.\n")
@@ -355,13 +355,13 @@ def main():
     A("Guard object size (gcc, x86-64, `objdump -h`, `sil_footprint.json`):\n")
     A("| object | flags | code (.text) bytes | constant tables (.rdata) bytes | RAM (.data + .bss) bytes |")
     A("|---|---|---|---|---|")
-    for name, flag in (("holdfast_guard_openibr.o", "-O2"), ("holdfast_guard_openibr_Os.o", "-Os"),
-                       ("holdfast_guard_repo.o", "-O2"), ("holdfast_guard_repo_Os.o", "-Os"), ("sil_est.o", "-O2")):
+    for name, flag in (("steadfast_guard_openibr.o", "-O2"), ("steadfast_guard_openibr_Os.o", "-Os"),
+                       ("steadfast_guard_repo.o", "-O2"), ("steadfast_guard_repo_Os.o", "-Os"), ("sil_est.o", "-O2")):
         o = foot["objects"][name]
-        label = {"holdfast_guard_openibr.o": "guard, OpenIBR tables (used in the loop)",
-                 "holdfast_guard_openibr_Os.o": "guard, OpenIBR tables",
-                 "holdfast_guard_repo.o": "guard, repo generic tables",
-                 "holdfast_guard_repo_Os.o": "guard, repo generic tables",
+        label = {"steadfast_guard_openibr.o": "guard, OpenIBR tables (used in the loop)",
+                 "steadfast_guard_openibr_Os.o": "guard, OpenIBR tables",
+                 "steadfast_guard_repo.o": "guard, repo generic tables",
+                 "steadfast_guard_repo_Os.o": "guard, repo generic tables",
                  "sil_est.o": "estimator code (state is separate)"}[name]
         A(f"| {label} | {flag} | {o['code_bytes']} | {o['const_data_bytes']} | {o['rw_data_bytes']} |")
     est_bytes = timing["runs"][0].get("est_state_bytes")

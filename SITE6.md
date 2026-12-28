@@ -38,9 +38,9 @@ Branch `site6`. Not pushed. Every number below is read from a result file at bui
 - ASCII diagrams and the box rows removed; the stack is a grayscale figure. The raw EMT3 header and the doubled vloop2
   "Scripts:" paragraph are gone: pages render one named section of a result file (`{{S:FILE:Heading}}`) with a link to
   the full file.
-- Kept: the Limits section (README), negative results (EMT3 static baseline matched or beat Holdfast; vloop2 stiff-grid
+- Kept: the Limits section (README), negative results (EMT3 static baseline matched or beat Steadfast; vloop2 stiff-grid
   finding; thermal gain about 4%; droop admitted-then-slipped trace), the affiliation line, the site2 design.
-- holdfast main merged in (OpenModelica testbench); its numbers come from `adapters/openmodelica/*.json`.
+- steadfast main merged in (OpenModelica testbench); its numbers come from `adapters/openmodelica/*.json`.
 
 ## Papers
 - Whitepaper and the four notes in grayscale (accent color set to #111111, figures grayscale), TikZ diagram replaced by
@@ -347,13 +347,13 @@ Branch `site6`. Not pushed. Every number below is read from a result file at bui
 | `tmRuns` | 9 | `adapters/openibr/sil/sil_summary.json` |
 | `tmStepHi` | 0.6 | `adapters/openibr/sil/sil_summary.json` |
 | `tmStepLo` | 0.5 | `adapters/openibr/sil/sil_summary.json` |
-| `trDhD` | 40 | `adapters/traces/emt3_droop_scr3_holdfast.json` |
-| `trDhH` | 8 | `adapters/traces/emt3_droop_scr3_holdfast.json` |
-| `trDhScr` | 3 | `adapters/traces/emt3_droop_scr3_holdfast.json` |
-| `trDhSwing` | 7.3 | `adapters/traces/emt3_droop_scr3_holdfast.json` |
-| `trDhTfMs` | 40 | `adapters/traces/emt3_droop_scr3_holdfast.json` |
-| `trDhTreqMs` | 150 | `adapters/traces/emt3_droop_scr3_holdfast.json` |
-| `trDhVf` | 0.05 | `adapters/traces/emt3_droop_scr3_holdfast.json` |
+| `trDhD` | 40 | `adapters/traces/emt3_droop_scr3_steadfast.json` |
+| `trDhH` | 8 | `adapters/traces/emt3_droop_scr3_steadfast.json` |
+| `trDhScr` | 3 | `adapters/traces/emt3_droop_scr3_steadfast.json` |
+| `trDhSwing` | 7.3 | `adapters/traces/emt3_droop_scr3_steadfast.json` |
+| `trDhTfMs` | 40 | `adapters/traces/emt3_droop_scr3_steadfast.json` |
+| `trDhTreqMs` | 150 | `adapters/traces/emt3_droop_scr3_steadfast.json` |
+| `trDhVf` | 0.05 | `adapters/traces/emt3_droop_scr3_steadfast.json` |
 | `trDoD` | 5 | `adapters/traces/emt3_droop_scr1p5_oracle.json` |
 | `trDoH` | 4 | `adapters/traces/emt3_droop_scr1p5_oracle.json` |
 | `trDoP` | 0.55 | `adapters/traces/emt3_droop_scr1p5_oracle.json` |
@@ -410,7 +410,7 @@ Tables on the pages name their source file under each table; sections rendered f
 | `f5_scr_cells` | `verify/cells3d.json` |
 | `f6_estimator` | `adapters/openibr/sil/sil_summary.json` |
 | `f7_phasejump` | `verify/phasejump.json`, `verify/phasejump_ieee.json` |
-| `fig_decay_emt3` | `adapters/traces/emt3_droop_scr3_holdfast.json`, `adapters/traces/emt3_droop_scr3_tuner.json`, `adapters/traces/emt3_droop_scr1p5_oracle.json` |
+| `fig_decay_emt3` | `adapters/traces/emt3_droop_scr3_steadfast.json`, `adapters/traces/emt3_droop_scr3_tuner.json`, `adapters/traces/emt3_droop_scr1p5_oracle.json` |
 | `fig_decay_sil` | `adapters/traces/sil_scr5_guarded.json`, `adapters/traces/sil_scr5_tuner.json` |
 | `fig_emt3` | `adapters/emt3/emt3_summary.json` |
 | `fig_emt4` | `adapters/emt4/emt4_summary.json`, `adapters/emt3/emt3_summary.json` |

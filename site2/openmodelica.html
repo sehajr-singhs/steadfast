@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Holdfast / OpenModelica</title>
+    <title>Steadfast / OpenModelica</title>
     <link rel="icon" href="data:,">
-    <meta name="description" content="Holdfast: an open-source certified supervisory control stack for grid-forming inverters.">
+    <meta name="description" content="Steadfast: an open-source certified supervisory control stack for grid-forming inverters.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,13 +179,13 @@
     <main>
         <div class="content-wrapper">
             <header class="header">
-                <h1 class="company-name"><a href="index.html">&gt;_HOLDFAST</a></h1>
+                <h1 class="company-name"><a href="index.html">&gt;_STEADFAST</a></h1>
                 <div class="location">
                     <div><strong>NEW YORK, NY</strong></div>
                     <div><strong>EST. 2026</strong></div>
                 </div>
             </header>
-            <a class="back" href="index.html">&larr; HOLDFAST</a>
+            <a class="back" href="index.html">&larr; STEADFAST</a>
 <div class="def">
     <div class="eyebrow">PART. OPENMODELICA</div>
     <div class="def-body">The unchanged C guard compiled into Modelica models as an external function, on OpenModelica 1.24.4 with the OpenIPSL library: a single-machine check against the repo's own model, a closed loop with a tuner, and the IEEE 9-bus system with one generator replaced by the grid-forming inverter. Phasor domain throughout, not EMT.</div>
@@ -200,9 +200,9 @@
 <figure><img src="figs/fig_omc.png" alt="Left: closed-loop runs and slips for the unguarded tuner and the tuner behind the guard. Right: faults at the proved time minus 1 ms in the SMIB and the IEEE 9-bus system, with zero slips."><figcaption>Left: a tuner fitted to a short test list against the same tuner behind the guard, every sag at the required time, true SCR. Right: soundness checks. The guard inside Modelica matched the C build on 300 of 300 random queries (0 mismatches). Source: <code>adapters/openmodelica/omc_*.json</code>.</figcaption></figure>
 <p><strong>What this does not show.</strong> It is phasor domain (OpenIPSL is an RMS library) with balanced, near-bolted faults. In the 9-bus system the proved times are far below the system's real critical clearing times, so it is a soundness check, not a tightness check.</p>
 
-</div></section><section class="section"><div class="section-label">LIMITS.</div><div class="section-content"><ul class="limits"><li>Phasor (RMS) only, balanced faults only. OpenIPSL is phasor domain; nothing here checks EMT behaviour.</li><li>The SMIB section is a re-implementation of the same equations on a different solver, so it checks the numerics and the guard integration, not the modeling assumptions behind the proofs.</li><li>In the 9-bus system the certificate's assumptions do not hold exactly: the grid is not an ideal source behind a fixed impedance (machines swing, exciters act, the fault changes the Thevenin impedance), the GFM EMF is set by the power flow (E is not 1.0), the network X/R differs from the proof's R = 0.02, and a bus fault is not one of the three proved sag depths. So the 9-bus result is an empirical test of the certificate outside its proof, not a proof. The equivalent SCR is a transient-reactance Thevenin estimate, not a measurement.</li><li>No thermal (heat-port) model was built in this pass.</li></ul><p class="src">From <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_OMC.md"><code>RESULT_OMC.md</code></a>, section "Limits", at build time.</p>
+</div></section><section class="section"><div class="section-label">LIMITS.</div><div class="section-content"><ul class="limits"><li>Phasor (RMS) only, balanced faults only. OpenIPSL is phasor domain; nothing here checks EMT behaviour.</li><li>The SMIB section is a re-implementation of the same equations on a different solver, so it checks the numerics and the guard integration, not the modeling assumptions behind the proofs.</li><li>In the 9-bus system the certificate's assumptions do not hold exactly: the grid is not an ideal source behind a fixed impedance (machines swing, exciters act, the fault changes the Thevenin impedance), the GFM EMF is set by the power flow (E is not 1.0), the network X/R differs from the proof's R = 0.02, and a bus fault is not one of the three proved sag depths. So the 9-bus result is an empirical test of the certificate outside its proof, not a proof. The equivalent SCR is a transient-reactance Thevenin estimate, not a measurement.</li><li>No thermal (heat-port) model was built in this pass.</li></ul><p class="src">From <a href="https://github.com/sehajr-singhs/steadfast/blob/main/RESULT_OMC.md"><code>RESULT_OMC.md</code></a>, section "Limits", at build time.</p>
 
-</div></section><section class="section"><div class="section-label">CODE.</div><div class="section-content"><p><a href="https://github.com/sehajr-singhs/holdfast/tree/main/adapters/openmodelica"><code>adapters/openmodelica/</code></a>. Full result: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_OMC.md"><code>RESULT_OMC.md</code></a>.</p>
+</div></section><section class="section"><div class="section-label">CODE.</div><div class="section-content"><p><a href="https://github.com/sehajr-singhs/steadfast/tree/main/adapters/openmodelica"><code>adapters/openmodelica/</code></a>. Full result: <a href="https://github.com/sehajr-singhs/steadfast/blob/main/RESULT_OMC.md"><code>RESULT_OMC.md</code></a>.</p>
 
 </div></section><section class="section"><div class="section-label">OTHER PARTS.</div><div class="section-content"><ul class="parts"><li><a href="proof.html">PROOF</a><span>Energy certificate checked over whole boxes of settings, grid strengths and power.</span></li><li><a href="guard.html">GUARD</a><span>The proofs compiled into C99 tables; admits, tries the next setting, or derates.</span></li><li><a href="estimator.html">ESTIMATOR</a><span>Set-membership grid-strength estimator that hands the guard an SCR interval.</span></li><li><a href="ai-guard.html">TUNER</a><span>A rule or a learned policy proposes; the guard decides. Benchmark per site.</span></li><li><a href="grid-codes.html">GRID CODES</a><span>Sags, phase jumps and frequency ramps in one certificate; IEEE 2800 phase jumps.</span></li><li><a href="voltage-loop.html">VOLTAGE LOOP</a><span>Two-timescale proof for fast voltage loops, and where it stops.</span></li><li><a href="thermal-unbalanced.html">THERMAL + UNBALANCED</a><span>Device heating and unbalanced faults.</span></li><li><a href="fleet.html">FLEET</a><span>Inverters safe alone that fail together, and the local foldback rule that fixes the screen.</span></li><li><a href="virtual-hil.html">VIRTUAL HIL</a><span>The compiled guard inside OpenIBR&#x27;s own EMT loop, with ADC, noise and delay.</span></li><li><a href="emt.html">EMT, 3 ARCHITECTURES</a><span>One guard on OpenIBR&#x27;s VSM, droop and dVOC against a static OEM-style baseline.</span></li><li><a href="emt4.html">PER-ARCHITECTURE PROOFS</a><span>Separate reduced models and proof tables for droop + PI and dVOC, and a dispatch-ramp damping rule.</span></li><li><a href="siemens.html">SIEMENS COLLABORATION</a><span>A two-state SMIB certificate for fault ride-through, and whether it generalizes to richer models and EMT.</span></li><li><a href="pil.html">PROCESSOR IN THE LOOP</a><span>The guard and estimator on an emulated Cortex-M, checked bit for bit against x86.</span></li></ul>
 </div></section>

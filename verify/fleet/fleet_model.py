@@ -1,4 +1,4 @@
-"""Fleet model: N grid-forming inverters (the Holdfast VSM with circular current limiter) on a small lossy network.
+"""Fleet model: N grid-forming inverters (the Steadfast VSM with circular current limiter) on a small lossy network.
 
 Per inverter i (phasor / RMS, same constants as verify/model.py):
     d(delta_i)/dt = W0 w_i
@@ -13,7 +13,7 @@ Why the filter: in a meshed network a current limiter without any measurement la
 (each limiter depends on every other inverter's current). The voltage measurement filter (tau = 5 ms) makes the model
 an explicit ODE and is present in real GFM controllers. With a single inverter the circular limiter here keeps the
 direction of the current reference, which is the same thing the growing virtual reactance in verify/model.py does.
-Written for Holdfast; public example network, no vendor data.
+Written for Steadfast; public example network, no vendor data.
 """
 import os
 import numpy as np

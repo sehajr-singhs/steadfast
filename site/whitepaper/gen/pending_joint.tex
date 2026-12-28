@@ -1,5 +1,5 @@
 \noindent{\small\color{ink3} Rendered from \texttt{RESULT\_P2.md} at build time.}\par
-Scripts: \texttt{verify/joint.py} (+ C port \texttt{verify/jointkern.c}), \texttt{verify/joint\_sound.py}, \texttt{verify/export\_joint.py}, \texttt{guard/holdfast\_guard.c} (\texttt{hf\_guard\_admit\_joint}), \texttt{guard/test\_guard.c}, \texttt{verify/vloop.py}, \texttt{verify/vloop\_sound.py}, \texttt{adapters/openibr/sil/run\_sil.py} (\texttt{bias}, \texttt{estimator\_rerun}, \texttt{estimator\_fixed}, \texttt{closed\_fixed}), \texttt{verify/make\_result\_p2.py} (this file). Phasor model of one inverter on a Thevenin grid throughout, except section 3 (OpenIBR EMT SIL).
+Scripts: \texttt{verify/joint.py} (+ C port \texttt{verify/jointkern.c}), \texttt{verify/joint\_sound.py}, \texttt{verify/export\_joint.py}, \texttt{guard/steadfast\_guard.c} (\texttt{hf\_guard\_admit\_joint}), \texttt{guard/test\_guard.c}, \texttt{verify/vloop.py}, \texttt{verify/vloop\_sound.py}, \texttt{adapters/openibr/sil/run\_sil.py} (\texttt{bias}, \texttt{estimator\_rerun}, \texttt{estimator\_fixed}, \texttt{closed\_fixed}), \texttt{verify/make\_result\_p2.py} (this file). Phasor model of one inverter on a Thevenin grid throughout, except section 3 (OpenIBR EMT SIL).
 
 \paragraph{1. One certificate for sag + phase jump + frequency ramp}
 Disturbance class, all at once: the grid voltage sags to Vf (0.05, 0.3 or 0.5 pu) for any time up to T; a grid phase jump of any size up to $\pm$theta\_m at fault inception that is undone at clearing; and a grid frequency deviation that starts at 0, moves monotonically (any shape, any duration) to a final offset of at most df\_m with |ROCOF| $\le$ r at every instant, then stays there. The proved time T holds for every member of the cell (H x D x Xg = 1/SCR x P0 box).
@@ -63,7 +63,7 @@ I could not access the text of IEEE 2800-2022 from this machine (the standard is
 The frequency part is limited to a 0.2 Hz final offset: with the damping D acting against the nominal frequency, a persistent offset shifts the operating power by D df / 60, and in the first run (independent jumps, below) no cell with a 0.5 Hz offset was proved: sag + 25 deg jumps + 1 Hz/s to 0.5 Hz: 0 cells, sag + 25 deg jumps + 5 Hz/s to 0.5 Hz: 0 cells, sag + 25 deg jumps + 5 Hz/s to 1 Hz: 0 cells.
 
 \paragraph{Guard}
-\texttt{hf\_guard\_admit\_joint(scr\_lo, scr\_hi, p0, H, D, t\_req, theta\_deg, rocof\_hz\_s, df\_hz)} uses every stored level whose class contains the request and returns the largest bound (each is a proof); it rejects requests outside every level, p0 outside the power cells, and SCR, H or D outside the table. Table: \texttt{guard/holdfast\_joint\_autogen.h}. \texttt{guard/test\_guard.exe}: 10185 checks, 0 failed; joint call over an SCR $\pm$20\% interval 158 ns on the laptop (x86, -O2; not an embedded timing claim).
+\texttt{hf\_guard\_admit\_joint(scr\_lo, scr\_hi, p0, H, D, t\_req, theta\_deg, rocof\_hz\_s, df\_hz)} uses every stored level whose class contains the request and returns the largest bound (each is a proof); it rejects requests outside every level, p0 outside the power cells, and SCR, H or D outside the table. Table: \texttt{guard/steadfast\_joint\_autogen.h}. \texttt{guard/test\_guard.exe}: 10185 checks, 0 failed; joint call over an SCR $\pm$20\% interval 158 ns on the laptop (x86, -O2; not an embedded timing claim).
 
 \paragraph{2. Does the 2-state certificate stay sound with a voltage loop?}
 3-state family (\texttt{verify/vloop.py}): the EMF magnitude becomes a state, tau\_v E' = E\_ref - E, E(0) = 1. While the fault is on the voltage controller may put E\_ref anywhere in [1.0, 1.25] (any signal; 1.25 is the EMF cap of the generalization study); after clearing E\_ref = 1. Composite function V3 = W + c (E - 1)\textasciicircum{}2 with W the 2-state energy and c = L\_E\textasciicircum{}2 tau\_v / (8 D), L\_E an analytic Lipschitz bound of P in E over the cell: dV3/dt $\le$ 0 after clearing, so the 2-state barrier holds if sup W + c (E\_c - 1)\textasciicircum{}2 < 0 at clearing. The fault-on part is the interval integration with E as a bounded input. Three questions per (Xg, H, D) cell and sag (P0 = 1.0, 4 Xg cells per grid SCR interval):
@@ -169,7 +169,7 @@ The published SIL files and \texttt{RESULT\_SIL.md} are unchanged; the new numbe
 \begin{verbatim}
 cd verify && gcc -O2 -shared -o jointkern.dll jointkern.c && python joint.py check && python joint.py
 python joint_sound.py && python export_joint.py && python vloop.py && python vloop_sound.py
-cd ../guard && gcc -std=c99 -O2 -o test_guard test_guard.c holdfast_guard.c && ./test_guard > test_guard.json
+cd ../guard && gcc -std=c99 -O2 -o test_guard test_guard.c steadfast_guard.c && ./test_guard > test_guard.json
 cd ../adapters/openibr/sil && sh build.sh && python run_sil.py bias && python run_sil.py estimator_rerun
 python run_sil.py estimator_fixed && python run_sil.py closed_fixed
 cd ../../../verify && python make_result_p2.py

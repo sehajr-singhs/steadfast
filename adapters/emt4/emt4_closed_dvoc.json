@@ -277,7 +277,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -345,7 +345,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -505,7 +505,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -573,7 +573,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -808,7 +808,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -876,7 +876,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -1036,7 +1036,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -1104,7 +1104,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -1339,7 +1339,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -1407,7 +1407,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -1567,7 +1567,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -1635,7 +1635,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -1870,7 +1870,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -1938,7 +1938,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -2098,7 +2098,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -2166,7 +2166,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -2401,7 +2401,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -2469,7 +2469,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -2629,7 +2629,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -2697,7 +2697,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -2932,7 +2932,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -3000,7 +3000,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -3160,7 +3160,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -3228,7 +3228,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -3463,7 +3463,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -3531,7 +3531,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -3691,7 +3691,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -3759,7 +3759,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -3994,7 +3994,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -4062,7 +4062,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -4222,7 +4222,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -4290,7 +4290,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -4525,7 +4525,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -4593,7 +4593,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -4753,7 +4753,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -4821,7 +4821,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -5054,7 +5054,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -5121,7 +5121,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -5279,7 +5279,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -5346,7 +5346,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -5578,7 +5578,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -5645,7 +5645,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -5803,7 +5803,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -5870,7 +5870,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -6104,7 +6104,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -6172,7 +6172,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -6332,7 +6332,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -6400,7 +6400,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -6635,7 +6635,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -6703,7 +6703,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -6863,7 +6863,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -6931,7 +6931,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -7166,7 +7166,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -7234,7 +7234,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -7394,7 +7394,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -7462,7 +7462,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -7697,7 +7697,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -7765,7 +7765,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -7925,7 +7925,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -7993,7 +7993,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -8230,7 +8230,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -8299,7 +8299,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -8461,7 +8461,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -8530,7 +8530,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -8768,7 +8768,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -8837,7 +8837,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -8999,7 +8999,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -9068,7 +9068,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -9304,7 +9304,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -9372,7 +9372,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -9532,7 +9532,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -9600,7 +9600,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -9835,7 +9835,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -9903,7 +9903,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -10063,7 +10063,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -10131,7 +10131,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -10366,7 +10366,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -10434,7 +10434,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -10594,7 +10594,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -10662,7 +10662,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -10897,7 +10897,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -10965,7 +10965,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -11125,7 +11125,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -11193,7 +11193,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -11428,7 +11428,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -11496,7 +11496,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -11656,7 +11656,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -11724,7 +11724,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -11959,7 +11959,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -12027,7 +12027,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -12187,7 +12187,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -12255,7 +12255,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -12490,7 +12490,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -12558,7 +12558,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -12718,7 +12718,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -12786,7 +12786,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -13021,7 +13021,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -13089,7 +13089,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -13249,7 +13249,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -13317,7 +13317,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -13552,7 +13552,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -13620,7 +13620,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -13780,7 +13780,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -13848,7 +13848,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -14081,7 +14081,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -14148,7 +14148,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -14306,7 +14306,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -14373,7 +14373,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -14605,7 +14605,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -14672,7 +14672,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -14830,7 +14830,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -14897,7 +14897,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -15131,7 +15131,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -15199,7 +15199,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -15359,7 +15359,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -15427,7 +15427,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -15662,7 +15662,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -15730,7 +15730,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -15890,7 +15890,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -15958,7 +15958,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -16193,7 +16193,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -16261,7 +16261,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -16421,7 +16421,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -16489,7 +16489,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -16724,7 +16724,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -16792,7 +16792,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -16952,7 +16952,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -17020,7 +17020,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -17257,7 +17257,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -17326,7 +17326,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -17488,7 +17488,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -17557,7 +17557,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -17795,7 +17795,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -17864,7 +17864,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -18026,7 +18026,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -18095,7 +18095,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -18331,7 +18331,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -18399,7 +18399,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -18559,7 +18559,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -18627,7 +18627,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -18862,7 +18862,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -18930,7 +18930,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -19090,7 +19090,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -19158,7 +19158,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -19393,7 +19393,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -19461,7 +19461,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -19621,7 +19621,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -19689,7 +19689,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -19924,7 +19924,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -19992,7 +19992,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -20152,7 +20152,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -20220,7 +20220,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -20455,7 +20455,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -20523,7 +20523,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -20683,7 +20683,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -20751,7 +20751,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -20986,7 +20986,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -21054,7 +21054,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -21214,7 +21214,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -21282,7 +21282,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -21517,7 +21517,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -21585,7 +21585,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -21745,7 +21745,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -21813,7 +21813,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -22048,7 +22048,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -22116,7 +22116,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -22276,7 +22276,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -22344,7 +22344,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -22579,7 +22579,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -22647,7 +22647,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -22807,7 +22807,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -22875,7 +22875,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -23108,7 +23108,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -23175,7 +23175,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -23333,7 +23333,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -23400,7 +23400,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -23632,7 +23632,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -23699,7 +23699,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -23857,7 +23857,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -23924,7 +23924,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -24158,7 +24158,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -24226,7 +24226,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -24386,7 +24386,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -24454,7 +24454,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -24689,7 +24689,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -24757,7 +24757,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -24917,7 +24917,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -24985,7 +24985,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -25220,7 +25220,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -25288,7 +25288,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -25448,7 +25448,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -25516,7 +25516,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -25751,7 +25751,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -25819,7 +25819,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -25979,7 +25979,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -26047,7 +26047,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -26284,7 +26284,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -26353,7 +26353,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -26515,7 +26515,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -26584,7 +26584,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -26822,7 +26822,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -26891,7 +26891,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -27053,7 +27053,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -27122,7 +27122,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -27358,7 +27358,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -27426,7 +27426,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -27586,7 +27586,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -27654,7 +27654,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -27889,7 +27889,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -27957,7 +27957,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -28117,7 +28117,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -28185,7 +28185,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -28420,7 +28420,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -28488,7 +28488,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -28648,7 +28648,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -28716,7 +28716,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -28951,7 +28951,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -29019,7 +29019,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -29179,7 +29179,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -29247,7 +29247,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -29482,7 +29482,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -29550,7 +29550,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -29710,7 +29710,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -29778,7 +29778,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -30013,7 +30013,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -30081,7 +30081,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -30241,7 +30241,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -30309,7 +30309,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -30544,7 +30544,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -30612,7 +30612,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -30772,7 +30772,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -30840,7 +30840,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -31075,7 +31075,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -31143,7 +31143,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -31303,7 +31303,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -31371,7 +31371,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -31606,7 +31606,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -31674,7 +31674,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -31834,7 +31834,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -31902,7 +31902,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -32135,7 +32135,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -32202,7 +32202,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -32360,7 +32360,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -32427,7 +32427,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -32659,7 +32659,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -32726,7 +32726,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -32884,7 +32884,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -32951,7 +32951,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -33185,7 +33185,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -33253,7 +33253,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -33413,7 +33413,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -33481,7 +33481,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -33716,7 +33716,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -33784,7 +33784,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -33944,7 +33944,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -34012,7 +34012,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -34247,7 +34247,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -34315,7 +34315,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -34475,7 +34475,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -34543,7 +34543,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -34778,7 +34778,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -34846,7 +34846,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -35006,7 +35006,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -35074,7 +35074,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -35311,7 +35311,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -35380,7 +35380,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -35542,7 +35542,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -35611,7 +35611,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -35849,7 +35849,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -35918,7 +35918,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -36080,7 +36080,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -36149,7 +36149,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -36385,7 +36385,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -36453,7 +36453,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -36613,7 +36613,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -36681,7 +36681,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -36916,7 +36916,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -36984,7 +36984,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -37144,7 +37144,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -37212,7 +37212,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -37447,7 +37447,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -37515,7 +37515,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -37675,7 +37675,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -37743,7 +37743,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -37978,7 +37978,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -38046,7 +38046,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -38206,7 +38206,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -38274,7 +38274,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -38509,7 +38509,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -38577,7 +38577,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -38737,7 +38737,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -38805,7 +38805,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -39040,7 +39040,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -39108,7 +39108,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -39268,7 +39268,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -39336,7 +39336,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -39571,7 +39571,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -39639,7 +39639,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -39799,7 +39799,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -39867,7 +39867,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -40102,7 +40102,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -40170,7 +40170,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -40330,7 +40330,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -40398,7 +40398,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -40633,7 +40633,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -40701,7 +40701,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -40861,7 +40861,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -40929,7 +40929,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -41162,7 +41162,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -41229,7 +41229,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -41387,7 +41387,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -41454,7 +41454,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -41686,7 +41686,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -41753,7 +41753,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -41911,7 +41911,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -41978,7 +41978,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -42212,7 +42212,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -42280,7 +42280,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -42440,7 +42440,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -42508,7 +42508,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -42743,7 +42743,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -42811,7 +42811,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -42971,7 +42971,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -43039,7 +43039,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -43274,7 +43274,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -43342,7 +43342,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -43502,7 +43502,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -43570,7 +43570,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -43805,7 +43805,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -43873,7 +43873,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -44033,7 +44033,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -44101,7 +44101,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -44338,7 +44338,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -44407,7 +44407,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -44569,7 +44569,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -44638,7 +44638,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -44876,7 +44876,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -44945,7 +44945,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -45107,7 +45107,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -45176,7 +45176,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -45412,7 +45412,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -45480,7 +45480,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -45640,7 +45640,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -45708,7 +45708,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -45943,7 +45943,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -46011,7 +46011,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -46171,7 +46171,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -46239,7 +46239,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -46474,7 +46474,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -46542,7 +46542,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -46702,7 +46702,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -46770,7 +46770,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -47005,7 +47005,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -47073,7 +47073,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -47233,7 +47233,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -47301,7 +47301,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -47536,7 +47536,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -47604,7 +47604,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -47764,7 +47764,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -47832,7 +47832,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -48067,7 +48067,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -48135,7 +48135,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -48295,7 +48295,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -48363,7 +48363,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -48598,7 +48598,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -48666,7 +48666,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -48826,7 +48826,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -48894,7 +48894,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -49129,7 +49129,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -49197,7 +49197,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -49357,7 +49357,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -49425,7 +49425,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -49660,7 +49660,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -49728,7 +49728,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -49888,7 +49888,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -49956,7 +49956,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -50189,7 +50189,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -50256,7 +50256,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -50414,7 +50414,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -50481,7 +50481,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -50713,7 +50713,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -50780,7 +50780,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -50938,7 +50938,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -51005,7 +51005,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -51239,7 +51239,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -51307,7 +51307,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -51467,7 +51467,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -51535,7 +51535,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -51770,7 +51770,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -51838,7 +51838,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -51998,7 +51998,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -52066,7 +52066,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -52301,7 +52301,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -52369,7 +52369,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -52529,7 +52529,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -52597,7 +52597,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -52832,7 +52832,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -52900,7 +52900,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -53060,7 +53060,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -53128,7 +53128,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -53365,7 +53365,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -53434,7 +53434,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -53596,7 +53596,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -53665,7 +53665,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -53903,7 +53903,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -53972,7 +53972,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -54134,7 +54134,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -54203,7 +54203,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -54439,7 +54439,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -54507,7 +54507,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -54667,7 +54667,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -54735,7 +54735,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -54970,7 +54970,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -55038,7 +55038,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -55198,7 +55198,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -55266,7 +55266,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -55501,7 +55501,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -55569,7 +55569,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -55729,7 +55729,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -55797,7 +55797,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -56032,7 +56032,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -56100,7 +56100,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -56260,7 +56260,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -56328,7 +56328,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -56563,7 +56563,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -56631,7 +56631,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -56791,7 +56791,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -56859,7 +56859,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -57094,7 +57094,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -57162,7 +57162,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -57322,7 +57322,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -57390,7 +57390,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -57625,7 +57625,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -57693,7 +57693,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -57853,7 +57853,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -57921,7 +57921,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -58156,7 +58156,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -58224,7 +58224,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -58384,7 +58384,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -58452,7 +58452,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -58687,7 +58687,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -58755,7 +58755,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -58915,7 +58915,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -58983,7 +58983,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -59216,7 +59216,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -59283,7 +59283,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -59441,7 +59441,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -59508,7 +59508,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -59740,7 +59740,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -59807,7 +59807,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -59965,7 +59965,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -60032,7 +60032,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -60266,7 +60266,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -60334,7 +60334,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -60494,7 +60494,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -60562,7 +60562,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -60797,7 +60797,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -60865,7 +60865,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -61025,7 +61025,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -61093,7 +61093,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -61328,7 +61328,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -61396,7 +61396,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -61556,7 +61556,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -61624,7 +61624,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -61859,7 +61859,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -61927,7 +61927,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -62087,7 +62087,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -62155,7 +62155,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -62392,7 +62392,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -62461,7 +62461,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -62623,7 +62623,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -62692,7 +62692,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -62930,7 +62930,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -62999,7 +62999,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -63161,7 +63161,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -63230,7 +63230,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -63466,7 +63466,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -63534,7 +63534,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -63694,7 +63694,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -63762,7 +63762,7 @@
     "ev": "sag",
     "vf": 0.0,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -63997,7 +63997,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -64065,7 +64065,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -64225,7 +64225,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -64293,7 +64293,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -64528,7 +64528,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -64596,7 +64596,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -64756,7 +64756,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -64824,7 +64824,7 @@
     "ev": "sag",
     "vf": 0.05,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -65059,7 +65059,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -65127,7 +65127,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -65287,7 +65287,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -65355,7 +65355,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -65590,7 +65590,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -65658,7 +65658,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -65818,7 +65818,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -65886,7 +65886,7 @@
     "ev": "sag",
     "vf": 0.3,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -66121,7 +66121,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -66189,7 +66189,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -66349,7 +66349,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -66417,7 +66417,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.04,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -66652,7 +66652,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -66720,7 +66720,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -66880,7 +66880,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -66948,7 +66948,7 @@
     "ev": "sag",
     "vf": 0.5,
     "tf": 0.15,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -67183,7 +67183,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -67251,7 +67251,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -67411,7 +67411,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -67479,7 +67479,7 @@
     "ev": "slg",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -67714,7 +67714,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -67782,7 +67782,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -67942,7 +67942,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -68010,7 +68010,7 @@
     "ev": "ll",
     "tf": 0.15,
     "rf": 0.01,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -68243,7 +68243,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -68310,7 +68310,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -68468,7 +68468,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -68535,7 +68535,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": 25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -68767,7 +68767,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -68834,7 +68834,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -68992,7 +68992,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -69059,7 +69059,7 @@
     "tpost": 4.0,
     "ev": "jump",
     "jump": -25.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -69293,7 +69293,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -69361,7 +69361,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -69521,7 +69521,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -69589,7 +69589,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -69824,7 +69824,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -69892,7 +69892,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -70052,7 +70052,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -70120,7 +70120,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -0.2,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -70355,7 +70355,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -70423,7 +70423,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -70583,7 +70583,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -70651,7 +70651,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -70886,7 +70886,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -70954,7 +70954,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -71114,7 +71114,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -71182,7 +71182,7 @@
     "ev": "rocof",
     "rocof": 5.0,
     "df": -1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -71419,7 +71419,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -71488,7 +71488,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -71650,7 +71650,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -71719,7 +71719,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -71957,7 +71957,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -72026,7 +72026,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -72188,7 +72188,7 @@
   {
    "guard_tables": "arch",
    "arch": "dvoc",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -72257,7 +72257,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "gap": 0.6,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"

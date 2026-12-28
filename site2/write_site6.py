@@ -44,9 +44,9 @@ Branch `site6`. Not pushed. Every number below is read from a result file at bui
 - ASCII diagrams and the box rows removed; the stack is a grayscale figure. The raw EMT3 header and the doubled vloop2
   "Scripts:" paragraph are gone: pages render one named section of a result file (`{{S:FILE:Heading}}`) with a link to
   the full file.
-- Kept: the Limits section (README), negative results (EMT3 static baseline matched or beat Holdfast; vloop2 stiff-grid
+- Kept: the Limits section (README), negative results (EMT3 static baseline matched or beat Steadfast; vloop2 stiff-grid
   finding; thermal gain about 4%; droop admitted-then-slipped trace), the affiliation line, the site2 design.
-- holdfast main merged in (OpenModelica testbench); its numbers come from `adapters/openmodelica/*.json`.
+- steadfast main merged in (OpenModelica testbench); its numbers come from `adapters/openmodelica/*.json`.
 
 ## Papers
 - Whitepaper and the four notes in grayscale (accent color set to #111111, figures grayscale), TikZ diagram replaced by

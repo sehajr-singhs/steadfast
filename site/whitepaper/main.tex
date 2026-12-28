@@ -1,4 +1,4 @@
-% Holdfast engineering whitepaper.
+% Steadfast engineering whitepaper.
 % Every number is a macro from gen/numbers.tex, written by make_numbers.py from the repo's result JSON.
 % Build: python make_numbers.py && pdflatex main.tex && pdflatex main.tex
 \documentclass[10pt,a4paper]{article}
@@ -42,8 +42,8 @@
 \begin{document}
 
 {\color{acc}\small\bfseries ENGINEERING WHITEPAPER \quad\color{ink3} December 2026, draft}\\[6pt]
-{\LARGE\bfseries Holdfast: a certified supervisory control stack\\[2pt] for grid-forming inverters}\\[8pt]
-{\normalsize Sehaj Randhir Singh \quad\color{ink3}\href{https://github.com/sehajr-singhs/holdfast}{github.com/sehajr-singhs/holdfast}}
+{\LARGE\bfseries Steadfast: a certified supervisory control stack\\[2pt] for grid-forming inverters}\\[8pt]
+{\normalsize Sehaj Randhir Singh \quad\color{ink3}\href{https://github.com/sehajr-singhs/steadfast}{github.com/sehajr-singhs/steadfast}}
 
 \vspace{6pt}
 \noindent\rule{\linewidth}{0.6pt}
@@ -57,8 +57,8 @@
 \noindent\rule{\linewidth}{0.4pt}
 
 \paragraph{Summary.}
-Holdfast is a supervisory control stack for grid-forming inverters. An offline proof says which faults a controller setting rides through. A generated C99 guard enforces that proof at runtime. A set-membership estimator gives the guard an interval of grid strength. A tuner proposes settings, and the guard decides whether they are allowed. The proofs are extended to a sag with a phase jump and a frequency ramp, fast voltage loops, a thermal-aware current limit and unbalanced faults, and a local rule covers several inverters on one feeder. The loop has been run inside the EMT test harness of Heron Power's open-source OpenIBR firmware \cite{openibr}, in OpenModelica with the OpenIPSL IEEE 9-bus system, across three controller architectures in an averaged-switch EMT model (with per-architecture proof tables for droop + PI and dVOC), and on an emulated Cortex-M. A separate study, advised by Siemens Technology, tests whether a certificate built on a two-state single-machine model stays sound on richer models and under fault ride-through.
-This paper says exactly what is proved, what is only simulated, and what is missing. Some of what is missing is negative: against a static OEM-style baseline, Holdfast did not win on ride-through in EMT (Section~\ref{sec:emt3}).
+Steadfast is a supervisory control stack for grid-forming inverters. An offline proof says which faults a controller setting rides through. A generated C99 guard enforces that proof at runtime. A set-membership estimator gives the guard an interval of grid strength. A tuner proposes settings, and the guard decides whether they are allowed. The proofs are extended to a sag with a phase jump and a frequency ramp, fast voltage loops, a thermal-aware current limit and unbalanced faults, and a local rule covers several inverters on one feeder. The loop has been run inside the EMT test harness of Heron Power's open-source OpenIBR firmware \cite{openibr}, in OpenModelica with the OpenIPSL IEEE 9-bus system, across three controller architectures in an averaged-switch EMT model (with per-architecture proof tables for droop + PI and dVOC), and on an emulated Cortex-M. A separate study, in research collaboration with Siemens Technology, tests whether a certificate built on a two-state single-machine model stays sound on richer models and under fault ride-through.
+This paper says exactly what is proved, what is only simulated, and what is missing. Some of what is missing is negative: against a static OEM-style baseline, Steadfast did not win on ride-through in EMT (Section~\ref{sec:emt3}).
 Status: research prototype. The proofs use a phasor model of one inverter. EMT is used for validation. The processor-in-the-loop runs on an emulated microcontroller, not hardware; a hardware test is planned.
 
 \section{The problem}
@@ -73,7 +73,7 @@ The repo's benchmark (\texttt{bench/benchmark.py}) makes this concrete. Its \hfb
 \begin{itemize}
 \item One fixed setting for every site fails \hfbenchFixedFails{} of \hfbenchSites{} sites, with mean $H$ = \hfbenchFixedMeanH\,s.
 \item A rule tuned on the shallow sag only fails \hfbenchListFails{} of \hfbenchSites{} sites on the deep sags, with mean $H$ = \hfbenchListMeanH\,s.
-\item The same rule behind the Holdfast guard fails \hfbenchGuardFails{}, with mean $H$ = \hfbenchGuardMeanH\,s. At SCR \hfbenchGuardNoneScr{} it reports that no certified setting exists. That site needs power curtailment or a different mode.
+\item The same rule behind the Steadfast guard fails \hfbenchGuardFails{}, with mean $H$ = \hfbenchGuardMeanH\,s. At SCR \hfbenchGuardNoneScr{} it reports that no certified setting exists. That site needs power curtailment or a different mode.
 \end{itemize}
 The test-list rule is not wrong on its list. It is wrong off it. A certificate covers the whole box of settings and faults, so the gaps are covered by construction.
 
@@ -108,7 +108,7 @@ W(\delta, w) = H w^2 + V(\delta), \qquad V(\delta) = \frac{1}{\omega_0}\int_{\de
 cannot increase, since $\dot W = -D w^2 \le 0$. A clearing state is certified if $W < W(\delta_u, 0)$ and $\delta_s - 2\pi < \delta < \delta_u$, where $\delta_s$ and $\delta_u$ are the stable and unstable post-fault equilibria. This is the classical direct method for transient stability \cite{chiang,khalil}. The second condition is the basin condition. Without it, a state that has already passed $\delta_u$ can show a low energy and be wrongly certified.
 
 \subsection{From points to boxes}
-A point certificate covers one setting. Holdfast proves boxes instead.
+A point certificate covers one setting. Steadfast proves boxes instead.
 \begin{itemize}
 \item \textbf{Fault-on enclosure.} The fault-on trajectory is enclosed by validated first-order interval integration, with $H$, $D$, $X_g$ and $P_0$ as intervals (step \hfcellsDtMs\,ms, cap \hfcellsCapMs\,ms).
 \item \textbf{Post-fault check.} The energy condition is checked on the whole enclosure at every step, with $V$ taken against a lower bound of $P - P_0$ over the whole $X_g$ and $P_0$ box.
@@ -148,7 +148,7 @@ The statement proved for a box is: for every parameter point in the box, every s
 That each member of a box has a single equilibrium crossing inside the pre-fault bracket. It held at every simulated point, but that is sampling. Float rounding is not directed. SCR below \hfenvScrLo{} and $P_0$ below \hfpLo\,pu are not covered.
 
 \section{The guard}
-The verifier exports its proofs as C tables. \texttt{guard/holdfast\_guard.c} is C99 with no heap and no recursion.
+The verifier exports its proofs as C tables. \texttt{guard/steadfast\_guard.c} is C99 with no heap and no recursion.
 \begin{itemize}
 \item \texttt{hf\_guard\_admit\_range(scr\_lo, scr\_hi, H, D, t\_req)} admits only if every SCR in the interval is covered and the minimum proved time over the overlapping cells is at least \texttt{t\_req}. It returns that time and a \texttt{proved} flag.
 \item \texttt{hf\_guard\_derate} returns the largest proved pre-fault power and a setting when nothing is admitted at rated power, so the inverter can derate instead of trip.
@@ -262,7 +262,7 @@ Limits, from \texttt{RESULT\_OMC.md}:
 \section{EMT across three architectures}\label{sec:emt3}
 One unchanged guard ran on three grid-forming controllers in an averaged-switch EMT model with an LCL filter, a 12-bit ADC model and transport delay (\texttt{adapters/emt3/}): OpenIBR's virtual synchronous machine (linked unchanged), droop with cascaded PI loops, and dVOC. A static OEM-style baseline (a fixed worst-case setting, a fixed current limit, curtailment on weak grids) was run on the same sweep.
 
-\textbf{The static baseline matched or beat Holdfast on ride-through on every architecture.} Out of \hfeRuns{} runs it rode through \hfeOibStatic{} (OpenIBR VSM), \hfeDrpStatic{} (droop) and \hfeDvcStatic{} (dVOC). Holdfast at a \hfeTreqLong\,ms requirement got \hfeOibHfLong, \hfeDrpHfLong{} and \hfeDvcHfLong; at \hfeTreqShort\,ms \hfeOibHfShort, \hfeDrpHfShort{} and \hfeDvcHfShort. The unguarded tuner got \hfeOibTunLong, \hfeDrpTunLong{} and \hfeDvcTunLong{} at \hfeTreqLong\,ms, \hfeOibTunShort, \hfeDrpTunShort{} and \hfeDvcTunShort{} at \hfeTreqShort\,ms. Holdfast beats the unguarded tuner on droop and dVOC. At fixed settings a fault 1\,ms shorter than the proved time slipped at \hfeOibSndSlip{} of \hfeOibSndN{} OpenIBR points (proved time a median \hfeOibSndRatio{} of the EMT limit) but at \hfeDrpSndSlip{} of \hfeDrpSndN{} droop and \hfeDvcSndSlip{} of \hfeDvcSndN{} dVOC points: for those two controllers the generic phasor tables are optimistic, and the guard admitted settings that slipped. On OpenIBR the guard admitted a setting in \hfeOibAdm{} runs and \hfeOibAdmSlip{} slipped.
+\textbf{The static baseline matched or beat Steadfast on ride-through on every architecture.} Out of \hfeRuns{} runs it rode through \hfeOibStatic{} (OpenIBR VSM), \hfeDrpStatic{} (droop) and \hfeDvcStatic{} (dVOC). Steadfast at a \hfeTreqLong\,ms requirement got \hfeOibHfLong, \hfeDrpHfLong{} and \hfeDvcHfLong; at \hfeTreqShort\,ms \hfeOibHfShort, \hfeDrpHfShort{} and \hfeDvcHfShort. The unguarded tuner got \hfeOibTunLong, \hfeDrpTunLong{} and \hfeDvcTunLong{} at \hfeTreqLong\,ms, \hfeOibTunShort, \hfeDrpTunShort{} and \hfeDvcTunShort{} at \hfeTreqShort\,ms. Steadfast beats the unguarded tuner on droop and dVOC. At fixed settings a fault 1\,ms shorter than the proved time slipped at \hfeOibSndSlip{} of \hfeOibSndN{} OpenIBR points (proved time a median \hfeOibSndRatio{} of the EMT limit) but at \hfeDrpSndSlip{} of \hfeDrpSndN{} droop and \hfeDvcSndSlip{} of \hfeDvcSndN{} dVOC points: for those two controllers the generic phasor tables are optimistic, and the guard admitted settings that slipped. On OpenIBR the guard admitted a setting in \hfeOibAdm{} runs and \hfeOibAdmSlip{} slipped.
 
 \begin{figure}[h]
 \centering\includegraphics[width=0.86\linewidth]{figs/fig_emt3.pdf}
@@ -271,7 +271,7 @@ One unchanged guard ran on three grid-forming controllers in an averaged-switch 
 
 \begin{figure}[h]
 \centering\includegraphics[width=0.9\linewidth]{figs/fig_decay_emt3.pdf}
-\caption{Droop control. Left: SCR \hftrDhScr, \hftrDhVf\,pu for \hftrDhTfMs\,ms; the unguarded tuner ($H = \hftrDtH$\,s, $D = \hftrDtD$) slips a pole; Holdfast has no proof for \hftrDhTreqMs\,ms there, keeps the static $H = \hftrDhH$\,s, $D = \hftrDhD$, and the swing (\hftrDhSwing{} degrees) decays. Right, a negative result: SCR \hftrDoScr, \hftrDoVf\,pu for \hftrDoTfMs\,ms; the guard given the exact SCR derated to \hftrDoP\,pu with $H = \hftrDoH$\,s, $D = \hftrDoD$, and the inverter still slipped. Source: \texttt{adapters/traces/emt3\_droop\_*.json}.}
+\caption{Droop control. Left: SCR \hftrDhScr, \hftrDhVf\,pu for \hftrDhTfMs\,ms; the unguarded tuner ($H = \hftrDtH$\,s, $D = \hftrDtD$) slips a pole; Steadfast has no proof for \hftrDhTreqMs\,ms there, keeps the static $H = \hftrDhH$\,s, $D = \hftrDhD$, and the swing (\hftrDhSwing{} degrees) decays. Right, a negative result: SCR \hftrDoScr, \hftrDoVf\,pu for \hftrDoTfMs\,ms; the guard given the exact SCR derated to \hftrDoP\,pu with $H = \hftrDoH$\,s, $D = \hftrDoD$, and the inverter still slipped. Source: \texttt{adapters/traces/emt3\_droop\_*.json}.}
 \end{figure}
 
 Limits, from \texttt{RESULT\_EMT3.md}:
@@ -291,7 +291,7 @@ Limits, from \texttt{RESULT\_EMT4.md}:
 {\sloppy\input{gen/lim_emt4.tex}}
 
 \section{Siemens collaboration: two-state SMIB certificate and its generalization}\label{sec:siemens}
-The fault ride-through generalization study was advised by Dr. Ulrich M\"unz and the Advanced Control and Optimization group, Siemens Technology, Princeton. It builds the energy certificate step by step on the two-state single-machine infinite-bus (SMIB) model and tests whether that certificate stays sound for fault ride-through when the inverter and grid settings change and when the model gains dynamics it never saw.
+The fault ride-through generalization study was in research collaboration with, and advised by, Dr. Ulrich M\"unz and the Advanced Control and Optimization group, Siemens Technology, Princeton. It builds the energy certificate step by step on the two-state single-machine infinite-bus (SMIB) model and tests whether that certificate stays sound for fault ride-through when the inverter and grid settings change and when the model gains dynamics it never saw.
 
 Across \hfsiemSets{} inverter and grid parameter sets and three model fidelities (the two-state model, a three-state model with a voltage loop the certificate never saw, and the same with anti-windup), \hfsiemFaults{} faults gave \hfsiemFalse{} false certifications: the certificate never called a fault safe that then lost synchronism. It certifies \hfsiemShareLo\% to \hfsiemShareHi\% of the faults the inverter survives (\hfsiemThreeCert{} of \hfsiemThreeRide{} on the unseen voltage-loop model, \hfsiemAwCert{} of \hfsiemAwRide{} with anti-windup, \hfsiemTwoCert{} of \hfsiemTwoRide{} on the two-state model). The study's voltage-loop question led to the two-timescale certificate (Section~\ref{sec:vloop2}), its EMT question to Sections~\ref{sec:emt3} and~\ref{sec:emt4}, and its two-state SMIB check to the OpenModelica testbench (Section~\ref{sec:omc}). It is a phasor model, balanced sags only, one inverter on an infinite bus, sound by sweep and not yet by proof over the whole parameter range. The code and results are the author's own, on a public pilot inverter model: no Siemens or vendor models, code or data.
 
@@ -337,14 +337,14 @@ Further limits of the virtual HIL: it is software in the loop on a PC, not hardw
 \begin{enumerate}
 \item \textbf{Hardware.} Run the guard and estimator on a real microcontroller and measure cycles; then a low-voltage inverter running the guard, so the envelope is measured on hardware.
 \item \textbf{Architecture-specific tables.} Droop and dVOC need their own proofs; the generic phasor tables are optimistic for them in EMT.
-\item \textbf{Beat the static baseline.} Holdfast has to show a ride-through or curtailment gain over a static OEM-style setting, not only over an unguarded tuner.
+\item \textbf{Beat the static baseline.} Steadfast has to show a ride-through or curtailment gain over a static OEM-style setting, not only over an unguarded tuner.
 \item \textbf{Fleet proof.} A certificate for the current-limited fleet modes, so the foldback rule is proved, not only screened.
 \item \textbf{Fast voltage loops.} A sign-aware bound on the cross term, to close the rest of the gap.
 \end{enumerate}
 
 \section*{Credits and related work}
 \small
-OpenIBR is Heron Power's open-source grid-forming inverter firmware (Apache 2.0, copyright 2025 Heron Power Electronics Company); Holdfast links it at build time and does not copy it. The related study \href{https://github.com/sehajr-singhs/gfm-ride-through-generalization}{gfm-ride-through-generalization} states in its README: ``Part of my research collaboration with Dr.\ Ulrich M\"unz's Advanced Control and Optimization group at Siemens Technology (Princeton). I proposed the project; they advise it. The code and results here are mine and use a public pilot inverter model only: no Siemens or vendor models, code or data.''
+OpenIBR is Heron Power's open-source grid-forming inverter firmware (Apache 2.0, copyright 2025 Heron Power Electronics Company); Steadfast links it at build time and does not copy it. The related study \href{https://github.com/sehajr-singhs/gfm-ride-through-generalization}{gfm-ride-through-generalization} states in its README: ``Part of my research collaboration with Dr.\ Ulrich M\"unz's Advanced Control and Optimization group at Siemens Technology (Princeton). I proposed the project; they advise it. The code and results here are mine and use a public pilot inverter model only: no Siemens or vendor models, code or data.''
 
 \begin{thebibliography}{9}\small
 \bibitem{khalil} H. K. Khalil, \emph{Nonlinear Systems}, 3rd ed. Prentice Hall, 2002.

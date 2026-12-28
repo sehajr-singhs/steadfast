@@ -384,7 +384,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 150 ms)": {
+    "steadfast (t_req 150 ms)": {
      "runs": 136,
      "ride_through": 75,
      "slipped": 58,
@@ -696,7 +696,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 40 ms)": {
+    "steadfast (t_req 40 ms)": {
      "runs": 136,
      "ride_through": 87,
      "slipped": 49,
@@ -1181,7 +1181,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 150 ms)": {
+    "steadfast (t_req 150 ms)": {
      "runs": 136,
      "ride_through": 83,
      "slipped": 41,
@@ -1493,7 +1493,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 40 ms)": {
+    "steadfast (t_req 40 ms)": {
      "runs": 136,
      "ride_through": 52,
      "slipped": 6,
@@ -2847,7 +2847,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 150 ms)": {
+    "steadfast (t_req 150 ms)": {
      "runs": 136,
      "ride_through": 69,
      "slipped": 67,
@@ -3159,7 +3159,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 40 ms)": {
+    "steadfast (t_req 40 ms)": {
      "runs": 136,
      "ride_through": 44,
      "slipped": 92,
@@ -4378,7 +4378,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 150 ms)": {
+    "steadfast (t_req 150 ms)": {
      "runs": 136,
      "ride_through": 83,
      "slipped": 41,
@@ -4690,7 +4690,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 0
      }
     },
-    "holdfast (t_req 40 ms)": {
+    "steadfast (t_req 40 ms)": {
      "runs": 136,
      "ride_through": 48,
      "slipped": 60,
@@ -5135,7 +5135,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 8
      }
     },
-    "holdfast (t_req 150 ms)": {
+    "steadfast (t_req 150 ms)": {
      "runs": 136,
      "ride_through": 131,
      "slipped": 4,
@@ -5447,7 +5447,7 @@
       "two 0 pu 150 ms sags 0.6 s apart": 8
      }
     },
-    "holdfast (t_req 40 ms)": {
+    "steadfast (t_req 40 ms)": {
      "runs": 136,
      "ride_through": 131,
      "slipped": 4,

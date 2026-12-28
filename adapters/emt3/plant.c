@@ -1,4 +1,4 @@
-/* plant.c: see plant.h. Written for Holdfast. */
+/* plant.c: see plant.h. Written for Steadfast. */
 #include "plant.h"
 #include <math.h>
 #include <string.h>

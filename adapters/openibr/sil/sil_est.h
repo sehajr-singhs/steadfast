@@ -1,4 +1,4 @@
-/* Online grid strength (Thevenin) estimator for the Holdfast SIL.
+/* Online grid strength (Thevenin) estimator for the Steadfast SIL.
  *
  * Model at the PCC, phasors in a frequency-locked frame, network per unit:
  *     V(t) = E0 + E1 * (t - t_c) + Z * I(t)

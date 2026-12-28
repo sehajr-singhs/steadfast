@@ -25,7 +25,7 @@ def ms(x):
 w("# Physics extensions: electro-thermal current headroom and unbalanced faults\n")
 w("Scripts: `verify/phys/thermal.py`, `verify/phys/cellphys.c` (box integrator), `verify/phys/physcommon.py`, "
   "`verify/phys/check_kernel.py`, `verify/phys/headroom.py`, `verify/phys/combine_headroom.py`, `verify/phys/unbalanced.py`, "
-  "`verify/phys/export_phys.py`, `bench/phys_soundness.py`, `bench/phys_tightness.py`, `guard/holdfast_guard.c`, `guard/test_guard.c`, "
+  "`verify/phys/export_phys.py`, `bench/phys_soundness.py`, `bench/phys_tightness.py`, `guard/steadfast_guard.c`, `guard/test_guard.c`, "
   "`verify/phys/make_result_phys.py` (this file). Data: `verify/phys/*.json`, `bench/phys_soundness.json`, `bench/phys_tightness.json`, `guard/test_guard.json`.\n")
 w("Same phasor model of one generic grid-forming inverter as the rest of the repository. Not EMT, not hardware.\n")
 
@@ -214,7 +214,7 @@ w("## Guard\n")
 w("`hf_guard_current_limit(scr_lo, scr_hi, p0, H, D, tj0, t_req)` returns the largest proved limit in 1.2..1.8 pu for the "
   "required time (or proved = 0 and 1.2 pu), the proved time at that limit and at 1.2 pu. "
   "`hf_guard_admit_fault(p, t_req, fault_type)` with HF_FAULT_BAL (= `hf_guard_admit`, unchanged), SLG, LL, LLG or ANY (minimum over the four). "
-  "Tables in `guard/holdfast_phys_autogen.h` (`verify/phys/export_phys.py`).\n")
+  "Tables in `guard/steadfast_phys_autogen.h` (`verify/phys/export_phys.py`).\n")
 w(f"`guard/test_guard.c`: {G['checks']} checks, {G['checks_failed']} failed. Mean time per call on this laptop (x86, gcc -O2, shared machine; "
   "not an embedded timing claim):\n")
 w("| call | ns |\n|---|---|")
@@ -273,7 +273,7 @@ r(f"- Guard: `hf_guard_current_limit(scr_lo, scr_hi, p0, H, D, tj0, t_req)` and 
 r("Tables, parameters with sources, and limits: `RESULT_PHYS.md`.\n")
 r("```\ncd verify/phys && gcc -O2 -shared -o cellphys.dll cellphys.c && python thermal.py && python check_kernel.py")
 r("python headroom.py A && python headroom.py B && python unbalanced.py 0.5 && python unbalanced.py 0 && python combine_headroom.py && python export_phys.py")
-r("cd ../../guard && gcc -std=c99 -O2 -o test_guard test_guard.c holdfast_guard.c && ./test_guard && gcc -std=c99 -O2 -shared -o holdfast_guard.dll holdfast_guard.c")
+r("cd ../../guard && gcc -std=c99 -O2 -o test_guard test_guard.c steadfast_guard.c && ./test_guard && gcc -std=c99 -O2 -shared -o steadfast_guard.dll steadfast_guard.c")
 r("cd ../bench && python phys_soundness.py && python phys_tightness.py && cd ../verify/phys && python make_result_phys.py\n```")
 r("<!-- /PHYS -->")
 rd = (ROOT / "README.md").read_text(encoding="utf-8")

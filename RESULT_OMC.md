@@ -1,6 +1,6 @@
-# Holdfast guard on OpenModelica (with OpenIPSL)
+# Steadfast guard on OpenModelica (with OpenIPSL)
 
-Phasor (RMS) testbench on an open, industry-used modeling platform. The C guard (`guard/holdfast_guard.c`, unchanged) is compiled into the Modelica models as an external C function (`adapters/openmodelica/HoldfastOMC/Resources/Include/hf_modelica.h` includes the source file itself) and picks (H, D) and the proved time from the SCR interval before the fault. Code: `adapters/openmodelica/`. This file is written by `make_result.py` from the JSON files there.
+Phasor (RMS) testbench on an open, industry-used modeling platform. The C guard (`guard/steadfast_guard.c`, unchanged) is compiled into the Modelica models as an external C function (`adapters/openmodelica/SteadfastOMC/Resources/Include/hf_modelica.h` includes the source file itself) and picks (H, D) and the proved time from the SCR interval before the fault. Code: `adapters/openmodelica/`. This file is written by `make_result.py` from the JSON files there.
 
 **Level of modeling.** Everything here is phasor domain (RMS, fundamental frequency, balanced). OpenIPSL is a phasor-domain library. This is not EMT: no switching, no inner current or voltage loops, no PLL, no sub-cycle network transients. The EMT checks of the repo are the OpenIBR SIL and `adapters/emt3`.
 
@@ -16,7 +16,7 @@ Phasor (RMS) testbench on an open, industry-used modeling platform. The C guard 
 
 ## 1. The OpenModelica SMIB reproduces verify/model.py
 
-`HoldfastOMC.SMIB`: the same VSM swing equation, XV = 0.15, R = 0.02, Imax = 1.2 pu, virtual-reactance current limit, Thevenin grid 1/SCR, sag from t = 0, started at model.py's equilibrium. model.py: RK4 at 0.5 ms. OpenModelica: DASSL with time events at the sag edges and state events at the limiter switch. `compare_smib.py`.
+`SteadfastOMC.SMIB`: the same VSM swing equation, XV = 0.15, R = 0.02, Imax = 1.2 pu, virtual-reactance current limit, Thevenin grid 1/SCR, sag from t = 0, started at model.py's equilibrium. model.py: RK4 at 0.5 ms. OpenModelica: DASSL with time events at the sag edges and state events at the limiter switch. `compare_smib.py`.
 
 | P0 | H | D | SCR | sag Vf | sag s | max abs angle error rad | max angle model.py | max angle OMC | rides through (py / OMC) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -37,7 +37,7 @@ Largest angle difference over all 8 cases and the full 4 s: 8.7e-05 rad, includi
 
 ## 3. Soundness: faults at the proved time minus 1 ms
 
-`run_smib.py sound`. The guard runs inside `HoldfastOMC.GuardedSMIB` at initialization: it gets the SCR interval, returns the proved time for the proposed (H, D) at P0, and the sag lasts that time minus 1 ms. Pre-fault state: exact equilibrium, sag at 0.1 s, 4 s after it. Grid: SCR {1.5, 1.75, 2, 2.5, 3, 4, 5, 7, 10, 20}; SCR known exactly, or an interval of +-20% given to the guard and the true SCR at both ends and the middle; H {0.5 .. 8} (9 values), D {5 .. 40} (7 values), most of them between table grid points; P0 {0.4, 0.7, 1.0}; sags 0.05, 0.3, 0.5 pu (the proved set) and, with exact SCR only, 0.15 and 0.4 pu (between proved depths, not covered by any proof).
+`run_smib.py sound`. The guard runs inside `SteadfastOMC.GuardedSMIB` at initialization: it gets the SCR interval, returns the proved time for the proposed (H, D) at P0, and the sag lasts that time minus 1 ms. Pre-fault state: exact equilibrium, sag at 0.1 s, 4 s after it. Grid: SCR {1.5, 1.75, 2, 2.5, 3, 4, 5, 7, 10, 20}; SCR known exactly, or an interval of +-20% given to the guard and the true SCR at both ends and the middle; H {0.5 .. 8} (9 values), D {5 .. 40} (7 values), most of them between table grid points; P0 {0.4, 0.7, 1.0}; sags 0.05, 0.3, 0.5 pu (the proved set) and, with exact SCR only, 0.15 and 0.4 pu (between proved depths, not covered by any proof).
 
 | sag set | runs with a proved time > 1 ms | slips (angle reached du) | still swinging at 4 s (speed above 1e-4 pu or angle 0.05 rad off; bounded, not a slip) |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Tuner slips by sag depth: 0.05 pu: 60, 0.3 pu: 41, 0.5 pu: 4.
 
 ## 5. Multi-machine: OpenIPSL IEEE 9-bus with the GFM in place of generator 2
 
-`HoldfastOMC.IEEE9GFM` uses OpenIPSL's 9-bus data and components (PSAT Order4 machines with type II exciters on generators 1 and 3, constant-impedance loads, pi lines, transformers). Generator 2 (bus 3, 85 MW) is replaced by `HoldfastOMC.GFM_VSM` (an OpenIPSL-pin component with the model.py dynamics) behind an extra tie reactance Xtie. The GFM EMF magnitude E comes from the power flow (not 1.0 as in the proofs). No governors (as in the OpenIPSL example). Faults: OpenIPSL PwFault at buses 3 to 9, X = 0.001 pu (near-bolted) or X = 0.05 pu, R = 0, from 0.5 s, 3 s simulated after.
+`SteadfastOMC.IEEE9GFM` uses OpenIPSL's 9-bus data and components (PSAT Order4 machines with type II exciters on generators 1 and 3, constant-impedance loads, pi lines, transformers). Generator 2 (bus 3, 85 MW) is replaced by `SteadfastOMC.GFM_VSM` (an OpenIPSL-pin component with the model.py dynamics) behind an extra tie reactance Xtie. The GFM EMF magnitude E comes from the power flow (not 1.0 as in the proofs). No governors (as in the OpenIPSL example). Faults: OpenIPSL PwFault at buses 3 to 9, X = 0.001 pu (near-bolted) or X = 0.05 pu, R = 0, from 0.5 s, 3 s simulated after.
 
 Equivalent SCR (`ieee9_eq.py`): Thevenin impedance at the GFM bus on the GFM base with the machines as transient reactances x1d or x1q and loads as their impedances. The guard gets [0.9 min, 1.1 max] of the two. The equivalent sag is |Vth during the fault| / |Vth before| with machine EMFs held; the smaller of the two machine models is listed.
 

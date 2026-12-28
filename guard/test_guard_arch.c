@@ -1,13 +1,13 @@
 /* Unit checks for the per-architecture guard API (EMT4): hf_guard_admit_arch, hf_guard_ramp_dmin,
  * hf_guard_admit_arch_ramp, hf_guard_derate_arch. test_guard.c still covers the original API unchanged.
- * Build: gcc -std=c99 -O2 -o test_guard_arch test_guard_arch.c holdfast_guard.c -lm */
+ * Build: gcc -std=c99 -O2 -o test_guard_arch test_guard_arch.c steadfast_guard.c -lm */
 #include <stdio.h>
 #include <math.h>
 #include <time.h>
-#include "holdfast_guard.h"
-#include "holdfast_envelope_autogen.h"
-#include "holdfast_cells3d_autogen.h"
-#include "holdfast_arch_autogen.h"
+#include "steadfast_guard.h"
+#include "steadfast_envelope_autogen.h"
+#include "steadfast_cells3d_autogen.h"
+#include "steadfast_arch_autogen.h"
 
 #define NCH (HF_N_H - 1)
 #define NCD (HF_N_D - 1)

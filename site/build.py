@@ -16,7 +16,7 @@ import hfnumbers as hn
 
 SITE = pathlib.Path(__file__).resolve().parent
 ROOT = SITE.parent
-REPO = "https://github.com/sehajr-singhs/holdfast"
+REPO = "https://github.com/sehajr-singhs/steadfast"
 BLOB = REPO + "/blob/main/"
 
 UPSTREAM = [("HeronPower/OpenIBR", "pr", 22), ("HeronPower/OpenIBR", "pr", 25), ("HeronPower/OpenIBR", "pr", 26),
@@ -132,7 +132,7 @@ def diagram(N, have):
     g.append(box(350, 432, 320, 82, "Grid codes", ["sag + phase jump + freq. ramp",
                                                   "one certificate" + ("" if have["joint"] else ": pending")], num="07"))
     g.append(box(720, 432, 280, 82, "Thermal, unbalanced", ["device limits, unbalanced", "faults" + ("" if have["phys"] else ": pending")], cls=pend("phys"), num="08"))
-    return ('<svg class="arch" viewBox="-10 0 1020 520" role="img" aria-label="Holdfast architecture: offline proof, generated guard, '
+    return ('<svg class="arch" viewBox="-10 0 1020 520" role="img" aria-label="Steadfast architecture: offline proof, generated guard, '
             'runtime loop inside the OpenIBR EMT harness, fleet, grid codes and physics">'
             '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
             '<path d="M0,0 L10,5 L0,10 z"/></marker></defs>' + "".join(g) + "</svg>")
@@ -157,7 +157,7 @@ def verdict_block():
     assert scr == [r["SCR"] for r in bl["rows"]], "benchmarks use different sites"
     pol = [("one fixed setting", bm, "fixed", ""), ("rule tuned on a test list", bm, "adaptive", ""),
            ("learned MLP, unchecked", bl, "learned", ""),
-           ("rule + Holdfast guard", bm, "guarded", "g"), ("learned MLP + Holdfast guard", bl, "learned_guarded", "g")]
+           ("rule + Steadfast guard", bm, "guarded", "g"), ("learned MLP + Steadfast guard", bl, "learned_guarded", "g")]
     head = "".join(f"<th>SCR {hn.num(s)}</th>" for s in scr)
     body = ""
     for lab, src, key, cls in pol:

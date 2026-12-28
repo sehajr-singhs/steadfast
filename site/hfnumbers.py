@@ -1,4 +1,4 @@
-"""Every number on the Holdfast site and in the whitepaper comes from here.
+"""Every number on the Steadfast site and in the whitepaper comes from here.
 
 numbers.load() reads the repo's result JSON files (and two source-code constants) and returns:
   N: dict of scalar strings, keyed by letters-only names (they double as LaTeX macro names)
@@ -157,7 +157,7 @@ def load():
     # ---------- rule benchmark
     s = "bench/benchmark.json"; bm = _j(s)
     p("benchTreqMs", ms0(bm["T_REQ"]), s); nsites = len(bm["rows"]); p("benchSites", nsites, s)
-    pol = [("fixed", "fixed (one setting for every site)"), ("adaptive", "adaptive, tuned on a test list"), ("guarded", "adaptive + Holdfast guard")]
+    pol = [("fixed", "fixed (one setting for every site)"), ("adaptive", "adaptive, tuned on a test list"), ("guarded", "adaptive + Steadfast guard")]
     rows = []
     for key, lab in pol:
         fails = [r["SCR"] for r in bm["rows"] if r[key]["rides_all"] is False]
@@ -255,9 +255,9 @@ def load():
     p("tmRuns", len(tm), s); p("tmNetLo", min(net), s); p("tmNetHi", max(net), s)
     p("tmStepLo", f1(min(r["step"]["p50_ns"] for r in tm) / 1000), s); p("tmStepHi", f1(max(r["step"]["p50_ns"] for r in tm) / 1000), s)
     p("tmGhz", f2(np.mean([r["tsc_hz"] for r in tm]) / 1e9), s)
-    fp = S["footprint"]["holdfast_guard_openibr.o"]
+    fp = S["footprint"]["steadfast_guard_openibr.o"]
     p("fpCode", fp["code"], s); p("fpTables", fp["rdata"], s); p("fpRam", fp["ram"], s)
-    p("fpCodeOs", S["footprint"]["holdfast_guard_openibr_Os.o"]["code"], s)
+    p("fpCodeOs", S["footprint"]["steadfast_guard_openibr_Os.o"]["code"], s)
     p("estStateBytes", comma(S["est_state_bytes"]), s)
     rows = [[k.replace(".o", ""), v["code"], v["rdata"], v["ram"]] for k, v in S["footprint"].items()]
     b.table("footprint", ["object", "code (.text) bytes", "tables (.rdata) bytes", "RAM bytes"], rows, s)
@@ -290,10 +290,10 @@ def _guard_now(b):
     p("gNowMSevenTables", comma(arm["cortex-m7 guard -Os"]["rodata_bytes"]), s)
     p("gNowMSevenTablesKb", f"{arm['cortex-m7 guard -Os']['rodata_bytes'] / 1024:.1f}", s)
     p("gNowMFourCode", comma(arm["cortex-m4f guard -Os"]["code_bytes"]), s)
-    p("gNowXCode", comma(x86["holdfast_guard_openibr.o"]["code_bytes"]), s)
-    p("gNowXCodeOs", comma(x86["holdfast_guard_openibr_Os.o"]["code_bytes"]), s)
-    p("gNowXTables", comma(x86["holdfast_guard_openibr.o"]["rdata_bytes"]), s)
-    p("gNowRam", x86["holdfast_guard_openibr.o"]["rw_bytes"], s)
+    p("gNowXCode", comma(x86["steadfast_guard_openibr.o"]["code_bytes"]), s)
+    p("gNowXCodeOs", comma(x86["steadfast_guard_openibr_Os.o"]["code_bytes"]), s)
+    p("gNowXTables", comma(x86["steadfast_guard_openibr.o"]["rdata_bytes"]), s)
+    p("gNowRam", x86["steadfast_guard_openibr.o"]["rw_bytes"], s)
     p("smMSevenCode", comma(arm["cortex-m7 est_sm -Os"]["code_bytes"]), s)
     p("smMSevenRo", comma(arm["cortex-m7 est_sm -Os"]["rodata_bytes"]), s)
     p("smXCode", comma(x86["sil_est_sm.o"]["code_bytes"]), s)
@@ -301,10 +301,10 @@ def _guard_now(b):
     s = "guard/test_guard.json"; g = _j(s)
     p("nsJoint", f0(g["ns_joint_pm20pct"]), s)
     b.table("guardsize", ["object", "target, flags", "code bytes", "tables bytes", "RAM bytes"], [
-        ["guard, loop build (2-D OpenIBR tables)", "x86-64, -O2", _j("adapters/openibr/sil/sil_summary.json")["footprint"]["holdfast_guard_openibr.o"]["code"],
-         _j("adapters/openibr/sil/sil_summary.json")["footprint"]["holdfast_guard_openibr.o"]["rdata"], _j("adapters/openibr/sil/sil_summary.json")["footprint"]["holdfast_guard_openibr.o"]["ram"]],
-        ["guard, current source", "x86-64, -O2", x86["holdfast_guard_openibr.o"]["code_bytes"], x86["holdfast_guard_openibr.o"]["rdata_bytes"], x86["holdfast_guard_openibr.o"]["rw_bytes"]],
-        ["guard, current source", "x86-64, -Os", x86["holdfast_guard_openibr_Os.o"]["code_bytes"], x86["holdfast_guard_openibr_Os.o"]["rdata_bytes"], x86["holdfast_guard_openibr_Os.o"]["rw_bytes"]],
+        ["guard, loop build (2-D OpenIBR tables)", "x86-64, -O2", _j("adapters/openibr/sil/sil_summary.json")["footprint"]["steadfast_guard_openibr.o"]["code"],
+         _j("adapters/openibr/sil/sil_summary.json")["footprint"]["steadfast_guard_openibr.o"]["rdata"], _j("adapters/openibr/sil/sil_summary.json")["footprint"]["steadfast_guard_openibr.o"]["ram"]],
+        ["guard, current source", "x86-64, -O2", x86["steadfast_guard_openibr.o"]["code_bytes"], x86["steadfast_guard_openibr.o"]["rdata_bytes"], x86["steadfast_guard_openibr.o"]["rw_bytes"]],
+        ["guard, current source", "x86-64, -Os", x86["steadfast_guard_openibr_Os.o"]["code_bytes"], x86["steadfast_guard_openibr_Os.o"]["rdata_bytes"], x86["steadfast_guard_openibr_Os.o"]["rw_bytes"]],
         ["guard, current source", "Cortex-M7, -Os", arm["cortex-m7 guard -Os"]["code_bytes"], arm["cortex-m7 guard -Os"]["rodata_bytes"], arm["cortex-m7 guard -Os"]["rw_bytes"]],
         ["guard, current source", "Cortex-M4F, -Os", arm["cortex-m4f guard -Os"]["code_bytes"], arm["cortex-m4f guard -Os"]["rodata_bytes"], arm["cortex-m4f guard -Os"]["rw_bytes"]],
         ["set-membership estimator", "x86-64, -O2", x86["sil_est_sm.o"]["code_bytes"], x86["sil_est_sm.o"]["rdata_bytes"], x86["sil_est_sm.o"]["rw_bytes"]],
@@ -515,8 +515,8 @@ def _site6(b):
     for a, k in (("openibr", "Oib"), ("droop", "Drp"), ("dvoc", "Dvc")):
         q = C[a]["policies"]
         p(f"e{k}Static", q["static"]["ride_through"], s)
-        p(f"e{k}HfLong", q["holdfast (t_req 150 ms)"]["ride_through"], s)
-        p(f"e{k}HfShort", q["holdfast (t_req 40 ms)"]["ride_through"], s)
+        p(f"e{k}HfLong", q["steadfast (t_req 150 ms)"]["ride_through"], s)
+        p(f"e{k}HfShort", q["steadfast (t_req 40 ms)"]["ride_through"], s)
         p(f"e{k}TunLong", q["tuner (t_req 150 ms)"]["ride_through"], s)
         p(f"e{k}TunShort", q["tuner (t_req 40 ms)"]["ride_through"], s)
         p(f"e{k}SndN", S[a]["in"]["with_proof"], s)
@@ -525,11 +525,11 @@ def _site6(b):
     tq = sorted({r["t_req"] for r in _j("adapters/emt3/emt3_closed_droop.json")["runs"]})
     p("eTreqShort", ms0(tq[0]), "adapters/emt3/emt3_closed_droop.json"); p("eTreqLong", ms0(tq[-1]), "adapters/emt3/emt3_closed_droop.json")
     assert f"t_req {ms0(tq[-1])} ms" in " ".join(C["droop"]["policies"]) and f"t_req {ms0(tq[0])} ms" in " ".join(C["droop"]["policies"])
-    adm = [q for k_, q in C["openibr"]["policies"].items() if k_.startswith(("holdfast", "oracle"))]
+    adm = [q for k_, q in C["openibr"]["policies"].items() if k_.startswith(("steadfast", "oracle"))]
     p("eOibAdm", sum(q["guard_admitted_runs"] for q in adm), s)
     p("eOibAdmSlip", sum(q["admitted_then_slipped"] for q in adm), s)
     # traces (adapters/traces): reruns of recorded runs
-    for name, k in (("sil_scr5_guarded", "trG"), ("sil_scr5_tuner", "trT"), ("emt3_droop_scr3_holdfast", "trDh"),
+    for name, k in (("sil_scr5_guarded", "trG"), ("sil_scr5_tuner", "trT"), ("emt3_droop_scr3_steadfast", "trDh"),
                     ("emt3_droop_scr3_tuner", "trDt"), ("emt3_droop_scr1p5_oracle", "trDo")):
         s = f"adapters/traces/{name}.json"; T = _j(s)
         assert T["rerun_matches_recorded"], name
@@ -651,10 +651,10 @@ def _emt4(b):
         q = C[a]["policies"]
         p(f"eFour{k}Runs", q["static"]["runs"], s)
         p(f"eFour{k}Static", q["static"]["ride_through"], s)
-        for tag, key in (("HfLong", "holdfast (t_req 150 ms)"), ("HfShort", "holdfast (t_req 40 ms)"),
+        for tag, key in (("HfLong", "steadfast (t_req 150 ms)"), ("HfShort", "steadfast (t_req 40 ms)"),
                          ("TunLong", "tuner (t_req 150 ms)"), ("TunShort", "tuner (t_req 40 ms)")):
             p(f"eFour{k}{tag}", q[key]["ride_through"], s)
-        hf = q["holdfast (t_req 40 ms)"]
+        hf = q["steadfast (t_req 40 ms)"]
         p(f"eFour{k}Adm", hf["guard_admitted_runs"], s); p(f"eFour{k}AdmSlip", hf["admitted_then_slipped"], s)
         p(f"eFour{k}InDuty", hf["admitted_in_duty_runs"], s); p(f"eFour{k}InDutySlip", hf["admitted_then_slipped_in_duty"], s)
         p(f"eFour{k}SndN", D[a]["emt3_points"]["proved_positive"] + D[a]["random"]["proved_positive"], s)
@@ -671,7 +671,7 @@ def _emt4(b):
 
 
 def _siemens(b):
-    """Siemens-advised ride-through generalization study (site2/data/siemens_generalize.json, snapshot of the study repo)."""
+    """Siemens collaboration ride-through generalization study (site2/data/siemens_generalize.json, snapshot of the study repo)."""
     p = b.put
     s = "site2/data/siemens_generalize.json"; G = _j(s)
     p("siemSets", G["sets"], s); p("siemFaults", comma(G["faults_per_model"] * len(G["models"])), s)

@@ -15,7 +15,7 @@ class Dec(ctypes.Structure):
     _fields_ = [("admitted", ctypes.c_int), ("cct_lb", ctypes.c_float), ("proved", ctypes.c_int)]
 
 
-lib = ctypes.CDLL(str(HERE.parent / "guard" / "holdfast_guard.dll"))
+lib = ctypes.CDLL(str(HERE.parent / "guard" / "steadfast_guard.dll"))
 f = ctypes.c_float
 lib.hf_guard_admit_range.restype = Dec; lib.hf_guard_admit_range.argtypes = [f, f, f, f, f]
 rng = np.random.default_rng(2)

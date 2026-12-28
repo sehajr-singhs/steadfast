@@ -1,4 +1,4 @@
-"""Step 3: interaction screen. Every inverter picks its own (H_i, D_i) from Holdfast cells that are PROVED locally;
+"""Step 3: interaction screen. Every inverter picks its own (H_i, D_i) from Steadfast cells that are PROVED locally;
 does the fleet still ride through?
 
 Local view (what each inverter's C guard checks): inverter i sees its planning SCR_i = 1 / |Z_ii| (other inverters

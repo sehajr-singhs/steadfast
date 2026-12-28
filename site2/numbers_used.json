@@ -53,31 +53,31 @@
  },
  "trDhTfMs": {
   "value": "40",
-  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+  "source": "adapters/traces/emt3_droop_scr3_steadfast.json"
  },
  "trDhVf": {
   "value": "0.05",
-  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+  "source": "adapters/traces/emt3_droop_scr3_steadfast.json"
  },
  "trDhScr": {
   "value": "3",
-  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+  "source": "adapters/traces/emt3_droop_scr3_steadfast.json"
  },
  "trDhTreqMs": {
   "value": "150",
-  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+  "source": "adapters/traces/emt3_droop_scr3_steadfast.json"
  },
  "trDhH": {
   "value": "8",
-  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+  "source": "adapters/traces/emt3_droop_scr3_steadfast.json"
  },
  "trDhD": {
   "value": "40",
-  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+  "source": "adapters/traces/emt3_droop_scr3_steadfast.json"
  },
  "trDhSwing": {
   "value": "7.3",
-  "source": "adapters/traces/emt3_droop_scr3_holdfast.json"
+  "source": "adapters/traces/emt3_droop_scr3_steadfast.json"
  },
  "trDoScr": {
   "value": "1.5",

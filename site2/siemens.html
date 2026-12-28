@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Holdfast / Siemens collaboration</title>
+    <title>Steadfast / Siemens collaboration</title>
     <link rel="icon" href="data:,">
-    <meta name="description" content="Holdfast: an open-source certified supervisory control stack for grid-forming inverters.">
+    <meta name="description" content="Steadfast: an open-source certified supervisory control stack for grid-forming inverters.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,16 +179,16 @@
     <main>
         <div class="content-wrapper">
             <header class="header">
-                <h1 class="company-name"><a href="index.html">&gt;_HOLDFAST</a></h1>
+                <h1 class="company-name"><a href="index.html">&gt;_STEADFAST</a></h1>
                 <div class="location">
                     <div><strong>NEW YORK, NY</strong></div>
                     <div><strong>EST. 2026</strong></div>
                 </div>
             </header>
-            <a class="back" href="index.html">&larr; HOLDFAST</a>
+            <a class="back" href="index.html">&larr; STEADFAST</a>
 <div class="def">
     <div class="eyebrow">PART. SIEMENS COLLABORATION</div>
-    <div class="def-body">The fault ride-through generalization study, advised by Dr. Ulrich M&uuml;nz and the Advanced Control and Optimization group, Siemens Technology, Princeton. It starts from the two-state single-machine infinite-bus (SMIB) model, where the energy certificate is built step by step, and asks whether that certificate stays sound for fault ride-through (FRT) when the inverter and grid settings change and when the model gains dynamics the certificate never saw, as in electromagnetic transient (EMT) models.</div>
+    <div class="def-body">The fault ride-through generalization study, in research collaboration with, and advised by, Dr. Ulrich M&uuml;nz and the Advanced Control and Optimization group, Siemens Technology, Princeton. It starts from the two-state single-machine infinite-bus (SMIB) model, where the energy certificate is built step by step, and asks whether that certificate stays sound for fault ride-through (FRT) when the inverter and grid settings change and when the model gains dynamics the certificate never saw, as in electromagnetic transient (EMT) models.</div>
 </div>
 
 <section class="section"><div class="section-label">THE STUDY.</div><div class="section-content"><p>The certificate is built on the two-state SMIB model: rotor angle and speed, with the internal EMF fixed. It is then tested on 234 inverter and grid parameter sets (inertia, damping, current limit, grid strength, loading), three sag depths and twenty fault durations, on three model fidelities: the two-state model it is built on, a three-state model with a voltage loop it never saw, and the same with anti-windup. 42,120 faults in all.</p>
@@ -199,7 +199,7 @@
 </div>
 <figure><img src="figs/fig_siemens.png" alt="Grouped bars per model fidelity: faults that ride through, faults certified, and faults certified that then slipped (zero in every model)."><figcaption>Ride-through, certified, and certified then slipped, for the two-state model and the two models with a voltage loop it never saw. Source: <code>site2/data/siemens_generalize.json</code>, a snapshot of the study's <code>final_table.json</code>.</figcaption></figure>
 <p><strong>A mistake caught.</strong> The first pass used a short settling-time test as the ride-through test and reported several hundred certified-but-failed cases. Every one was re-simulated on a longer window with a slip test: none slipped. They were slow-damped or settling to the voltage loop's shifted equilibrium. Both scripts are kept so the check reproduces.</p>
-<p><strong>How the study feeds Holdfast.</strong> The voltage-loop question became the two-timescale certificate (<a href="voltage-loop.html">voltage loop</a>): the two-state table time is not safe for a fast terminal-voltage regulator on stiff grids, and a third state with a lag bound closes part of the gap. The EMT question became the three-architecture study (<a href="emt.html">EMT</a>) and the per-architecture tables (<a href="emt4.html">per-architecture proofs</a>). The two-state SMIB check now runs with the compiled guard inside Modelica on OpenModelica (<a href="openmodelica.html">OpenModelica</a>).</p>
+<p><strong>How the study feeds Steadfast.</strong> The voltage-loop question became the two-timescale certificate (<a href="voltage-loop.html">voltage loop</a>): the two-state table time is not safe for a fast terminal-voltage regulator on stiff grids, and a third state with a lag bound closes part of the gap. The EMT question became the three-architecture study (<a href="emt.html">EMT</a>) and the per-architecture tables (<a href="emt4.html">per-architecture proofs</a>). The two-state SMIB check now runs with the compiled guard inside Modelica on OpenModelica (<a href="openmodelica.html">OpenModelica</a>).</p>
 <p><strong>What this does not show.</strong> Phasor model, balanced sags, one current limiter, one inverter on an infinite bus. It is sound by sweep, not yet by a proof over the whole parameter range. The code and results are the author's own and use a public pilot inverter model only: no Siemens or vendor models, code or data.</p>
 
 </div></section><section class="section"><div class="section-label">CODE.</div><div class="section-content"><p>Separate repository: <a href="https://github.com/sehajr-singhs/gfm-ride-through-generalization"><code>gfm-ride-through-generalization</code></a>, with <a href="https://github.com/sehajr-singhs/gfm-ride-through-generalization/blob/main/RESULTS.md"><code>RESULTS.md</code></a> and <a href="https://github.com/sehajr-singhs/gfm-ride-through-generalization/blob/main/LYAPUNOV_STEP_BY_STEP.md"><code>LYAPUNOV_STEP_BY_STEP.md</code></a>.</p>

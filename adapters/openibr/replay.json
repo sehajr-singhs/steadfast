@@ -1,5 +1,5 @@
 {
- "source": "OpenIBR controller DLL in its own ieee_cigre_dll C test harness (holdfast-gfm/emt/run_emt.py)",
+ "source": "OpenIBR controller DLL in its own ieee_cigre_dll C test harness (steadfast-gfm/emt/run_emt.py)",
  "settings": {
   "kDroop": 1.0,
   "Xs": 0.3,

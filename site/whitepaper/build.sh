@@ -7,6 +7,6 @@ python ../make_figs.py
 python make_numbers.py
 ${PDFLATEX:-pdflatex} -interaction=nonstopmode -halt-on-error main.tex > /dev/null
 ${PDFLATEX:-pdflatex} -interaction=nonstopmode -halt-on-error main.tex > /dev/null
-cp main.pdf holdfast_whitepaper.pdf
+cp main.pdf steadfast_whitepaper.pdf
 python -c "import re,sys; t=open('main.log',encoding='latin-1').read(); u=re.findall(r'(Reference|Citation) .* undefined', t); sys.exit('undefined refs: %s' % u) if u else print('ok: no undefined references')"
-echo "wrote holdfast_whitepaper.pdf"
+echo "wrote steadfast_whitepaper.pdf"

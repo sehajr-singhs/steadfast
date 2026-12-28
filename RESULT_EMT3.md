@@ -7,7 +7,7 @@ tables between the TABLES markers are written by `make_result.py`; the text abov
 
 ## Short version
 
-- **The guard is unchanged** (`guard/holdfast_guard.c`, SHA-256 `8d6ae2e7...abab6aa`, the same in both builds), and so are
+- **The guard is unchanged** (`guard/steadfast_guard.c`, SHA-256 `8d6ae2e7...abab6aa`, the same in both builds), and so are
   its tables: the repo's generic phasor tables for droop and dVOC, the SIL's OpenIBR tables for the OpenIBR VSM.
 - **(a) OpenIBR VSM: the phasor proof was conservative.** At fixed settings, 0 of 144 points slipped at the proved time
   minus 1 ms, and the proved time was a median 0.38 of the EMT critical clearing time. In the closed loop, the guard
@@ -23,21 +23,21 @@ tables between the TABLES markers are written by `make_result.py`; the text abov
   - **Pre-fault slips:** most admitted-then-slipped runs for (b) and (c) lost synchronism before any fault. The guard
     admitted low-damping settings (D = 5 with H = 2 or 4). In EMT these slip when they are switched in during the
     0.5 pu/s dispatch ramp. They hold when switched in at constant power. The certificate says nothing about setpoint ramps.
-- **OEM proxy vs Holdfast: the static baseline did as well or better on ride-through for every architecture.** The
+- **OEM proxy vs Steadfast: the static baseline did as well or better on ride-through for every architecture.** The
   baseline is a fixed worst-case (H, D), a 1.2 pu current limit, and curtailment to P = SCR/3 below SCR 3. Main sweep, FRT
   survival out of 136 runs:
 
-  | architecture | static | Holdfast (150 ms) | Holdfast (40 ms) | unguarded tuner (150 ms) | unguarded tuner (40 ms) |
+  | architecture | static | Steadfast (150 ms) | Steadfast (40 ms) | unguarded tuner (150 ms) | unguarded tuner (40 ms) |
   |---|---|---|---|---|---|
   | OpenIBR VSM | 131 | 131 | 131 | 135 | 135 |
   | droop | 69 | 69 | 44 | 34 | 25 |
   | dVOC | 89 | 83 | 48 | 62 | 21 |
 
-  - **150 ms requirement:** Holdfast fell back to the static setting at every droop and dVOC site, because no generic
+  - **150 ms requirement:** Steadfast fell back to the static setting at every droop and dVOC site, because no generic
     proof covers 150 ms there.
-  - **40 ms requirement:** Holdfast admitted settings that the static baseline would never have used, and lost ride-through.
+  - **40 ms requirement:** Steadfast admitted settings that the static baseline would never have used, and lost ride-through.
   - **Unguarded tuner:** it beat everything on OpenIBR (no curtailment, 135 of 136) and was the worst on droop and dVOC.
-  - **Honest summary:** Holdfast is better than the unguarded tuner on (b) and (c). It is not better than the static OEM
+  - **Honest summary:** Steadfast is better than the unguarded tuner on (b) and (c). It is not better than the static OEM
     proxy on ride-through anywhere in this study. On (a) it ties static on ride-through and on curtailment (both curtail 3
     sites); the oracle variant curtails one site less.
 
@@ -68,10 +68,10 @@ commissioning power of 0.5 pu with the static setting.
 - **static (OEM proxy):** a fixed setting and a fixed power from t = 0, no estimator, no dither.
 - **tuner (unguarded adaptive):** at the grid SCR nearest the estimate, the cheapest (H, D) whose phasor simulation, or
   OpenIBR certificate, survives only the shallow 0.5 pu sag for t_req. Applied at P = 1 without a check.
-- **holdfast:** the tuner's proposal goes through the guard with the estimator interval. If it is rejected, the policy
+- **steadfast:** the tuner's proposal goes through the guard with the estimator interval. If it is rejected, the policy
   steps up in cost order. If nothing is admitted, it calls `hf_guard_derate` (generic tables only; no OpenIBR power
   table exists). If that also fails ("no certified setting"), it falls back to the static setting and power.
-- **oracle:** the same as holdfast, but the guard gets the exact true SCR.
+- **oracle:** the same as steadfast, but the guard gets the exact true SCR.
 - **t_req:** 150 ms (the ZVRT requirement) and 40 ms (the repo's benchmark value).
 
 ## Goal 2: what the OEM proxy is built from (public guidance only)
@@ -127,8 +127,8 @@ commissioning power of 0.5 pu with the static setting.
      fault. Trace: droop, SCR 4, (4, 5).
    - The same ramp in `verify/model.py` stays at 0.44 rad. The same setting switched in at constant power, with no dither,
      held in EMT for 3.5 s.
-   - Commissioning at 1.0 pu instead (T3) reduces the pre-fault slips under the guard (droop holdfast at 40 ms: 85 to 51),
-     though at SCR 1.5 and 2 the commissioning itself at 1.0 pu now fails. But then more fault-time slips inside the proved duty appear: droop 9 of 15 (holdfast) and
+   - Commissioning at 1.0 pu instead (T3) reduces the pre-fault slips under the guard (droop steadfast at 40 ms: 85 to 51),
+     though at SCR 1.5 and 2 the commissioning itself at 1.0 pu now fails. But then more fault-time slips inside the proved duty appear: droop 9 of 15 (steadfast) and
      10 of 24 (oracle).
    - The certificate covers a fault from an equilibrium, not a setpoint ramp or a parameter switch. For (b) and (c) a
      small-signal or ramp check would have to come before admission. A minimum D (or a maximum H/D) in the guard is the
@@ -145,10 +145,10 @@ commissioning power of 0.5 pu with the static setting.
      tuner policies of dVOC (58.2 to 58.3 Hz) and to every OpenIBR policy (58.6 to 58.9 Hz, on the -1 Hz ramps).
    - **Settling:** static settles fastest on OpenIBR (median 0.01 s). On droop and dVOC, static is not consistently
      fastest.
-   - **Curtailment:** static and the 150 ms Holdfast curtail the same 3 sites (8,760 pu-h/yr summed over the 8 sites).
-     The 40 ms Holdfast derates 4 sites (9,636 pu-h/yr).
+   - **Curtailment:** static and the 150 ms Steadfast curtail the same 3 sites (8,760 pu-h/yr summed over the 8 sites).
+     The 40 ms Steadfast derates 4 sites (9,636 pu-h/yr).
    - **Event energy deficit:** about 0.02 to 0.30 pu-h over each 136-event set. It is dominated by slipped runs, not by curtailment.
-   - **Sites needing derate:** static 3, Holdfast 3 or 4, oracle 2 or 3 (OpenIBR and generic).
+   - **Sites needing derate:** static 3, Steadfast 3 or 4, oracle 2 or 3 (OpenIBR and generic).
 
 ## Limits
 
@@ -208,24 +208,24 @@ Optimistic points by pre-fault power (in proof class):
 |---|---|---|---|---|---|---|---|---|---|
 | (a) OpenIBR VSM | static | 131/136 | 4 | 0 | 1 | 0 | 0 | 0 | 0 (0) |
 | (a) OpenIBR VSM | tuner (t_req 150 ms) | 135/136 | 1 | 0 | 0 | 0 | 0 | 0 | 0 (0) |
-| (a) OpenIBR VSM | holdfast (t_req 150 ms) | 131/136 | 4 | 0 | 1 | 0 | 68 | 0 | 0 (20) |
+| (a) OpenIBR VSM | steadfast (t_req 150 ms) | 131/136 | 4 | 0 | 1 | 0 | 68 | 0 | 0 (20) |
 | (a) OpenIBR VSM | oracle (t_req 150 ms) | 133/136 | 2 | 0 | 1 | 0 | 102 | 0 | 0 (30) |
 | (a) OpenIBR VSM | tuner (t_req 40 ms) | 135/136 | 1 | 0 | 0 | 0 | 0 | 0 | 0 (0) |
-| (a) OpenIBR VSM | holdfast (t_req 40 ms) | 131/136 | 4 | 0 | 1 | 0 | 68 | 0 | 0 (20) |
+| (a) OpenIBR VSM | steadfast (t_req 40 ms) | 131/136 | 4 | 0 | 1 | 0 | 68 | 0 | 0 (20) |
 | (a) OpenIBR VSM | oracle (t_req 40 ms) | 133/136 | 2 | 0 | 1 | 0 | 102 | 0 | 0 (24) |
 | (b) droop + cascaded PI | static | 69/136 | 67 | 0 | 0 | 0 | 0 | 0 | 0 (0) |
 | (b) droop + cascaded PI | tuner (t_req 150 ms) | 34/136 | 102 | 17 | 0 | 0 | 0 | 0 | 0 (0) |
-| (b) droop + cascaded PI | holdfast (t_req 150 ms) | 69/136 | 67 | 0 | 0 | 0 | 0 | 0 | 0 (0) |
+| (b) droop + cascaded PI | steadfast (t_req 150 ms) | 69/136 | 67 | 0 | 0 | 0 | 0 | 0 | 0 (0) |
 | (b) droop + cascaded PI | oracle (t_req 150 ms) | 25/136 | 85 | 17 | 26 | 0 | 51 | 25 | 8 (18) |
 | (b) droop + cascaded PI | tuner (t_req 40 ms) | 25/136 | 111 | 17 | 0 | 0 | 0 | 0 | 0 (0) |
-| (b) droop + cascaded PI | holdfast (t_req 40 ms) | 44/136 | 92 | 85 | 0 | 0 | 85 | 85 | 15 (15) |
+| (b) droop + cascaded PI | steadfast (t_req 40 ms) | 44/136 | 92 | 85 | 0 | 0 | 85 | 85 | 15 (15) |
 | (b) droop + cascaded PI | oracle (t_req 40 ms) | 4/136 | 132 | 119 | 0 | 0 | 136 | 132 | 23 (24) |
 | (c) dVOC | static | 89/136 | 35 | 17 | 12 | 0 | 0 | 0 | 0 (0) |
 | (c) dVOC | tuner (t_req 150 ms) | 62/136 | 72 | 34 | 2 | 0 | 0 | 0 | 0 (0) |
-| (c) dVOC | holdfast (t_req 150 ms) | 83/136 | 41 | 0 | 12 | 0 | 0 | 0 | 0 (0) |
+| (c) dVOC | steadfast (t_req 150 ms) | 83/136 | 41 | 0 | 12 | 0 | 0 | 0 | 0 (0) |
 | (c) dVOC | oracle (t_req 150 ms) | 51/136 | 36 | 0 | 49 | 0 | 51 | 1 | 0 (18) |
 | (c) dVOC | tuner (t_req 40 ms) | 21/136 | 96 | 17 | 19 | 0 | 0 | 0 | 0 (0) |
-| (c) dVOC | holdfast (t_req 40 ms) | 48/136 | 60 | 51 | 28 | 0 | 85 | 54 | 9 (15) |
+| (c) dVOC | steadfast (t_req 40 ms) | 48/136 | 60 | 51 | 28 | 0 | 85 | 54 | 9 (15) |
 | (c) dVOC | oracle (t_req 40 ms) | 14/136 | 91 | 85 | 31 | 0 | 136 | 91 | 15 (24) |
 
 Certificate of the setting actually used vs EMT, every balanced single-sag run of the sweep (all policies):
@@ -243,16 +243,16 @@ Certificate of the setting actually used vs EMT, every balanced single-sag run o
 | architecture | policy | ride-through | slips | of which pre-fault | not settled, no slip | PWM trip | admitted runs | admitted then slipped | of which in duty (in-duty runs) |
 |---|---|---|---|---|---|---|---|---|---|
 | (b) droop + cascaded PI | tuner (t_req 150 ms) | 28/136 | 108 | 34 | 0 | 0 | 0 | 0 | 0 (0) |
-| (b) droop + cascaded PI | holdfast (t_req 150 ms) | 37/136 | 99 | 34 | 0 | 0 | 0 | 0 | 0 (0) |
+| (b) droop + cascaded PI | steadfast (t_req 150 ms) | 37/136 | 99 | 34 | 0 | 0 | 0 | 0 | 0 (0) |
 | (b) droop + cascaded PI | oracle (t_req 150 ms) | 25/136 | 94 | 34 | 17 | 0 | 51 | 34 | 12 (18) |
 | (b) droop + cascaded PI | tuner (t_req 40 ms) | 21/136 | 115 | 51 | 0 | 0 | 0 | 0 | 0 (0) |
-| (b) droop + cascaded PI | holdfast (t_req 40 ms) | 4/136 | 121 | 51 | 11 | 0 | 102 | 87 | 12 (18) |
+| (b) droop + cascaded PI | steadfast (t_req 40 ms) | 4/136 | 121 | 51 | 11 | 0 | 102 | 87 | 12 (18) |
 | (b) droop + cascaded PI | oracle (t_req 40 ms) | 6/136 | 116 | 34 | 14 | 0 | 136 | 116 | 16 (24) |
 | (c) dVOC | tuner (t_req 150 ms) | 51/136 | 84 | 68 | 1 | 0 | 0 | 0 | 0 (0) |
-| (c) dVOC | holdfast (t_req 150 ms) | 71/136 | 65 | 68 | 0 | 0 | 0 | 0 | 0 (0) |
+| (c) dVOC | steadfast (t_req 150 ms) | 71/136 | 65 | 68 | 0 | 0 | 0 | 0 | 0 (0) |
 | (c) dVOC | oracle (t_req 150 ms) | 56/136 | 80 | 68 | 0 | 0 | 51 | 51 | 18 (18) |
 | (c) dVOC | tuner (t_req 40 ms) | 7/136 | 102 | 68 | 27 | 0 | 0 | 0 | 0 (0) |
-| (c) dVOC | holdfast (t_req 40 ms) | 17/136 | 65 | 68 | 54 | 0 | 102 | 46 | 6 (18) |
+| (c) dVOC | steadfast (t_req 40 ms) | 17/136 | 65 | 68 | 54 | 0 | 102 | 46 | 6 (18) |
 | (c) dVOC | oracle (t_req 40 ms) | 9/136 | 82 | 68 | 45 | 0 | 136 | 82 | 12 (24) |
 
 Certificate of the setting actually used vs EMT, every balanced single-sag run of the sweep (all policies):
@@ -270,31 +270,31 @@ f_min / max |f - f_grid|: inverter internal frequency, over runs without a slip.
 |---|---|---|---|---|---|---|---|---|---|
 | (a) OpenIBR VSM | static | 131/136 | 59.962 / 58.627 | 0.152 | 0.01 / 2.97 | 0.0405 | 3 | 8760 | 0 |
 | (a) OpenIBR VSM | tuner (t_req 150 ms) | 135/136 | 59.910 / 58.852 | 0.271 | 0.18 / 1.61 | 0.0191 | 0 | 0 | 0 |
-| (a) OpenIBR VSM | holdfast (t_req 150 ms) | 131/136 | 59.962 / 58.859 | 0.182 | 0.07 / 2.90 | 0.0399 | 3 | 8760 | 4 |
+| (a) OpenIBR VSM | steadfast (t_req 150 ms) | 131/136 | 59.962 / 58.859 | 0.182 | 0.07 / 2.90 | 0.0399 | 3 | 8760 | 4 |
 | (a) OpenIBR VSM | oracle (t_req 150 ms) | 133/136 | 59.950 / 58.774 | 0.206 | 0.14 / 2.90 | 0.0348 | 2 | 7300 | 2 |
 | (a) OpenIBR VSM | tuner (t_req 40 ms) | 135/136 | 59.910 / 58.852 | 0.271 | 0.18 / 1.61 | 0.0191 | 0 | 0 | 0 |
-| (a) OpenIBR VSM | holdfast (t_req 40 ms) | 131/136 | 59.951 / 58.891 | 0.189 | 0.10 / 2.90 | 0.0396 | 3 | 8760 | 4 |
+| (a) OpenIBR VSM | steadfast (t_req 40 ms) | 131/136 | 59.951 / 58.891 | 0.189 | 0.10 / 2.90 | 0.0396 | 3 | 8760 | 4 |
 | (a) OpenIBR VSM | oracle (t_req 40 ms) | 133/136 | 59.930 / 58.857 | 0.209 | 0.16 / 2.90 | 0.0346 | 2 | 7300 | 2 |
 | (b) droop + cascaded PI | static | 69/136 | 59.937 / 59.699 | 0.154 | 0.80 / 2.35 | 0.1598 | 3 | 8760 | 0 |
 | (b) droop + cascaded PI | tuner (t_req 150 ms) | 34/136 | 59.957 / 59.741 | 0.190 | 0.15 / 2.20 | 0.1907 | 0 | 0 | 0 |
-| (b) droop + cascaded PI | holdfast (t_req 150 ms) | 69/136 | 59.950 / 59.713 | 0.154 | 0.70 / 2.35 | 0.1589 | 3 | 8760 | 8 |
+| (b) droop + cascaded PI | steadfast (t_req 150 ms) | 69/136 | 59.950 / 59.713 | 0.154 | 0.70 / 2.35 | 0.1589 | 3 | 8760 | 8 |
 | (b) droop + cascaded PI | oracle (t_req 150 ms) | 25/136 | 59.907 / 59.369 | 0.334 | 0.70 / 2.35 | 0.1931 | 3 | 14016 | 5 |
 | (b) droop + cascaded PI | tuner (t_req 40 ms) | 25/136 | 59.954 / 58.846 | 0.194 | 0.34 / 1.72 | 0.2016 | 0 | 0 | 0 |
-| (b) droop + cascaded PI | holdfast (t_req 40 ms) | 44/136 | 59.925 / 59.713 | 0.173 | 0.70 / 2.21 | 0.2280 | 4 | 9636 | 3 |
+| (b) droop + cascaded PI | steadfast (t_req 40 ms) | 44/136 | 59.925 / 59.713 | 0.173 | 0.70 / 2.21 | 0.2280 | 4 | 9636 | 3 |
 | (b) droop + cascaded PI | oracle (t_req 40 ms) | 4/136 | 59.915 / 59.680 | 0.195 | 0.60 / 0.89 | 0.2972 | 2 | 1314 | 0 |
 | (c) dVOC | static | 89/136 | 59.936 / 59.712 | 0.303 | 1.43 / 2.23 | 0.1198 | 3 | 8760 | 0 |
 | (c) dVOC | tuner (t_req 150 ms) | 62/136 | 59.946 / 59.585 | 1.122 | 1.03 / 4.00 | 0.1165 | 0 | 0 | 0 |
-| (c) dVOC | holdfast (t_req 150 ms) | 83/136 | 59.922 / 59.703 | 0.320 | 1.62 / 3.85 | 0.1229 | 3 | 8760 | 8 |
+| (c) dVOC | steadfast (t_req 150 ms) | 83/136 | 59.922 / 59.703 | 0.320 | 1.62 / 3.85 | 0.1229 | 3 | 8760 | 8 |
 | (c) dVOC | oracle (t_req 150 ms) | 51/136 | 59.804 / 58.215 | 0.453 | 1.81 / 4.00 | 0.1195 | 3 | 14016 | 5 |
 | (c) dVOC | tuner (t_req 40 ms) | 21/136 | 59.635 / 58.315 | 0.629 | 0.88 / 3.95 | 0.1293 | 0 | 0 | 0 |
-| (c) dVOC | holdfast (t_req 40 ms) | 48/136 | 59.878 / 58.609 | 0.369 | 1.69 / 4.00 | 0.1333 | 4 | 9636 | 3 |
+| (c) dVOC | steadfast (t_req 40 ms) | 48/136 | 59.878 / 58.609 | 0.369 | 1.69 / 4.00 | 0.1333 | 4 | 9636 | 3 |
 | (c) dVOC | oracle (t_req 40 ms) | 14/136 | 59.751 / 58.609 | 0.639 | 1.34 / 4.00 | 0.1396 | 2 | 1314 | 0 |
 
 ### T5. Settings chosen per site (main sweep): H, D, P, decision path
 
 (a) OpenIBR VSM:
 
-| SCR | static | tuner (t_req 150 ms) | holdfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | holdfast (t_req 40 ms) | oracle (t_req 40 ms) |
+| SCR | static | tuner (t_req 150 ms) | steadfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | steadfast (t_req 40 ms) | oracle (t_req 40 ms) |
 |---|---|---|---|---|---|---|---|
 | 1.5 | (1, 4) P 0.50 none, 15/17 | (1, 1) P 1.00 tuner, 16/17 | (1, 4) P 0.50 nocert, 15/17 | (1, 4) P 0.50 nocert, 15/17 | (1, 1) P 1.00 tuner, 16/17 | (1, 4) P 0.50 nocert, 15/17 | (1, 4) P 0.50 nocert, 15/17 |
 | 2 | (1, 4) P 0.67 none, 16/17 | (1, 1) P 1.00 tuner, 17/17 | (1, 4) P 0.67 nocert, 16/17 | (1, 4) P 0.67 nocert, 16/17 | (1, 1) P 1.00 tuner, 17/17 | (1, 4) P 0.67 nocert, 16/17 | (1, 4) P 0.67 nocert, 16/17 |
@@ -307,7 +307,7 @@ f_min / max |f - f_grid|: inverter internal frequency, over runs without a slip.
 
 (b) droop + cascaded PI:
 
-| SCR | static | tuner (t_req 150 ms) | holdfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | holdfast (t_req 40 ms) | oracle (t_req 40 ms) |
+| SCR | static | tuner (t_req 150 ms) | steadfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | steadfast (t_req 40 ms) | oracle (t_req 40 ms) |
 |---|---|---|---|---|---|---|---|
 | 1.5 | (8, 40) P 0.50 none, 16/17 | (8, 40) P 1.00 tuner, 0/17 | (8, 40) P 0.50 nocert, 16/17 | (4, 5) P 0.55 derate, 0/17 | (0.5, 40) P 1.00 tuner, 3/17 | (8, 40) P 0.50 nocert, 16/17 | (4, 5) P 0.90 derate, 0/17 |
 | 2 | (8, 40) P 0.67 none, 16/17 | (8, 40) P 1.00 tuner, 6/17 | (8, 40) P 0.67 nocert, 16/17 | (4, 5) P 0.55 derate, 0/17 | (0.5, 40) P 1.00 tuner, 4/17 | (8, 40) P 0.67 nocert, 16/17 | (4, 5) P 0.95 derate, 0/17 |
@@ -320,7 +320,7 @@ f_min / max |f - f_grid|: inverter internal frequency, over runs without a slip.
 
 (c) dVOC:
 
-| SCR | static | tuner (t_req 150 ms) | holdfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | holdfast (t_req 40 ms) | oracle (t_req 40 ms) |
+| SCR | static | tuner (t_req 150 ms) | steadfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | steadfast (t_req 40 ms) | oracle (t_req 40 ms) |
 |---|---|---|---|---|---|---|---|
 | 1.5 | (8, 40) P 0.50 none, 16/17 | (8, 40) P 1.00 tuner, 1/17 | (8, 40) P 0.50 nocert, 16/17 | (4, 5) P 0.55 derate, 1/17 | (0.5, 40) P 1.00 tuner, 3/17 | (8, 40) P 0.50 nocert, 16/17 | (4, 5) P 0.90 derate, 0/17 |
 | 2 | (8, 40) P 0.67 none, 15/17 | (8, 40) P 1.00 tuner, 0/17 | (8, 40) P 0.67 nocert, 16/17 | (4, 5) P 0.55 derate, 0/17 | (0.5, 40) P 1.00 tuner, 3/17 | (8, 40) P 0.67 nocert, 16/17 | (4, 5) P 0.95 derate, 0/17 |
@@ -335,7 +335,7 @@ f_min / max |f - f_grid|: inverter internal frequency, over runs without a slip.
 
 (a) OpenIBR VSM:
 
-| event | static | tuner (t_req 150 ms) | holdfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | holdfast (t_req 40 ms) | oracle (t_req 40 ms) |
+| event | static | tuner (t_req 150 ms) | steadfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | steadfast (t_req 40 ms) | oracle (t_req 40 ms) |
 |---|---|---|---|---|---|---|---|
 | ZVRT 0 pu 150 ms | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
 | sag 0.05 pu 40 ms | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
@@ -357,7 +357,7 @@ f_min / max |f - f_grid|: inverter internal frequency, over runs without a slip.
 
 (b) droop + cascaded PI:
 
-| event | static | tuner (t_req 150 ms) | holdfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | holdfast (t_req 40 ms) | oracle (t_req 40 ms) |
+| event | static | tuner (t_req 150 ms) | steadfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | steadfast (t_req 40 ms) | oracle (t_req 40 ms) |
 |---|---|---|---|---|---|---|---|
 | ZVRT 0 pu 150 ms | 2 | 0 | 2 | 0 | 0 | 2 | 0 |
 | sag 0.05 pu 40 ms | 8 | 2 | 8 | 5 | 0 | 3 | 0 |
@@ -379,7 +379,7 @@ f_min / max |f - f_grid|: inverter internal frequency, over runs without a slip.
 
 (c) dVOC:
 
-| event | static | tuner (t_req 150 ms) | holdfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | holdfast (t_req 40 ms) | oracle (t_req 40 ms) |
+| event | static | tuner (t_req 150 ms) | steadfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | steadfast (t_req 40 ms) | oracle (t_req 40 ms) |
 |---|---|---|---|---|---|---|---|
 | ZVRT 0 pu 150 ms | 5 | 4 | 4 | 2 | 0 | 3 | 1 |
 | sag 0.05 pu 40 ms | 5 | 4 | 5 | 3 | 0 | 3 | 1 |
@@ -399,7 +399,7 @@ f_min / max |f - f_grid|: inverter internal frequency, over runs without a slip.
 | two 0.3 pu 150 ms sags 0.6 s apart | 5 | 3 | 4 | 2 | 0 | 3 | 0 |
 | two 0 pu 150 ms sags 0.6 s apart | 4 | 0 | 4 | 2 | 0 | 2 | 0 |
 
-### T7. Online estimator at the commit (holdfast runs, seed 1)
+### T7. Online estimator at the commit (steadfast runs, seed 1)
 
 | architecture | SCR nominal | SCR exact at the measurement point | SCR_hat | interval | coverage before the fault |
 |---|---|---|---|---|---|

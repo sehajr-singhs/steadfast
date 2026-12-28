@@ -1,4 +1,4 @@
-within HoldfastOMC;
+within SteadfastOMC;
 model SMIB "VSM grid-forming inverter behind XV against a Thevenin grid R + j/SCR; circular current limit by virtual reactance (verify/model.py)"
   import Modelica.Constants.pi;
   parameter Real W0 = 2*pi*60;

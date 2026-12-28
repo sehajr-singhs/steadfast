@@ -1,14 +1,14 @@
-/* Unit checks and timing for holdfast_guard on the build machine (not an embedded WCET claim). */
+/* Unit checks and timing for steadfast_guard on the build machine (not an embedded WCET claim). */
 #include <stdio.h>
 #include <math.h>
 #include <time.h>
-#include "holdfast_guard.h"
-#include "holdfast_envelope_autogen.h"
-#include "holdfast_cells_autogen.h"
-#include "holdfast_cells3d_autogen.h"
-#include "holdfast_joint_autogen.h"
-#include "holdfast_phys_autogen.h"
-#include "holdfast_fleet_autogen.h"
+#include "steadfast_guard.h"
+#include "steadfast_envelope_autogen.h"
+#include "steadfast_cells_autogen.h"
+#include "steadfast_cells3d_autogen.h"
+#include "steadfast_joint_autogen.h"
+#include "steadfast_phys_autogen.h"
+#include "steadfast_fleet_autogen.h"
 
 #define HF_NC_H (HF_N_H - 1)
 #define HF_NC_D (HF_N_D - 1)

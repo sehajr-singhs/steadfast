@@ -12,7 +12,7 @@ def main():
     import numpy as np
     cct = np.array(env["cct"])
     L = []
-    L.append("# Holdfast adapter for OpenIBR: certified boundary replayed in OpenIBR's own EMT harness")
+    L.append("# Steadfast adapter for OpenIBR: certified boundary replayed in OpenIBR's own EMT harness")
     L.append("")
     L.append("## Setup")
     L.append(f"- Machine model: OpenIBR `machine_model_A`, phasor model `openibr_smib_v2.py` "
@@ -31,7 +31,7 @@ def main():
     L.append("")
     L.append("## EMT replay at the certified boundary")
     L.append(f"- Harness: OpenIBR controller DLL (`ieee_cigre_dll/build`, branch emt-sweep) in OpenIBR's C test "
-             f"harness via `holdfast-gfm/emt/run_emt.py`, 80 kHz converter and network, grid EMF sag.")
+             f"harness via `steadfast-gfm/emt/run_emt.py`, 80 kHz converter and network, grid EMF sag.")
     L.append(f"- Point settings sent to the DLL: HF_H = H, HF_D = D, HF_KDROOP = {rep['settings']['kDroop']}, "
              f"HF_XS = {rep['settings']['Xs']}, HF_ILIM = {rep['settings']['Ilim']}; HF_P = P, HF_SCR = SCR, "
              f"HF_VF = VF, HF_TF = Tf.")

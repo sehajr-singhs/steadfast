@@ -42,7 +42,7 @@ class Lim(ctypes.Structure):
     _fields_ = [("proved", ctypes.c_int), ("imax", ctypes.c_float), ("cct_lb", ctypes.c_float), ("cct_fixed", ctypes.c_float)]
 
 
-lib = ctypes.CDLL(str(HERE.parent / "guard" / "holdfast_guard.dll"))
+lib = ctypes.CDLL(str(HERE.parent / "guard" / "steadfast_guard.dll"))
 f = ctypes.c_float
 lib.hf_guard_current_limit.restype = Lim; lib.hf_guard_current_limit.argtypes = [f] * 7
 lib.hf_guard_admit_fault.restype = Dec; lib.hf_guard_admit_fault.argtypes = [ctypes.POINTER(Prop), f, ctypes.c_int]

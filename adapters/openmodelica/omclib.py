@@ -1,5 +1,5 @@
 """Helpers: build an OpenModelica model once, run its executable with parameter overrides, read the CSV result.
-Runs inside the holdfast-omc Docker image (see docker/Dockerfile), with the repository mounted at /work."""
+Runs inside the steadfast-omc Docker image (see docker/Dockerfile), with the repository mounted at /work."""
 import csv, os, pathlib, subprocess, sys
 import numpy as np
 
@@ -15,7 +15,7 @@ def build(model, filt=".*", extra_files=(), openipsl=False, stop=None, interval=
     lines = ['loadModel(Modelica); getErrorString();']
     if openipsl:
         lines.append(f'loadFile("{OPENIPSL}"); getErrorString();')
-    lines.append(f'loadFile("{HERE / "HoldfastOMC" / "package.mo"}"); getErrorString();')
+    lines.append(f'loadFile("{HERE / "SteadfastOMC" / "package.mo"}"); getErrorString();')
     for f in extra_files:
         lines.append(f'loadFile("{f}"); getErrorString();')
     opts = [f'outputFormat="csv"', f'variableFilter="{filt}"']

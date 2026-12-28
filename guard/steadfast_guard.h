@@ -1,16 +1,16 @@
-/* holdfast_guard: admission guard for grid-forming controller settings.
+/* steadfast_guard: admission guard for grid-forming controller settings.
  *
  * A supervisory layer (fixed rules or a learned policy) proposes inertia H and damping D for the grid strength it
  * measures. The guard admits the proposal only if a proved ride-through time covers the required ride-through time;
  * otherwise the caller keeps its fallback setting. If nothing is proved at the requested power, hf_guard_derate
  * returns the largest proved pre-fault power, so the inverter can derate instead of tripping.
  *
- * No heap, no recursion, a few hundred compares per call. Tables: holdfast_envelope_autogen.h (grid points),
- * holdfast_cells_autogen.h (2-D cells at grid SCR), holdfast_cells3d_autogen.h (3-D cells with SCR intervals, and
+ * No heap, no recursion, a few hundred compares per call. Tables: steadfast_envelope_autogen.h (grid points),
+ * steadfast_cells_autogen.h (2-D cells at grid SCR), steadfast_cells3d_autogen.h (3-D cells with SCR intervals, and
  * the P0 table).
  */
-#ifndef HOLDFAST_GUARD_H
-#define HOLDFAST_GUARD_H
+#ifndef STEADFAST_GUARD_H
+#define STEADFAST_GUARD_H
 
 typedef struct {
     float scr_est;      /* estimated short-circuit ratio at the terminals */
@@ -52,7 +52,7 @@ hf_derate hf_guard_derate(float scr_lo, float scr_hi, float p_req, float H, floa
  * SCR when off grid, with proved = 0 there (CCT is not monotone in SCR). Kept so earlier results reproduce. */
 hf_decision hf_guard_admit_snap(const hf_proposal *p, float t_req);
 
-/* Joint IEEE 2800 style ride-through (verify/joint.py, table holdfast_joint_autogen.h): admits (H, D) only if a proof
+/* Joint IEEE 2800 style ride-through (verify/joint.py, table steadfast_joint_autogen.h): admits (H, D) only if a proof
  * covers, at once, a voltage sag (any of the table's sag depths) lasting up to t_req, a grid phase jump of up to
  * +-theta_deg at fault inception (undone at clearing), and a monotone grid frequency ramp with |ROCOF| <= rocof_hz_s
  * to a final offset of at most df_hz, for every SCR in [scr_lo, scr_hi] and the pre-fault power p0 [pu].
@@ -61,7 +61,7 @@ hf_decision hf_guard_admit_snap(const hf_proposal *p, float t_req);
 hf_decision hf_guard_admit_joint(float scr_lo, float scr_hi, float p0, float H, float D, float t_req,
                                  float theta_deg, float rocof_hz_s, float df_hz);
 
-/* ---- Physics extensions (RESULT_PHYS.md). Tables: holdfast_phys_autogen.h. ---- */
+/* ---- Physics extensions (RESULT_PHYS.md). Tables: steadfast_phys_autogen.h. ---- */
 
 typedef struct {
     int   proved;       /* 1 = imax below is proved for t_req: ride-through (energy certificate) AND junction

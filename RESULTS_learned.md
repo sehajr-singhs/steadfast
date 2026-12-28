@@ -1,4 +1,4 @@
-# H2 result: Holdfast adapter for OpenIBR
+# H2 result: Steadfast adapter for OpenIBR
 
 I read TASK.md (the H2 brief) and built the adapter in `adapters/openibr/`. I did not change `verify/`, `guard/`,
 `bench/`, `site/`, or anything in `C:\Users\sehaj\OpenIBR` (only the already built files in `ieee_cigre_dll/build`
@@ -9,11 +9,11 @@ were used). No GitHub actions.
 1. `adapters/openibr/envelope_openibr.py` and `envelope_openibr.json`
    - Certified CCT for OpenIBR's default machine model (kDroop 1, Xs 0.3, Ilim 1.6) with H in {1.0, 2.5, 5.0},
      D in {1, 2, 4}, SCR in {2, 3, 5}, VF in {0.0, 0.3, 0.5}, P in {0.8, 1.0}. 162 points.
-   - Uses `openibr_smib_v2.certify_classical` from `C:\Users\sehaj\holdfast-gfm` (added to sys.path, not copied).
+   - Uses `openibr_smib_v2.certify_classical` from `C:\Users\sehaj\steadfast-gfm` (added to sys.path, not copied).
    - Certified CCT = longest Tf on a 0.02 s scan from 0.02 s to 0.60 s where certify_classical is True.
    - Result: 162 of 162 points have CCT > 0. Range 0.12 s to 0.60 s. 109 points sit at the scan cap of 0.60 s.
 2. `adapters/openibr/replay.py` and `replay.json`
-   - EMT replay in OpenIBR's own C test harness through `holdfast-gfm/emt/run_emt.py`, with H, D, kDroop, Xs,
+   - EMT replay in OpenIBR's own C test harness through `steadfast-gfm/emt/run_emt.py`, with H, D, kDroop, Xs,
      Ilim passed by the env overrides HF_H, HF_D, HF_KDROOP, HF_XS, HF_ILIM.
    - 162 points have CCT > 0, so I took an even subsample: 50 points, 100 EMT runs (cap 100 of the 150 allowed,
      because one run took about 26 to 30 s on this machine; 48 pilot runs plus 2 timing runs make 150 EMT runs
@@ -37,7 +37,7 @@ were used). No GitHub actions.
 - `python adapters/openibr/replay.py` ran and wrote `replay.json` (100 EMT runs, about 453 s).
 - `python adapters/openibr/make_result.py` ran and wrote `RESULT_openibr.md`.
 
-## Commits (holdfast only, no trailers)
+## Commits (steadfast only, no trailers)
 
 - 5fca7d9 OpenIBR adapter: certified CCT envelope for default machine model
 - 660dcec OpenIBR adapter: EMT replay of the certified boundary in OpenIBR's C test harness

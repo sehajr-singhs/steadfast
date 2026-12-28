@@ -1655,22 +1655,22 @@
   }
  ],
  "footprint": {
-  "holdfast_guard_openibr.o": {
+  "steadfast_guard_openibr.o": {
    "code": 928,
    "rdata": 256,
    "ram": 0
   },
-  "holdfast_guard_openibr_Os.o": {
+  "steadfast_guard_openibr_Os.o": {
    "code": 576,
    "rdata": 256,
    "ram": 0
   },
-  "holdfast_guard_repo.o": {
+  "steadfast_guard_repo.o": {
    "code": 784,
    "rdata": 768,
    "ram": 0
   },
-  "holdfast_guard_repo_Os.o": {
+  "steadfast_guard_repo_Os.o": {
    "code": 560,
    "rdata": 768,
    "ram": 0

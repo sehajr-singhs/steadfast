@@ -7,9 +7,9 @@ cmp_, gc, snd, cl, n9 = J("omc_compare.json"), J("omc_guardcheck.json"), J("omc_
 L = []
 w = L.append
 v = cmp_["versions"]
-w("# Holdfast guard on OpenModelica (with OpenIPSL)\n")
-w("Phasor (RMS) testbench on an open, industry-used modeling platform. The C guard (`guard/holdfast_guard.c`, unchanged) is "
-  "compiled into the Modelica models as an external C function (`adapters/openmodelica/HoldfastOMC/Resources/Include/hf_modelica.h` "
+w("# Steadfast guard on OpenModelica (with OpenIPSL)\n")
+w("Phasor (RMS) testbench on an open, industry-used modeling platform. The C guard (`guard/steadfast_guard.c`, unchanged) is "
+  "compiled into the Modelica models as an external C function (`adapters/openmodelica/SteadfastOMC/Resources/Include/hf_modelica.h` "
   "includes the source file itself) and picks (H, D) and the proved time from the SCR interval before the fault. "
   "Code: `adapters/openmodelica/`. This file is written by `make_result.py` from the JSON files there.\n")
 w("**Level of modeling.** Everything here is phasor domain (RMS, fundamental frequency, balanced). OpenIPSL is a phasor-domain "
@@ -24,7 +24,7 @@ w(f"| C compiler | {v['gcc']} |")
 w("| solver | DASSL, tolerance 1e-8 (SMIB) and 1e-6 (IEEE 9-bus) |\n")
 
 w("## 1. The OpenModelica SMIB reproduces verify/model.py\n")
-w("`HoldfastOMC.SMIB`: the same VSM swing equation, XV = 0.15, R = 0.02, Imax = 1.2 pu, virtual-reactance current limit, "
+w("`SteadfastOMC.SMIB`: the same VSM swing equation, XV = 0.15, R = 0.02, Imax = 1.2 pu, virtual-reactance current limit, "
   "Thevenin grid 1/SCR, sag from t = 0, started at model.py's equilibrium. model.py: RK4 at 0.5 ms. OpenModelica: DASSL with "
   "time events at the sag edges and state events at the limiter switch. `compare_smib.py`.\n")
 w("| P0 | H | D | SCR | sag Vf | sag s | max abs angle error rad | max angle model.py | max angle OMC | rides through (py / OMC) |\n|---|---|---|---|---|---|---|---|---|---|")
@@ -44,7 +44,7 @@ if snd:
     errs = len(snd["rows"]) - len(rows)
     t = [r for r in rows if r["cct"] > 1e-3]
     w("## 3. Soundness: faults at the proved time minus 1 ms\n")
-    w("`run_smib.py sound`. The guard runs inside `HoldfastOMC.GuardedSMIB` at initialization: it gets the SCR interval, "
+    w("`run_smib.py sound`. The guard runs inside `SteadfastOMC.GuardedSMIB` at initialization: it gets the SCR interval, "
       "returns the proved time for the proposed (H, D) at P0, and the sag lasts that time minus 1 ms. Pre-fault state: exact "
       "equilibrium, sag at 0.1 s, 4 s after it. Grid: SCR {1.5, 1.75, 2, 2.5, 3, 4, 5, 7, 10, 20}; SCR known exactly, or an "
       "interval of +-20% given to the guard and the true SCR at both ends and the middle; H {0.5 .. 8} (9 values), D {5 .. 40} "
@@ -87,8 +87,8 @@ if cl:
 
 if n9:
     w("## 5. Multi-machine: OpenIPSL IEEE 9-bus with the GFM in place of generator 2\n")
-    w("`HoldfastOMC.IEEE9GFM` uses OpenIPSL's 9-bus data and components (PSAT Order4 machines with type II exciters on generators "
-      "1 and 3, constant-impedance loads, pi lines, transformers). Generator 2 (bus 3, 85 MW) is replaced by `HoldfastOMC.GFM_VSM` "
+    w("`SteadfastOMC.IEEE9GFM` uses OpenIPSL's 9-bus data and components (PSAT Order4 machines with type II exciters on generators "
+      "1 and 3, constant-impedance loads, pi lines, transformers). Generator 2 (bus 3, 85 MW) is replaced by `SteadfastOMC.GFM_VSM` "
       "(an OpenIPSL-pin component with the model.py dynamics) behind an extra tie reactance Xtie. The GFM EMF magnitude E comes from "
       "the power flow (not 1.0 as in the proofs). No governors (as in the OpenIPSL example). Faults: OpenIPSL PwFault at buses 3 to 9, X = 0.001 pu (near-bolted) "
       "or X = 0.05 pu, R = 0, from 0.5 s, 3 s simulated after.\n")

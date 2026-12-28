@@ -1,6 +1,6 @@
 {
  "source": "https://github.com/sehajr-singhs/gfm-ride-through-generalization",
- "note": "Snapshot of final_table.json from the separate Siemens-advised study (public pilot inverter model, 234 inverter and grid parameter sets, 3 model fidelities, 14040 faults each).",
+ "note": "Snapshot of final_table.json from the separate Siemens collaboration study (public pilot inverter model, 234 inverter and grid parameter sets, 3 model fidelities, 14040 faults each).",
  "sets": 234,
  "faults_per_model": 14040,
  "models": {

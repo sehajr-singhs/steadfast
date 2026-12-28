@@ -1,4 +1,4 @@
-# Holdfast SIL: a set-membership grid impedance estimator with a derived error bound
+# Steadfast SIL: a set-membership grid impedance estimator with a derived error bound
 
 A second estimator for the virtual HIL (`adapters/openibr/sil/`), behind `SIL_EST=sm`. The default build is unchanged: 20 of 20 runs of the committed `sil_estimator.json` and `sil_closed.json` reproduce field for field (timing fields excluded; `sil_sm_regress.json`). Every number below comes from a JSON file written by `run_sil_sm.py` from runs of `sil_host.exe`, or from the compilers; this file is written by `make_result_est.py`.
 

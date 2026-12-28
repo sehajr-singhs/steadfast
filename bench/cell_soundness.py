@@ -13,7 +13,7 @@ class Prop(ctypes.Structure):
     _fields_ = [("scr_est", ctypes.c_float), ("scr_rel_err", ctypes.c_float), ("H", ctypes.c_float), ("D", ctypes.c_float)]
 class Dec(ctypes.Structure):
     _fields_ = [("admitted", ctypes.c_int), ("cct_lb", ctypes.c_float), ("proved", ctypes.c_int)]
-lib = ctypes.CDLL(str(HERE.parent / "guard" / "holdfast_guard.dll"))
+lib = ctypes.CDLL(str(HERE.parent / "guard" / "steadfast_guard.dll"))
 lib.hf_guard_admit.restype = Dec; lib.hf_guard_admit.argtypes = [ctypes.POINTER(Prop), ctypes.c_float]
 
 rng = np.random.default_rng(0)

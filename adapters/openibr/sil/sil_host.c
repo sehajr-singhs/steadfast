@@ -1,4 +1,4 @@
-/* sil_host.c: closed-loop software-in-the-loop ("virtual HIL") for the Holdfast guard with the OpenIBR EMT plant.
+/* sil_host.c: closed-loop software-in-the-loop ("virtual HIL") for the Steadfast guard with the OpenIBR EMT plant.
  *
  * Plant: OpenIBR's own test-harness network (ac_network.c, 80 kHz, Thevenin grid of strength HARNESS_SCR, balanced
  * grid EMF sag HARNESS_VF from HARNESS_T0 for HARNESS_TF) and converter filter (converter_sim.c), linked unchanged
@@ -8,7 +8,7 @@
  * Supervisory loop at a fixed 50 us step (every 4 plant steps), as it would run on an inverter DSP:
  *   ADC model (12-bit, Gaussian sensor noise, 1 to 2 sample transport delay) on PCC voltage and current
  *   -> estimator frame PLL + low-pass lag -> RLS Thevenin estimator with an error bound (sil_est.c)
- *   -> tuner proposes (H, D) -> holdfast_guard (guard/holdfast_guard.c, compiled unchanged) admits or rejects.
+ *   -> tuner proposes (H, D) -> steadfast_guard (guard/steadfast_guard.c, compiled unchanged) admits or rejects.
  * The controller itself also sees the ADC samples (quantized, noisy, delayed) unless SIL_CTRL_IDEAL=1.
  * The chosen setting is applied once, at SIL_TCOMMIT (before the fault), through the same OpenIBR config setters
  * app_task_init uses. Prints one JSON object on stdout.
@@ -38,8 +38,8 @@
 #include "test_harness/inverter_requests.h"
 #include "c_language_library/gfm_essentials/machine_model_A/machineModel_A_autogen.h"
 
-#include "holdfast_guard.h"
-#include "holdfast_envelope_autogen.h"
+#include "steadfast_guard.h"
+#include "steadfast_envelope_autogen.h"
 #include "sil_tuner_table.h"
 #include "sil_est.h"
 #include "sil_est_sm.h"

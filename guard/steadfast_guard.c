@@ -1,13 +1,13 @@
 #include <math.h>
-#include "holdfast_guard.h"
-#include "holdfast_envelope_autogen.h"
-#include "holdfast_cells_autogen.h"
-#include "holdfast_cells3d_autogen.h"
-#include "holdfast_joint_autogen.h"
+#include "steadfast_guard.h"
+#include "steadfast_envelope_autogen.h"
+#include "steadfast_cells_autogen.h"
+#include "steadfast_cells3d_autogen.h"
+#include "steadfast_joint_autogen.h"
 #ifndef HF_GUARD_CORE_ONLY   /* the OpenIBR SIL build compiles only the core guard (it calls hf_guard_admit_snap) */
-#include "holdfast_phys_autogen.h"
-#include "holdfast_fleet_autogen.h"
-#include "holdfast_arch_autogen.h"
+#include "steadfast_phys_autogen.h"
+#include "steadfast_fleet_autogen.h"
+#include "steadfast_arch_autogen.h"
 #endif
 
 /* Point table HF_CCT[s][h][d] is certified at grid points (verify/envelope.py).

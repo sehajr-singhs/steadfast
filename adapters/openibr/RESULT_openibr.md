@@ -1,4 +1,4 @@
-# Holdfast adapter for OpenIBR: certified boundary replayed in OpenIBR's own EMT harness
+# Steadfast adapter for OpenIBR: certified boundary replayed in OpenIBR's own EMT harness
 
 ## Setup
 - Machine model: OpenIBR `machine_model_A`, phasor model `openibr_smib_v2.py` (rotor power taken before the current limiter) and its `certify_classical` energy certificate with basin check.
@@ -9,7 +9,7 @@
 - CCT capped at the top of the scan (0.60 s) at 109 points.
 
 ## EMT replay at the certified boundary
-- Harness: OpenIBR controller DLL (`ieee_cigre_dll/build`, branch emt-sweep) in OpenIBR's C test harness via `holdfast-gfm/emt/run_emt.py`, 80 kHz converter and network, grid EMF sag.
+- Harness: OpenIBR controller DLL (`ieee_cigre_dll/build`, branch emt-sweep) in OpenIBR's C test harness via `steadfast-gfm/emt/run_emt.py`, 80 kHz converter and network, grid EMF sag.
 - Point settings sent to the DLL: HF_H = H, HF_D = D, HF_KDROOP = 1.0, HF_XS = 0.3, HF_ILIM = 1.6; HF_P = P, HF_SCR = SCR, HF_VF = VF, HF_TF = Tf.
 - Points with certified CCT > 0: 162. Replayed: 50 points. Subsample: even subsample over the ordered list of positive-CCT points (stride over the list); 50 of 162 points, 100 of the allowed 150 EMT runs, cap set to 100 runs because each run took about 26 to 30 s on this machine (100 EMT runs, max 100).
 - Ride-through = no pole slip (angle swing below pi) and settled rotor frequency at the end.

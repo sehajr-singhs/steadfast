@@ -1,7 +1,7 @@
 # EMT4: per-architecture reduced models, per-architecture guard tables, and a dispatch-ramp rule
 
 Code: `verify/arch/` (reduced models, fits, certificate, ramp screen, export), `adapters/emt4/` (EMT host, probes, sweeps,
-`make_result.py`), `guard/` (new API, `holdfast_arch_autogen.h`, `test_guard_arch.c`). The tables between the TABLES
+`make_result.py`), `guard/` (new API, `steadfast_arch_autogen.h`, `test_guard_arch.c`). The tables between the TABLES
 markers are written by `adapters/emt4/make_result.py` from the JSON files; the text above them quotes those tables.
 Same plant, ADC, delay, estimator, fault set and policies as EMT3 (`RESULT_EMT3.md`). OpenIBR (architecture a) is not
 rerun: its tables and its guard path are unchanged, so its EMT3 numbers stand (0 admitted-then-slipped).
@@ -110,7 +110,7 @@ arch = `HF_ARCH_GENERIC` (the existing tables; at p0 >= 1 it is exactly `hf_guar
 `HF_ARCH_DVOC_VI`. `guard/test_guard_arch.c`: 59,213 checks, 0 failed (`guard/test_guard_arch.json`). The OpenIBR SIL
 core-only build still compiles (the new code is behind `HF_GUARD_CORE_ONLY`).
 
-In the EMT4 host the holdfast and oracle policies call `hf_guard_admit_arch_ramp` at P0 = 1 with the 0.5 pu/s ramp that
+In the EMT4 host the steadfast and oracle policies call `hf_guard_admit_arch_ramp` at P0 = 1 with the 0.5 pu/s ramp that
 follows the commit, then `hf_guard_derate_arch` (any cell, ramp rule on). Static and tuner are as in EMT3.
 
 ## Limits
@@ -161,17 +161,17 @@ Slips at proved - 1 ms, by P0 (EMT3 points, in class):
 |---|---|---|---|---|---|---|---|---|---|---|
 | (b) droop + cascaded PI | static | 69/136 | 67 | 0 | 0 | 0 | 0 (0) | 69/136 | 0 (0) | 0 |
 | (b) droop + cascaded PI | tuner (t_req 150 ms) | 34/136 | 102 | 17 | 0 | 0 | 0 (0) | 34/136 | 0 (0) | 17 |
-| (b) droop + cascaded PI | holdfast (t_req 150 ms) | 75/136 | 58 | 0 | 17 | 3 | 0 (6) | 69/136 | 0 (0) | 0 |
+| (b) droop + cascaded PI | steadfast (t_req 150 ms) | 75/136 | 58 | 0 | 17 | 3 | 0 (6) | 69/136 | 0 (0) | 0 |
 | (b) droop + cascaded PI | oracle (t_req 150 ms) | 83/136 | 50 | 0 | 34 | 7 | 0 (12) | 25/136 | 25 (8) | 17 |
 | (b) droop + cascaded PI | tuner (t_req 40 ms) | 25/136 | 111 | 17 | 0 | 0 | 0 (0) | 25/136 | 0 (0) | 17 |
-| (b) droop + cascaded PI | holdfast (t_req 40 ms) | 87/136 | 49 | 0 | 85 | 42 | 0 (15) | 44/136 | 85 (15) | 85 |
+| (b) droop + cascaded PI | steadfast (t_req 40 ms) | 87/136 | 49 | 0 | 85 | 42 | 0 (15) | 44/136 | 85 (15) | 85 |
 | (b) droop + cascaded PI | oracle (t_req 40 ms) | 71/136 | 65 | 0 | 136 | 65 | 0 (24) | 4/136 | 132 (23) | 119 |
 | (c) dVOC | static | 89/136 | 35 | 17 | 0 | 0 | 0 (0) | 89/136 | 0 (0) | 17 |
 | (c) dVOC | tuner (t_req 150 ms) | 62/136 | 72 | 34 | 0 | 0 | 0 (0) | 62/136 | 0 (0) | 34 |
-| (c) dVOC | holdfast (t_req 150 ms) | 83/136 | 41 | 0 | 0 | 0 | 0 (0) | 83/136 | 0 (0) | 0 |
+| (c) dVOC | steadfast (t_req 150 ms) | 83/136 | 41 | 0 | 0 | 0 | 0 (0) | 83/136 | 0 (0) | 0 |
 | (c) dVOC | oracle (t_req 150 ms) | 83/136 | 41 | 0 | 0 | 0 | 0 (0) | 51/136 | 1 (0) | 0 |
 | (c) dVOC | tuner (t_req 40 ms) | 21/136 | 96 | 17 | 0 | 0 | 0 (0) | 21/136 | 0 (0) | 17 |
-| (c) dVOC | holdfast (t_req 40 ms) | 52/136 | 6 | 0 | 85 | 0 | 0 (15) | 48/136 | 54 (9) | 51 |
+| (c) dVOC | steadfast (t_req 40 ms) | 52/136 | 6 | 0 | 85 | 0 | 0 (15) | 48/136 | 54 (9) | 51 |
 | (c) dVOC | oracle (t_req 40 ms) | 53/136 | 0 | 0 | 136 | 0 | 0 (24) | 14/136 | 91 (15) | 85 |
 
 Certificate of the setting actually used vs EMT, every balanced single-sag run (all policies):
@@ -189,24 +189,24 @@ Steady curtailment: sum over the 8 sites of (1 - P) x 8760 h. Mean P: mean commi
 |---|---|---|---|---|---|---|---|---|---|
 | (b) droop + cascaded PI | static | 69/136 | 0.875 | 3 | 8760 | 8.00 | 40.0 | 0.1598 | 59.937 |
 | (b) droop + cascaded PI | tuner (t_req 150 ms) | 34/136 | 1.000 | 0 | 0 | 2.81 | 40.0 | 0.1907 | 59.957 |
-| (b) droop + cascaded PI | holdfast (t_req 150 ms) | 75/136 | 0.800 | 4 | 14016 | 7.50 | 36.5 | 0.1492 | 59.927 |
+| (b) droop + cascaded PI | steadfast (t_req 150 ms) | 75/136 | 0.800 | 4 | 14016 | 7.50 | 36.5 | 0.1492 | 59.927 |
 | (b) droop + cascaded PI | oracle (t_req 150 ms) | 83/136 | 0.750 | 5 | 17520 | 7.00 | 34.0 | 0.1380 | 59.926 |
 | (b) droop + cascaded PI | tuner (t_req 40 ms) | 25/136 | 1.000 | 0 | 0 | 0.50 | 14.4 | 0.2016 | 59.954 |
-| (b) droop + cascaded PI | holdfast (t_req 40 ms) | 87/136 | 0.756 | 8 | 17082 | 5.50 | 29.4 | 0.1371 | 59.903 |
+| (b) droop + cascaded PI | steadfast (t_req 40 ms) | 87/136 | 0.756 | 8 | 17082 | 5.50 | 29.4 | 0.1371 | 59.903 |
 | (b) droop + cascaded PI | oracle (t_req 40 ms) | 71/136 | 0.806 | 8 | 13578 | 4.00 | 21.9 | 0.1554 | 59.874 |
 | (c) dVOC | static | 89/136 | 0.875 | 3 | 8760 | 8.00 | 40.0 | 0.1198 | 59.936 |
 | (c) dVOC | tuner (t_req 150 ms) | 62/136 | 1.000 | 0 | 0 | 2.81 | 40.0 | 0.1165 | 59.946 |
-| (c) dVOC | holdfast (t_req 150 ms) | 83/136 | 0.875 | 3 | 8760 | 8.00 | 40.0 | 0.1229 | 59.922 |
+| (c) dVOC | steadfast (t_req 150 ms) | 83/136 | 0.875 | 3 | 8760 | 8.00 | 40.0 | 0.1229 | 59.922 |
 | (c) dVOC | oracle (t_req 150 ms) | 83/136 | 0.875 | 3 | 8760 | 8.00 | 40.0 | 0.1229 | 59.922 |
 | (c) dVOC | tuner (t_req 40 ms) | 21/136 | 1.000 | 0 | 0 | 0.50 | 14.4 | 0.1293 | 59.635 |
-| (c) dVOC | holdfast (t_req 40 ms) | 52/136 | 0.519 | 8 | 33726 | 4.38 | 20.2 | 0.1074 | 59.672 |
+| (c) dVOC | steadfast (t_req 40 ms) | 52/136 | 0.519 | 8 | 33726 | 4.38 | 20.2 | 0.1074 | 59.672 |
 | (c) dVOC | oracle (t_req 40 ms) | 53/136 | 0.450 | 8 | 38544 | 2.88 | 11.0 | 0.1053 | 59.639 |
 
 Settings per site, (H, D) P path, rides out of 17:
 
 (b) droop + cascaded PI:
 
-| SCR | static | tuner (t_req 150 ms) | holdfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | holdfast (t_req 40 ms) | oracle (t_req 40 ms) |
+| SCR | static | tuner (t_req 150 ms) | steadfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | steadfast (t_req 40 ms) | oracle (t_req 40 ms) |
 |---|---|---|---|---|---|---|---|
 | 1.5 | (8, 40) P 0.50 none, 16/17 | (8, 40) P 1.00 tuner, 0/17 | (8, 40) P 0.50 nocert, 16/17 | (8, 40) P 0.50 nocert, 16/17 | (0.5, 40) P 1.00 tuner, 3/17 | (8, 40) P 0.50 nocert, 16/17 | (4, 20) P 0.75 derate, 11/17 |
 | 2 | (8, 40) P 0.67 none, 16/17 | (8, 40) P 1.00 tuner, 6/17 | (8, 40) P 0.67 nocert, 16/17 | (8, 40) P 0.67 nocert, 16/17 | (0.5, 40) P 1.00 tuner, 4/17 | (8, 40) P 0.67 nocert, 16/17 | (4, 20) P 0.80 derate, 8/17 |
@@ -219,7 +219,7 @@ Settings per site, (H, D) P path, rides out of 17:
 
 (c) dVOC:
 
-| SCR | static | tuner (t_req 150 ms) | holdfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | holdfast (t_req 40 ms) | oracle (t_req 40 ms) |
+| SCR | static | tuner (t_req 150 ms) | steadfast (t_req 150 ms) | oracle (t_req 150 ms) | tuner (t_req 40 ms) | steadfast (t_req 40 ms) | oracle (t_req 40 ms) |
 |---|---|---|---|---|---|---|---|
 | 1.5 | (8, 40) P 0.50 none, 16/17 | (8, 40) P 1.00 tuner, 1/17 | (8, 40) P 0.50 nocert, 16/17 | (8, 40) P 0.50 nocert, 16/17 | (0.5, 40) P 1.00 tuner, 3/17 | (8, 40) P 0.50 nocert, 16/17 | (4, 12) P 0.30 derate, 14/17 |
 | 2 | (8, 40) P 0.67 none, 15/17 | (8, 40) P 1.00 tuner, 0/17 | (8, 40) P 0.67 nocert, 16/17 | (8, 40) P 0.67 nocert, 16/17 | (0.5, 40) P 1.00 tuner, 3/17 | (8, 40) P 0.67 nocert, 16/17 | (1, 5) P 0.30 derate, 5/17 |
@@ -241,7 +241,7 @@ P held at 0.5 pu with (8, 40), then (H, D) switched in and a 0.5 pu/s ramp to P 
 
 (b) droop + cascaded PI: admitted by the rule and slipped: SCR 10.0, P 0.6, H 0.5, D 5.0 (D_min 5, fault table 0 s); SCR 10.0, P 0.6, H 0.5, D 7.0 (D_min 5, fault table 0 s); SCR 10.0, P 0.8, H 0.5, D 7.0 (D_min 6, fault table 0 s)
 
-### T5. What the per-architecture tables prove (`guard/holdfast_arch_autogen.h`)
+### T5. What the per-architecture tables prove (`guard/steadfast_arch_autogen.h`)
 
 Highest P0 cell top for which some (H, D) cell is proved for 40 ms / 150 ms over the whole SCR band, and the best proved time in the top P0 cell (0.95 to 1.0).
 

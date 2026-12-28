@@ -1,4 +1,4 @@
-/* ctrl: the two grid-forming controllers built for the EMT3 study (written for Holdfast, from public references).
+/* ctrl: the two grid-forming controllers built for the EMT3 study (written for Steadfast, from public references).
  *
  * (b) droop: P-f droop with a first-order power filter, Q-V droop, cascaded dq voltage PI (filter capacitor voltage)
  *     and current PI (converter-side current), with a circular limiter on the current reference and conditional

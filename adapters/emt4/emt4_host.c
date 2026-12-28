@@ -1,8 +1,8 @@
 /* emt4_host.c (EMT4; started as a copy of adapters/emt3/emt3_host.c): one EMT run of a grid-forming controller on the averaged-switch LCL plant (plant.c), with the
- * Holdfast supervisory stack (ADC model, online Thevenin estimator, tuner, C guard) in the loop. Prints one JSON line.
+ * Steadfast supervisory stack (ADC model, online Thevenin estimator, tuner, C guard) in the loop. Prints one JSON line.
  *
  * Two builds (build.sh):
- *   emt3_generic.exe   EMT_ARCH = droop | dvoc, linked with the UNCHANGED repo guard (guard/holdfast_guard.c) and the
+ *   emt3_generic.exe   EMT_ARCH = droop | dvoc, linked with the UNCHANGED repo guard (guard/steadfast_guard.c) and the
  *                      repo's generic phasor tables (guard/ autogen headers, verify/model.py certificate).
  *   emt3_openibr.exe   (ARCH_OPENIBR) OpenIBR's gfm_battery_app.c / machine_model_A (VSM) and companions, linked
  *                      unchanged from the local checkout; the SAME guard source compiled against the OpenIBR tables
@@ -12,7 +12,7 @@
  * 2-sample (100 us) transport delay seen by the controller and the estimator. Estimator: adapters/openibr/sil/sil_est.c
  * with its own 4 pu voltage channel (the P2 fix). Controllers: droop and dVOC at 10 kHz, OpenIBR at its own 5 kHz.
  *
- * Env (all optional): EMT_ARCH, EMT_SCR, EMT_RG, EMT_POLICY = fixed | static | tuner | holdfast | oracle,
+ * Env (all optional): EMT_ARCH, EMT_SCR, EMT_RG, EMT_POLICY = fixed | static | tuner | steadfast | oracle,
  * EMT_H, EMT_D, EMT_P (fixed policy), EMT_STATIC_H, EMT_STATIC_D, EMT_STATIC_P, EMT_TREQ, EMT_SEED,
  * EMT_EV = none | sag | b2b | slg | ll | 3ph | jump | rocof, EMT_VF, EMT_TF, EMT_T0, EMT_GAP, EMT_RF, EMT_JUMP [deg],
  * EMT_ROCOF [Hz/s], EMT_DF [Hz], EMT_TPOST, EMT_TRACE (CSV path, 1 kHz).
@@ -25,8 +25,8 @@
 
 #include "plant.h"
 #include "sil_est.h"
-#include "holdfast_guard.h"
-#include "holdfast_envelope_autogen.h"
+#include "steadfast_guard.h"
+#include "steadfast_envelope_autogen.h"
 
 #ifdef ARCH_OPENIBR
 #include <stdbool.h>
@@ -128,7 +128,7 @@ int main(void)
 #endif
     const char *policy = env_s("EMT_POLICY", "fixed"), *ev = env_s("EMT_EV", "none");
     int pol_fixed = !strcmp(policy, "fixed"), pol_static = !strcmp(policy, "static"), pol_tuner = !strcmp(policy, "tuner");
-    int pol_hold = !strcmp(policy, "holdfast"), pol_oracle = !strcmp(policy, "oracle");
+    int pol_hold = !strcmp(policy, "steadfast"), pol_oracle = !strcmp(policy, "oracle");
     double scr = env_d("EMT_SCR", 5.0), Rg = env_d("EMT_RG", 0.02);
     float treq = (float)env_d("EMT_TREQ", 0.15);
     double VF = env_d("EMT_VF", 0.0), TF = env_d("EMT_TF", 0.15), GAP = env_d("EMT_GAP", 0.6), RF = env_d("EMT_RF", 0.01);

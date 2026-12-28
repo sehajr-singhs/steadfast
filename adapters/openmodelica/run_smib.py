@@ -1,4 +1,4 @@
-"""SMIB experiments in OpenModelica with the C guard inside the model (HoldfastOMC.GuardedSMIB).
+"""SMIB experiments in OpenModelica with the C guard inside the model (SteadfastOMC.GuardedSMIB).
 
   python3 run_smib.py guardcheck   Modelica external-function guard vs the same guard through ctypes (random queries)
   python3 run_smib.py sound        faults at the guard's proved time minus 1 ms over SCR/interval x H x D x P0 x sag
@@ -19,7 +19,7 @@ TF0 = 0.1
 
 
 def exe():
-    p = BUILD / "HoldfastOMC_GuardedSMIB" / "HoldfastOMC.GuardedSMIB"
+    p = BUILD / "SteadfastOMC_GuardedSMIB" / "SteadfastOMC.GuardedSMIB"
     return p
 
 
@@ -55,7 +55,7 @@ def pool_map(jobs):
 
 def guard_lib():
     so = BUILD / "libhfguard.so"
-    subprocess.run(["gcc", "-O2", "-std=c99", "-shared", "-fPIC", "-o", str(so), str(REPO / "guard" / "holdfast_guard.c"), "-lm"], check=True)
+    subprocess.run(["gcc", "-O2", "-std=c99", "-shared", "-fPIC", "-o", str(so), str(REPO / "guard" / "steadfast_guard.c"), "-lm"], check=True)
     lib = ctypes.CDLL(str(so)); f = ctypes.c_float
 
     class Dec(ctypes.Structure):
@@ -191,5 +191,5 @@ def main_closed():
 
 
 if __name__ == "__main__":
-    build("HoldfastOMC.GuardedSMIB", filt=FILT)
+    build("SteadfastOMC.GuardedSMIB", filt=FILT)
     {"sound": main_sound, "guardcheck": main_guardcheck, "closed": main_closed}[sys.argv[1]]()

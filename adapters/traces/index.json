@@ -42,13 +42,13 @@
   "match": true
  },
  {
-  "name": "emt3_droop_scr3_holdfast",
+  "name": "emt3_droop_scr3_steadfast",
   "source": "adapters/emt3/emt3_closed_droop.json",
   "selector": {
    "SCR": 3.0,
    "event_name": "sag 0.05 pu 40 ms",
    "t_req": 0.15,
-   "policy": "holdfast"
+   "policy": "steadfast"
   },
   "recorded": {
    "slipped": 0,

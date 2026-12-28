@@ -1,7 +1,7 @@
 # P2 result: joint ride-through certificate, voltage-loop generalization, estimator bias
 
 Scripts: `verify/joint.py` (+ C port `verify/jointkern.c`), `verify/joint_sound.py`, `verify/export_joint.py`,
-`guard/holdfast_guard.c` (`hf_guard_admit_joint`), `guard/test_guard.c`, `verify/vloop.py`, `verify/vloop_sound.py`,
+`guard/steadfast_guard.c` (`hf_guard_admit_joint`), `guard/test_guard.c`, `verify/vloop.py`, `verify/vloop_sound.py`,
 `adapters/openibr/sil/run_sil.py` (`bias`, `estimator_rerun`, `estimator_fixed`, `closed_fixed`), `verify/make_result_p2.py`
 (this file). Phasor model of one inverter on a Thevenin grid throughout, except section 3 (OpenIBR EMT SIL).
 
@@ -71,7 +71,7 @@ persistent offset shifts the operating power by D df / 60, and in the first run 
 
 `hf_guard_admit_joint(scr_lo, scr_hi, p0, H, D, t_req, theta_deg, rocof_hz_s, df_hz)` uses every stored level whose
 class contains the request and returns the largest bound (each is a proof); it rejects requests outside every level,
-p0 outside the power cells, and SCR, H or D outside the table. Table: `guard/holdfast_joint_autogen.h`.
+p0 outside the power cells, and SCR, H or D outside the table. Table: `guard/steadfast_joint_autogen.h`.
 `guard/test_guard.exe`: 10185 checks, 0 failed; joint call over an SCR +-20% interval 158 ns on the laptop (x86, -O2; not an embedded timing claim).
 
 ## 2. Does the 2-state certificate stay sound with a voltage loop?
@@ -190,7 +190,7 @@ The published SIL files and `RESULT_SIL.md` are unchanged; the new numbers are o
 ```
 cd verify && gcc -O2 -shared -o jointkern.dll jointkern.c && python joint.py check && python joint.py
 python joint_sound.py && python export_joint.py && python vloop.py && python vloop_sound.py
-cd ../guard && gcc -std=c99 -O2 -o test_guard test_guard.c holdfast_guard.c && ./test_guard > test_guard.json
+cd ../guard && gcc -std=c99 -O2 -o test_guard test_guard.c steadfast_guard.c && ./test_guard > test_guard.json
 cd ../adapters/openibr/sil && sh build.sh && python run_sil.py bias && python run_sil.py estimator_rerun
 python run_sil.py estimator_fixed && python run_sil.py closed_fixed
 cd ../../../verify && python make_result_p2.py

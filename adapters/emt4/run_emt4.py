@@ -6,7 +6,7 @@
                                      -> emt4_sound_<arch>.json
   python run_emt4.py ramp   [arch]   no fault; P held at 0.5 pu, then the setting switched in and a 0.5 pu/s ramp to the
                                      target; pre-fault slip counted against the guard's ramp rule -> emt4_ramp_<arch>.json
-  python run_emt4.py closed [arch]   the EMT3 closed loop (static, tuner, holdfast, oracle; t_req 150 and 40 ms) with the
+  python run_emt4.py closed [arch]   the EMT3 closed loop (static, tuner, steadfast, oracle; t_req 150 and 40 ms) with the
                                      guard on the per-architecture tables and the ramp rule -> emt4_closed_<arch>.json
 Every number comes from a host run. At most 3 host processes at a time. OpenIBR is not rerun (its tables and guard path
 are unchanged from EMT3)."""
@@ -140,7 +140,7 @@ def closed(arch):
             com = dict(arch=arch, scr=scr, static_h=st["H"], static_d=st["D"], static_p=r3.static_p(scr), tpost=4.0, **ev)
             cfgs.append(dict(com, policy="static"))
             for treq in (0.15, 0.04):
-                for pol in ("tuner", "holdfast", "oracle"):
+                for pol in ("tuner", "steadfast", "oracle"):
                     cfgs.append(dict(com, policy=pol, treq=treq))
     t0 = time.time(); res = run_many(cfgs)
     for r in res:

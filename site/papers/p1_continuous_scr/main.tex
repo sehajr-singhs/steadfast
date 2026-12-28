@@ -1,4 +1,4 @@
-% Holdfast technical note 1. Every number is a macro from gen/numbers.tex (make_numbers.py).
+% Steadfast technical note 1. Every number is a macro from gen/numbers.tex (make_numbers.py).
 \input{../preamble.tex}
 \begin{document}
 \papertitle{1}{Proofs over continuous grid strength:\\[2pt] interval certificates and a compact C guard}
@@ -44,7 +44,7 @@ The power table answers a different question: if no setting is proved at rated p
 \begin{table}[h]\caption{Largest proved power cell [pu] per SCR band and required time, any $(H, D)$.}\label{tab:ceil}\input{gen/tab_ceiling.tex}\end{table}
 
 \section{The guard}
-The verifier exports its proofs as C tables, and \texttt{guard/holdfast\_guard.c} reads them. It is C99, no heap, no recursion, no RAM of its own.
+The verifier exports its proofs as C tables, and \texttt{guard/steadfast\_guard.c} reads them. It is C99, no heap, no recursion, no RAM of its own.
 \begin{itemize}
 \item \texttt{hf\_guard\_admit\_range(scr\_lo, scr\_hi, H, D, t\_req)} admits only if every SCR in the interval is covered and the minimum proved time over the overlapping cells is at least \texttt{t\_req}. A point SCR is an interval of zero width.
 \item \texttt{hf\_guard\_derate} searches downward from the requested power cell and returns the largest power, and a setting, for which \texttt{t\_req} is proved over the whole SCR interval. The inverter can derate instead of trip.

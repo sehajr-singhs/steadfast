@@ -1,4 +1,4 @@
-"""Learned supervisory policy for Holdfast (numpy only).
+"""Learned supervisory policy for Steadfast (numpy only).
 
 The policy maps an estimated grid strength (SCR) to a proposed controller setting (H, D) from the certified grid.
 It is a 2-layer MLP: 1 input (normalized SCR), 8 tanh hidden units, 20 softmax outputs over the discrete (H, D) grid.

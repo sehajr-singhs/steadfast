@@ -1,4 +1,4 @@
-"""Build site2/: the Holdfast site in the Electric Adaptability page design (white background).
+"""Build site2/: the Steadfast site in the Electric Adaptability page design (white background).
 
   python site2/build.py                     # write site2/*.html and site2/numbers_used.json
   python site2/build.py --refresh-upstream  # first refresh site2/data/upstream.json with `gh`
@@ -29,7 +29,7 @@ sb = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(sb)
 REPO = sb.REPO
 BLOB = sb.BLOB
 PAPER = {
-    "white": ("../site/whitepaper/holdfast_whitepaper.pdf", "Holdfast engineering whitepaper (full paper)"),
+    "white": ("../site/whitepaper/steadfast_whitepaper.pdf", "Steadfast engineering whitepaper (full paper)"),
     "p1": ("../site/papers/p1_continuous_scr/p1_continuous_scr.pdf", "Proofs over continuous grid strength: interval certificates and a compact C guard"),
     "p2": ("../site/papers/p2_open_firmware/p2_open_firmware.pdf", "The guard inside open firmware: virtual HIL in OpenIBR's EMT loop and a set-membership grid-strength estimator"),
     "p3": ("../site/papers/p3_joint_certificate/p3_joint_certificate.pdf", "One certificate for sags, phase jumps and frequency ramps"),
@@ -194,7 +194,7 @@ def render(src_name, N, T, blocks, used, current):
         label, rest = s.split("\n", 1)
         content += section(label.strip(), rest)
     sub = current is not None
-    back = '<a class="back" href="index.html">&larr; HOLDFAST</a>' if sub else ""
+    back = '<a class="back" href="index.html">&larr; STEADFAST</a>' if sub else ""
     out = SHELL.replace("%%TITLE%%", html.escape(title)).replace("%%BACK%%", back).replace("%%CONTENT%%", content)
     return out, src
 

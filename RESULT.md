@@ -1,4 +1,4 @@
-# H3 result: Holdfast phase jumps and frequency events
+# H3 result: Steadfast phase jumps and frequency events
 
 Scripts: `verify/phasejump.py`, `verify/phasejump_ieee.py`, `verify/freq_event.py`, `verify/make_result_h3.py`. Raw data: `verify/phasejump.json`, `verify/phasejump_ieee.json`, `verify/freq_event.json`.
 

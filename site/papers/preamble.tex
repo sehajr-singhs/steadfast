@@ -1,4 +1,4 @@
-% Shared preamble for the Holdfast short papers (same look as the whitepaper).
+% Shared preamble for the Steadfast short papers (same look as the whitepaper).
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -29,9 +29,9 @@
 \newif\ifphysdone
 \input{gen/numbers.tex}
 \input{gen/pending.tex}
-\newcommand{\papertitle}[2]{{\color{acc}\small\bfseries HOLDFAST TECHNICAL NOTE #1 \quad\color{ink3} December 2026, draft}\\[6pt]
+\newcommand{\papertitle}[2]{{\color{acc}\small\bfseries STEADFAST TECHNICAL NOTE #1 \quad\color{ink3} December 2026, draft}\\[6pt]
 {\LARGE\bfseries #2}\\[8pt]
-{\normalsize Sehaj Randhir Singh \quad\color{ink3}\href{https://github.com/sehajr-singhs/holdfast}{github.com/sehajr-singhs/holdfast}}\par
+{\normalsize Sehaj Randhir Singh \quad\color{ink3}\href{https://github.com/sehajr-singhs/steadfast}{github.com/sehajr-singhs/steadfast}}\par
 \vspace{2pt}\noindent\rule{\linewidth}{0.6pt}}
-\newcommand{\numbersnote}{{\small\color{ink2} Every number in this note is a macro written by \texttt{make\_numbers.py} from the repository's result files. The full paper is the Holdfast engineering whitepaper.}\par}
-\newcommand{\credits}{\section*{Credits}\small OpenIBR is Heron Power's open-source grid-forming inverter firmware (Apache 2.0, copyright 2025 Heron Power Electronics Company). Holdfast links it at build time and does not copy it. The related \href{https://github.com/sehajr-singhs/gfm-ride-through-generalization}{ride-through generalization study} is advised by Dr.\ Ulrich M\"unz and the Advanced Control and Optimization group at Siemens Technology, Princeton. It uses a public pilot inverter model only. The code and results in this note are the author's.\normalsize}
+\newcommand{\numbersnote}{{\small\color{ink2} Every number in this note is a macro written by \texttt{make\_numbers.py} from the repository's result files. The full paper is the Steadfast engineering whitepaper.}\par}
+\newcommand{\credits}{\section*{Credits}\small OpenIBR is Heron Power's open-source grid-forming inverter firmware (Apache 2.0, copyright 2025 Heron Power Electronics Company). Steadfast links it at build time and does not copy it. The related \href{https://github.com/sehajr-singhs/gfm-ride-through-generalization}{ride-through generalization study} is in research collaboration with, and advised by, Dr.\ Ulrich M\"unz and the Advanced Control and Optimization group at Siemens Technology, Princeton. It uses a public pilot inverter model only. The code and results in this note are the author's.\normalsize}

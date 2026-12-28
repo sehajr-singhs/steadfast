@@ -22,16 +22,16 @@ SRC="$OI/ieee_cigre_dll/gfm_battery_app.c \
  $OI/ieee_cigre_dll/test_harness/converter_sim.c \
  $OI/ieee_cigre_dll/test_harness/inverter_requests.c"
 # guard object exactly as the SIL links it (OpenIBR tables), plus the repo's own guard (generic tables) for footprint
-gcc -std=c99 -O2 -Wall -DHF_GUARD_CORE_ONLY -c -o $B/holdfast_guard_openibr.o $G/holdfast_guard.c
-gcc -std=c99 -Os -Wall -DHF_GUARD_CORE_ONLY -c -o $B/holdfast_guard_openibr_Os.o $G/holdfast_guard.c
-gcc -std=c99 -O2 -Wall -c -o $B/holdfast_guard_repo.o $HERE/../../../guard/holdfast_guard.c
-gcc -std=c99 -Os -Wall -c -o $B/holdfast_guard_repo_Os.o $HERE/../../../guard/holdfast_guard.c
+gcc -std=c99 -O2 -Wall -DHF_GUARD_CORE_ONLY -c -o $B/steadfast_guard_openibr.o $G/steadfast_guard.c
+gcc -std=c99 -Os -Wall -DHF_GUARD_CORE_ONLY -c -o $B/steadfast_guard_openibr_Os.o $G/steadfast_guard.c
+gcc -std=c99 -O2 -Wall -c -o $B/steadfast_guard_repo.o $HERE/../../../guard/steadfast_guard.c
+gcc -std=c99 -Os -Wall -c -o $B/steadfast_guard_repo_Os.o $HERE/../../../guard/steadfast_guard.c
 gcc -std=c99 -O2 -c -o $B/sil_est.o $HERE/sil_est.c
 # set-membership estimator (SIL_EST=sm); sil_sm_leak_autogen.h comes from sm_leak.py
 gcc -std=c99 -O2 -Wall -Wextra -c -o $B/sil_est_sm.o $HERE/sil_est_sm.c
 gcc -std=c99 -Os -Wall -Wextra -c -o $B/sil_est_sm_Os.o $HERE/sil_est_sm.c
 gcc -std=c99 -O2 -Wall -I$OI/ieee_cigre_dll -I$OI -I$G -I$HERE -o $B/sil_host.exe \
-  $HERE/sil_host.c $B/sil_est.o $B/sil_est_sm.o $B/holdfast_guard_openibr.o $SRC -lm
-size $B/holdfast_guard_openibr.o $B/holdfast_guard_openibr_Os.o $B/holdfast_guard_repo.o $B/holdfast_guard_repo_Os.o $B/sil_est.o $B/sil_est_sm.o $B/sil_est_sm_Os.o > $B/size.txt
+  $HERE/sil_host.c $B/sil_est.o $B/sil_est_sm.o $B/steadfast_guard_openibr.o $SRC -lm
+size $B/steadfast_guard_openibr.o $B/steadfast_guard_openibr_Os.o $B/steadfast_guard_repo.o $B/steadfast_guard_repo_Os.o $B/sil_est.o $B/sil_est_sm.o $B/sil_est_sm_Os.o > $B/size.txt
 cat $B/size.txt
 echo built $B/sil_host.exe

@@ -6,7 +6,7 @@ Emulated Cortex-M under QEMU, not hardware; a hardware test is planned. Code: `a
 
 - **Guard: byte-identical to the x86-64 build in 8 of 8 target and optimisation pairs** (Cortex-M4F and Cortex-M7, -Os and -O2; the SIL build's guard calls and the repo guard's calls).
 - **Estimator: byte-identical over whole runs in 0 of 4 pairs.** It calls sin, cos, exp and log, and newlib (Cortex-M) and the Windows C runtime (x86-64) round some of them differently in the last bit: on 20,000 seeded arguments, sin differs in 456, cos in 472, exp in 108, log in 4. The first differing sample is 5.20 s into a run; after that the SCR bounds and point estimate differ by at most a relative 5.0e-16, and the integer outputs (ready, vertex count, equation count) agree in 4 of 4 pairs. The guard calls in that input are the x86 run's, so the replay does not show whether the guard would decide differently on the emulated estimator's interval.
-- SIL inputs: 5 OpenIBR SIL runs (`sil_host.exe` with `SIL_PILLOG`), 1,030,000 estimator samples and 4256126 guard calls, replayed through `sil_est_sm.c` and the guard build the SIL links (OpenIBR tables, `hf_guard_admit_snap`). Guard inputs: 2,176 calls rebuilt from the EMT3 closed-loop runs and 4,000 seeded random calls to every entry point of `guard/holdfast_guard.c`.
+- SIL inputs: 5 OpenIBR SIL runs (`sil_host.exe` with `SIL_PILLOG`), 1,030,000 estimator samples and 4256126 guard calls, replayed through `sil_est_sm.c` and the guard build the SIL links (OpenIBR tables, `hf_guard_admit_snap`). Guard inputs: 2,176 calls rebuilt from the EMT3 closed-loop runs and 4,000 seeded random calls to every entry point of `guard/steadfast_guard.c`.
 - Size (arm-none-eabi-size, object alone, -Os): repo guard 166,176 bytes of flash on the M4F (3,528 code, 162,648 tables), 166,160 on the M7, 0 bytes of RAM; set-membership estimator 11,060 / 6,816 bytes of flash, 0 bytes of static RAM (its state is the caller's struct).
 - Instructions executed (QEMU instruction trace, not cycles), -Os: `sm_update` median 39,726 on the M4F (doubles in software) and 1,228 on the M7, at most 1,010,844 / 47,451; `hf_guard_admit_range` median 998, `hf_guard_derate` median 7,939 (at most 180,477) on the M4F.
 - QEMU (xPack QEMU emulator version 9.2.4) is not cycle-accurate. No cycle count and no timing claim is made here.
@@ -18,8 +18,8 @@ Emulated Cortex-M under QEMU, not hardware; a hardware test is planned. Code: `a
 | compilers | arm-none-eabi-gcc.exe (GCC) 13.3.0; x86-64: gcc.exe (Rev8, Built by MSYS2 project) 15.2.0 |
 | flags | `-std=c99 -ffp-contract=off`; M4F `-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16`; M7 `-mcpu=cortex-m7 -mthumb -mfloat-abi=hard -mfpu=fpv5-d16`; -Os and -O2 |
 | targets | QEMU `mps2-an386` (Cortex-M4F) and `mps2-an500` (Cortex-M7), code at 0x0, data at 0x20000000, newlib with semihosting file I/O (`--specs=rdimon.specs`, own startup) |
-| SIL build | `adapters/openibr/sil/build/guard_openibr/holdfast_guard.c` (byte copy of the repo guard) with `-DHF_GUARD_CORE_ONLY` and the OpenIBR tables, plus `adapters/openibr/sil/sil_est_sm.c` |
-| repo build | `guard/holdfast_guard.c` with the repo tables, all entry points |
+| SIL build | `adapters/openibr/sil/build/guard_openibr/steadfast_guard.c` (byte copy of the repo guard) with `-DHF_GUARD_CORE_ONLY` and the OpenIBR tables, plus `adapters/openibr/sil/sil_est_sm.c` |
+| repo build | `guard/steadfast_guard.c` with the repo tables, all entry points |
 | comparison | the harness writes every result struct (and the estimator's interval, readiness, vertex and equation counts after every sample, and its whole state at the end); files compared byte for byte |
 
 ## Bit identity

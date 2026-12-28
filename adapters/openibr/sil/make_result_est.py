@@ -74,7 +74,7 @@ def main():
     reg = J("sil_sm_regress.json"); bench = J("sil_sm_bench.json")
     r0 = acc["runs"][0]["sm"]
 
-    A("# Holdfast SIL: a set-membership grid impedance estimator with a derived error bound")
+    A("# Steadfast SIL: a set-membership grid impedance estimator with a derived error bound")
     A()
     A("A second estimator for the virtual HIL (`adapters/openibr/sil/`), behind `SIL_EST=sm`. The default build is unchanged: "
       f"{reg['identical']} of {reg['n']} runs of the committed `sil_estimator.json` and `sil_closed.json` reproduce field for field "
@@ -339,7 +339,7 @@ def main():
     for k, lab in (("sil_est_sm.o", "-O2"), ("sil_est_sm_Os.o", "-Os")):
         v = x86[k]
         A(f"| SM estimator | x86-64 gcc 15.2, {lab} | {v['code_bytes']} | {v['rdata_bytes']} | {v['rw_bytes']} |")
-    for k, lab in (("holdfast_guard_openibr.o", "-O2"), ("holdfast_guard_openibr_Os.o", "-Os")):
+    for k, lab in (("steadfast_guard_openibr.o", "-O2"), ("steadfast_guard_openibr_Os.o", "-Os")):
         v = x86[k]
         A(f"| guard (current source, OpenIBR tables) | x86-64 gcc 15.2, {lab} | {v['code_bytes']} | {v['rdata_bytes']} | {v['rw_bytes']} |")
     if isinstance(arm, dict):

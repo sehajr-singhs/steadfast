@@ -13,7 +13,7 @@ import time
 
 import numpy as np
 
-GFM = pathlib.Path.home() / "holdfast-gfm"
+GFM = pathlib.Path.home() / "steadfast-gfm"
 sys.path.insert(0, str(GFM))
 from openibr_smib import DEF  # noqa: E402
 from openibr_smib_v2 import certify_classical  # noqa: E402

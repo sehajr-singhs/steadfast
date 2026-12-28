@@ -1,4 +1,4 @@
-"""Every figure of the Holdfast sites and papers, from the repo's result JSON (no number is typed in here).
+"""Every figure of the Steadfast sites and papers, from the repo's result JSON (no number is typed in here).
 
   python site2/make_figures.py
 
@@ -121,14 +121,14 @@ def decay_sil():
 
 def decay_emt3():
     fig_name = "fig_decay_emt3"
-    h, th, ch = trace("emt3_droop_scr3_holdfast", fig_name)
+    h, th, ch = trace("emt3_droop_scr3_steadfast", fig_name)
     u, tu, cu = trace("emt3_droop_scr3_tuner", fig_name)
     o, to, co = trace("emt3_droop_scr1p5_oracle", fig_name)
     fig, ax = plt.subplots(1, 2, figsize=(7.4, 3.3))
     a = ax[0]; fault_band(a, h)
     a.plot(tu, cu["dang"], color=MID, label=f"unguarded tuner: H {u['decision']['H']:g} s, D {u['decision']['D']:g}: slips")
     why = (f"no {1000 * h['selector']['t_req']:.0f} ms proof, keeps static" if h["decision"]["path"] == "nocert" else "admitted")
-    a.plot(th, ch["dang"], color=INK, label=f"Holdfast ({why}) H {h['decision']['H']:g} s, D {h['decision']['D']:g}: rides through")
+    a.plot(th, ch["dang"], color=INK, label=f"Steadfast ({why}) H {h['decision']['H']:g} s, D {h['decision']['D']:g}: rides through")
     a.set_ylim(-30, 400); a.set_xlim(-0.3, 2.5)
     a.set_title(f"droop, SCR {h['cfg']['scr']:g}, {h['cfg']['vf']:g} pu sag, {1000 * h['cfg']['tf']:.0f} ms", fontsize=10)
     a.set_xlabel("time after fault [s]"); a.set_ylabel("angle change [deg]"); a.legend(fontsize=8, loc="center right")
@@ -159,7 +159,7 @@ def hero_gif():
                                    (ax[1], "f_hz", (lo1, hi1), "rotor frequency [Hz]")]:
             mu, mg = tu <= tt, tg <= tt
             a.plot(tu[mu], cu[k][mu], color=MID, lw=1.6, label="unguarded tuner")
-            a.plot(tg[mg], cg[k][mg], color=INK, lw=1.8, label="tuner behind the Holdfast guard")
+            a.plot(tg[mg], cg[k][mg], color=INK, lw=1.8, label="tuner behind the Steadfast guard")
             a.set_xlim(-0.5, t_end); a.set_ylim(lo, hi); a.set_ylabel(yl, fontsize=10)
             a.spines["top"].set_visible(False); a.spines["right"].set_visible(False)
         ax[0].legend(fontsize=9, loc="lower right")
@@ -232,8 +232,8 @@ def soundness():
 def emt3_bars():
     fig_name = "fig_emt3"
     C = J("adapters/emt3/emt3_summary.json", fig_name)["closed"]
-    pols = [("static", "static OEM proxy", LIGHT), ("holdfast (t_req 150 ms)", "Holdfast, 150 ms", INK),
-            ("holdfast (t_req 40 ms)", "Holdfast, 40 ms", "#444444"), ("tuner (t_req 150 ms)", "tuner, 150 ms", MID),
+    pols = [("static", "static OEM proxy", LIGHT), ("steadfast (t_req 150 ms)", "Steadfast, 150 ms", INK),
+            ("steadfast (t_req 40 ms)", "Steadfast, 40 ms", "#444444"), ("tuner (t_req 150 ms)", "tuner, 150 ms", MID),
             ("tuner (t_req 40 ms)", "tuner, 40 ms", "#b0b0b0")]
     arch = [("openibr", "OpenIBR VSM"), ("droop", "droop + cascaded PI"), ("dvoc", "dVOC")]
     fig, ax = plt.subplots(figsize=(7.4, 3.4))
@@ -255,7 +255,7 @@ def emt4():
     arch = [("droop", "droop + PI"), ("dvoc", "dVOC")]
     fig, ax = plt.subplots(1, 2, figsize=(7.6, 3.3))
     a = ax[0]; x = np.arange(2); w = 0.24
-    pols = [("static", "static OEM proxy", LIGHT), ("holdfast (t_req 40 ms)", "Holdfast, 40 ms", INK),
+    pols = [("static", "static OEM proxy", LIGHT), ("steadfast (t_req 40 ms)", "Steadfast, 40 ms", INK),
             ("tuner (t_req 40 ms)", "tuner, 40 ms", "#b0b0b0")]
     for i, (k, lab, col) in enumerate(pols):
         v = [C[ar]["policies"][k]["ride_through"] for ar, _ in arch]

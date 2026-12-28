@@ -40,7 +40,7 @@ CASES = [  # P0, H, D, SCR, Vf, Tf
 ]
 
 if __name__ == "__main__":
-    exe = build("HoldfastOMC.SMIB", filt="time|delta|w|sat|Imag|slipped")
+    exe = build("SteadfastOMC.SMIB", filt="time|delta|w|sat|Imag|slipped")
     rows = []
     for (P0, H, D, SCR, Vf, Tf) in CASES:
         ref, ds, du = py_traj(P0, H, D, SCR, Vf, Tf)

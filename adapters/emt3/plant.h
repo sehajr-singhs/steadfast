@@ -1,4 +1,4 @@
-/* plant: averaged-switch EMT plant for the EMT3 study (written for Holdfast).
+/* plant: averaged-switch EMT plant for the EMT3 study (written for Steadfast).
  *
  * One three-phase converter, LCL filter, Thevenin grid, in per unit (voltage: rated phase peak, current: rated phase
  * peak, time in seconds, inductance and capacitance given as reactance / susceptance at 60 Hz).

@@ -6,7 +6,7 @@ REPO = HERE.parents[1]
 ARCHS = ["openibr", "droop", "dvoc"]
 NAME = {"openibr": "(a) OpenIBR VSM", "droop": "(b) droop + cascaded PI", "dvoc": "(c) dVOC"}
 CLASS = {"openibr": (0.0, 0.3, 0.5), "droop": (0.05, 0.3, 0.5), "dvoc": (0.05, 0.3, 0.5)}
-POLS = [("static", None), ("tuner", 0.15), ("holdfast", 0.15), ("oracle", 0.15), ("tuner", 0.04), ("holdfast", 0.04), ("oracle", 0.04)]
+POLS = [("static", None), ("tuner", 0.15), ("steadfast", 0.15), ("oracle", 0.15), ("tuner", 0.04), ("steadfast", 0.04), ("oracle", 0.04)]
 
 
 def load(p):
@@ -100,7 +100,7 @@ def closed_summary(arch, d):
             cv["notcov_ride" if ok else "notcov_fail"] += 1
     return dict(policies=S, cert_vs_emt=cv, est={str(s): next(dict(scr_hat=r["est"]["scr_hat"], lo=r["est"]["scr_lo"], hi=r["est"]["scr_hi"],
                 exact=r["scr_exact"], cov=r["est"]["cov_in"] / max(1, r["est"]["cov_n"])) for r in runs
-                if r["SCR"] == s and r["policy"] == "holdfast") for s in d["scrs"]})
+                if r["SCR"] == s and r["policy"] == "steadfast") for s in d["scrs"]})
 
 
 def main():
@@ -207,7 +207,7 @@ def write_tables(summ):
             for ev in v[a]["policies"][pols[0]]["per_event"]:
                 L.append(f"| {ev} | " + " | ".join(str(v[a]["policies"][p]["per_event"][ev]) for p in pols) + " |")
             L.append("")
-        L.append("### T7. Online estimator at the commit (holdfast runs, seed 1)\n")
+        L.append("### T7. Online estimator at the commit (steadfast runs, seed 1)\n")
         L.append("| architecture | SCR nominal | SCR exact at the measurement point | SCR_hat | interval | coverage before the fault |")
         L.append("|---|---|---|---|---|---|")
         for a in ARCHS:

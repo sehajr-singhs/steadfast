@@ -40,7 +40,7 @@ class Dec(ctypes.Structure):
     _fields_ = [("admitted", ctypes.c_int), ("cct_lb", ctypes.c_float), ("proved", ctypes.c_int)]
 
 
-lib = ctypes.CDLL(str(HERE.parent / "guard" / "holdfast_guard.dll"))
+lib = ctypes.CDLL(str(HERE.parent / "guard" / "steadfast_guard.dll"))
 # The published results of this script use the legacy snap-down guard (hf_guard_admit_snap), which is what
 # hf_guard_admit did when they were produced. bench/benchmark_scr_interval.py re-runs the sweep with the new guard.
 lib.hf_guard_admit_snap.restype = Dec

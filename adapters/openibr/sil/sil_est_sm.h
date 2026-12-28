@@ -1,4 +1,4 @@
-/* sil_est_sm: set-membership Thevenin impedance estimator for the Holdfast SIL. C99, static memory only.
+/* sil_est_sm: set-membership Thevenin impedance estimator for the Steadfast SIL. C99, static memory only.
  *
  * Model. Synchronous (dq) frame turning at a frequency w_f that is held fixed for each window. With V the PCC voltage
  * and I the current the inverter injects (network per unit, space vectors in that frame), an R-L Thevenin network obeys

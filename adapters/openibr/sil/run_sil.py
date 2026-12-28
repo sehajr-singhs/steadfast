@@ -233,8 +233,8 @@ def footprint():
     """Section sizes of the guard objects (objdump -h) and of the estimator, x86-64 gcc, as built by build.sh."""
     objdump = r"C:\msys64\ucrt64\bin\objdump.exe"
     out = {}
-    for name in ("holdfast_guard_openibr.o", "holdfast_guard_openibr_Os.o", "holdfast_guard_repo.o",
-                 "holdfast_guard_repo_Os.o", "sil_est.o"):
+    for name in ("steadfast_guard_openibr.o", "steadfast_guard_openibr_Os.o", "steadfast_guard_repo.o",
+                 "steadfast_guard_repo_Os.o", "sil_est.o"):
         path = HERE / "build" / name
         txt = subprocess.run([objdump, "-h", str(path)], capture_output=True, text=True, check=True).stdout
         secs = {}

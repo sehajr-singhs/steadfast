@@ -1,11 +1,11 @@
-<!-- title: Holdfast / Fleet -->
+<!-- title: Steadfast / Fleet -->
 <div class="def">
     <div class="eyebrow">PART. FLEET</div>
     <div class="def-body">Several inverters on one feeder. Each one's guard only knows its own grid strength, so the question is whether settings that are safe one at a time stay safe together. With a weak shared grid tie, they do not always.</div>
 </div>
 
 @@ SETUP.
-<p>Four copies of the Holdfast inverter model, each with its own (H, D) from the cell table, on a lossy radial feeder with a grid tie, Kron-reduced to {{flStates}} states. Two grid-tie strengths: base (X = {{flBaseTie}} pu) and weak (X = {{flWeakTie}} pu). Every inverter picks a cell its own guard admits at its planning SCR, with a required time of {{flBaseTreq}} ms. With one inverter, the fleet model and the single-inverter model agree to within {{flModelDiff}} ms of simulated clearing time.</p>
+<p>Four copies of the Steadfast inverter model, each with its own (H, D) from the cell table, on a lossy radial feeder with a grid tie, Kron-reduced to {{flStates}} states. Two grid-tie strengths: base (X = {{flBaseTie}} pu) and weak (X = {{flWeakTie}} pu). Every inverter picks a cell its own guard admits at its planning SCR, with a required time of {{flBaseTreq}} ms. With one inverter, the fleet model and the single-inverter model agree to within {{flModelDiff}} ms of simulated clearing time.</p>
 
 @@ NUMBERS.
 <div class="facts">
@@ -30,7 +30,7 @@
 {{L:RESULT_FLEET2.md:Limits}}
 
 @@ PAPER.
-<p><a href="../site/papers/p4_fleet/p4_fleet.pdf">When safe inverters are unsafe together</a> (PDF). Full tables: <a href="https://github.com/sehajr-singhs/holdfast/blob/main/RESULT_FLEET.md"><code>RESULT_FLEET.md</code></a>.</p>
+<p><a href="../site/papers/p4_fleet/p4_fleet.pdf">When safe inverters are unsafe together</a> (PDF). Full tables: <a href="https://github.com/sehajr-singhs/steadfast/blob/main/RESULT_FLEET.md"><code>RESULT_FLEET.md</code></a>.</p>
 
 @@ OTHER PARTS.
 {{B:parts}}

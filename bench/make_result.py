@@ -18,7 +18,7 @@ def main():
     sw = b["error_sweep"]
 
     L = []
-    L.append("# Holdfast learned layer and SCR estimation error")
+    L.append("# Steadfast learned layer and SCR estimation error")
     L.append("")
     L.append("## What was built")
     L.append("")
@@ -38,8 +38,8 @@ def main():
              "the SCR estimation error sweep (guard `scr_rel_err` = " f"{sw['scr_rel_err']}). Output: "
              "`bench/benchmark_learned.json`.")
     L.append("- `bench/make_result.py`: generates this file from `learn/policy.json` and `bench/benchmark_learned.json`.")
-    L.append("- No changes to `verify/model.py`, `verify/certify.py`, `guard/holdfast_guard.c`, "
-             "`guard/holdfast_guard.h`, `verify/envelope.py` or `site/`. `verify/envelope.py` was not re-run.")
+    L.append("- No changes to `verify/model.py`, `verify/certify.py`, `guard/steadfast_guard.c`, "
+             "`guard/steadfast_guard.h`, `verify/envelope.py` or `site/`. `verify/envelope.py` was not re-run.")
     L.append("")
     L.append("## Training note")
     L.append("")

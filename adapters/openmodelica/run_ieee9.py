@@ -1,4 +1,4 @@
-"""Multi-machine test: the GFM (Holdfast VSM) replaces generator 2 of OpenIPSL's IEEE 9-bus system (HoldfastOMC.IEEE9GFM).
+"""Multi-machine test: the GFM (Steadfast VSM) replaces generator 2 of OpenIPSL's IEEE 9-bus system (SteadfastOMC.IEEE9GFM).
 
 For each tie reactance Xtie and GFM rating Sn (P0 = 85 MW / Sn), the equivalent SCR at the GFM terminal is computed from
 the network (ieee9_eq.py, machines at x1d and at x1q). The C guard gets the SCR interval [0.9 min, 1.1 max] and returns
@@ -16,7 +16,7 @@ sys.path.insert(0, str(REPO / "verify"))
 import model as M
 
 FILT = "time|gfm.theta|gfm.w|gfm.Iabs|vG|gen1.gen.delta|gen3.gen.delta|gen1.gen.w|gen3.gen.w"
-EXE = BUILD / "HoldfastOMC_IEEE9GFM" / "HoldfastOMC.IEEE9GFM"
+EXE = BUILD / "SteadfastOMC_IEEE9GFM" / "SteadfastOMC.IEEE9GFM"
 TF0 = 0.5
 XTIES = [0.0, 0.1, 0.2, 0.3, 0.45]
 SNS = [85e6, 85e6 / 0.7]
@@ -46,7 +46,7 @@ def sim(job):
 
 
 def main():
-    build("HoldfastOMC.IEEE9GFM", filt=FILT, openipsl=True)
+    build("SteadfastOMC.IEEE9GFM", filt=FILT, openipsl=True)
     cct = guard_lib()
     cases, jobs = [], []
     for xt in XTIES:

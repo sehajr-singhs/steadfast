@@ -1,10 +1,10 @@
-/* Modelica external-function wrappers around the Holdfast C guard.
- * The guard source is included unchanged from the repository (guard/holdfast_guard.c); the quoted include is
+/* Modelica external-function wrappers around the Steadfast C guard.
+ * The guard source is included unchanged from the repository (guard/steadfast_guard.c); the quoted include is
  * resolved relative to this file, so the Modelica model compiles exactly the file the rest of the repo uses.
  * Scalar arguments only (Modelica external "C" cannot return the guard's structs). */
 #ifndef HF_MODELICA_H
 #define HF_MODELICA_H
-#include "../../../../../guard/holdfast_guard.c"
+#include "../../../../../guard/steadfast_guard.c"
 
 /* Proved ride-through time [s] for (H, D) over every SCR in [scr_lo, scr_hi] at pre-fault power p0.
  * p0 == 1: hf_guard_admit_range (rated tables). Any p0 in [0.2, 1]: also the P0-cell table through hf_guard_derate

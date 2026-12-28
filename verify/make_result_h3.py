@@ -21,7 +21,7 @@ def main():
 
     L = []
     A = L.append
-    A("# H3 result: Holdfast phase jumps and frequency events")
+    A("# H3 result: Steadfast phase jumps and frequency events")
     A("")
     A("Scripts: `verify/phasejump.py`, `verify/phasejump_ieee.py`, `verify/freq_event.py`, "
       "`verify/make_result_h3.py`. Raw data: `verify/phasejump.json`, "

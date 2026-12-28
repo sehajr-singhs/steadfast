@@ -201,7 +201,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -270,7 +270,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -429,7 +429,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -498,7 +498,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -657,7 +657,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -726,7 +726,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -885,7 +885,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -954,7 +954,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -1113,7 +1113,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -1182,7 +1182,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -1341,7 +1341,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -1410,7 +1410,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -1569,7 +1569,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -1638,7 +1638,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -1797,7 +1797,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -1866,7 +1866,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -2025,7 +2025,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -2094,7 +2094,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -2253,7 +2253,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -2322,7 +2322,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -2481,7 +2481,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -2550,7 +2550,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -2709,7 +2709,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -2778,7 +2778,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -2937,7 +2937,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -3006,7 +3006,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -3165,7 +3165,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -3234,7 +3234,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -3393,7 +3393,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -3462,7 +3462,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -3621,7 +3621,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -3690,7 +3690,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -3849,7 +3849,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -3918,7 +3918,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -4077,7 +4077,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -4146,7 +4146,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -4304,7 +4304,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -4372,7 +4372,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -4529,7 +4529,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -4597,7 +4597,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -4754,7 +4754,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -4822,7 +4822,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -4979,7 +4979,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -5047,7 +5047,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -5205,7 +5205,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -5274,7 +5274,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -5433,7 +5433,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -5502,7 +5502,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -5661,7 +5661,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -5730,7 +5730,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -5889,7 +5889,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -5958,7 +5958,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -6117,7 +6117,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -6186,7 +6186,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -6345,7 +6345,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -6414,7 +6414,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -6573,7 +6573,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -6642,7 +6642,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -6801,7 +6801,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -6870,7 +6870,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -7030,7 +7030,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -7100,7 +7100,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -7261,7 +7261,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -7331,7 +7331,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -7492,7 +7492,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -7562,7 +7562,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -7723,7 +7723,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 1.5,
    "scr_exact": 1.50069,
@@ -7793,7 +7793,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -7953,7 +7953,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -8022,7 +8022,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -8181,7 +8181,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -8250,7 +8250,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -8409,7 +8409,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -8478,7 +8478,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -8637,7 +8637,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -8706,7 +8706,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -8865,7 +8865,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -8934,7 +8934,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -9093,7 +9093,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -9162,7 +9162,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -9321,7 +9321,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -9390,7 +9390,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -9549,7 +9549,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -9618,7 +9618,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -9777,7 +9777,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -9846,7 +9846,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -10005,7 +10005,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -10074,7 +10074,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -10233,7 +10233,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -10302,7 +10302,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -10461,7 +10461,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -10530,7 +10530,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -10689,7 +10689,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -10758,7 +10758,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -10917,7 +10917,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -10986,7 +10986,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -11145,7 +11145,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -11214,7 +11214,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -11373,7 +11373,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -11442,7 +11442,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -11601,7 +11601,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -11670,7 +11670,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -11829,7 +11829,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -11898,7 +11898,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -12056,7 +12056,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -12124,7 +12124,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -12281,7 +12281,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -12349,7 +12349,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -12506,7 +12506,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -12574,7 +12574,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -12731,7 +12731,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -12799,7 +12799,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -12957,7 +12957,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -13026,7 +13026,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -13185,7 +13185,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -13254,7 +13254,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -13413,7 +13413,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -13482,7 +13482,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -13641,7 +13641,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -13710,7 +13710,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -13869,7 +13869,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -13938,7 +13938,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -14097,7 +14097,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -14166,7 +14166,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -14325,7 +14325,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -14394,7 +14394,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -14553,7 +14553,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -14622,7 +14622,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -14782,7 +14782,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -14852,7 +14852,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -15013,7 +15013,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -15083,7 +15083,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -15244,7 +15244,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -15314,7 +15314,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -15475,7 +15475,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2,
    "scr_exact": 2.00001,
@@ -15545,7 +15545,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -15705,7 +15705,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -15774,7 +15774,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -15933,7 +15933,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -16002,7 +16002,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -16161,7 +16161,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -16230,7 +16230,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -16389,7 +16389,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -16458,7 +16458,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -16617,7 +16617,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -16686,7 +16686,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -16845,7 +16845,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -16914,7 +16914,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -17073,7 +17073,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -17142,7 +17142,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -17301,7 +17301,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -17370,7 +17370,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -17529,7 +17529,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -17598,7 +17598,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -17757,7 +17757,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -17826,7 +17826,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -17985,7 +17985,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -18054,7 +18054,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -18213,7 +18213,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -18282,7 +18282,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -18441,7 +18441,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -18510,7 +18510,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -18669,7 +18669,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -18738,7 +18738,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -18897,7 +18897,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -18966,7 +18966,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -19125,7 +19125,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -19194,7 +19194,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -19353,7 +19353,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -19422,7 +19422,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -19581,7 +19581,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -19650,7 +19650,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -19808,7 +19808,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -19876,7 +19876,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -20033,7 +20033,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -20101,7 +20101,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -20258,7 +20258,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -20326,7 +20326,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -20483,7 +20483,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -20551,7 +20551,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -20709,7 +20709,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -20778,7 +20778,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -20937,7 +20937,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -21006,7 +21006,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -21165,7 +21165,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -21234,7 +21234,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -21393,7 +21393,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -21462,7 +21462,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -21621,7 +21621,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -21690,7 +21690,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -21849,7 +21849,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -21918,7 +21918,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -22077,7 +22077,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -22146,7 +22146,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -22305,7 +22305,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -22374,7 +22374,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -22534,7 +22534,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -22604,7 +22604,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -22765,7 +22765,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -22835,7 +22835,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -22996,7 +22996,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -23066,7 +23066,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -23227,7 +23227,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 2.5,
    "scr_exact": 2.49877,
@@ -23297,7 +23297,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -23457,7 +23457,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -23526,7 +23526,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -23685,7 +23685,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -23754,7 +23754,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -23913,7 +23913,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -23982,7 +23982,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -24141,7 +24141,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -24210,7 +24210,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -24369,7 +24369,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -24438,7 +24438,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -24597,7 +24597,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -24666,7 +24666,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -24825,7 +24825,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -24894,7 +24894,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -25053,7 +25053,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -25122,7 +25122,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -25281,7 +25281,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -25350,7 +25350,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -25509,7 +25509,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -25578,7 +25578,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -25737,7 +25737,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -25806,7 +25806,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -25965,7 +25965,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -26034,7 +26034,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -26193,7 +26193,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -26262,7 +26262,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -26421,7 +26421,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -26490,7 +26490,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -26649,7 +26649,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -26718,7 +26718,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -26877,7 +26877,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -26946,7 +26946,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -27105,7 +27105,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -27174,7 +27174,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -27333,7 +27333,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -27402,7 +27402,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -27560,7 +27560,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -27628,7 +27628,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -27785,7 +27785,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -27853,7 +27853,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -28010,7 +28010,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -28078,7 +28078,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -28235,7 +28235,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -28303,7 +28303,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -28461,7 +28461,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -28530,7 +28530,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -28689,7 +28689,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -28758,7 +28758,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -28917,7 +28917,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -28986,7 +28986,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -29145,7 +29145,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -29214,7 +29214,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -29373,7 +29373,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -29442,7 +29442,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -29601,7 +29601,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -29670,7 +29670,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -29829,7 +29829,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -29898,7 +29898,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -30057,7 +30057,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -30126,7 +30126,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -30286,7 +30286,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -30356,7 +30356,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -30517,7 +30517,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -30587,7 +30587,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -30748,7 +30748,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -30818,7 +30818,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -30979,7 +30979,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 3,
    "scr_exact": 2.9968,
@@ -31049,7 +31049,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -31209,7 +31209,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -31278,7 +31278,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -31437,7 +31437,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -31506,7 +31506,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -31665,7 +31665,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -31734,7 +31734,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -31893,7 +31893,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -31962,7 +31962,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -32121,7 +32121,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -32190,7 +32190,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -32349,7 +32349,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -32418,7 +32418,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -32577,7 +32577,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -32646,7 +32646,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -32805,7 +32805,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -32874,7 +32874,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -33033,7 +33033,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -33102,7 +33102,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -33261,7 +33261,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -33330,7 +33330,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -33489,7 +33489,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -33558,7 +33558,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -33717,7 +33717,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -33786,7 +33786,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -33945,7 +33945,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -34014,7 +34014,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -34173,7 +34173,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -34242,7 +34242,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -34401,7 +34401,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -34470,7 +34470,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -34629,7 +34629,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -34698,7 +34698,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -34857,7 +34857,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -34926,7 +34926,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -35085,7 +35085,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -35154,7 +35154,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -35312,7 +35312,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -35380,7 +35380,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -35537,7 +35537,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -35605,7 +35605,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -35762,7 +35762,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -35830,7 +35830,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -35987,7 +35987,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -36055,7 +36055,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -36213,7 +36213,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -36282,7 +36282,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -36441,7 +36441,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -36510,7 +36510,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -36669,7 +36669,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -36738,7 +36738,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -36897,7 +36897,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -36966,7 +36966,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -37125,7 +37125,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -37194,7 +37194,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -37353,7 +37353,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -37422,7 +37422,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -37581,7 +37581,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -37650,7 +37650,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -37809,7 +37809,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -37878,7 +37878,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -38038,7 +38038,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -38108,7 +38108,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -38269,7 +38269,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -38339,7 +38339,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -38500,7 +38500,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -38570,7 +38570,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -38731,7 +38731,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 4,
    "scr_exact": 3.99006,
@@ -38801,7 +38801,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -38961,7 +38961,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -39030,7 +39030,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -39189,7 +39189,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -39258,7 +39258,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -39417,7 +39417,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -39486,7 +39486,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -39645,7 +39645,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -39714,7 +39714,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -39873,7 +39873,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -39942,7 +39942,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -40101,7 +40101,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -40170,7 +40170,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -40329,7 +40329,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -40398,7 +40398,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -40557,7 +40557,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -40626,7 +40626,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -40785,7 +40785,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -40854,7 +40854,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -41013,7 +41013,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -41082,7 +41082,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -41241,7 +41241,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -41310,7 +41310,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -41469,7 +41469,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -41538,7 +41538,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -41697,7 +41697,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -41766,7 +41766,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -41925,7 +41925,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -41994,7 +41994,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -42153,7 +42153,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -42222,7 +42222,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -42381,7 +42381,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -42450,7 +42450,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -42609,7 +42609,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -42678,7 +42678,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -42837,7 +42837,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -42906,7 +42906,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -43064,7 +43064,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -43132,7 +43132,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -43289,7 +43289,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -43357,7 +43357,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -43514,7 +43514,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -43582,7 +43582,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -43739,7 +43739,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -43807,7 +43807,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -43965,7 +43965,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -44034,7 +44034,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -44193,7 +44193,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -44262,7 +44262,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -44421,7 +44421,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -44490,7 +44490,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -44649,7 +44649,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -44718,7 +44718,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -44877,7 +44877,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -44946,7 +44946,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -45105,7 +45105,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -45174,7 +45174,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -45333,7 +45333,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -45402,7 +45402,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -45561,7 +45561,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -45630,7 +45630,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -45790,7 +45790,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -45860,7 +45860,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -46021,7 +46021,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -46091,7 +46091,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -46252,7 +46252,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -46322,7 +46322,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -46483,7 +46483,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 5,
    "scr_exact": 4.97861,
@@ -46553,7 +46553,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -46713,7 +46713,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -46782,7 +46782,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -46941,7 +46941,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -47010,7 +47010,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -47169,7 +47169,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -47238,7 +47238,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -47397,7 +47397,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -47466,7 +47466,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -47625,7 +47625,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -47694,7 +47694,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -47853,7 +47853,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -47922,7 +47922,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -48081,7 +48081,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -48150,7 +48150,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -48309,7 +48309,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -48378,7 +48378,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -48537,7 +48537,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -48606,7 +48606,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -48765,7 +48765,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -48834,7 +48834,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -48993,7 +48993,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -49062,7 +49062,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -49221,7 +49221,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -49290,7 +49290,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -49449,7 +49449,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -49518,7 +49518,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -49677,7 +49677,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -49746,7 +49746,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -49905,7 +49905,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -49974,7 +49974,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -50133,7 +50133,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -50202,7 +50202,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -50361,7 +50361,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -50430,7 +50430,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -50589,7 +50589,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -50658,7 +50658,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -50816,7 +50816,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -50884,7 +50884,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -51041,7 +51041,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -51109,7 +51109,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -51266,7 +51266,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -51334,7 +51334,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -51491,7 +51491,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -51559,7 +51559,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -51717,7 +51717,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -51786,7 +51786,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -51945,7 +51945,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -52014,7 +52014,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -52173,7 +52173,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -52242,7 +52242,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -52401,7 +52401,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -52470,7 +52470,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -52629,7 +52629,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -52698,7 +52698,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -52857,7 +52857,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -52926,7 +52926,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -53085,7 +53085,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -53154,7 +53154,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -53313,7 +53313,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -53382,7 +53382,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -53542,7 +53542,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -53612,7 +53612,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -53773,7 +53773,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -53843,7 +53843,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -54004,7 +54004,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -54074,7 +54074,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -54235,7 +54235,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 7,
    "scr_exact": 6.93709,
@@ -54305,7 +54305,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -54465,7 +54465,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -54534,7 +54534,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -54693,7 +54693,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -54762,7 +54762,7 @@
     "vf": 0.0,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "ZVRT 0 pu 150 ms"
@@ -54921,7 +54921,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -54990,7 +54990,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -55149,7 +55149,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -55218,7 +55218,7 @@
     "vf": 0.05,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 40 ms"
@@ -55377,7 +55377,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -55446,7 +55446,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -55605,7 +55605,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -55674,7 +55674,7 @@
     "vf": 0.05,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.05 pu 150 ms"
@@ -55833,7 +55833,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -55902,7 +55902,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -56061,7 +56061,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -56130,7 +56130,7 @@
     "vf": 0.3,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 40 ms"
@@ -56289,7 +56289,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -56358,7 +56358,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -56517,7 +56517,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -56586,7 +56586,7 @@
     "vf": 0.3,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.3 pu 150 ms"
@@ -56745,7 +56745,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -56814,7 +56814,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -56973,7 +56973,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -57042,7 +57042,7 @@
     "vf": 0.5,
     "tf": 0.04,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 40 ms"
@@ -57201,7 +57201,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -57270,7 +57270,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -57429,7 +57429,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "sag",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -57498,7 +57498,7 @@
     "vf": 0.5,
     "tf": 0.15,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "sag 0.5 pu 150 ms"
@@ -57657,7 +57657,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -57726,7 +57726,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "SLG at PCC 150 ms"
@@ -57885,7 +57885,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "slg",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -57954,7 +57954,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "SLG at PCC 150 ms"
@@ -58113,7 +58113,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -58182,7 +58182,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "LL at PCC 150 ms"
@@ -58341,7 +58341,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "ll",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -58410,7 +58410,7 @@
     "tf": 0.15,
     "rf": 0.01,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "LL at PCC 150 ms"
@@ -58568,7 +58568,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -58636,7 +58636,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump +25 deg"
@@ -58793,7 +58793,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -58861,7 +58861,7 @@
     "ev": "jump",
     "jump": 25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump +25 deg"
@@ -59018,7 +59018,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -59086,7 +59086,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "phase jump -25 deg"
@@ -59243,7 +59243,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "jump",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -59311,7 +59311,7 @@
     "ev": "jump",
     "jump": -25.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "phase jump -25 deg"
@@ -59469,7 +59469,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -59538,7 +59538,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -59697,7 +59697,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -59766,7 +59766,7 @@
     "rocof": 5.0,
     "df": 0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +0.2 Hz"
@@ -59925,7 +59925,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -59994,7 +59994,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -60153,7 +60153,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -60222,7 +60222,7 @@
     "rocof": 5.0,
     "df": -0.2,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -0.2 Hz"
@@ -60381,7 +60381,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -60450,7 +60450,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -60609,7 +60609,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -60678,7 +60678,7 @@
     "rocof": 5.0,
     "df": 1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "+5 Hz/s to +1 Hz"
@@ -60837,7 +60837,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -60906,7 +60906,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -61065,7 +61065,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "rocof",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -61134,7 +61134,7 @@
     "rocof": 5.0,
     "df": -1.0,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "-5 Hz/s to -1 Hz"
@@ -61294,7 +61294,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -61364,7 +61364,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -61525,7 +61525,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -61595,7 +61595,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0.3 pu 150 ms sags 0.6 s apart"
@@ -61756,7 +61756,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -61826,7 +61826,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.15
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"
@@ -61987,7 +61987,7 @@
   },
   {
    "arch": "droop",
-   "policy": "holdfast",
+   "policy": "steadfast",
    "ev": "b2b",
    "SCR": 10,
    "scr_exact": 9.8124,
@@ -62057,7 +62057,7 @@
     "tf": 0.15,
     "gap": 0.6,
     "pcomm": 1.0,
-    "policy": "holdfast",
+    "policy": "steadfast",
     "treq": 0.04
    },
    "event_name": "two 0 pu 150 ms sags 0.6 s apart"

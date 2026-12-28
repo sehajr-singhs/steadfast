@@ -1,4 +1,4 @@
-"""Closed-loop benchmark: fixed tuning vs adaptive tuning without a guard vs adaptive tuning with the Holdfast guard.
+"""Closed-loop benchmark: fixed tuning vs adaptive tuning without a guard vs adaptive tuning with the Steadfast guard.
 
 Setting (illustrative): each site has a grid strength SCR. A setting (H, D) must ride through a required time T_REQ
 for grid sags to 0.05, 0.3 and 0.5 pu at rated power. Inertia costs energy headroom, so lower H is better if safe.
@@ -6,7 +6,7 @@ for grid sags to 0.05, 0.3 and 0.5 pu at rated power. Inertia costs energy headr
   fixed       one setting for every site: the smallest H (D = 20) certified at the weakest grid
   adaptive    per site, the smallest H that passes a TEST LIST (the shallow 0.5 pu sag only), the way settings are
               often tuned against a short list of cases
-  guarded     the same adaptive proposals, checked by the C guard (guard/holdfast_guard.dll); a rejected proposal
+  guarded     the same adaptive proposals, checked by the C guard (guard/steadfast_guard.dll); a rejected proposal
               steps up to the next H until the guard admits one
 Every resulting setting is then simulated on the full fault set (all three sags at T_REQ).
 Proposals are grid values only: the guard is sound exactly at grid points (see README, limits).
@@ -31,7 +31,7 @@ class Dec(ctypes.Structure):
     _fields_ = [("admitted", ctypes.c_int), ("cct_lb", ctypes.c_float), ("proved", ctypes.c_int)]
 
 
-lib = ctypes.CDLL(str(HERE.parent / "guard" / "holdfast_guard.dll"))
+lib = ctypes.CDLL(str(HERE.parent / "guard" / "steadfast_guard.dll"))
 lib.hf_guard_admit.restype = Dec
 lib.hf_guard_admit.argtypes = [ctypes.POINTER(Prop), ctypes.c_float]
 

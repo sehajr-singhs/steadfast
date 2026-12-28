@@ -1,5 +1,5 @@
-within HoldfastOMC;
-model IEEE9GFM "OpenIPSL IEEE (WSCC) 9-bus system, generator 2 (bus 3) replaced by a Holdfast GFM behind a tie reactance"
+within SteadfastOMC;
+model IEEE9GFM "OpenIPSL IEEE (WSCC) 9-bus system, generator 2 (bus 3) replaced by a Steadfast GFM behind a tie reactance"
   import Modelica.Constants.pi;
   inner OpenIPSL.Electrical.SystemBase SysData(S_b = 100000000, fn = 60);
   parameter Real Sn_gfm = 85e6 "GFM rating [VA]; P0 = 85 MW / Sn_gfm";
@@ -45,7 +45,7 @@ model IEEE9GFM "OpenIPSL IEEE (WSCC) 9-bus system, generator 2 (bus 3) replaced 
   parameter Real VGr = V3r - max(Xtie, 1e-6)*I3i, VGi = V3i + max(Xtie, 1e-6)*I3r;
   parameter Real QG = Q2 + max(Xtie, 1e-6)*(I3r^2 + I3i^2);
   OpenIPSL.Electrical.Buses.Bus BG(v_0 = sqrt(VGr^2 + VGi^2), V_b = 13800, angle_0 = atan2(VGi, VGr));
-  HoldfastOMC.GFM_VSM gfm(V_b = 13800, v_0 = sqrt(VGr^2 + VGi^2), angle_0 = atan2(VGi, VGr), P_0 = 85000000, Q_0 = QG*1e8,
+  SteadfastOMC.GFM_VSM gfm(V_b = 13800, v_0 = sqrt(VGr^2 + VGi^2), angle_0 = atan2(VGi, VGr), P_0 = 85000000, Q_0 = QG*1e8,
     Sn = Sn_gfm, H = H_gfm, D = D_gfm);
   OpenIPSL.Electrical.Events.PwFault f3(R = faultR, X = faultX, t1 = if faultBus == 3 then tF else 1e6, t2 = if faultBus == 3 then tF + Tf else 1e6 + 1);
   OpenIPSL.Electrical.Events.PwFault f4(R = faultR, X = faultX, t1 = if faultBus == 4 then tF else 1e6, t2 = if faultBus == 4 then tF + Tf else 1e6 + 1);

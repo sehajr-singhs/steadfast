@@ -1,4 +1,4 @@
-/* pil_harness.c: processor-in-the-loop replay of recorded inputs through the Holdfast guard and the set-membership
+/* pil_harness.c: processor-in-the-loop replay of recorded inputs through the Steadfast guard and the set-membership
  * estimator. The same source is built for x86-64 (host gcc) and for Cortex-M (arm-none-eabi-gcc, run under QEMU with
  * semihosting file I/O). Both builds read pil_in.bin and write pil_out.bin in the working directory; run_pil.py
  * compares the two output files byte for byte.
@@ -15,7 +15,7 @@
  *     tag 5:                                           -> write the estimator + diagnostic state (u32 size, bytes)
  *            to pil_state.bin
  *   At the end the whole estimator state struct is written to pil_state.bin.
- * Build PIL_REPO: the repo guard (guard/holdfast_guard.c, all entry points, repo tables). Input records:
+ * Build PIL_REPO: the repo guard (guard/steadfast_guard.c, all entry points, repo tables). Input records:
  *     u32 fn, float a[9], int k  (fn: 1 admit, 2 admit_range, 3 derate, 4 admit_snap, 5 admit_joint,
  *     6 current_limit, 7 admit_fault, 8 admit_fleet); writes fn and the result struct, zero-padded to 32 bytes.
  * pil_begin / pil_end are empty non-inlined markers: under QEMU's instruction trace, run_pil.py counts the
@@ -25,7 +25,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
-#include "holdfast_guard.h"
+#include "steadfast_guard.h"
 #ifdef PIL_SIL
 #include "sil_est_sm.h"
 #endif

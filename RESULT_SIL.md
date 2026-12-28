@@ -1,6 +1,6 @@
-# Holdfast virtual HIL: the C guard inside OpenIBR's EMT loop
+# Steadfast virtual HIL: the C guard inside OpenIBR's EMT loop
 
-Software in the loop at a fixed step. The compiled C99 guard (`guard/holdfast_guard.c`, unchanged) runs every 50 us inside OpenIBR's 80 kHz EMT test-harness loop, next to OpenIBR's own controller, with measurement non-idealities and an online grid strength estimator in front of it. Code: `adapters/openibr/sil/`. Every number below comes from a JSON file written by `run_sil.py` from runs of `sil_host.exe`; this file is written by `make_result.py`.
+Software in the loop at a fixed step. The compiled C99 guard (`guard/steadfast_guard.c`, unchanged) runs every 50 us inside OpenIBR's 80 kHz EMT test-harness loop, next to OpenIBR's own controller, with measurement non-idealities and an online grid strength estimator in front of it. Code: `adapters/openibr/sil/`. Every number below comes from a JSON file written by `run_sil.py` from runs of `sil_host.exe`; this file is written by `make_result.py`.
 
 All timing is on an x86 laptop under Windows. It is not a DSP measurement.
 

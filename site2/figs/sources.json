@@ -4,7 +4,7 @@
   "adapters/traces/sil_scr5_tuner.json"
  ],
  "fig_decay_emt3": [
-  "adapters/traces/emt3_droop_scr3_holdfast.json",
+  "adapters/traces/emt3_droop_scr3_steadfast.json",
   "adapters/traces/emt3_droop_scr3_tuner.json",
   "adapters/traces/emt3_droop_scr1p5_oracle.json"
  ],

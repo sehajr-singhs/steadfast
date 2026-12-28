@@ -31,7 +31,7 @@ class Der(ctypes.Structure):
                 ("H", ctypes.c_float), ("D", ctypes.c_float), ("cct_lb", ctypes.c_float)]
 
 
-lib = ctypes.CDLL(str(HERE.parent / "guard" / "holdfast_guard.dll"))
+lib = ctypes.CDLL(str(HERE.parent / "guard" / "steadfast_guard.dll"))
 f = ctypes.c_float
 lib.hf_guard_admit_range.restype = Dec; lib.hf_guard_admit_range.argtypes = [f, f, f, f, f]
 lib.hf_guard_derate.restype = Der; lib.hf_guard_derate.argtypes = [f, f, f, f, f, f]

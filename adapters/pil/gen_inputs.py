@@ -2,7 +2,7 @@
 
 repo_in.bin: records for the PIL_REPO build (u32 fn, float32 a[9], int32 k), two blocks:
   1. recorded: the guard calls of the EMT3 closed-loop runs of the generic architectures (droop, dVOC), rebuilt from
-     the result files adapters/emt3/emt3_closed_{droop,dvoc}.json: for every holdfast and oracle run, admit_range over
+     the result files adapters/emt3/emt3_closed_{droop,dvoc}.json: for every steadfast and oracle run, admit_range over
      the SCR interval the run had at commit with the setting it used, and derate over the same interval (any (H, D)).
   2. sweep: seeded random calls to every entry point, inside and outside the tables (fixed seed, so it is the same
      input every time).
@@ -38,7 +38,7 @@ def recorded():
     for arch in ("droop", "dvoc"):
         src = REPO / "adapters" / "emt3" / f"emt3_closed_{arch}.json"
         for r in json.load(open(src, encoding="utf-8"))["runs"]:
-            if r["policy"] not in ("holdfast", "oracle"):
+            if r["policy"] not in ("steadfast", "oracle"):
                 continue
             lo, hi = r["est"]["scr_lo"], r["est"]["scr_hi"]
             if r["policy"] == "oracle" or lo <= 0:

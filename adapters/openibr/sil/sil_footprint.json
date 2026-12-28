@@ -7,11 +7,11 @@
  },
  "note": ".rdata$zzz (compiler ident) is excluded from const data; .xdata/.pdata are Windows unwind tables",
  "guard_source_sha256": {
-  "holdfast_guard.c": "9ca227b89e94337626137fa484b289f304f78ee9c692bd56bc33fd30a6bf7bcd",
-  "holdfast_guard.h": "ef179cedef14dfc23aae76b8656ed4ca09ffd74e693c2345df5da6ff27b938e0"
+  "steadfast_guard.c": "9ca227b89e94337626137fa484b289f304f78ee9c692bd56bc33fd30a6bf7bcd",
+  "steadfast_guard.h": "ef179cedef14dfc23aae76b8656ed4ca09ffd74e693c2345df5da6ff27b938e0"
  },
  "objects": {
-  "holdfast_guard_openibr.o": {
+  "steadfast_guard_openibr.o": {
    "sections": {
     ".text": 928,
     ".data": 0,
@@ -26,7 +26,7 @@
    "const_data_bytes": 256,
    "rw_data_bytes": 0
   },
-  "holdfast_guard_openibr_Os.o": {
+  "steadfast_guard_openibr_Os.o": {
    "sections": {
     ".text": 576,
     ".data": 0,
@@ -41,7 +41,7 @@
    "const_data_bytes": 256,
    "rw_data_bytes": 0
   },
-  "holdfast_guard_repo.o": {
+  "steadfast_guard_repo.o": {
    "sections": {
     ".text": 784,
     ".data": 0,
@@ -56,7 +56,7 @@
    "const_data_bytes": 768,
    "rw_data_bytes": 0
   },
-  "holdfast_guard_repo_Os.o": {
+  "steadfast_guard_repo_Os.o": {
    "sections": {
     ".text": 560,
     ".data": 0,

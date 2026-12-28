@@ -6,7 +6,7 @@ Virtual synchronous machine:
 Electrical side: internal EMF E behind a virtual reactance XV, grid voltage Vg behind R + jXg with Xg = 1/SCR.
 Current limiter: circular (|I| <= IMAX), implemented as a growing virtual reactance, the common way GFM controllers
 limit current while staying voltage-source-like. Fault = grid voltage sags to Vf for Tf seconds.
-Written for Holdfast; not taken from any vendor's code.
+Written for Steadfast; not taken from any vendor's code.
 """
 import numpy as np
 

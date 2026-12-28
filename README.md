@@ -1,4 +1,4 @@
-# Holdfast
+# Steadfast
 
 Open-source, generalizable supervisory control stack for grid-forming inverters. A supervisory layer (a rule or a
 learned policy) proposes controller settings; a certificate decides whether they are allowed. The stack covers the
@@ -15,9 +15,9 @@ Cortex-M under QEMU (not hardware). Limits are listed at the end.
 |---|---|
 | `verify/model.py` | generic grid-forming inverter (virtual synchronous machine, circular current limiter) against a grid of strength SCR |
 | `verify/certify.py` | energy (Lyapunov) certificate with the basin condition; certified critical clearing time (CCT) |
-| `verify/envelope.py` | certifies CCT over a family (SCR x H x D x sag depth), checks soundness and tightness by simulation, exports `guard/holdfast_envelope_autogen.h` |
+| `verify/envelope.py` | certifies CCT over a family (SCR x H x D x sag depth), checks soundness and tightness by simulation, exports `guard/steadfast_envelope_autogen.h` |
 | `verify/cells3d.py` | proves boxes with SCR (and P0) as interval dimensions; `verify/cellkern.c` is its C port for speed, checked identical to the Python reference |
-| `guard/` | `holdfast_guard.c`: C99, no heap, admits a proposed (H, D) for a measured SCR interval only if the proved CCT covers the required ride-through time, and returns a certified power ceiling when nothing is admitted. `test_guard.c`: unit checks and timing |
+| `guard/` | `steadfast_guard.c`: C99, no heap, admits a proposed (H, D) for a measured SCR interval only if the proved CCT covers the required ride-through time, and returns a certified power ceiling when nothing is admitted. `test_guard.c`: unit checks and timing |
 | `bench/benchmark.py` | fixed tuning vs test-list adaptive tuning vs guarded adaptive tuning, calling the C guard through ctypes |
 | `site/` | whitepaper page |
 
@@ -38,7 +38,7 @@ similar target still has to be measured.
 |---|---|---|---|
 | fixed (one setting for every site) | 1 of 5 (SCR 1.5) | 0 | 4.00 s |
 | adaptive, tuned on a test list (shallow sag only) | 2 of 5 (SCR 1.5, 2) | 0 | 0.60 s |
-| adaptive + Holdfast guard | **0 of 5** | 1 (SCR 1.5) | 1.88 s |
+| adaptive + Steadfast guard | **0 of 5** | 1 (SCR 1.5) | 1.88 s |
 
 The test-list policy looks fine on the cases it was tuned on and fails the deep sags. The guarded policy never
 fails, uses less than half the inertia of the fixed setting, and instead of failing at SCR 1.5 it reports that no
@@ -55,7 +55,7 @@ certified setting exists there, which is the honest answer (that site needs powe
   all near SCR 37, and 38 more had no equilibrium under that regulator (`RESULT_VLOOP2.md`). The two-timescale
   certificate covers tau_v up to 0.1 s only in some cells, mostly at 0.5 or 0.75 of the 2-state time, and never for D
   below 20 at rated power.
-- The C guard uses the proved cell values (`guard/holdfast_cells_autogen.h`, from `verify/export_cells.py`), so any
+- The C guard uses the proved cell values (`guard/steadfast_cells_autogen.h`, from `verify/export_cells.py`), so any
   (H, D) inside the table is covered by a proof at a grid SCR. SCR between grid values used to be snapped down to the
   next grid value with `proved = 0`, because CCT is not monotone in SCR (worst step down 0.004 s). It is now proved by
   the 3-D cells (see the P1 section below); the old behaviour is kept as `hf_guard_admit_snap`.
@@ -114,8 +114,8 @@ bounds the error term by term: Gaussian sensor noise (k = 6.45, exceeded with pr
 ```
 pip install numpy
 cd verify && python envelope.py          # about 9 minutes on a laptop
-cd ../guard && gcc -std=c99 -O2 -o test_guard test_guard.c holdfast_guard.c && ./test_guard
-gcc -std=c99 -O2 -shared -o holdfast_guard.dll holdfast_guard.c   # .so on Linux
+cd ../guard && gcc -std=c99 -O2 -o test_guard test_guard.c steadfast_guard.c && ./test_guard
+gcc -std=c99 -O2 -shared -o steadfast_guard.dll steadfast_guard.c   # .so on Linux
 cd ../bench && python benchmark.py
 cd ../verify && gcc -O2 -shared -o cellkern.dll cellkern.c && python cells3d.py A && python cells3d.py B && python export_cells3d.py
 cd ../bench && python cell3d_soundness.py && python derate_table.py && python benchmark_scr_interval.py && python repro_check.py
@@ -159,7 +159,7 @@ Tables, derating results and limits: `RESULT_P1.md`.
 
 ## Fleet: four inverters on one feeder (`verify/fleet/`)
 
-Four copies of the Holdfast VSM, each with its own (H, D) from the cell table, on a lossy radial feeder with a weak tie, Kron-reduced. Two grid-tie strengths (`base`, `weak`). See `RESULT_FLEET.md` for every table and the limits.
+Four copies of the Steadfast VSM, each with its own (H, D) from the cell table, on a lossy radial feeder with a weak tie, Kron-reduced. Two grid-tie strengths (`base`, `weak`). See `RESULT_FLEET.md` for every table and the limits.
 
 - Monolithic Lur'e certificate over all 16 states with the current limiter as sector channels, solved as an LMI and re-proved in interval arithmetic. It is proved only on boxes where no limiter is active (7 of 16 boxes at rated power); every box that reaches the limit fails a necessary vertex test. Certified clearing times are 0.02 to 0.21 ms against simulated 60 to 400 ms. This is a negative result: the certificate shows the fleet is locally stable, nothing more.
 - Interaction screen: every inverter picks a cell its own guard admits at its planning SCR (t_req = 20 ms). Base grid tie: 0 of 8,100 combos fail as a fleet. Weak shared grid tie: 992 of 2,916 combos fail a 20 ms grid sag as a fleet while every member rides the same sag through alone. Local certificates are not a fleet guarantee when the inverters share a weak tie.
@@ -180,7 +180,7 @@ The screens took 53 min (weak) and 90 min (base) on 2 Modal CPU cores; the certi
   clearing) and a monotone frequency ramp with bounded ROCOF and final offset, all at once. The ramp is an input in the
   rotor-angle frame; after clearing the energy can rise by at most (H^2/D) rho w_m + (u_lo - delta_L) D w_m / W0 for any
   ramp shape and duration, and the proof requires the clearing energy plus that rise to stay below the barrier. Checked by
-  simulation at every corner of each class (`verify/joint_sound.py`). Exported to `guard/holdfast_joint_autogen.h`;
+  simulation at every corner of each class (`verify/joint_sound.py`). Exported to `guard/steadfast_joint_autogen.h`;
   `hf_guard_admit_joint(...)` admits only if a stored class contains the requested disturbance.
 - **Voltage loop** (`verify/vloop.py`): composite W + c (E - 1)^2 proof for a 3-state EMF-lag family. A fast-loop bound
   (tau_v <= tau_star) could not be proved for any cell; slow loops (tau_v >= tau_min) and the anti-windup variant are proved
@@ -208,7 +208,7 @@ Tables, parameters with sources, and limits: `RESULT_PHYS.md`.
 ```
 cd verify/phys && gcc -O2 -shared -o cellphys.dll cellphys.c && python thermal.py && python check_kernel.py
 python headroom.py A && python headroom.py B && python unbalanced.py 0.5 && python unbalanced.py 0 && python combine_headroom.py && python export_phys.py
-cd ../../guard && gcc -std=c99 -O2 -o test_guard test_guard.c holdfast_guard.c && ./test_guard && gcc -std=c99 -O2 -shared -o holdfast_guard.dll holdfast_guard.c
+cd ../../guard && gcc -std=c99 -O2 -o test_guard test_guard.c steadfast_guard.c && ./test_guard && gcc -std=c99 -O2 -shared -o steadfast_guard.dll steadfast_guard.c
 cd ../bench && python phys_soundness.py && python phys_tightness.py && cd ../verify/phys && python make_result_phys.py
 ```
 <!-- /PHYS -->
@@ -260,13 +260,13 @@ The fault set covers balanced sags (0 pu for 150 ms, then 0.05, 0.3 and 0.5 pu),
   - The baseline: fixed worst-case (H, D), fixed 1.2 pu limit, and curtailment to SCR/3 below SCR 3 (mechanism from NERC 2017).
   - FRT survival out of 136 events:
 
-    | architecture | static | Holdfast (t_req 150 ms) | Holdfast (t_req 40 ms) |
+    | architecture | static | Steadfast (t_req 150 ms) | Steadfast (t_req 40 ms) |
     |---|---|---|---|
     | OpenIBR VSM | 131 | 131 | 131 |
     | droop | 69 | 69 | 44 |
     | dVOC | 89 | 83 | 48 |
 
-  - Holdfast does beat the unguarded adaptive tuner on droop and dVOC.
+  - Steadfast does beat the unguarded adaptive tuner on droop and dVOC.
 
 ```
 sh adapters/emt3/build.sh && cd adapters/emt3 && python run_emt3.py static && python run_emt3.py sound
@@ -280,7 +280,7 @@ python run_emt3.py closed && python run_emt3.py closed_pcomm1 && python make_res
 In EMT3 the generic phasor tables were optimistic for two of the three architectures. The fix has two parts: a
 reduced model per architecture (the swing equation with that architecture's own power-angle curve and limiter mode),
 and a minimum-damping rule for dispatch ramps. One kernel serves every architecture; the tables are
-`guard/holdfast_arch_autogen.h` and the API is `hf_guard_admit_arch`, `hf_guard_ramp_dmin`,
+`guard/steadfast_arch_autogen.h` and the API is `hf_guard_admit_arch`, `hf_guard_ramp_dmin`,
 `hf_guard_admit_arch_ramp`, `hf_guard_derate_arch`. `test_guard_arch` 59,213 checks, 0 failed; `test_guard` unchanged
 (16,456 checks). Full tables and limits: `RESULT_EMT4.md`.
 
@@ -291,7 +291,7 @@ and a minimum-damping rule for dispatch ramps. One kernel serves every architect
 - **Soundness (fixed settings, balanced sags, proved time minus 1 ms)**: 0 of 380 proved droop points slipped (the
   generic tables slipped 43 of 270); 0 of 162 proved dVOC points slipped (generic: 63 of 270). The price is
   conservatism: the proved time is a median 0.19 (droop) and 0.08 (dVOC) of the EMT critical clearing time.
-- **Closed loop at a 40 ms requirement**: droop, Holdfast rides through 87 of 136 runs against 69 for the static
+- **Closed loop at a 40 ms requirement**: droop, Steadfast rides through 87 of 136 runs against 69 for the static
   setting and 25 for the unguarded tuner; the guard admitted a setting in 85 runs and 42 of them slipped outside the
   certified duty (0 of 15 in-duty runs). dVOC: 52 of 136, static 89, tuner 21; 0 admitted-then-slipped.
 - **Dispatch ramp**: a setpoint ramp at rate r acts as an extra setpoint of 2Hr/D for as long as it lasts (the EMT
@@ -341,11 +341,11 @@ The guard on an open, industry-used modeling platform. Versions: OpenModelica 1.
 `openmodelica/openmodelica:v1.24.4-minimal`), Modelica Standard Library 4.1.0 (the models ask for 4.0.0; omc uses 4.1.0,
 which declares itself compatible), OpenIPSL v3.0.1, gcc 11.4. Build file: `adapters/openmodelica/docker/Dockerfile`.
 
-- `HoldfastOMC.SMIB` is the model.py VSM (same limiter, same parameters) in Modelica. Against model.py the angle differs by
+- `SteadfastOMC.SMIB` is the model.py VSM (same limiter, same parameters) in Modelica. Against model.py the angle differs by
   at most 8.7e-05 rad over 4 s in 8 cases, including two that lose synchronism, and every ride-through verdict agrees.
-- The C guard is compiled into the Modelica models as an external C function: `HoldfastOMC/Resources/Include/hf_modelica.h`
-  includes `guard/holdfast_guard.c` itself. On 300 random queries it returns exactly what the same source returns through
-  ctypes. In `HoldfastOMC.GuardedSMIB` the guard picks (H, D) and the proved time from the SCR interval at initialization.
+- The C guard is compiled into the Modelica models as an external C function: `SteadfastOMC/Resources/Include/hf_modelica.h`
+  includes `guard/steadfast_guard.c` itself. On 300 random queries it returns exactly what the same source returns through
+  ctypes. In `SteadfastOMC.GuardedSMIB` the guard picks (H, D) and the proved time from the SCR interval at initialization.
 - Soundness: 23058 sags at the proved time minus 1 ms (SCR 1.5 to 20, exact or +-20% interval, H and D on and off the table
   grid, P0 0.4 / 0.7 / 1.0, sags 0.05 / 0.3 / 0.5 and, outside any proof, 0.15 / 0.4): 0 slips.
 - Closed loop: a tuner that tunes on the shallow sag only slips in 105 of 576 runs; none of those settings is admitted by
@@ -364,7 +364,7 @@ bus 5 stopped the nonlinear solver and are not counted. No thermal heat-port mod
 Run (Git Bash, Docker Desktop running):
 ```
 cd adapters/openmodelica
-docker build -t holdfast-omc:1 docker
+docker build -t steadfast-omc:1 docker
 ./dock.sh python3 compare_smib.py           # model.py check
 ./dock.sh python3 run_smib.py guardcheck    # Modelica guard vs ctypes guard
 ./dock.sh python3 run_smib.py sound         # about 19 min on 3 processes
@@ -380,7 +380,7 @@ Emulated, not hardware; a hardware test is planned. Written by `adapters/pil/mak
 
 - **Guard: byte-identical to the x86-64 build in 8 of 8 target and optimisation pairs** (Cortex-M4F and Cortex-M7, -Os and -O2; the SIL build's guard calls and the repo guard's calls).
 - **Estimator: byte-identical over whole runs in 0 of 4 pairs.** It calls sin, cos, exp and log, and newlib (Cortex-M) and the Windows C runtime (x86-64) round some of them differently in the last bit: on 20,000 seeded arguments, sin differs in 456, cos in 472, exp in 108, log in 4. The first differing sample is 5.20 s into a run; after that the SCR bounds and point estimate differ by at most a relative 5.0e-16, and the integer outputs (ready, vertex count, equation count) agree in 4 of 4 pairs. The guard calls in that input are the x86 run's, so the replay does not show whether the guard would decide differently on the emulated estimator's interval.
-- SIL inputs: 5 OpenIBR SIL runs (`sil_host.exe` with `SIL_PILLOG`), 1,030,000 estimator samples and 4256126 guard calls, replayed through `sil_est_sm.c` and the guard build the SIL links (OpenIBR tables, `hf_guard_admit_snap`). Guard inputs: 2,176 calls rebuilt from the EMT3 closed-loop runs and 4,000 seeded random calls to every entry point of `guard/holdfast_guard.c`.
+- SIL inputs: 5 OpenIBR SIL runs (`sil_host.exe` with `SIL_PILLOG`), 1,030,000 estimator samples and 4256126 guard calls, replayed through `sil_est_sm.c` and the guard build the SIL links (OpenIBR tables, `hf_guard_admit_snap`). Guard inputs: 2,176 calls rebuilt from the EMT3 closed-loop runs and 4,000 seeded random calls to every entry point of `guard/steadfast_guard.c`.
 - Size (arm-none-eabi-size, object alone, -Os): repo guard 166,176 bytes of flash on the M4F (3,528 code, 162,648 tables), 166,160 on the M7, 0 bytes of RAM; set-membership estimator 11,060 / 6,816 bytes of flash, 0 bytes of static RAM (its state is the caller's struct).
 - Instructions executed (QEMU instruction trace, not cycles), -Os: `sm_update` median 39,726 on the M4F (doubles in software) and 1,228 on the M7, at most 1,010,844 / 47,451; `hf_guard_admit_range` median 998, `hf_guard_derate` median 7,939 (at most 180,477) on the M4F.
 - QEMU (xPack QEMU emulator version 9.2.4) is not cycle-accurate. No cycle count and no timing claim is made here.
