@@ -11,3 +11,4 @@ adapters/openibr/sil/build/
 verify/phys/*.ckpt
 verify/phys/*.log
 adapters/emt3/build/
+adapters/emt4/build/
