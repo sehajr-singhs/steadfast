@@ -1,0 +1,60 @@
+{
+ "fig_decay_sil": [
+  "adapters/traces/sil_scr5_guarded.json",
+  "adapters/traces/sil_scr5_tuner.json"
+ ],
+ "fig_decay_emt3": [
+  "adapters/traces/emt3_droop_scr3_holdfast.json",
+  "adapters/traces/emt3_droop_scr3_tuner.json",
+  "adapters/traces/emt3_droop_scr1p5_oracle.json"
+ ],
+ "hero.gif": [
+  "adapters/traces/sil_scr5_guarded.json",
+  "adapters/traces/sil_scr5_tuner.json"
+ ],
+ "f3_benchmark": [
+  "bench/benchmark.json"
+ ],
+ "fig_soundness": [
+  "verify/envelope.json",
+  "bench/cell3d_soundness.json",
+  "bench/cell3d_soundness_recheck.json",
+  "verify/joint_sound.json",
+  "bench/phys_soundness.json",
+  "adapters/emt3/emt3_summary.json"
+ ],
+ "fig_emt3": [
+  "adapters/emt3/emt3_summary.json"
+ ],
+ "fig_fleet2": [
+  "verify/fleet/screen_weak.json",
+  "verify/fleet/screen.json",
+  "verify/fleet2/rules_weak_ip0.5.json",
+  "verify/fleet2/rules_base_ip0.5.json"
+ ],
+ "fig_vloop2": [
+  "verify/vloop2.json",
+  "verify/vloop2_p0_0_1.json",
+  "verify/vloop2_p0_2_3.json",
+  "verify/vloop2_p0_4_5.json"
+ ],
+ "f1_envelope": [
+  "verify/envelope.json"
+ ],
+ "f2_certified_vs_true": [
+  "verify/envelope.json"
+ ],
+ "f4_cells": [
+  "verify/cells.json"
+ ],
+ "f5_scr_cells": [
+  "verify/cells3d.json"
+ ],
+ "f6_estimator": [
+  "adapters/openibr/sil/sil_summary.json"
+ ],
+ "f7_phasejump": [
+  "verify/phasejump.json",
+  "verify/phasejump_ieee.json"
+ ]
+}
