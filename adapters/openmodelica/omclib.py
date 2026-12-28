@@ -38,6 +38,8 @@ def run(exe, params, out, extra=()):
     ov = ",".join(f"{k}={v}" for k, v in params.items())
     cmd = [str(exe), f"-r={out}"] + ([f"-override={ov}"] if ov else []) + list(extra)
     p = subprocess.run(cmd, cwd=exe.parent, capture_output=True, text=True)
+    if "not possible to override" in p.stdout:
+        raise RuntimeError("override refused: " + p.stdout[-600:])
     if p.returncode != 0 or not pathlib.Path(out).exists():
         return None, p.stdout[-2000:] + p.stderr[-1000:]
     with open(out) as fh:

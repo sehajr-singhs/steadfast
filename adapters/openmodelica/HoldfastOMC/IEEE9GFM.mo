@@ -54,31 +54,9 @@ model IEEE9GFM "OpenIPSL IEEE (WSCC) 9-bus system, generator 2 (bus 3) replaced 
   OpenIPSL.Electrical.Events.PwFault f7(R = faultR, X = faultX, t1 = if faultBus == 7 then tF else 1e6, t2 = if faultBus == 7 then tF + Tf else 1e6 + 1);
   OpenIPSL.Electrical.Events.PwFault f8(R = faultR, X = faultX, t1 = if faultBus == 8 then tF else 1e6, t2 = if faultBus == 8 then tF + Tf else 1e6 + 1);
   OpenIPSL.Electrical.Events.PwFault f9(R = faultR, X = faultX, t1 = if faultBus == 9 then tF else 1e6, t2 = if faultBus == 9 then tF + Tf else 1e6 + 1);
-  // synchronism monitors
-  Real dCOI "inertia-weighted machine angle (gen1, gen3) [rad]";
-  Real wCOI "inertia-weighted machine speed deviation [pu]";
-  Real rel "GFM angle minus machine COI angle, minus its pre-fault value [rad]";
-  Real dSM "gen1 minus gen3 rotor angle, minus its pre-fault value [rad]";
+  // synchronism is judged in the run script from gen1.gen.delta, gen3.gen.delta and gfm.theta (1 ms output)
   Real vG = gfm.v;
-  Real vB3 = B3.v;
-  parameter Real relInit(fixed = false);
-  parameter Real dSMInit(fixed = false);
-  discrete Boolean slipGFM(start = false, fixed = true) "|rel| reached pi";
-  discrete Boolean slipSM(start = false, fixed = true) "|dSM| reached pi";
-initial equation
-  relInit = gfm.theta - dCOI;
-  dSMInit = gen1.gen.delta - gen3.gen.delta;
 equation
-  dCOI = (12.8*gen1.gen.delta + 47.28*gen3.gen.delta)/(12.8 + 47.28);
-  wCOI = (12.8*(gen1.gen.w - 1) + 47.28*(gen3.gen.w - 1))/(12.8 + 47.28);
-  rel = gfm.theta - dCOI - relInit;
-  dSM = gen1.gen.delta - gen3.gen.delta - dSMInit;
-  when abs(rel) >= pi then
-    slipGFM = true;
-  end when;
-  when abs(dSM) >= pi then
-    slipSM = true;
-  end when;
   connect(B2.p, gen1.pwPin);
   connect(B2.p, T2.p);
   connect(T2.n, B7.p);
