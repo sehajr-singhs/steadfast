@@ -1,0 +1,56 @@
+within HoldfastOMC;
+model SMIB "VSM grid-forming inverter behind XV against a Thevenin grid R + j/SCR; circular current limit by virtual reactance (verify/model.py)"
+  import Modelica.Constants.pi;
+  parameter Real W0 = 2*pi*60;
+  parameter Real XV = 0.15 "virtual reactance [pu]";
+  parameter Real R = 0.02 "grid resistance [pu]";
+  parameter Real Imax = 1.2 "current limit [pu]";
+  parameter Real E = 1.0 "internal EMF [pu]";
+  parameter Real P0 = 1.0 "pre-fault power [pu]";
+  parameter Real H = 2.0 "inertia [s]";
+  parameter Real D = 10.0 "damping [pu]";
+  parameter Real SCR = 3.0;
+  parameter Real Xg = 1/SCR;
+  parameter Real Vf = 0.3 "grid voltage during the sag [pu]";
+  parameter Real Tf = 0.05 "sag duration [s]";
+  parameter Real tF = 0.0 "sag start [s]";
+  parameter Boolean useD0 = false "true: start at d0 (e.g. model.py's grid-rounded equilibrium); false: exact equilibrium near d0" annotation(Evaluate=false);
+  parameter Real d0 = 0.5;
+  parameter Real du = 10.0 "post-fault unstable equilibrium (from model.equilibria); slip = delta reaches du";
+  Real delta(start = d0, fixed = false) "VSM angle vs grid [rad]";
+  Real w(start = 0, fixed = true) "speed deviation [pu]";
+  Real Vg "grid EMF magnitude";
+  Real dEr, dEi "E exp(j delta) - Vg";
+  Real Iur, Iui "unlimited current";
+  Real Xt "total series reactance used (XV + Xg, or grown virtual reactance when limiting)";
+  Real Ir, Ii "terminal current";
+  Real P "electrical power";
+  Real Imag "|I|";
+  Boolean sat "current limiter active";
+  Real dmax(start = d0, fixed = false) "running max of delta";
+  discrete Boolean slipped(start = false, fixed = true);
+  discrete Real tSlip(start = -1, fixed = true);
+initial equation
+  0 = if useD0 then delta - d0 else P - P0;
+  dmax = delta;
+equation
+  Vg = if time >= tF and time < tF + Tf then Vf else 1.0;
+  dEr = E*cos(delta) - Vg;
+  dEi = E*sin(delta);
+  Iur = (dEr*R + dEi*(XV + Xg))/(R^2 + (XV + Xg)^2);
+  Iui = (dEi*R - dEr*(XV + Xg))/(R^2 + (XV + Xg)^2);
+  sat = Iur^2 + Iui^2 > Imax^2;
+  Xt = if sat then sqrt(max((dEr^2 + dEi^2)/Imax^2 - R^2, 0.0)) else XV + Xg;
+  Ir = (dEr*R + dEi*Xt)/(R^2 + Xt^2);
+  Ii = (dEi*R - dEr*Xt)/(R^2 + Xt^2);
+  Imag = sqrt(Ir^2 + Ii^2);
+  P = E*(cos(delta)*Ir + sin(delta)*Ii);
+  der(delta) = W0*w;
+  2*H*der(w) = P0 - P - D*w;
+  der(dmax) = if delta >= dmax and w > 0 then W0*w else 0;
+  when delta >= du then
+    slipped = true;
+    tSlip = time;
+  end when;
+  annotation(experiment(StartTime = 0, StopTime = 4, Tolerance = 1e-8, Interval = 1e-3));
+end SMIB;
