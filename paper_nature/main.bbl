@@ -1,0 +1,298 @@
+\begin{thebibliography}{10}
+
+\bibitem{alamo2005}
+Teodoro Alamo, Jose~M. Bravo, and Eduardo~F. Camacho.
+\newblock Guaranteed state estimation by zonotopes.
+\newblock {\em Automatica}, 41(6):1035--1043, 2005.
+
+\bibitem{alamo2008}
+Teodoro Alamo, Jose~M. Bravo, Maria~Julia Redondo, and Eduardo~F. Camacho.
+\newblock A set-membership state estimation algorithm based on dc programming.
+\newblock {\em Automatica}, 44(1):216--224, 2008.
+
+\bibitem{baeckeland2024}
+Nathan Baeckeland, Debjyoti Chatterjee, Minghui Lu, Brian Johnson, and Gab-Su
+  Seo.
+\newblock Overcurrent limiting in grid-forming inverters: A comprehensive
+  review and discussion.
+\newblock {\em IEEE Transactions on Power Electronics}, 39(11):14493--14517,
+  2024.
+
+\bibitem{beck2007}
+Hans-Peter Beck and Ralf Hesse.
+\newblock Virtual synchronous machine.
+\newblock In {\em Proceedings of the 9th International Conference on Electrical
+  Power Quality and Utilisation}, pages 1--6, 2007.
+
+\bibitem{boyd1994}
+Stephen Boyd, Laurent El~Ghaoui, Eric Feron, and Venkataramanan Balakrishnan.
+\newblock {\em Linear Matrix Inequalities in System and Control Theory}.
+\newblock Society for Industrial and Applied Mathematics, 1994.
+
+\bibitem{chandorkar1993}
+M.~C. Chandorkar, D.~M. Divan, and R.~Adapa.
+\newblock Control of parallel connected inverters in standalone ac supply
+  systems.
+\newblock {\em IEEE Transactions on Industry Applications}, 29(1):136--143,
+  1993.
+
+\bibitem{chiang}
+H.-D. Chiang.
+\newblock {\em Direct Methods for Stability Analysis of Electric Power
+  Systems}.
+\newblock Wiley, 2011.
+
+\bibitem{darco2013}
+Salvatore D'Arco and Jon~Are Suul.
+\newblock Virtual synchronous machines - classification of implementations and
+  analysis of equivalence to droop controllers for microgrids.
+\newblock In {\em 2013 IEEE Grenoble Conference}, pages 1--7, 2013.
+
+\bibitem{darco2014}
+Salvatore D'Arco and Jon~Are Suul.
+\newblock Equivalence of virtual synchronous machines and frequency-droops for
+  converter-based microgrids.
+\newblock {\em IEEE Transactions on Smart Grid}, 5(1):394--395, 2014.
+
+\bibitem{du2024}
+Wei Du, Quan Nguyen, Song Wang, Jinho Kim, Yuan Liu, Songzhe Zhu, Frank
+  Tuffner, and Zhenyu Huang.
+\newblock Positive-sequence modeling of droop-controlled grid-forming inverters
+  for transient stability simulation of transmission systems.
+\newblock {\em IEEE Transactions on Power Delivery}, 39(3):1736--1748, 2024.
+
+\bibitem{erdocia2022}
+J.~Erdocia, A.~Urtasun, and L.~Marroyo.
+\newblock Dual voltage-current control to provide grid-forming inverters with
+  current limiting capability.
+\newblock {\em IEEE Journal of Emerging and Selected Topics in Power
+  Electronics}, 10(4):3950--3962, 2022.
+
+\bibitem{fritzson2004}
+Peter Fritzson.
+\newblock {\em Principles of Object-Oriented Modeling and Simulation with
+  Modelica 2.1}.
+\newblock Wiley-IEEE Computer Society Press, 2004.
+
+\bibitem{fritzson2018}
+Peter Fritzson, Adrian Pop, Karim Abdelhak, et~al.
+\newblock The openmodelica integrated modeling, simulation and optimization
+  environment.
+\newblock In {\em Proceedings of the 1st American Modelica Conference}, pages
+  205--220, 2018.
+
+\bibitem{fritzson2006}
+Peter Fritzson, Adrian Pop, Hilding Elmqvist, et~al.
+\newblock Openmodelica - a free open-source environment for system modeling,
+  simulation, and teaching.
+\newblock In {\em 2006 IEEE Conference on Computer Aided Control System
+  Design}, pages 1--6, 2006.
+
+\bibitem{guerrero2011}
+Josep~M. Guerrero, Juan~C. Vasquez, Javier Matas, Luis~Garcia de~Vicuña, and
+  Miguel Castilla.
+\newblock Hierarchical control of droop-controlled ac and dc microgrids - a
+  general approach toward standardization.
+\newblock {\em IEEE Transactions on Industrial Electronics}, 58(1):158--172,
+  2011.
+
+\bibitem{dvoc2021}
+Monica Guerrero et~al.
+\newblock Dispatchable virtual oscillator control for single-phase islanded
+  inverters: Analysis and experiments.
+\newblock {\em IEEE Transactions on Industrial Electronics}, 68(6):4812--4826,
+  2021.
+
+\bibitem{dvoc2019}
+Monica Guerrero, Juan~C. Vasquez, et~al.
+\newblock Dispatchable virtual oscillator control for decentralized
+  inverter-dominated power systems: Analysis and experiments.
+\newblock In {\em 2019 IEEE Applied Power Electronics Conference and
+  Exposition}, 2019.
+
+\bibitem{openibr}
+{Heron Power}.
+\newblock Openibr.
+\newblock Open-source grid-forming inverter firmware, 2025.
+
+\bibitem{ieee2800}
+{IEEE}.
+\newblock Ieee standard for interconnection and interoperability of
+  inverter-based resources (ibrs) interconnecting with associated transmission
+  electric power systems.
+\newblock IEEE Std 2800-2022, 2022.
+
+\bibitem{jaulin2001}
+Luc Jaulin, Michel Kieffer, Olivier Didrit, and Eric Walter.
+\newblock {\em Applied Interval Analysis}.
+\newblock Springer, 2001.
+
+\bibitem{khalil}
+Hassan~K. Khalil.
+\newblock {\em Nonlinear Systems}.
+\newblock Prentice Hall, 3 edition, 2002.
+
+\bibitem{makino2003}
+K.~Makino and M.~Berz.
+\newblock Taylor models and other validated functional inclusion methods.
+\newblock {\em International Journal of Pure and Applied Mathematics},
+  4(4):379--456, 2003.
+
+\bibitem{matevosyan2019}
+Julia Matevosyan, Babak Badrzadeh, Thibault Prevost, Ewald Quitmann, Dinesh
+  Ramasubramanian, Hakon Urdal, Steven Achilles, John MacDowell, Shun-Hsien
+  Huang, Vahan Vital, John Osullivan, and Robert Quint.
+\newblock Grid-forming inverters: Are they the key for high renewable
+  penetration?
+\newblock {\em IEEE Power and Energy Magazine}, 17(6):89--98, 2019.
+
+\bibitem{megretski1997}
+Alexandre Megretski and Anders Rantzer.
+\newblock System analysis via integral quadratic constraints.
+\newblock {\em IEEE Transactions on Automatic Control}, 42(6):819--830, 1997.
+
+\bibitem{milanese1991}
+Mario Milanese and Antonio Vicino.
+\newblock Estimation theory for nonlinear models and set membership
+  uncertainty.
+\newblock {\em Automatica}, 27(2):403--408, 1991.
+
+\bibitem{milano2005}
+Federico Milano.
+\newblock An open source power system analysis toolbox.
+\newblock {\em IEEE Transactions on Power Systems}, 20(3):1199--1206, 2005.
+
+\bibitem{moore2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock {\em Introduction to Interval Analysis}.
+\newblock Society for Industrial and Applied Mathematics, 2009.
+
+\bibitem{nedialkov2001}
+Nedialko~S. Nedialkov, Kenneth~R. Jackson, and John~D. Pryce.
+\newblock Validated solutions of initial value problems for ordinary
+  differential equations.
+\newblock {\em Applied Mathematics and Computation}, 105(1):21--68, 1999.
+
+\bibitem{nerc2018}
+{North American Electric Reliability Corporation}.
+\newblock 1,200 mw fault induced solar photovoltaic resource interruption
+  disturbance report.
+\newblock NERC report, 2017.
+
+\bibitem{nercbess2023}
+{North American Electric Reliability Corporation}.
+\newblock Bess disturbance report: March 9, 2022 and april 6, 2022 events.
+\newblock NERC report, 2023.
+
+\bibitem{nerc2023}
+{North American Electric Reliability Corporation}.
+\newblock Inverter-based resource performance issues report: Findings from the
+  level 2 alert.
+\newblock NERC report, 2023.
+
+\bibitem{pattabiraman2020}
+Dinesh Pattabiraman, Robert~H. Lasseter, and Thomas~M. Jahns.
+\newblock Transient stability modeling of droop-controlled grid-forming
+  inverters with fault current limiting.
+\newblock In {\em 2020 IEEE Power and Energy Society General Meeting}, pages
+  1--5, 2020.
+
+\bibitem{qoria2019}
+T.~Qoria, F.~Gruson, F.~Colas, G.~Denis, T.~Prevost, and X.~Guillaud.
+\newblock Critical clearing time determination and enhancement of grid-forming
+  converters embedding virtual impedance as current limitation algorithm.
+\newblock {\em IEEE Journal of Emerging and Selected Topics in Power
+  Electronics}, 8:1050--1061, 2020.
+
+\bibitem{rokrok2021}
+E.~Rokrok, T.~Qoria, A.~Bruyere, B.~Francois, and X.~Guillaud.
+\newblock Transient stability assessment and enhancement of grid-forming
+  converters embedding current reference saturation as current limiting
+  strategy.
+\newblock {\em IEEE Transactions on Power Systems}, 37:1519--1531, 2022.
+
+\bibitem{rosso2021}
+Roberto Rosso, Xiongfei Wang, Marco Liserre, Xiaonan Lu, and Soenke Engelken.
+\newblock Grid-forming converters: Control approaches, grid-synchronization,
+  and future trends - a review.
+\newblock {\em IEEE Open Journal of Industry Applications}, 2:93--109, 2021.
+
+\bibitem{scherer2000}
+Carsten Scherer and Siep Weiland.
+\newblock Linear matrix inequalities in control.
+\newblock In {\em Lecture Notes in Control and Information Sciences}. Springer,
+  2000.
+
+\bibitem{scholl2020}
+C.~Scholl and H.~Lens.
+\newblock Impact of current limitation of grid-forming voltage source
+  converters on power system stability.
+\newblock {\em IFAC-PapersOnLine}, 53(2):13520--13524, 2020.
+
+\bibitem{simpsonporco2013}
+John~W. Simpson-Porco, Florian Dorfler, and Francesco Bullo.
+\newblock Synchronization and power sharing for droop-controlled inverters in
+  islanded microgrids.
+\newblock {\em Automatica}, 49(9):2603--2611, 2013.
+
+\bibitem{simpsonporco2017}
+John~W. Simpson-Porco, Florian Dorfler, and Francesco Bullo.
+\newblock Voltage stabilization in microgrids via quadratic droop control.
+\newblock {\em IEEE Transactions on Automatic Control}, 62(3):1239--1253, 2017.
+
+\bibitem{singh2018}
+Gagandeep Singh, Thomas Gehr, Markus Puschel, and Martin Vechev.
+\newblock Fast and effective robustness certification.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~31, 2018.
+
+\bibitem{tjeng2019}
+Viktor Tjeng, Kai Xiao, and Russ Tedrake.
+\newblock Evaluating robustness of neural networks with mixed integer
+  programming.
+\newblock In {\em International Conference on Learning Representations}, 2019.
+
+\bibitem{tucker2011}
+Warwick Tucker.
+\newblock {\em Validated Numerics: A Short Introduction to Rigorous
+  Computations}.
+\newblock Princeton University Press, 2011.
+
+\bibitem{vanfretti2016}
+Luigi Vanfretti et~al.
+\newblock Openipsl: A modelica library for power system studies.
+\newblock In {\em Proceedings of the 11th International Modelica Conference},
+  2016.
+
+\bibitem{willems1972}
+Jan~C. Willems.
+\newblock Dissipative dynamical systems - part i: General theory.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 45:321--351, 1972.
+
+\bibitem{wong2018}
+Eric Wong and J.~Zico Kolter.
+\newblock Provable defenses against adversarial examples via the convex outer
+  adversarial polytope.
+\newblock In {\em Proceedings of the 35th International Conference on Machine
+  Learning}, volume~80, pages 5286--5295, 2018.
+
+\bibitem{zames1966}
+George Zames.
+\newblock On the input-output stability of time-varying nonlinear feedback
+  systems - part i.
+\newblock {\em IEEE Transactions on Automatic Control}, 11(2):228--238, 1966.
+
+\bibitem{zhang2018}
+Huan Zhang, Tsui-Wei Weng, Percy Chen, Cho-Jui Hsieh, and Luca Daniel.
+\newblock Efficient neural network robustness certification with general
+  activation functions.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~31, 2018.
+
+\bibitem{zhong2011}
+Qing-Chang Zhong and George Weiss.
+\newblock Synchronverters: Inverters that mimic synchronous generators.
+\newblock {\em IEEE Transactions on Industrial Electronics}, 58(4):1259--1267,
+  2011.
+
+\end{thebibliography}
