@@ -1,5 +1,12 @@
 \begin{thebibliography}{10}
 
+\bibitem{afshari2017}
+E.~Afshari et~al.
+\newblock Control strategy for three-phase grid-connected pv inverters enabling
+  current limitation under unbalanced faults.
+\newblock {\em IEEE Transactions on Industrial Electronics}, 64(11):8908--8918,
+  2017.
+
 \bibitem{alamo2005}
 Teodoro Alamo, Jose~M. Bravo, and Eduardo~F. Camacho.
 \newblock Guaranteed state estimation by zonotopes.
@@ -96,13 +103,6 @@ Josep~M. Guerrero, Juan~C. Vasquez, Javier Matas, Luis~Garcia de~Vicuña, and
 \newblock {\em IEEE Transactions on Industrial Electronics}, 58(1):158--172,
   2011.
 
-\bibitem{dvoc2021}
-Monica Guerrero et~al.
-\newblock Dispatchable virtual oscillator control for single-phase islanded
-  inverters: Analysis and experiments.
-\newblock {\em IEEE Transactions on Industrial Electronics}, 68(6):4812--4826,
-  2021.
-
 \bibitem{dvoc2019}
 Monica Guerrero, Juan~C. Vasquez, et~al.
 \newblock Dispatchable virtual oscillator control for decentralized
@@ -114,6 +114,12 @@ Monica Guerrero, Juan~C. Vasquez, et~al.
 {Heron Power}.
 \newblock Openibr.
 \newblock Open-source grid-forming inverter firmware, 2025.
+
+\bibitem{ieee1547}
+{IEEE}.
+\newblock Ieee standard for interconnection and interoperability of distributed
+  energy resources with associated electric power systems interfaces.
+\newblock 2018.
 
 \bibitem{ieee2800}
 {IEEE}.
@@ -263,6 +269,11 @@ Luigi Vanfretti et~al.
 \newblock Openipsl: A modelica library for power system studies.
 \newblock In {\em Proceedings of the 11th International Modelica Conference},
   2016.
+
+\bibitem{wecc2014}
+{Western Electricity Coordinating Council}.
+\newblock Solar plant dynamic modeling guidelines.
+\newblock WECC guideline, 2014.
 
 \bibitem{willems1972}
 Jan~C. Willems.

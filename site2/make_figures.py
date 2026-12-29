@@ -456,11 +456,14 @@ def stack():
     """The stack diagram, drawn (no numbers)."""
     fig_name = "fig_stack"
     fig, ax = plt.subplots(figsize=(7.4, 3.9)); ax.set_axis_off(); ax.set_xlim(0, 100); ax.set_ylim(0, 54)
+    fig.subplots_adjust(left=0.004, right=0.996, top=0.996, bottom=0.004)
 
     def box(x, y, w, h, title, sub, shade=False):
         ax.add_patch(plt.Rectangle((x, y), w, h, fc="none", ec=INK, lw=1.2, hatch="////" if shade else None))
-        ax.text(x + 1.4, y + h - 2.2, title, fontsize=9.5, weight="bold", va="top")
-        ax.text(x + 1.4, y + h - 6.4, sub, fontsize=7.6, va="top", color=INK, linespacing=1.35)
+        ax.text(x + 1.4, y + h - 2.2, title, fontsize=9.5, weight="bold", va="top",
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.5) if shade else None)
+        ax.text(x + 1.4, y + h - 6.4, sub, fontsize=7.2, va="top", color=INK, linespacing=1.35,
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.5) if shade else None)
 
     def arrow(x0, y0, x1, y1):
         ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.0, mutation_scale=9))
